@@ -10,6 +10,51 @@
 
 extern "C" void UnitySendMessage(const char* obj, const char* method, const char* msg);
 
+// ---------------------------------------------------------------- the fingers on the screen, straight from iOS
+// Read before anything else (Unity, its lists, a gesture) gets to see or cancel the touch, so a drag lasts until the finger lifts.
+#import <objc/runtime.h>
+extern "C" UIView* UnityGetGLView();
+static NSMutableArray<UITouch*>* gFingers; static int gPress = 0, gCut = 0, gSwap = 0;
+static void AurSeeTouches(UIWindow* w, UIEvent* e)
+{
+    UIView* v = UnityGetGLView();
+    if (e.type != UIEventTypeTouches || !v || w != v.window) return;
+    for (UITouch* t in e.allTouches)
+    {
+        BOOL mine = [gFingers indexOfObjectIdenticalTo:t] != NSNotFound;
+        if (t.phase == UITouchPhaseBegan)
+        {
+            if (!mine && (t.view == v || [t.view isDescendantOfView:v])) { if (gFingers.count == 0) gPress++; [gFingers addObject:t]; }
+        }
+        else if (mine && (t.phase == UITouchPhaseEnded || t.phase == UITouchPhaseCancelled))
+        {
+            if (t.phase == UITouchPhaseCancelled) gCut++;
+            if (gFingers.count > 1 && gFingers[0] == t) gSwap++;   // another finger is now the first one
+            [gFingers removeObjectIdenticalTo:t];
+        }
+    }
+}
+static void AurTouchSetup()
+{
+    gFingers = [NSMutableArray new];
+    Method m = class_getInstanceMethod([UIWindow class], @selector(sendEvent:));
+    __block void (*was)(id, SEL, UIEvent*) = (void (*)(id, SEL, UIEvent*))method_getImplementation(m);
+    method_setImplementation(m, imp_implementationWithBlock(^(UIWindow* w, UIEvent* e) { AurSeeTouches(w, e); was(w, @selector(sendEvent:), e); }));
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillResignActiveNotification object:nil queue:nil
+        usingBlock:^(NSNotification* n) { [gFingers removeAllObjects]; }];
+}
+// down?, x, y (0-1 from the top left), press number, how many, 2nd x, 2nd y, touches iOS cut short
+extern "C" void AurTouchPoll(float* b)
+{
+    static float last[2] = { 0, 0 };
+    if (!gFingers) AurTouchSetup();
+    UIView* v = UnityGetGLView(); CGSize s = v ? v.bounds.size : CGSizeMake(1, 1);
+    NSUInteger n = gFingers.count;
+    if (n > 0) { CGPoint p = [gFingers[0] locationInView:v]; last[0] = p.x / MAX(1, s.width); last[1] = p.y / MAX(1, s.height); }
+    b[0] = n > 0; b[1] = last[0]; b[2] = last[1]; b[3] = gPress; b[4] = n; b[7] = gCut; b[8] = gSwap;
+    if (n > 1) { CGPoint p = [gFingers[1] locationInView:v]; b[5] = p.x / MAX(1, s.width); b[6] = p.y / MAX(1, s.height); }
+}
+
 static NSString* Str(const char* s) { return s ? [NSString stringWithUTF8String:s] : @""; }
 
 static void Send(NSString* go, NSString* method, NSString* msg)
