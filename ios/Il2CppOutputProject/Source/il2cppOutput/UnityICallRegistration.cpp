@@ -5082,6 +5082,10 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Video_VideoPlayer_get_frameRate_Injected();
 		Register_UnityEngine_Video_VideoPlayer_get_frameRate_Injected();
 
+		//System.Single UnityEngine.Video.VideoPlayer::get_playbackSpeed_Injected(System.IntPtr)
+		void Register_UnityEngine_Video_VideoPlayer_get_playbackSpeed_Injected();
+		Register_UnityEngine_Video_VideoPlayer_get_playbackSpeed_Injected();
+
 		//System.UInt16 UnityEngine.Video.VideoPlayer::get_controlledAudioTrackMaxCount()
 		void Register_UnityEngine_Video_VideoPlayer_get_controlledAudioTrackMaxCount();
 		Register_UnityEngine_Video_VideoPlayer_get_controlledAudioTrackMaxCount();

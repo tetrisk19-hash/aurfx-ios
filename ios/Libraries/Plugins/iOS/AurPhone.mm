@@ -107,7 +107,7 @@ static UIViewController* TopController()
         }
     }
 }
-// raw RGBA, bottom row first (the way Unity stores pictures), colours untouched
+// raw BGRA, bottom row first (the way Unity stores pictures), colours untouched
 - (void)keep:(CGImageRef)img no:(int)no
 {
     NSMutableData* d = nil; int iw = 0, ih = 0;
@@ -115,7 +115,7 @@ static UIViewController* TopController()
     {
         iw = (int)CGImageGetWidth(img); ih = (int)CGImageGetHeight(img);
         d = [NSMutableData dataWithLength:(NSUInteger)iw * ih * 4];
-        const CGBitmapInfo fmt = (CGBitmapInfo)kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big;
+        const CGBitmapInfo fmt = (CGBitmapInfo)kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little;
         CGColorSpaceRef own = CGImageGetColorSpace(img), srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
         CGContextRef c = own && CGColorSpaceGetModel(own) == kCGColorSpaceModelRGB ? CGBitmapContextCreate(d.mutableBytes, iw, ih, 8, iw * 4, own, fmt) : NULL;
         if (!c) c = CGBitmapContextCreate(d.mutableBytes, iw, ih, 8, iw * 4, srgb, fmt);
@@ -136,6 +136,187 @@ static UIViewController* TopController()
 }
 @end
 static NSMutableDictionary<NSNumber*, AurStill*>* gStills;
+
+// ---------------------------------------------------------------- every frame around the playhead, small, ready before it is needed
+static int gReelCount = 0;
+@interface AurReel : NSObject
+@property (atomic) BOOL closed;
+@property (atomic) int w, h;
+- (instancetype)initWithUrl:(NSURL*)u fps:(double)fps side:(int)side;
+- (void)want:(int)frame of:(int)frames;
+- (int)find:(int)frame within:(int)n;
+- (NSData*)frame:(int)f;
+@end
+@implementation AurReel
+{
+    NSURL* url; double fps; int side, center, total, dir, fails;
+    BOOL busy, opened, broken;
+    dispatch_queue_t q;
+    NSMutableDictionary<NSNumber*, NSData*>* have; NSMutableIndexSet* none;   // none = frames the file doesn't have
+    AVMutableComposition* comp; AVMutableVideoComposition* vc;
+}
+- (instancetype)initWithUrl:(NSURL*)u fps:(double)f side:(int)sd
+{
+    if ((self = [super init]))
+    {
+        url = u; fps = f > 1 ? f : 30; side = sd; dir = 1; have = [NSMutableDictionary new]; none = [NSMutableIndexSet new];
+        q = dispatch_queue_create("aurfx.reel", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INITIATED, 0));
+    }
+    return self;
+}
+- (void)want:(int)frame of:(int)frames
+{
+    @synchronized (self)
+    {
+        if (frame != center) dir = frame > center ? 1 : -1;
+        center = frame; total = frames;
+        if (busy || broken) return;
+        busy = YES;
+    }
+    dispatch_async(q, ^{ [self work]; });
+}
+- (int)find:(int)frame within:(int)n
+{
+    @synchronized (self)
+    {
+        for (int d = 0; d <= n; d++)
+        {
+            if (have[@(frame - d)]) return frame - d;
+            if (have[@(frame + d)]) return frame + d;
+        }
+    }
+    return -1;
+}
+- (NSData*)frame:(int)f { @synchronized (self) { return have[@(f)]; } }
+- (BOOL)missing:(int)f { return !have[@(f)] && !(f >= 0 && [none containsIndex:f]); }
+- (int)room
+{
+    long one = (long)self.w * self.h * 4; int open = MAX(1, gReelCount);
+    return (int)MAX(24, MIN(240, 140L * 1024 * 1024 / MAX(1L, one) / open));
+}
+- (void)work
+{
+    if (!opened) { opened = YES; if (![self open]) { @synchronized (self) { broken = YES; busy = NO; } return; } }
+    while (true)
+    {
+        @autoreleasepool
+        {
+            int a, b;
+            @synchronized (self)
+            {
+                if (self.closed || broken || ![self nextFrom:&a to:&b]) { busy = NO; return; }
+            }
+            [self decode:a to:b];
+        }
+    }
+}
+// the missing stretch closest to the playhead
+- (BOOL)nextFrom:(int*)pa to:(int*)pb
+{
+    int n = [self room] - 1, lead = n * 6 / 10, lag = n - lead;
+    int lo = MAX(0, center - (dir > 0 ? lag : lead)), hi = MIN(total - 1, center + (dir > 0 ? lead : lag));
+    for (int d = 0; d <= n; d++)
+        for (int side2 = 0; side2 < 2; side2++)
+        {
+            int m = center + (side2 == 0 ? dir : -dir) * d;
+            if (m < lo || m > hi || ![self missing:m]) continue;
+            int a = m, b = m;
+            if (m >= center) { while (b < hi && b - a < 23 && [self missing:b + 1]) b++; }
+            else { while (a > lo && b - a < 15 && [self missing:a - 1]) a--; }
+            *pa = a; *pb = b; return YES;
+        }
+    return NO;
+}
+- (BOOL)open
+{
+    AVURLAsset* asset = [AVURLAsset URLAssetWithURL:url options:@{ AVURLAssetPreferPreciseDurationAndTimingKey: @YES }];
+    AVAssetTrack* t = [asset tracksWithMediaType:AVMediaTypeVideo].firstObject; if (!t) return NO;
+    CGRect r = CGRectApplyAffineTransform(CGRectMake(0, 0, t.naturalSize.width, t.naturalSize.height), t.preferredTransform);
+    if (r.size.width < 2 || r.size.height < 2) return NO;
+    double k = MIN(1.0, side / MAX(r.size.width, r.size.height));
+    int rw = MAX(2, ((int)lround(r.size.width * k)) & ~1), rh = MAX(2, ((int)lround(r.size.height * k)) & ~1);
+    // start a third of a frame in, so a rounding error never picks the frame before
+    CMTime off = CMTimeMakeWithSeconds(0.3 / fps, 600000), dur = CMTimeSubtract(t.timeRange.duration, off);
+    comp = [AVMutableComposition composition];
+    AVMutableCompositionTrack* ct = [comp addMutableTrackWithMediaType:AVMediaTypeVideo preferredTrackID:kCMPersistentTrackID_Invalid];
+    if (![ct insertTimeRange:CMTimeRangeMake(CMTimeAdd(t.timeRange.start, off), dur) ofTrack:t atTime:kCMTimeZero error:NULL]) return NO;
+    AVMutableVideoCompositionLayerInstruction* li = [AVMutableVideoCompositionLayerInstruction videoCompositionLayerInstructionWithAssetTrack:ct];
+    CGAffineTransform m = CGAffineTransformConcat(t.preferredTransform, CGAffineTransformMakeTranslation(-r.origin.x, -r.origin.y));
+    m = CGAffineTransformConcat(m, CGAffineTransformMakeScale(rw / r.size.width, rh / r.size.height));
+    [li setTransform:m atTime:kCMTimeZero];
+    AVMutableVideoCompositionInstruction* ins = [AVMutableVideoCompositionInstruction videoCompositionInstruction];
+    ins.timeRange = CMTimeRangeMake(kCMTimeZero, comp.duration); ins.layerInstructions = @[ li ];
+    vc = [AVMutableVideoComposition videoComposition];
+    vc.renderSize = CGSizeMake(rw, rh); vc.frameDuration = CMTimeMake(1000, (int32_t)lround(fps * 1000)); vc.instructions = @[ ins ];
+    vc.colorPrimaries = AVVideoColorPrimaries_ITU_R_709_2; vc.colorTransferFunction = AVVideoTransferFunction_ITU_R_709_2; vc.colorYCbCrMatrix = AVVideoYCbCrMatrix_ITU_R_709_2;
+    self.w = rw; self.h = rh;
+    return YES;
+}
+- (void)decode:(int)a to:(int)b
+{
+    AVAssetReader* rd = [AVAssetReader assetReaderWithAsset:comp error:NULL];
+    AVAssetReaderVideoCompositionOutput* out = [AVAssetReaderVideoCompositionOutput assetReaderVideoCompositionOutputWithVideoTracks:[comp tracksWithMediaType:AVMediaTypeVideo]
+        videoSettings:@{ (id)kCVPixelBufferPixelFormatTypeKey: @(kCVPixelFormatType_32BGRA) }];
+    out.videoComposition = vc; out.alwaysCopiesSampleData = NO;
+    BOOL ok = rd && [rd canAddOutput:out], gone = NO;
+    NSMutableIndexSet* made = [NSMutableIndexSet new];
+    if (ok)
+    {
+        [rd addOutput:out];
+        rd.timeRange = CMTimeRangeMake(CMTimeMake((int64_t)a * 1000, vc.frameDuration.timescale), CMTimeMake((int64_t)(b - a + 1) * 1000, vc.frameDuration.timescale));
+        ok = [rd startReading];
+    }
+    while (ok)
+    {
+        @autoreleasepool
+        {
+            CMSampleBufferRef sb = [out copyNextSampleBuffer]; if (!sb) break;
+            int f = (int)lround(CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sb)) * fps);
+            CVImageBufferRef pb = CMSampleBufferGetImageBuffer(sb);
+            if (pb && f >= 0) { [self keep:pb as:f]; [made addIndex:f]; }
+            CFRelease(sb);
+            @synchronized (self) { gone = self.closed || ((center < a - 3 || center > b + 3) && center < total && [self missing:center]); }
+        }
+        if (gone) { [rd cancelReading]; break; }
+    }
+    if (gone) return;
+    BOOL done = ok && rd.status == AVAssetReaderStatusCompleted;
+    @synchronized (self)
+    {
+        if (done) { fails = 0; for (int i = a; i <= b; i++) if (![made containsIndex:i]) [none addIndex:i]; }
+        else if (++fails >= 4) broken = YES;
+    }
+    if (!done) [NSThread sleepForTimeInterval:0.2];
+}
+- (void)keep:(CVImageBufferRef)pb as:(int)f
+{
+    CVPixelBufferLockBaseAddress(pb, kCVPixelBufferLock_ReadOnly);
+    int iw = (int)CVPixelBufferGetWidth(pb), ih = (int)CVPixelBufferGetHeight(pb); size_t row = CVPixelBufferGetBytesPerRow(pb);
+    const uint8_t* src = (const uint8_t*)CVPixelBufferGetBaseAddress(pb);
+    NSMutableData* d = nil;
+    if (src && iw == self.w && ih == self.h)
+    {
+        d = [NSMutableData dataWithLength:(NSUInteger)iw * ih * 4]; uint8_t* dst = (uint8_t*)d.mutableBytes;
+        for (int y = 0; y < ih; y++) memcpy(dst + (size_t)(ih - 1 - y) * iw * 4, src + y * row, (size_t)iw * 4);
+    }
+    CVPixelBufferUnlockBaseAddress(pb, kCVPixelBufferLock_ReadOnly);
+    if (!d) return;
+    @synchronized (self)
+    {
+        have[@(f)] = d;
+        int room = [self room], lead = (room - 1) * 6 / 10, lag = room - 1 - lead;
+        int lo = center - (dir > 0 ? lag : lead), hi = center + (dir > 0 ? lead : lag);
+        while ((int)have.count > room)   // forget frames outside the window first, then the farthest
+        {
+            NSNumber* far = nil; int fd = -1;
+            for (NSNumber* k in have) { int v = k.intValue, dd = abs(v - center) + (v < lo || v > hi ? 1000000 : 0); if (dd > fd) { fd = dd; far = k; } }
+            if (!far) break;
+            [have removeObjectForKey:far];
+        }
+    }
+}
+@end
+static NSMutableDictionary<NSNumber*, AurReel*>* gReels;
 
 // ---------------------------------------------------------------- picking
 @interface AurPicker : NSObject <PHPickerViewControllerDelegate, UIDocumentPickerDelegate>
@@ -400,6 +581,21 @@ extern "C"
             memcpy(dst, s.px.bytes, len); return s.done;
         }
     }
+    void AurReelWant(int ident, const char* url, int frame, int frames, double fps, int longSide)
+    {
+        if (!gReels) gReels = [NSMutableDictionary new];
+        AurReel* r = gReels[@(ident)];
+        if (!r) { r = [[AurReel alloc] initWithUrl:FileUrl(Str(url)) fps:fps side:longSide]; gReels[@(ident)] = r; gReelCount = (int)gReels.count; }
+        [r want:frame of:frames];
+    }
+    int AurReelSize(int ident) { AurReel* r = gReels[@(ident)]; return r ? (r.w << 16) | r.h : 0; }
+    int AurReelFind(int ident, int frame, int within) { AurReel* r = gReels[@(ident)]; return r ? [r find:frame within:within] : -1; }
+    int AurReelCopy(int ident, int frame, unsigned char* dst, int len)
+    {
+        NSData* d = [gReels[@(ident)] frame:frame]; if (!d || (int)d.length != len) return 0;
+        memcpy(dst, d.bytes, len); return 1;
+    }
+    void AurReelClose(int ident) { AurReel* r = gReels[@(ident)]; if (r) { r.closed = YES; [gReels removeObjectForKey:@(ident)]; gReelCount = (int)gReels.count; } }
     void AurStillClose(int ident) { AurStill* s = gStills[@(ident)]; if (s) { s.closed = YES; [gStills removeObjectForKey:@(ident)]; } }
 
     // adding only: the app never reads the photo library
