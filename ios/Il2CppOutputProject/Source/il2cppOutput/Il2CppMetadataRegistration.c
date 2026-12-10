@@ -23,7 +23,7 @@ const Il2CppMetadataRegistration g_MetadataRegistration =
 	g_Il2CppGenericInstTable,
 	64523,
 	g_Il2CppGenericMethodFunctions,
-	20894,
+	20896,
 	g_Il2CppTypeTable,
 	75053,
 	g_Il2CppMethodSpecTable,
