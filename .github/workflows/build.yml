@@ -1,9 +1,10 @@
 name: Build iPhone app
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: build
   cancel-in-progress: true
@@ -48,3 +49,15 @@ jobs:
           name: build-log
           path: build.log
           retention-days: 3
+      - name: Save the result to the build-status branch
+        if: always() && !cancelled()
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          mkdir status && cd status
+          { echo "$RESULT"; echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; ls -la ../AurFX.ipa; xcodebuild -version; } > result.txt 2>&1 || true
+          grep -nE "error:|fatal error|Undefined symbol|ld: |BUILD|AurPhone.mm|AurVideoExporter.mm" ../build.log 2>/dev/null | cut -c1-600 | tail -200 > errors.txt || true
+          tail -150 ../build.log 2>/dev/null | cut -c1-1500 > tail.txt || true
+          git init -q -b build-status && git add -A
+          git -c user.name=AurFX -c user.email=aurfx@users.noreply.github.com commit -qm "$RESULT"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" build-status
