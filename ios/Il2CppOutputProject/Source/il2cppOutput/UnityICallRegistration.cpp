@@ -5126,6 +5126,10 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Video_VideoPlayer_SetDirectAudioVolume_Injected();
 		Register_UnityEngine_Video_VideoPlayer_SetDirectAudioVolume_Injected();
 
+		//System.Void UnityEngine.Video.VideoPlayer::get_url_Injected(System.IntPtr,UnityEngine.Bindings.ManagedSpanWrapper&)
+		void Register_UnityEngine_Video_VideoPlayer_get_url_Injected();
+		Register_UnityEngine_Video_VideoPlayer_get_url_Injected();
+
 		//System.Void UnityEngine.Video.VideoPlayer::set_audioOutputMode_Injected(System.IntPtr,UnityEngine.Video.VideoAudioOutputMode)
 		void Register_UnityEngine_Video_VideoPlayer_set_audioOutputMode_Injected();
 		Register_UnityEngine_Video_VideoPlayer_set_audioOutputMode_Injected();

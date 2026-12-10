@@ -47,6 +47,96 @@ static UIViewController* TopController()
     return vc;
 }
 
+// ---------------------------------------------------------------- one exact frame of a clip, newest request first
+@interface AurStill : NSObject
+@property (atomic) int done, w, h;
+@property (atomic) BOOL closed;
+@property (atomic, strong) NSData* px;
+- (instancetype)initWithUrl:(NSURL*)u side:(int)side;
+- (void)ask:(double)t no:(int)no;
+@end
+@implementation AurStill
+{
+    AVAssetImageGenerator* gen; dispatch_queue_t q; double want; int wantNo; BOOL busy;
+}
+- (instancetype)initWithUrl:(NSURL*)u side:(int)side
+{
+    if ((self = [super init]))
+    {
+        gen = [AVAssetImageGenerator assetImageGeneratorWithAsset:[AVURLAsset URLAssetWithURL:u options:@{ AVURLAssetPreferPreciseDurationAndTimingKey: @YES }]];
+        gen.appliesPreferredTrackTransform = YES;
+        gen.maximumSize = CGSizeMake(side, side);
+        q = dispatch_queue_create("aurfx.still", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INITIATED, 0));
+    }
+    return self;
+}
+- (void)ask:(double)t no:(int)no
+{
+    @synchronized (self)
+    {
+        want = t; wantNo = no;
+        if (busy) return;
+        busy = YES;
+    }
+    dispatch_async(q, ^{ [self work]; });
+}
+- (void)work
+{
+    int last = 0;
+    while (true)
+    {
+        @autoreleasepool
+        {
+            double t; int no;
+            @synchronized (self)
+            {
+                if (self.closed || wantNo == last) { busy = NO; return; }
+                t = want; no = wantNo;
+            }
+            last = no;
+            CMTime at = CMTimeMakeWithSeconds(t, 60000);
+            gen.requestedTimeToleranceBefore = kCMTimeZero; gen.requestedTimeToleranceAfter = kCMTimeZero;
+            CGImageRef img = [gen copyCGImageAtTime:at actualTime:NULL error:NULL];
+            if (!img)   // past the last frame: take the nearest one
+            {
+                gen.requestedTimeToleranceBefore = CMTimeMakeWithSeconds(0.5, 600);
+                img = [gen copyCGImageAtTime:at actualTime:NULL error:NULL];
+            }
+            [self keep:img no:no];
+            if (img) CGImageRelease(img);
+        }
+    }
+}
+// raw RGBA, bottom row first (the way Unity stores pictures), colours untouched
+- (void)keep:(CGImageRef)img no:(int)no
+{
+    NSMutableData* d = nil; int iw = 0, ih = 0;
+    if (img)
+    {
+        iw = (int)CGImageGetWidth(img); ih = (int)CGImageGetHeight(img);
+        d = [NSMutableData dataWithLength:(NSUInteger)iw * ih * 4];
+        const CGBitmapInfo fmt = (CGBitmapInfo)kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big;
+        CGColorSpaceRef own = CGImageGetColorSpace(img), srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+        CGContextRef c = own && CGColorSpaceGetModel(own) == kCGColorSpaceModelRGB ? CGBitmapContextCreate(d.mutableBytes, iw, ih, 8, iw * 4, own, fmt) : NULL;
+        if (!c) c = CGBitmapContextCreate(d.mutableBytes, iw, ih, 8, iw * 4, srgb, fmt);
+        if (c)
+        {
+            CGContextTranslateCTM(c, 0, ih); CGContextScaleCTM(c, 1, -1);
+            CGContextDrawImage(c, CGRectMake(0, 0, iw, ih), img);
+            CGContextRelease(c);
+        }
+        else d = nil;
+        CGColorSpaceRelease(srgb);
+    }
+    @synchronized (self)
+    {
+        if (d) { self.px = d; self.w = iw; self.h = ih; }
+        self.done = d ? no : -no;
+    }
+}
+@end
+static NSMutableDictionary<NSNumber*, AurStill*>* gStills;
+
 // ---------------------------------------------------------------- picking
 @interface AurPicker : NSObject <PHPickerViewControllerDelegate, UIDocumentPickerDelegate>
 @property (nonatomic, copy) NSString* go;
@@ -290,6 +380,27 @@ extern "C"
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{ @autoreleasepool { gMux = [mix isKindOfClass:[NSDictionary class]] ? Mux(v, mix, o) : -1; } });
     }
     int AurPhoneMuxState() { return gMux; }
+
+    // ---- the frame under the playhead (VideoLayerSource.Scrub)
+    void AurStillAsk(int ident, const char* url, double t, int longSide, int no)
+    {
+        if (!gStills) gStills = [NSMutableDictionary new];
+        AurStill* s = gStills[@(ident)];
+        if (!s) { s = [[AurStill alloc] initWithUrl:FileUrl(Str(url)) side:longSide]; gStills[@(ident)] = s; }
+        [s ask:t no:no];
+    }
+    int AurStillDone(int ident) { AurStill* s = gStills[@(ident)]; if (!s) return 0; @synchronized (s) { return s.done; } }
+    int AurStillSize(int ident) { AurStill* s = gStills[@(ident)]; if (!s) return 0; @synchronized (s) { return (s.w << 16) | s.h; } }
+    int AurStillCopy(int ident, unsigned char* dst, int len)
+    {
+        AurStill* s = gStills[@(ident)]; if (!s) return 0;
+        @synchronized (s)
+        {
+            if (s.done <= 0 || !s.px || (int)s.px.length != len) return 0;
+            memcpy(dst, s.px.bytes, len); return s.done;
+        }
+    }
+    void AurStillClose(int ident) { AurStill* s = gStills[@(ident)]; if (s) { s.closed = YES; [gStills removeObjectForKey:@(ident)]; } }
 
     // adding only: the app never reads the photo library
     void AurPhoneSave(const char* go, const char* video)

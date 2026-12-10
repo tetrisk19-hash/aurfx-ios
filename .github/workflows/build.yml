@@ -21,6 +21,25 @@ jobs:
           chmod +x ios/usymtool ios/usymtoolarm64
           chmod -R +x ios/Il2CppOutputProject/IL2CPP/build
           xcodebuild -version
+      # finished work from the last build: only what changed is compiled again
+      - uses: actions/cache/restore@v4
+        with:
+          path: dd
+          key: dd-xcode-${{ github.sha }}
+          restore-keys: dd-xcode-
+      - name: Give every file a date that only moves when its contents do
+        run: |
+          defaults write com.apple.dt.XCBuild IgnoreFileSystemDeviceInodeChanges -bool YES
+          python3 - <<'EOF'
+          import os, subprocess
+          for row in subprocess.check_output(["git", "ls-files", "-s", "-z"]).decode().split("\0"):
+              if not row: continue
+              info, path = row.split("\t", 1)
+              when = 1000000000 + int(info.split()[1][:12], 16) % 500000000
+              for f in (path, path[:-3] if path.endswith(".xz") else path):
+                  if os.path.isfile(f): os.utime(f, (when, when))
+          EOF
+          rm -rf dd/Build/Products/Release-iphoneos/*.app
       - name: Build
         run: |
           set -o pipefail
@@ -29,6 +48,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             DEBUG_INFORMATION_FORMAT=dwarf build > build.log 2>&1 || {
               grep -nE "error:|fatal error|Undefined symbol|ld: |BUILD FAILED" build.log | head -60; tail -40 build.log; exit 1; }
+      - uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: dd
+          key: dd-xcode-${{ github.sha }}
       - name: Package
         run: |
           mkdir Payload
