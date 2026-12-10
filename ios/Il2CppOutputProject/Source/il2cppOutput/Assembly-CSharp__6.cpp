@@ -288,6 +288,7 @@ IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5
 IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7C55DD659E99498ADAA22C170DF036578ADD6F9D9DF939DFE2ADB19D1D3B836A_FieldInfo_var;
 IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7D6C7685FFC9F2028D4F69BD5F0416931CF6D1AC01E751026F0EEA7FDAAB8EF4_FieldInfo_var;
 IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____802D37E5D04C176500051457CD3010B797BD8C7B8EB3CBC2A99BF2A7BC1B5456_FieldInfo_var;
+IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____81252505708C14297804C807BA16CC0CA622C2866938D83E9C958080AD4E3D35_FieldInfo_var;
 IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8868C7731732A231AF0F26184B17803F48A15C678727DA76C4166CF5A1950404_FieldInfo_var;
 IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8A3B8E96843178E8FF0EA2467E67AE986B10D3A727C89F7B9EC0A7BDDF44A73E_FieldInfo_var;
 IL2CPP_EXTERN_C RuntimeField* U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C61A7F77AFBFE3ED223CCDE90A77146CEC74FFB5E3979B7D735157C837DAA33_FieldInfo_var;
@@ -472,6 +473,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral710250E70C73F63F9EBA68CE36BCF8B7557C648B
 IL2CPP_EXTERN_C String_t* _stringLiteral725AF500634045C4F127143858F120FAF9E7B068;
 IL2CPP_EXTERN_C String_t* _stringLiteral73E2D04E1335EE7B53D9F4C0CC3DA608931C6D2D;
 IL2CPP_EXTERN_C String_t* _stringLiteral74653502E739CB5BE31E374D21F4DBCE37499979;
+IL2CPP_EXTERN_C String_t* _stringLiteral74ECD97912D81E0F9C90F35D74E271439C4F3190;
 IL2CPP_EXTERN_C String_t* _stringLiteral74FF159EBA42265D0AEACEAEFEE14EEF3A242DB1;
 IL2CPP_EXTERN_C String_t* _stringLiteral765B14A9453DEF72361835C474CF8C84A4A53CC6;
 IL2CPP_EXTERN_C String_t* _stringLiteral76ABBC365D558FF5696EE0A5F3C3A7353A6D5C13;
@@ -506,6 +508,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral92D4A8D0C462CBB0B249E8D2873668A1D69B115E
 IL2CPP_EXTERN_C String_t* _stringLiteral93371F04A26BE17C04ABB6491179A8DCEF89AE1E;
 IL2CPP_EXTERN_C String_t* _stringLiteral939229E58DFBA38F0924C1F3C37F81A4FE1C4987;
 IL2CPP_EXTERN_C String_t* _stringLiteral947ED8589041F8F0AE3B7C4B511B85658793144C;
+IL2CPP_EXTERN_C String_t* _stringLiteral94EE276443C4052EC5271A0C83DC28B1B3EC4EE3;
 IL2CPP_EXTERN_C String_t* _stringLiteral96C18D0F0186A7372492EBDBD8906D5D9CB9834D;
 IL2CPP_EXTERN_C String_t* _stringLiteral97F21B31D222A74A6D4E5C2355E689E58BF0DD3E;
 IL2CPP_EXTERN_C String_t* _stringLiteral989BFDBB220D56381DAED9E4D6CF02C5F1C3B1DD;
@@ -3356,7 +3359,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Painter2D_set_lineCap_m9DE6B022222217C80
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Painter2D_set_lineJoin_mEE89B3F9164EF1E678A97BBD9F6E5264E340A351 (Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* __this, int32_t ___0_value, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR uint32_t U3CPrivateImplementationDetailsU3E_ComputeStringHash_m6EA1F233618497AEFF8902A5EDFA24C74E2F2876 (String_t* ___0_s, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1 (String_t* ___0_a, String_t* ___1_b, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC (float ___0_cx, float ___1_cy, float ___2_rad, bool ___3_fill, U3CU3Ec__DisplayClass5_0_tA5DABBDDF0718384C0DB37FFD7E00133AE22EBC4* ___4_p, const RuntimeMethod* method) ;
 inline void List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802 (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* __this, const RuntimeMethod* method)
 {
 	((  void (*) (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*, const RuntimeMethod*))List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_gshared)(__this, method);
@@ -3370,6 +3372,7 @@ inline SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* List_1_ToArray_m7
 	return ((  SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* (*) (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*, const RuntimeMethod*))List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_gshared)(__this, method);
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1 (bool ___0_closed, bool ___1_fill, SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___2_p, U3CU3Ec__DisplayClass5_0_tA5DABBDDF0718384C0DB37FFD7E00133AE22EBC4* ___3_p, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC (float ___0_cx, float ___1_cy, float ___2_rad, bool ___3_fill, U3CU3Ec__DisplayClass5_0_tA5DABBDDF0718384C0DB37FFD7E00133AE22EBC4* ___4_p, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B (RuntimeArray* ___0_array, RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 ___1_fldHandle, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9 (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* ___0_pts, float ___1_cx, float ___2_cy, float ___3_rad, float ___4_a0, float ___5_a1, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, float ___0_x, float ___1_y, const RuntimeMethod* method) ;
@@ -3840,7 +3843,7 @@ inline void List_1_AddWithResize_m79A9BF770BEF9C06BE40D5401E55E375F2726CC4 (List
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30638
+// Method Definition Index: 30654
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon__ctor_mBE0C6CC77D7C77DF2F3D2F3884FC23E0D107B165 (AurIcon_t6D21DC86DAD4EC8272A1D745D8C8BC478B5636EC* __this, String_t* ___0_k, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -3915,7 +3918,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon__ctor_mBE0C6CC77D7C77DF2F3D2F388
 		return;
 	}
 }
-// Method Definition Index: 30639
+// Method Definition Index: 30655
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_SetKind_m1AB5C66C1550ADF6A721B403C82E35E2CE3876A3 (AurIcon_t6D21DC86DAD4EC8272A1D745D8C8BC478B5636EC* __this, String_t* ___0_k, const RuntimeMethod* method) 
 {
 	{
@@ -3944,7 +3947,7 @@ IL_001b:
 		return;
 	}
 }
-// Method Definition Index: 30640
+// Method Definition Index: 30656
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_Poll_mA2509996E1300921577AFB934EB3F02B8AD583BF (AurIcon_t6D21DC86DAD4EC8272A1D745D8C8BC478B5636EC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -3987,7 +3990,7 @@ IL_0027:
 		return;
 	}
 }
-// Method Definition Index: 30641
+// Method Definition Index: 30657
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_Gen_m06347D303B410A1D1801749ADD0E34ACFE530C50 (AurIcon_t6D21DC86DAD4EC8272A1D745D8C8BC478B5636EC* __this, MeshGenerationContext_tD1BD8DB52C7126A7987DE5DF1A4AF47A906EAF62* ___0_mgc, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4041,6 +4044,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_Gen_m06347D303B410A1D1801749ADD0
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7C55DD659E99498ADAA22C170DF036578ADD6F9D9DF939DFE2ADB19D1D3B836A_FieldInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7D6C7685FFC9F2028D4F69BD5F0416931CF6D1AC01E751026F0EEA7FDAAB8EF4_FieldInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____802D37E5D04C176500051457CD3010B797BD8C7B8EB3CBC2A99BF2A7BC1B5456_FieldInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____81252505708C14297804C807BA16CC0CA622C2866938D83E9C958080AD4E3D35_FieldInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8868C7731732A231AF0F26184B17803F48A15C678727DA76C4166CF5A1950404_FieldInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8A3B8E96843178E8FF0EA2467E67AE986B10D3A727C89F7B9EC0A7BDDF44A73E_FieldInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C61A7F77AFBFE3ED223CCDE90A77146CEC74FFB5E3979B7D735157C837DAA33_FieldInfo_var);
@@ -4109,9 +4113,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_Gen_m06347D303B410A1D1801749ADD0
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral63A7BC5625BD73B4EFFB4EB777EA75B79C73E722);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral67C959292ACE557A7911726798B51F6178228E0F);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral725AF500634045C4F127143858F120FAF9E7B068);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral74ECD97912D81E0F9C90F35D74E271439C4F3190);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral7A1F213007B34E831E86E25828AE01DDFEA83E6A);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral7FD0309C4E1869EE1B298882EFC54AEE23D1D2A7);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral8AA961E914CD1D587EB94CC5E82EFA76731DF41B);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral94EE276443C4052EC5271A0C83DC28B1B3EC4EE3);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral97F21B31D222A74A6D4E5C2355E689E58BF0DD3E);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralA2185175449AF18E9578AEDDE3E3A2DDCB38E6CF);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralA55F5522E8B8ED48636A12A2F2E5E85CD4528279);
@@ -4145,15 +4151,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_Gen_m06347D303B410A1D1801749ADD0
 	float V_8 = 0.0f;
 	float V_9 = 0.0f;
 	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_10 = NULL;
-	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_11 = NULL;
-	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_12 = NULL;
-	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_13 = NULL;
+	int32_t V_11 = 0;
+	float V_12 = 0.0f;
+	float V_13 = 0.0f;
 	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_14 = NULL;
 	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_15 = NULL;
-	int32_t V_16 = 0;
-	float V_17 = 0.0f;
-	float V_18 = 0.0f;
-	float G_B167_0 = 0.0f;
+	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_16 = NULL;
+	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_17 = NULL;
+	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_18 = NULL;
+	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_19 = NULL;
+	int32_t V_20 = 0;
+	float V_21 = 0.0f;
+	float V_22 = 0.0f;
+	float G_B178_0 = 0.0f;
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:39>
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_0;
@@ -4261,14 +4271,14 @@ IL_0024:
 		uint32_t L_32 = V_5;
 		if ((!(((uint32_t)L_32) <= ((uint32_t)((int32_t)-2017972765)))))
 		{
-			goto IL_0235;
+			goto IL_0241;
 		}
 	}
 	{
 		uint32_t L_33 = V_5;
 		if ((!(((uint32_t)L_33) <= ((uint32_t)((int32_t)1294124851)))))
 		{
-			goto IL_0192;
+			goto IL_019e;
 		}
 	}
 	{
@@ -4289,14 +4299,14 @@ IL_0024:
 		uint32_t L_36 = V_5;
 		if ((((int32_t)L_36) == ((int32_t)((int32_t)297952813))))
 		{
-			goto IL_0411;
+			goto IL_0453;
 		}
 	}
 	{
 		uint32_t L_37 = V_5;
 		if ((((int32_t)L_37) == ((int32_t)((int32_t)407568404))))
 		{
-			goto IL_0423;
+			goto IL_0465;
 		}
 	}
 	{
@@ -4308,21 +4318,21 @@ IL_0126:
 		uint32_t L_38 = V_5;
 		if ((((int32_t)L_38) == ((int32_t)((int32_t)422941515))))
 		{
-			goto IL_0543;
+			goto IL_0585;
 		}
 	}
 	{
 		uint32_t L_39 = V_5;
 		if ((((int32_t)L_39) == ((int32_t)((int32_t)490051991))))
 		{
-			goto IL_0531;
+			goto IL_0573;
 		}
 	}
 	{
 		uint32_t L_40 = V_5;
 		if ((((int32_t)L_40) == ((int32_t)((int32_t)495657167))))
 		{
-			goto IL_0555;
+			goto IL_0597;
 		}
 	}
 	{
@@ -4332,562 +4342,548 @@ IL_0126:
 IL_014b:
 	{
 		uint32_t L_41 = V_5;
-		if ((!(((uint32_t)L_41) <= ((uint32_t)((int32_t)752580547)))))
+		if ((!(((uint32_t)L_41) <= ((uint32_t)((int32_t)870595319)))))
 		{
-			goto IL_016d;
+			goto IL_0179;
 		}
 	}
 	{
 		uint32_t L_42 = V_5;
 		if ((((int32_t)L_42) == ((int32_t)((int32_t)667630371))))
 		{
-			goto IL_058b;
+			goto IL_05cd;
 		}
 	}
 	{
 		uint32_t L_43 = V_5;
 		if ((((int32_t)L_43) == ((int32_t)((int32_t)752580547))))
 		{
-			goto IL_050d;
+			goto IL_054f;
+		}
+	}
+	{
+		uint32_t L_44 = V_5;
+		if ((((int32_t)L_44) == ((int32_t)((int32_t)870595319))))
+		{
+			goto IL_03b1;
 		}
 	}
 	{
 		return;
 	}
 
-IL_016d:
-	{
-		uint32_t L_44 = V_5;
-		if ((((int32_t)L_44) == ((int32_t)((int32_t)1031692888))))
-		{
-			goto IL_047d;
-		}
-	}
+IL_0179:
 	{
 		uint32_t L_45 = V_5;
-		if ((((int32_t)L_45) == ((int32_t)((int32_t)1060053354))))
+		if ((((int32_t)L_45) == ((int32_t)((int32_t)1031692888))))
 		{
-			goto IL_051f;
+			goto IL_04bf;
 		}
 	}
 	{
 		uint32_t L_46 = V_5;
-		if ((((int32_t)L_46) == ((int32_t)((int32_t)1294124851))))
+		if ((((int32_t)L_46) == ((int32_t)((int32_t)1060053354))))
 		{
-			goto IL_046b;
+			goto IL_0561;
+		}
+	}
+	{
+		uint32_t L_47 = V_5;
+		if ((((int32_t)L_47) == ((int32_t)((int32_t)1294124851))))
+		{
+			goto IL_04ad;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0192:
-	{
-		uint32_t L_47 = V_5;
-		if ((!(((uint32_t)L_47) <= ((uint32_t)((int32_t)1746258028)))))
-		{
-			goto IL_01e2;
-		}
-	}
+IL_019e:
 	{
 		uint32_t L_48 = V_5;
-		if ((!(((uint32_t)L_48) <= ((uint32_t)((int32_t)1541920145)))))
+		if ((!(((uint32_t)L_48) <= ((uint32_t)((int32_t)1746258028)))))
 		{
-			goto IL_01bd;
+			goto IL_01ee;
 		}
 	}
 	{
 		uint32_t L_49 = V_5;
-		if ((((int32_t)L_49) == ((int32_t)((int32_t)1538531746))))
+		if ((!(((uint32_t)L_49) <= ((uint32_t)((int32_t)1541920145)))))
 		{
-			goto IL_03c9;
+			goto IL_01c9;
 		}
 	}
 	{
 		uint32_t L_50 = V_5;
-		if ((((int32_t)L_50) == ((int32_t)((int32_t)1541920145))))
+		if ((((int32_t)L_50) == ((int32_t)((int32_t)1538531746))))
 		{
-			goto IL_059d;
+			goto IL_040b;
+		}
+	}
+	{
+		uint32_t L_51 = V_5;
+		if ((((int32_t)L_51) == ((int32_t)((int32_t)1541920145))))
+		{
+			goto IL_05df;
 		}
 	}
 	{
 		return;
 	}
 
-IL_01bd:
-	{
-		uint32_t L_51 = V_5;
-		if ((((int32_t)L_51) == ((int32_t)((int32_t)1583631877))))
-		{
-			goto IL_063f;
-		}
-	}
+IL_01c9:
 	{
 		uint32_t L_52 = V_5;
-		if ((((int32_t)L_52) == ((int32_t)((int32_t)1613521886))))
+		if ((((int32_t)L_52) == ((int32_t)((int32_t)1583631877))))
 		{
-			goto IL_05e5;
+			goto IL_0681;
 		}
 	}
 	{
 		uint32_t L_53 = V_5;
-		if ((((int32_t)L_53) == ((int32_t)((int32_t)1746258028))))
+		if ((((int32_t)L_53) == ((int32_t)((int32_t)1613521886))))
 		{
-			goto IL_0651;
+			goto IL_0627;
+		}
+	}
+	{
+		uint32_t L_54 = V_5;
+		if ((((int32_t)L_54) == ((int32_t)((int32_t)1746258028))))
+		{
+			goto IL_0693;
 		}
 	}
 	{
 		return;
 	}
 
-IL_01e2:
-	{
-		uint32_t L_54 = V_5;
-		if ((!(((uint32_t)L_54) <= ((uint32_t)((int32_t)1887753101)))))
-		{
-			goto IL_0210;
-		}
-	}
+IL_01ee:
 	{
 		uint32_t L_55 = V_5;
-		if ((((int32_t)L_55) == ((int32_t)((int32_t)1811665304))))
+		if ((!(((uint32_t)L_55) <= ((uint32_t)((int32_t)1887753101)))))
 		{
-			goto IL_0609;
+			goto IL_021c;
 		}
 	}
 	{
 		uint32_t L_56 = V_5;
-		if ((((int32_t)L_56) == ((int32_t)((int32_t)1834574817))))
+		if ((((int32_t)L_56) == ((int32_t)((int32_t)1811665304))))
 		{
-			goto IL_048f;
+			goto IL_064b;
 		}
 	}
 	{
 		uint32_t L_57 = V_5;
-		if ((((int32_t)L_57) == ((int32_t)((int32_t)1887753101))))
+		if ((((int32_t)L_57) == ((int32_t)((int32_t)1834574817))))
 		{
-			goto IL_04b3;
+			goto IL_04d1;
+		}
+	}
+	{
+		uint32_t L_58 = V_5;
+		if ((((int32_t)L_58) == ((int32_t)((int32_t)1887753101))))
+		{
+			goto IL_04f5;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0210:
-	{
-		uint32_t L_58 = V_5;
-		if ((((int32_t)L_58) == ((int32_t)((int32_t)2064056110))))
-		{
-			goto IL_0381;
-		}
-	}
+IL_021c:
 	{
 		uint32_t L_59 = V_5;
-		if ((((int32_t)L_59) == ((int32_t)((int32_t)2072037248))))
+		if ((((int32_t)L_59) == ((int32_t)((int32_t)2064056110))))
 		{
-			goto IL_05af;
+			goto IL_03c3;
 		}
 	}
 	{
 		uint32_t L_60 = V_5;
-		if ((((int32_t)L_60) == ((int32_t)((int32_t)-2017972765))))
+		if ((((int32_t)L_60) == ((int32_t)((int32_t)2072037248))))
 		{
-			goto IL_062d;
+			goto IL_05f1;
+		}
+	}
+	{
+		uint32_t L_61 = V_5;
+		if ((((int32_t)L_61) == ((int32_t)((int32_t)-2017972765))))
+		{
+			goto IL_066f;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0235:
-	{
-		uint32_t L_61 = V_5;
-		if ((!(((uint32_t)L_61) <= ((uint32_t)((int32_t)-995244427)))))
-		{
-			goto IL_02e4;
-		}
-	}
+IL_0241:
 	{
 		uint32_t L_62 = V_5;
-		if ((!(((uint32_t)L_62) <= ((uint32_t)((int32_t)-1208471145)))))
+		if ((!(((uint32_t)L_62) <= ((uint32_t)((int32_t)-1015663734)))))
 		{
-			goto IL_0291;
+			goto IL_02f0;
 		}
 	}
 	{
 		uint32_t L_63 = V_5;
-		if ((!(((uint32_t)L_63) <= ((uint32_t)((int32_t)-1713054406)))))
+		if ((!(((uint32_t)L_63) <= ((uint32_t)((int32_t)-1216967337)))))
 		{
-			goto IL_026c;
+			goto IL_029d;
 		}
 	}
 	{
 		uint32_t L_64 = V_5;
-		if ((((int32_t)L_64) == ((int32_t)((int32_t)-1883795105))))
+		if ((!(((uint32_t)L_64) <= ((uint32_t)((int32_t)-1883795105)))))
 		{
-			goto IL_0675;
+			goto IL_0278;
 		}
 	}
 	{
 		uint32_t L_65 = V_5;
-		if ((((int32_t)L_65) == ((int32_t)((int32_t)-1713054406))))
+		if ((((int32_t)L_65) == ((int32_t)((int32_t)-1951863526))))
 		{
-			goto IL_04d7;
+			goto IL_039f;
+		}
+	}
+	{
+		uint32_t L_66 = V_5;
+		if ((((int32_t)L_66) == ((int32_t)((int32_t)-1883795105))))
+		{
+			goto IL_06b7;
 		}
 	}
 	{
 		return;
 	}
 
-IL_026c:
-	{
-		uint32_t L_66 = V_5;
-		if ((((int32_t)L_66) == ((int32_t)((int32_t)-1648109274))))
-		{
-			goto IL_0459;
-		}
-	}
+IL_0278:
 	{
 		uint32_t L_67 = V_5;
-		if ((((int32_t)L_67) == ((int32_t)((int32_t)-1216967337))))
+		if ((((int32_t)L_67) == ((int32_t)((int32_t)-1713054406))))
 		{
-			goto IL_0567;
+			goto IL_0519;
 		}
 	}
 	{
 		uint32_t L_68 = V_5;
-		if ((((int32_t)L_68) == ((int32_t)((int32_t)-1208471145))))
+		if ((((int32_t)L_68) == ((int32_t)((int32_t)-1648109274))))
 		{
-			goto IL_03a5;
+			goto IL_049b;
+		}
+	}
+	{
+		uint32_t L_69 = V_5;
+		if ((((int32_t)L_69) == ((int32_t)((int32_t)-1216967337))))
+		{
+			goto IL_05a9;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0291:
-	{
-		uint32_t L_69 = V_5;
-		if ((!(((uint32_t)L_69) <= ((uint32_t)((int32_t)-1055777148)))))
-		{
-			goto IL_02bf;
-		}
-	}
+IL_029d:
 	{
 		uint32_t L_70 = V_5;
-		if ((((int32_t)L_70) == ((int32_t)((int32_t)-1183316409))))
+		if ((!(((uint32_t)L_70) <= ((uint32_t)((int32_t)-1108980162)))))
 		{
-			goto IL_05f7;
+			goto IL_02cb;
 		}
 	}
 	{
 		uint32_t L_71 = V_5;
-		if ((((int32_t)L_71) == ((int32_t)((int32_t)-1108980162))))
+		if ((((int32_t)L_71) == ((int32_t)((int32_t)-1208471145))))
 		{
-			goto IL_0447;
+			goto IL_03e7;
 		}
 	}
 	{
 		uint32_t L_72 = V_5;
-		if ((((int32_t)L_72) == ((int32_t)((int32_t)-1055777148))))
+		if ((((int32_t)L_72) == ((int32_t)((int32_t)-1183316409))))
 		{
-			goto IL_0393;
+			goto IL_0639;
+		}
+	}
+	{
+		uint32_t L_73 = V_5;
+		if ((((int32_t)L_73) == ((int32_t)((int32_t)-1108980162))))
+		{
+			goto IL_0489;
 		}
 	}
 	{
 		return;
 	}
 
-IL_02bf:
-	{
-		uint32_t L_73 = V_5;
-		if ((((int32_t)L_73) == ((int32_t)((int32_t)-1026828189))))
-		{
-			goto IL_04a1;
-		}
-	}
+IL_02cb:
 	{
 		uint32_t L_74 = V_5;
-		if ((((int32_t)L_74) == ((int32_t)((int32_t)-1015663734))))
+		if ((((int32_t)L_74) == ((int32_t)((int32_t)-1055777148))))
 		{
-			goto IL_04fb;
+			goto IL_03d5;
 		}
 	}
 	{
 		uint32_t L_75 = V_5;
-		if ((((int32_t)L_75) == ((int32_t)((int32_t)-995244427))))
+		if ((((int32_t)L_75) == ((int32_t)((int32_t)-1026828189))))
 		{
-			goto IL_03ff;
+			goto IL_04e3;
+		}
+	}
+	{
+		uint32_t L_76 = V_5;
+		if ((((int32_t)L_76) == ((int32_t)((int32_t)-1015663734))))
+		{
+			goto IL_053d;
 		}
 	}
 	{
 		return;
 	}
 
-IL_02e4:
-	{
-		uint32_t L_76 = V_5;
-		if ((!(((uint32_t)L_76) <= ((uint32_t)((int32_t)-530499175)))))
-		{
-			goto IL_0334;
-		}
-	}
+IL_02f0:
 	{
 		uint32_t L_77 = V_5;
-		if ((!(((uint32_t)L_77) <= ((uint32_t)((int32_t)-855671224)))))
+		if ((!(((uint32_t)L_77) <= ((uint32_t)((int32_t)-530499175)))))
 		{
-			goto IL_030f;
+			goto IL_034c;
 		}
 	}
 	{
 		uint32_t L_78 = V_5;
-		if ((((int32_t)L_78) == ((int32_t)((int32_t)-975297200))))
+		if ((!(((uint32_t)L_78) <= ((uint32_t)((int32_t)-855671224)))))
 		{
-			goto IL_03b7;
+			goto IL_0327;
 		}
 	}
 	{
 		uint32_t L_79 = V_5;
-		if ((((int32_t)L_79) == ((int32_t)((int32_t)-855671224))))
+		if ((((int32_t)L_79) == ((int32_t)((int32_t)-995244427))))
 		{
-			goto IL_04e9;
+			goto IL_0441;
 		}
 	}
 	{
-		return;
-	}
-
-IL_030f:
-	{
 		uint32_t L_80 = V_5;
-		if ((((int32_t)L_80) == ((int32_t)((int32_t)-751767002))))
+		if ((((int32_t)L_80) == ((int32_t)((int32_t)-975297200))))
 		{
-			goto IL_0663;
+			goto IL_03f9;
 		}
 	}
 	{
 		uint32_t L_81 = V_5;
-		if ((((int32_t)L_81) == ((int32_t)((int32_t)-704209068))))
+		if ((((int32_t)L_81) == ((int32_t)((int32_t)-855671224))))
 		{
-			goto IL_05d3;
-		}
-	}
-	{
-		uint32_t L_82 = V_5;
-		if ((((int32_t)L_82) == ((int32_t)((int32_t)-530499175))))
-		{
-			goto IL_05c1;
+			goto IL_052b;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0334:
+IL_0327:
+	{
+		uint32_t L_82 = V_5;
+		if ((((int32_t)L_82) == ((int32_t)((int32_t)-751767002))))
+		{
+			goto IL_06a5;
+		}
+	}
 	{
 		uint32_t L_83 = V_5;
-		if ((!(((uint32_t)L_83) <= ((uint32_t)((int32_t)-264067094)))))
+		if ((((int32_t)L_83) == ((int32_t)((int32_t)-704209068))))
 		{
-			goto IL_0362;
+			goto IL_0615;
 		}
 	}
 	{
 		uint32_t L_84 = V_5;
-		if ((((int32_t)L_84) == ((int32_t)((int32_t)-524748530))))
+		if ((((int32_t)L_84) == ((int32_t)((int32_t)-530499175))))
 		{
-			goto IL_0579;
+			goto IL_0603;
 		}
 	}
 	{
+		return;
+	}
+
+IL_034c:
+	{
 		uint32_t L_85 = V_5;
-		if ((((int32_t)L_85) == ((int32_t)((int32_t)-411613847))))
+		if ((!(((uint32_t)L_85) <= ((uint32_t)((int32_t)-264067094)))))
 		{
-			goto IL_0435;
+			goto IL_037a;
 		}
 	}
 	{
 		uint32_t L_86 = V_5;
-		if ((((int32_t)L_86) == ((int32_t)((int32_t)-264067094))))
+		if ((((int32_t)L_86) == ((int32_t)((int32_t)-524748530))))
 		{
-			goto IL_061b;
+			goto IL_05bb;
 		}
 	}
 	{
-		return;
-	}
-
-IL_0362:
-	{
 		uint32_t L_87 = V_5;
-		if ((((int32_t)L_87) == ((int32_t)((int32_t)-237961553))))
+		if ((((int32_t)L_87) == ((int32_t)((int32_t)-411613847))))
 		{
-			goto IL_03db;
+			goto IL_0477;
 		}
 	}
 	{
 		uint32_t L_88 = V_5;
-		if ((((int32_t)L_88) == ((int32_t)((int32_t)-202991159))))
+		if ((((int32_t)L_88) == ((int32_t)((int32_t)-264067094))))
 		{
-			goto IL_03ed;
+			goto IL_065d;
 		}
 	}
+	{
+		return;
+	}
+
+IL_037a:
 	{
 		uint32_t L_89 = V_5;
-		if ((((int32_t)L_89) == ((int32_t)((int32_t)-37932481))))
+		if ((((int32_t)L_89) == ((int32_t)((int32_t)-237961553))))
 		{
-			goto IL_04c5;
+			goto IL_041d;
+		}
+	}
+	{
+		uint32_t L_90 = V_5;
+		if ((((int32_t)L_90) == ((int32_t)((int32_t)-202991159))))
+		{
+			goto IL_042f;
+		}
+	}
+	{
+		uint32_t L_91 = V_5;
+		if ((((int32_t)L_91) == ((int32_t)((int32_t)-37932481))))
+		{
+			goto IL_0507;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0381:
-	{
-		String_t* L_90 = V_4;
-		bool L_91;
-		L_91 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_90, _stringLiteral064F9739DC06DD1410BF6D090CBB39EA3BAAF302, NULL);
-		if (L_91)
-		{
-			goto IL_0687;
-		}
-	}
-	{
-		return;
-	}
-
-IL_0393:
+IL_039f:
 	{
 		String_t* L_92 = V_4;
 		bool L_93;
-		L_93 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_92, _stringLiteral60126327537B7B8E6EE33C43FE0C5CA8BCC3A06A, NULL);
+		L_93 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_92, _stringLiteral74ECD97912D81E0F9C90F35D74E271439C4F3190, NULL);
 		if (L_93)
 		{
-			goto IL_0728;
+			goto IL_06c9;
 		}
 	}
 	{
 		return;
 	}
 
-IL_03a5:
+IL_03b1:
 	{
 		String_t* L_94 = V_4;
 		bool L_95;
-		L_95 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_94, _stringLiteral67C959292ACE557A7911726798B51F6178228E0F, NULL);
+		L_95 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_94, _stringLiteral94EE276443C4052EC5271A0C83DC28B1B3EC4EE3, NULL);
 		if (L_95)
 		{
-			goto IL_075d;
+			goto IL_06c9;
 		}
 	}
 	{
 		return;
 	}
 
-IL_03b7:
+IL_03c3:
 	{
 		String_t* L_96 = V_4;
 		bool L_97;
-		L_97 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_96, _stringLiteral7A1F213007B34E831E86E25828AE01DDFEA83E6A, NULL);
+		L_97 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_96, _stringLiteral064F9739DC06DD1410BF6D090CBB39EA3BAAF302, NULL);
 		if (L_97)
 		{
-			goto IL_0778;
+			goto IL_07a8;
 		}
 	}
 	{
 		return;
 	}
 
-IL_03c9:
+IL_03d5:
 	{
 		String_t* L_98 = V_4;
 		bool L_99;
-		L_99 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_98, _stringLiteral381617D1A1C0C848CBE085A3C3BF523A03E9659F, NULL);
+		L_99 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_98, _stringLiteral60126327537B7B8E6EE33C43FE0C5CA8BCC3A06A, NULL);
 		if (L_99)
 		{
-			goto IL_07e1;
+			goto IL_0849;
 		}
 	}
 	{
 		return;
 	}
 
-IL_03db:
+IL_03e7:
 	{
 		String_t* L_100 = V_4;
 		bool L_101;
-		L_101 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_100, _stringLiteral0E53A3A780E612EA8DACC0DA37F9449BBEB67219, NULL);
+		L_101 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_100, _stringLiteral67C959292ACE557A7911726798B51F6178228E0F, NULL);
 		if (L_101)
 		{
-			goto IL_07fc;
+			goto IL_087e;
 		}
 	}
 	{
 		return;
 	}
 
-IL_03ed:
+IL_03f9:
 	{
 		String_t* L_102 = V_4;
 		bool L_103;
-		L_103 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_102, _stringLiteral35818526B32B2C138730B24C2D40FFAAF512DA60, NULL);
+		L_103 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_102, _stringLiteral7A1F213007B34E831E86E25828AE01DDFEA83E6A, NULL);
 		if (L_103)
 		{
-			goto IL_0864;
+			goto IL_0899;
 		}
 	}
 	{
 		return;
 	}
 
-IL_03ff:
+IL_040b:
 	{
 		String_t* L_104 = V_4;
 		bool L_105;
-		L_105 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_104, _stringLiteralBD0ADAE71B1F67E1ABA922DB7E879D61FD40708F, NULL);
+		L_105 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_104, _stringLiteral381617D1A1C0C848CBE085A3C3BF523A03E9659F, NULL);
 		if (L_105)
 		{
-			goto IL_08cc;
+			goto IL_0902;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0411:
+IL_041d:
 	{
 		String_t* L_106 = V_4;
 		bool L_107;
-		L_107 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_106, _stringLiteral0226F08F1363B72919374BC9F1AABA0AF07295F0, NULL);
+		L_107 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_106, _stringLiteral0E53A3A780E612EA8DACC0DA37F9449BBEB67219, NULL);
 		if (L_107)
 		{
-			goto IL_0901;
+			goto IL_091d;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0423:
+IL_042f:
 	{
 		String_t* L_108 = V_4;
 		bool L_109;
-		L_109 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_108, _stringLiteralEECEAAC359EDB2E91D0F46F3CA9A65F47527BC5C, NULL);
+		L_109 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_108, _stringLiteral35818526B32B2C138730B24C2D40FFAAF512DA60, NULL);
 		if (L_109)
-		{
-			goto IL_091c;
-		}
-	}
-	{
-		return;
-	}
-
-IL_0435:
-	{
-		String_t* L_110 = V_4;
-		bool L_111;
-		L_111 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_110, _stringLiteral2ED8CAF6321ED9631D3CB63C8A7096F3AB335255, NULL);
-		if (L_111)
 		{
 			goto IL_0985;
 		}
@@ -4896,1486 +4892,1627 @@ IL_0435:
 		return;
 	}
 
-IL_0447:
+IL_0441:
+	{
+		String_t* L_110 = V_4;
+		bool L_111;
+		L_111 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_110, _stringLiteralBD0ADAE71B1F67E1ABA922DB7E879D61FD40708F, NULL);
+		if (L_111)
+		{
+			goto IL_09ed;
+		}
+	}
+	{
+		return;
+	}
+
+IL_0453:
 	{
 		String_t* L_112 = V_4;
 		bool L_113;
-		L_113 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_112, _stringLiteralBFCC6EE94F1B7AA05A04750903E25F93A7188AE0, NULL);
+		L_113 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_112, _stringLiteral0226F08F1363B72919374BC9F1AABA0AF07295F0, NULL);
 		if (L_113)
 		{
-			goto IL_09b7;
+			goto IL_0a22;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0459:
+IL_0465:
 	{
 		String_t* L_114 = V_4;
 		bool L_115;
-		L_115 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_114, _stringLiteralBBF0E56861BB6684DD77ED39F33BC733D264DA06, NULL);
+		L_115 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_114, _stringLiteralEECEAAC359EDB2E91D0F46F3CA9A65F47527BC5C, NULL);
 		if (L_115)
 		{
-			goto IL_0a06;
+			goto IL_0a3d;
 		}
 	}
 	{
 		return;
 	}
 
-IL_046b:
+IL_0477:
 	{
 		String_t* L_116 = V_4;
 		bool L_117;
-		L_117 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_116, _stringLiteralE3A7E6409D33D38F6DF3DCA09F5F3A73B1C974B5, NULL);
+		L_117 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_116, _stringLiteral2ED8CAF6321ED9631D3CB63C8A7096F3AB335255, NULL);
 		if (L_117)
 		{
-			goto IL_0a9e;
+			goto IL_0aa6;
 		}
 	}
 	{
 		return;
 	}
 
-IL_047d:
+IL_0489:
 	{
 		String_t* L_118 = V_4;
 		bool L_119;
-		L_119 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_118, _stringLiteralDD0F04E0A3F0BA1F904E0E27720F367F4228C69D, NULL);
+		L_119 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_118, _stringLiteralBFCC6EE94F1B7AA05A04750903E25F93A7188AE0, NULL);
 		if (L_119)
 		{
-			goto IL_0aba;
+			goto IL_0ad8;
 		}
 	}
 	{
 		return;
 	}
 
-IL_048f:
+IL_049b:
 	{
 		String_t* L_120 = V_4;
 		bool L_121;
-		L_121 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_120, _stringLiteralAF4D6ACB01975A9D739CE0C705161ABC747CE5C6, NULL);
+		L_121 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_120, _stringLiteralBBF0E56861BB6684DD77ED39F33BC733D264DA06, NULL);
 		if (L_121)
 		{
-			goto IL_0b09;
+			goto IL_0b27;
 		}
 	}
 	{
 		return;
 	}
 
-IL_04a1:
+IL_04ad:
 	{
 		String_t* L_122 = V_4;
 		bool L_123;
-		L_123 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_122, _stringLiteral5343212E1DB387569BE2CA441C963D49AA3949A8, NULL);
+		L_123 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_122, _stringLiteralE3A7E6409D33D38F6DF3DCA09F5F3A73B1C974B5, NULL);
 		if (L_123)
 		{
-			goto IL_0b3e;
+			goto IL_0bbf;
 		}
 	}
 	{
 		return;
 	}
 
-IL_04b3:
+IL_04bf:
 	{
 		String_t* L_124 = V_4;
 		bool L_125;
-		L_125 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_124, _stringLiteral63A7BC5625BD73B4EFFB4EB777EA75B79C73E722, NULL);
+		L_125 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_124, _stringLiteralDD0F04E0A3F0BA1F904E0E27720F367F4228C69D, NULL);
 		if (L_125)
 		{
-			goto IL_0b59;
+			goto IL_0bdb;
 		}
 	}
 	{
 		return;
 	}
 
-IL_04c5:
+IL_04d1:
 	{
 		String_t* L_126 = V_4;
 		bool L_127;
-		L_127 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_126, _stringLiteralEDB664933FF35B0F6F8968A811C7739290EE4C5E, NULL);
+		L_127 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_126, _stringLiteralAF4D6ACB01975A9D739CE0C705161ABC747CE5C6, NULL);
 		if (L_127)
 		{
-			goto IL_0b8e;
+			goto IL_0c2a;
 		}
 	}
 	{
 		return;
 	}
 
-IL_04d7:
+IL_04e3:
 	{
 		String_t* L_128 = V_4;
 		bool L_129;
-		L_129 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_128, _stringLiteral0B5ECFF84CE073C4971D637741C560F910E4D128, NULL);
+		L_129 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_128, _stringLiteral5343212E1DB387569BE2CA441C963D49AA3949A8, NULL);
 		if (L_129)
 		{
-			goto IL_0bc3;
+			goto IL_0c5f;
 		}
 	}
 	{
 		return;
 	}
 
-IL_04e9:
+IL_04f5:
 	{
 		String_t* L_130 = V_4;
 		bool L_131;
-		L_131 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_130, _stringLiteral2B0C356B8F65C82E29F3552BAB2FD17172148778, NULL);
+		L_131 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_130, _stringLiteral63A7BC5625BD73B4EFFB4EB777EA75B79C73E722, NULL);
 		if (L_131)
 		{
-			goto IL_0c12;
+			goto IL_0c7a;
 		}
 	}
 	{
 		return;
 	}
 
-IL_04fb:
+IL_0507:
 	{
 		String_t* L_132 = V_4;
 		bool L_133;
-		L_133 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_132, _stringLiteral5D26F8576AF3D9B02810B41CB04E3A733FB6ED87, NULL);
+		L_133 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_132, _stringLiteralEDB664933FF35B0F6F8968A811C7739290EE4C5E, NULL);
 		if (L_133)
 		{
-			goto IL_0c62;
+			goto IL_0caf;
 		}
 	}
 	{
 		return;
 	}
 
-IL_050d:
+IL_0519:
 	{
 		String_t* L_134 = V_4;
 		bool L_135;
-		L_135 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_134, _stringLiteralFD11F198ECAE2B8FFA0719AB21167269D372BF61, NULL);
+		L_135 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_134, _stringLiteral0B5ECFF84CE073C4971D637741C560F910E4D128, NULL);
 		if (L_135)
 		{
-			goto IL_0ccb;
+			goto IL_0ce4;
 		}
 	}
 	{
 		return;
 	}
 
-IL_051f:
+IL_052b:
 	{
 		String_t* L_136 = V_4;
 		bool L_137;
-		L_137 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_136, _stringLiteralA2185175449AF18E9578AEDDE3E3A2DDCB38E6CF, NULL);
+		L_137 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_136, _stringLiteral2B0C356B8F65C82E29F3552BAB2FD17172148778, NULL);
 		if (L_137)
 		{
-			goto IL_0d34;
+			goto IL_0d33;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0531:
+IL_053d:
 	{
 		String_t* L_138 = V_4;
 		bool L_139;
-		L_139 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_138, _stringLiteralFA841E2598EEBBE18CBDDC52017661052D7F4026, NULL);
+		L_139 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_138, _stringLiteral5D26F8576AF3D9B02810B41CB04E3A733FB6ED87, NULL);
 		if (L_139)
 		{
-			goto IL_0d6b;
+			goto IL_0d83;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0543:
+IL_054f:
 	{
 		String_t* L_140 = V_4;
 		bool L_141;
-		L_141 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_140, _stringLiteralC0F0AE7FB3195E25815C4BDF2C0F0CA7E6ABB2BE, NULL);
+		L_141 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_140, _stringLiteralFD11F198ECAE2B8FFA0719AB21167269D372BF61, NULL);
 		if (L_141)
 		{
-			goto IL_0da0;
+			goto IL_0dec;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0555:
+IL_0561:
 	{
 		String_t* L_142 = V_4;
 		bool L_143;
-		L_143 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_142, _stringLiteral61DA161F79E83C11BBEE0E71A94F5EAE858B02CF, NULL);
+		L_143 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_142, _stringLiteralA2185175449AF18E9578AEDDE3E3A2DDCB38E6CF, NULL);
 		if (L_143)
 		{
-			goto IL_0dd5;
+			goto IL_0e55;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0567:
+IL_0573:
 	{
 		String_t* L_144 = V_4;
 		bool L_145;
-		L_145 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_144, _stringLiteral24700B48F3E87BA4219D1D7B1D8BE42F78119D14, NULL);
+		L_145 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_144, _stringLiteralFA841E2598EEBBE18CBDDC52017661052D7F4026, NULL);
 		if (L_145)
 		{
-			goto IL_0e0a;
+			goto IL_0e8c;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0579:
+IL_0585:
 	{
 		String_t* L_146 = V_4;
 		bool L_147;
-		L_147 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_146, _stringLiteral5488577C6272216EBD873CBBE4677F7FA87AE432, NULL);
+		L_147 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_146, _stringLiteralC0F0AE7FB3195E25815C4BDF2C0F0CA7E6ABB2BE, NULL);
 		if (L_147)
 		{
-			goto IL_0e3f;
+			goto IL_0ec1;
 		}
 	}
 	{
 		return;
 	}
 
-IL_058b:
+IL_0597:
 	{
 		String_t* L_148 = V_4;
 		bool L_149;
-		L_149 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_148, _stringLiteral093507DEB05FB14DD8659BC619825EC3274FD8C6, NULL);
+		L_149 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_148, _stringLiteral61DA161F79E83C11BBEE0E71A94F5EAE858B02CF, NULL);
 		if (L_149)
 		{
-			goto IL_0ec2;
+			goto IL_0ef6;
 		}
 	}
 	{
 		return;
 	}
 
-IL_059d:
+IL_05a9:
 	{
 		String_t* L_150 = V_4;
 		bool L_151;
-		L_151 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_150, _stringLiteral8AA961E914CD1D587EB94CC5E82EFA76731DF41B, NULL);
+		L_151 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_150, _stringLiteral24700B48F3E87BA4219D1D7B1D8BE42F78119D14, NULL);
 		if (L_151)
 		{
-			goto IL_0ef7;
+			goto IL_0f2b;
 		}
 	}
 	{
 		return;
 	}
 
-IL_05af:
+IL_05bb:
 	{
 		String_t* L_152 = V_4;
 		bool L_153;
-		L_153 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_152, _stringLiteral2D61429A77614470501E536C4B7A7CB204B9125B, NULL);
+		L_153 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_152, _stringLiteral5488577C6272216EBD873CBBE4677F7FA87AE432, NULL);
 		if (L_153)
 		{
-			goto IL_0f5a;
+			goto IL_0f60;
 		}
 	}
 	{
 		return;
 	}
 
-IL_05c1:
+IL_05cd:
 	{
 		String_t* L_154 = V_4;
 		bool L_155;
-		L_155 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_154, _stringLiteralCE997756AE28DA8CED1FA1160227AA74FACA2C68, NULL);
+		L_155 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_154, _stringLiteral093507DEB05FB14DD8659BC619825EC3274FD8C6, NULL);
 		if (L_155)
 		{
-			goto IL_0fc3;
+			goto IL_0fe3;
 		}
 	}
 	{
 		return;
 	}
 
-IL_05d3:
+IL_05df:
 	{
 		String_t* L_156 = V_4;
 		bool L_157;
-		L_157 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_156, _stringLiteral13C4FE3CBF141F691D44E2A85C71705A56CC6267, NULL);
+		L_157 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_156, _stringLiteral8AA961E914CD1D587EB94CC5E82EFA76731DF41B, NULL);
 		if (L_157)
 		{
-			goto IL_1013;
+			goto IL_1018;
 		}
 	}
 	{
 		return;
 	}
 
-IL_05e5:
+IL_05f1:
 	{
 		String_t* L_158 = V_4;
 		bool L_159;
-		L_159 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_158, _stringLiteral7FD0309C4E1869EE1B298882EFC54AEE23D1D2A7, NULL);
+		L_159 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_158, _stringLiteral2D61429A77614470501E536C4B7A7CB204B9125B, NULL);
 		if (L_159)
 		{
-			goto IL_1063;
+			goto IL_107b;
 		}
 	}
 	{
 		return;
 	}
 
-IL_05f7:
+IL_0603:
 	{
 		String_t* L_160 = V_4;
 		bool L_161;
-		L_161 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_160, _stringLiteral97F21B31D222A74A6D4E5C2355E689E58BF0DD3E, NULL);
+		L_161 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_160, _stringLiteralCE997756AE28DA8CED1FA1160227AA74FACA2C68, NULL);
 		if (L_161)
 		{
-			goto IL_10b2;
+			goto IL_10e4;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0609:
+IL_0615:
 	{
 		String_t* L_162 = V_4;
 		bool L_163;
-		L_163 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_162, _stringLiteral2738B84B5ADB64A14DC87065B1B50E1CA6824402, NULL);
+		L_163 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_162, _stringLiteral13C4FE3CBF141F691D44E2A85C71705A56CC6267, NULL);
 		if (L_163)
 		{
-			goto IL_1140;
+			goto IL_1134;
 		}
 	}
 	{
 		return;
 	}
 
-IL_061b:
+IL_0627:
 	{
 		String_t* L_164 = V_4;
 		bool L_165;
-		L_165 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_164, _stringLiteralA55F5522E8B8ED48636A12A2F2E5E85CD4528279, NULL);
+		L_165 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_164, _stringLiteral7FD0309C4E1869EE1B298882EFC54AEE23D1D2A7, NULL);
 		if (L_165)
 		{
-			goto IL_11a6;
+			goto IL_1184;
 		}
 	}
 	{
 		return;
 	}
 
-IL_062d:
+IL_0639:
 	{
 		String_t* L_166 = V_4;
 		bool L_167;
-		L_167 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_166, _stringLiteral725AF500634045C4F127143858F120FAF9E7B068, NULL);
+		L_167 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_166, _stringLiteral97F21B31D222A74A6D4E5C2355E689E58BF0DD3E, NULL);
 		if (L_167)
 		{
-			goto IL_11f5;
+			goto IL_11d3;
 		}
 	}
 	{
 		return;
 	}
 
-IL_063f:
+IL_064b:
 	{
 		String_t* L_168 = V_4;
 		bool L_169;
-		L_169 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_168, _stringLiteral1D66A19EF481E4F995BE2A39CFFA9B5CC2742F36, NULL);
+		L_169 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_168, _stringLiteral2738B84B5ADB64A14DC87065B1B50E1CA6824402, NULL);
 		if (L_169)
 		{
-			goto IL_1244;
+			goto IL_1261;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0651:
+IL_065d:
 	{
 		String_t* L_170 = V_4;
 		bool L_171;
-		L_171 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_170, _stringLiteralE7D028CCE3B6E7B61AE2C752D7AE970DA04AB7C6, NULL);
+		L_171 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_170, _stringLiteralA55F5522E8B8ED48636A12A2F2E5E85CD4528279, NULL);
 		if (L_171)
 		{
-			goto IL_1293;
+			goto IL_12c7;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0663:
+IL_066f:
 	{
 		String_t* L_172 = V_4;
 		bool L_173;
-		L_173 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_172, _stringLiteral1F4DC619CBEB4850A5F44750F41099C74E2BF36D, NULL);
+		L_173 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_172, _stringLiteral725AF500634045C4F127143858F120FAF9E7B068, NULL);
 		if (L_173)
 		{
-			goto IL_12e2;
+			goto IL_1316;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0675:
+IL_0681:
 	{
 		String_t* L_174 = V_4;
 		bool L_175;
-		L_175 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_174, _stringLiteralE52794A5C3221459C352E2B0747DDA379A701D7A, NULL);
+		L_175 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_174, _stringLiteral1D66A19EF481E4F995BE2A39CFFA9B5CC2742F36, NULL);
 		if (L_175)
 		{
-			goto IL_1317;
+			goto IL_1365;
 		}
 	}
 	{
 		return;
 	}
 
-IL_0687:
+IL_0693:
+	{
+		String_t* L_176 = V_4;
+		bool L_177;
+		L_177 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_176, _stringLiteralE7D028CCE3B6E7B61AE2C752D7AE970DA04AB7C6, NULL);
+		if (L_177)
+		{
+			goto IL_13b4;
+		}
+	}
+	{
+		return;
+	}
+
+IL_06a5:
+	{
+		String_t* L_178 = V_4;
+		bool L_179;
+		L_179 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_178, _stringLiteral1F4DC619CBEB4850A5F44750F41099C74E2BF36D, NULL);
+		if (L_179)
+		{
+			goto IL_1403;
+		}
+	}
+	{
+		return;
+	}
+
+IL_06b7:
+	{
+		String_t* L_180 = V_4;
+		bool L_181;
+		L_181 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_180, _stringLiteralE52794A5C3221459C352E2B0747DDA379A701D7A, NULL);
+		if (L_181)
+		{
+			goto IL_1438;
+		}
+	}
+	{
+		return;
+	}
+
+IL_06c9:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:66>
-		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((12.0f), (12.0f), (3.0f), (bool)0, (&V_0), NULL);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_182 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
+		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_182, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
+		V_6 = L_182;
 		//<source_info:Assets/Scripts/AurFXController.cs:67>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_176 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
-		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_176, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
-		V_6 = L_176;
-		//<source_info:Assets/Scripts/AurFXController.cs:68>
 		V_7 = 0;
-		goto IL_0711;
+		goto IL_073c;
 	}
 
-IL_06aa:
+IL_06d5:
 	{
-		//<source_info:Assets/Scripts/AurFXController.cs:68>
-		int32_t L_177 = V_7;
-		V_8 = ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)(((float)L_177)/(32.0f))), (3.14159274f))), (2.0f))), (0.100000001f)));
-		//<source_info:Assets/Scripts/AurFXController.cs:68>
-		int32_t L_178 = V_7;
-		if (!((int32_t)(((int32_t)(L_178/2))%2)))
-		{
-			goto IL_06d6;
-		}
-	}
-	{
-		G_B167_0 = (7.0f);
-		goto IL_06db;
-	}
-
-IL_06d6:
-	{
-		G_B167_0 = (9.19999981f);
-	}
-
-IL_06db:
-	{
-		V_9 = G_B167_0;
-		//<source_info:Assets/Scripts/AurFXController.cs:68>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_179 = V_6;
-		float L_180 = V_8;
-		float L_181;
-		L_181 = cosf(L_180);
-		float L_182 = V_9;
-		NullCheck(L_179);
-		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_179, ((float)il2cpp_codegen_add((12.0f), ((float)il2cpp_codegen_multiply(L_181, L_182)))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
-		//<source_info:Assets/Scripts/AurFXController.cs:68>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_183 = V_6;
+		//<source_info:Assets/Scripts/AurFXController.cs:67>
+		int32_t L_183 = V_7;
+		V_8 = ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)(((float)L_183)/(32.0f))), (3.14159274f))), (2.0f)));
+		//<source_info:Assets/Scripts/AurFXController.cs:67>
 		float L_184 = V_8;
 		float L_185;
-		L_185 = sinf(L_184);
-		float L_186 = V_9;
-		NullCheck(L_183);
-		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_183, ((float)il2cpp_codegen_add((12.0f), ((float)il2cpp_codegen_multiply(L_185, L_186)))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
-		//<source_info:Assets/Scripts/AurFXController.cs:68>
-		int32_t L_187 = V_7;
-		V_7 = ((int32_t)il2cpp_codegen_add(L_187, 1));
+		L_185 = cosf(L_184);
+		V_9 = L_185;
+		//<source_info:Assets/Scripts/AurFXController.cs:67>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_186 = V_6;
+		float L_187 = V_9;
+		NullCheck(L_186);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_186, ((float)il2cpp_codegen_add((12.0f), ((float)il2cpp_codegen_multiply(L_187, (10.0f))))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		//<source_info:Assets/Scripts/AurFXController.cs:67>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_188 = V_6;
+		float L_189 = V_8;
+		float L_190;
+		L_190 = sinf(L_189);
+		float L_191 = V_9;
+		float L_192 = V_9;
+		NullCheck(L_188);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_188, ((float)il2cpp_codegen_add((12.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_190, (6.5f))), ((float)il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply((0.25f), L_191)), L_192)))))))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		//<source_info:Assets/Scripts/AurFXController.cs:67>
+		int32_t L_193 = V_7;
+		V_7 = ((int32_t)il2cpp_codegen_add(L_193, 1));
 	}
 
-IL_0711:
+IL_073c:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:67>
+		int32_t L_194 = V_7;
+		if ((((int32_t)L_194) <= ((int32_t)((int32_t)32))))
+		{
+			goto IL_06d5;
+		}
+	}
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:68>
-		int32_t L_188 = V_7;
-		if ((((int32_t)L_188) < ((int32_t)((int32_t)32))))
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_195 = V_6;
+		NullCheck(L_195);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_196;
+		L_196 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_195, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_196, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:68>
+		String_t* L_197 = __this->___kind;
+		bool L_198;
+		L_198 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_197, _stringLiteral74ECD97912D81E0F9C90F35D74E271439C4F3190, NULL);
+		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((12.0f), (12.0f), (2.79999995f), L_198, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:69>
+		String_t* L_199 = __this->___kind;
+		bool L_200;
+		L_200 = String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(L_199, _stringLiteral94EE276443C4052EC5271A0C83DC28B1B3EC4EE3, NULL);
+		if (!L_200)
 		{
-			goto IL_06aa;
+			goto IL_146c;
 		}
 	}
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:69>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_189 = V_6;
-		NullCheck(L_189);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_190;
-		L_190 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_189, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_190, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:69>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_201 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_202 = L_201;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_203 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____81252505708C14297804C807BA16CC0CA622C2866938D83E9C958080AD4E3D35_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_202, L_203, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_202, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:70>
 		return;
 	}
 
-IL_0728:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:71>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_191 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_192 = L_191;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_193 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____04E13C610F297207DDBD8EEB86922908AE142A57BBC4D08032ADE0C628AD3484_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_192, L_193, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_192, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:71>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_194 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_195 = L_194;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_196 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B58E09B900F353CB81821DC3BF5B7FAB4ED278E999FABD5653E48848376043A9_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_195, L_196, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_195, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:71>
-		return;
-	}
-
-IL_075d:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:72>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_197 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_198 = L_197;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_199 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B97B631E5CF3CA94225C4CBD71FDB81882C279C5C7C9484248CAA64328A20032_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_198, L_199, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_198, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:72>
-		return;
-	}
-
-IL_0778:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:73>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_200 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_201 = L_200;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_202 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C8416638446376E671A0AF86FAB0FCB6E83AB37D8835C24273DDF65599FAFD39_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_201, L_202, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_201, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:73>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_203 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_204 = L_203;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_205 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____DF58BCE3D7AFDA2C9009E9E8F6A58CF7EB2CA8E3D22E2E867EBAE508E6ABA0FA_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_204, L_205, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_204, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:73>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_206 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_207 = L_206;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_208 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____5ADC72C3753C8FCAE265405F18FE5DCF0CF0443B65EFB9ED9C60236C431094EC_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_207, L_208, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_207, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:73>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_209 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_210 = L_209;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_211 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____428B5ED9350D76216319F8F4EAE2DF0FE98229DD1A5D8B487E9B427737EC23D1_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_210, L_211, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_210, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:73>
-		return;
-	}
-
-IL_07e1:
+IL_07a8:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:74>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_212 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_213 = L_212;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_214 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B085ED01D6A10DA6115BDE60AACA7B1295692F32E669AF8DEA2055111B9F5A6F_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_213, L_214, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_213, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:74>
-		return;
+		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((12.0f), (12.0f), (3.0f), (bool)0, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:75>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_204 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
+		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_204, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
+		V_10 = L_204;
+		//<source_info:Assets/Scripts/AurFXController.cs:76>
+		V_11 = 0;
+		goto IL_0832;
+	}
+
+IL_07cb:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:76>
+		int32_t L_205 = V_11;
+		V_12 = ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)(((float)L_205)/(32.0f))), (3.14159274f))), (2.0f))), (0.100000001f)));
+		//<source_info:Assets/Scripts/AurFXController.cs:76>
+		int32_t L_206 = V_11;
+		if (!((int32_t)(((int32_t)(L_206/2))%2)))
+		{
+			goto IL_07f7;
+		}
+	}
+	{
+		G_B178_0 = (7.0f);
+		goto IL_07fc;
+	}
+
+IL_07f7:
+	{
+		G_B178_0 = (9.19999981f);
 	}
 
 IL_07fc:
 	{
+		V_13 = G_B178_0;
+		//<source_info:Assets/Scripts/AurFXController.cs:76>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_207 = V_10;
+		float L_208 = V_12;
+		float L_209;
+		L_209 = cosf(L_208);
+		float L_210 = V_13;
+		NullCheck(L_207);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_207, ((float)il2cpp_codegen_add((12.0f), ((float)il2cpp_codegen_multiply(L_209, L_210)))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		//<source_info:Assets/Scripts/AurFXController.cs:76>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_211 = V_10;
+		float L_212 = V_12;
+		float L_213;
+		L_213 = sinf(L_212);
+		float L_214 = V_13;
+		NullCheck(L_211);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_211, ((float)il2cpp_codegen_add((12.0f), ((float)il2cpp_codegen_multiply(L_213, L_214)))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		//<source_info:Assets/Scripts/AurFXController.cs:76>
+		int32_t L_215 = V_11;
+		V_11 = ((int32_t)il2cpp_codegen_add(L_215, 1));
+	}
+
+IL_0832:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:76>
+		int32_t L_216 = V_11;
+		if ((((int32_t)L_216) < ((int32_t)((int32_t)32))))
+		{
+			goto IL_07cb;
+		}
+	}
+	{
 		//<source_info:Assets/Scripts/AurFXController.cs:77>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_215 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_216 = L_215;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_217 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____42E00FED9F60730AB733E57EB7A125FCAE028C9E3F5DC7D2DE45FA10C5E47D27_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_216, L_217, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_216, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:78>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_218 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
-		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_218, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_219 = L_218;
-		NullCheck(L_219);
-		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_219, (4.0f), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_220 = L_219;
-		NullCheck(L_220);
-		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_220, (12.0f), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
-		V_10 = L_220;
-		//<source_info:Assets/Scripts/AurFXController.cs:78>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_221 = V_10;
-		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_221, (15.0f), (17.0f), (5.0f), (-90.0f), (90.0f), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:78>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_222 = V_10;
-		NullCheck(L_222);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_223;
-		L_223 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_222, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_223, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:78>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_217 = V_10;
+		NullCheck(L_217);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_218;
+		L_218 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_217, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_218, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:77>
 		return;
 	}
 
-IL_0864:
+IL_0849:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:79>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_219 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_220 = L_219;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_221 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____04E13C610F297207DDBD8EEB86922908AE142A57BBC4D08032ADE0C628AD3484_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_220, L_221, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_220, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:79>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_222 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_223 = L_222;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_224 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B58E09B900F353CB81821DC3BF5B7FAB4ED278E999FABD5653E48848376043A9_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_223, L_224, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_223, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:79>
+		return;
+	}
+
+IL_087e:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:80>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_225 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_226 = L_225;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_227 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B97B631E5CF3CA94225C4CBD71FDB81882C279C5C7C9484248CAA64328A20032_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_226, L_227, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_226, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:80>
+		return;
+	}
+
+IL_0899:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:81>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_228 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_229 = L_228;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_230 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C8416638446376E671A0AF86FAB0FCB6E83AB37D8835C24273DDF65599FAFD39_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_229, L_230, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_229, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:81>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_231 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_232 = L_231;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_233 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____DF58BCE3D7AFDA2C9009E9E8F6A58CF7EB2CA8E3D22E2E867EBAE508E6ABA0FA_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_232, L_233, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_232, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:81>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_234 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_235 = L_234;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_236 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____5ADC72C3753C8FCAE265405F18FE5DCF0CF0443B65EFB9ED9C60236C431094EC_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_235, L_236, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_235, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:81>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_237 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_238 = L_237;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_239 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____428B5ED9350D76216319F8F4EAE2DF0FE98229DD1A5D8B487E9B427737EC23D1_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_238, L_239, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_238, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:81>
+		return;
+	}
+
+IL_0902:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:82>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_224 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_225 = L_224;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_226 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____802D37E5D04C176500051457CD3010B797BD8C7B8EB3CBC2A99BF2A7BC1B5456_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_225, L_226, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_225, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:83>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_227 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
-		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_227, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_228 = L_227;
-		NullCheck(L_228);
-		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_228, (20.0f), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_229 = L_228;
-		NullCheck(L_229);
-		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_229, (12.0f), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
-		V_11 = L_229;
-		//<source_info:Assets/Scripts/AurFXController.cs:83>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_230 = V_11;
-		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_230, (9.0f), (17.0f), (5.0f), (-90.0f), (-270.0f), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:83>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_231 = V_11;
-		NullCheck(L_231);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_232;
-		L_232 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_231, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_232, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:83>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_240 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_241 = L_240;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_242 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B085ED01D6A10DA6115BDE60AACA7B1295692F32E669AF8DEA2055111B9F5A6F_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_241, L_242, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_241, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:82>
 		return;
 	}
 
-IL_08cc:
+IL_091d:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:85>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_233 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_234 = L_233;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_235 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____448CFB4AA0D7CCED85E7B01CE6F9EBB7B900543A7F07B9EE2F08B53FFB111042_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_234, L_235, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_234, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:85>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_236 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_237 = L_236;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_238 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____962AB124E7307E023C37D718BA2EA1C111FEDBB32848489727852712D8D8EEBF_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_237, L_238, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_237, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:85>
-		return;
-	}
-
-IL_0901:
-	{
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_243 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_244 = L_243;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_245 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____42E00FED9F60730AB733E57EB7A125FCAE028C9E3F5DC7D2DE45FA10C5E47D27_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_244, L_245, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_244, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:86>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_239 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_240 = L_239;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_241 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____A2AF6E12ACF3B090C245497AF6524286D146FA4D7EADDD28CA7B47B46CBAD91F_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_240, L_241, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_240, (&V_0), NULL);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_246 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
+		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_246, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_247 = L_246;
+		NullCheck(L_247);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_247, (4.0f), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_248 = L_247;
+		NullCheck(L_248);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_248, (12.0f), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		V_14 = L_248;
 		//<source_info:Assets/Scripts/AurFXController.cs:86>
-		return;
-	}
-
-IL_091c:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:88>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_242 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_243 = L_242;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_244 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C8D9565979535493921D845694C5BCCC23E3250942BDC918CF34B9978CA36929_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_243, L_244, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_243, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:88>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_245 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_246 = L_245;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_247 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____49C34CCD05A48D9A413D697681D24FAFD69436B7D9B9A70375EB06DEBEC78C06_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_246, L_247, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_246, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:89>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_248 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_249 = L_248;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_250 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____766C1BDE69C20BB0699A4F54E824A58FD9BAB6EE6142AAC5D843C9B99BE6E8E0_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_249, L_250, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_249, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:89>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_251 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_252 = L_251;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_253 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____4DF86665BBEA5314B7A50FF08BEA59FDB119265D92B8CDFC4757DBE75A87ECD6_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_252, L_253, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_252, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:89>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_249 = V_14;
+		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_249, (15.0f), (17.0f), (5.0f), (-90.0f), (90.0f), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:86>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_250 = V_14;
+		NullCheck(L_250);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_251;
+		L_251 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_250, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_251, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:86>
 		return;
 	}
 
 IL_0985:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:90>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_254 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_255 = L_254;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_256 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C61A7F77AFBFE3ED223CCDE90A77146CEC74FFB5E3979B7D735157C837DAA33_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_255, L_256, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_255, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:90>
-		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((19.0f), (5.0f), (1.5f), (bool)0, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:90>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_252 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_253 = L_252;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_254 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____802D37E5D04C176500051457CD3010B797BD8C7B8EB3CBC2A99BF2A7BC1B5456_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_253, L_254, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_253, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:91>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_255 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
+		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_255, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_256 = L_255;
+		NullCheck(L_256);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_256, (20.0f), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_257 = L_256;
+		NullCheck(L_257);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_257, (12.0f), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		V_15 = L_257;
+		//<source_info:Assets/Scripts/AurFXController.cs:91>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_258 = V_15;
+		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_258, (9.0f), (17.0f), (5.0f), (-90.0f), (-270.0f), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:91>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_259 = V_15;
+		NullCheck(L_259);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_260;
+		L_260 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_259, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_260, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:91>
 		return;
 	}
 
-IL_09b7:
+IL_09ed:
 	{
-		//<source_info:Assets/Scripts/AurFXController.cs:91>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_257 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_258 = L_257;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_259 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D366B7CC80B5673675084086CC31E98EFC70A6AA0AE5696C3651CAEC661C71DD_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_258, L_259, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_258, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:91>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_260 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_261 = L_260;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_262 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____448CFB4AA0D7CCED85E7B01CE6F9EBB7B900543A7F07B9EE2F08B53FFB111042_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_261, L_262, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_261, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:91>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_263 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_264 = L_263;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_265 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____3DA7F67832BF7E40C33D146946828F9CD17BD80B91457090183E2740CC7B7F81_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_264, L_265, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_264, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:91>
+		//<source_info:Assets/Scripts/AurFXController.cs:93>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_261 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_262 = L_261;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_263 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____448CFB4AA0D7CCED85E7B01CE6F9EBB7B900543A7F07B9EE2F08B53FFB111042_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_262, L_263, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_262, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:93>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_264 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_265 = L_264;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_266 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____962AB124E7307E023C37D718BA2EA1C111FEDBB32848489727852712D8D8EEBF_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_265, L_266, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_265, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:93>
 		return;
 	}
 
-IL_0a06:
+IL_0a22:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:94>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_266 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
-		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_266, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
-		V_12 = L_266;
-		//<source_info:Assets/Scripts/AurFXController.cs:95>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_267 = V_12;
-		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_267, (17.0f), (7.0f), (3.0f), (-90.0f), (0.0f), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:95>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_268 = V_12;
-		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_268, (17.0f), (17.0f), (3.0f), (0.0f), (90.0f), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:95>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_269 = V_12;
-		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_269, (7.0f), (17.0f), (3.0f), (90.0f), (180.0f), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:95>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_270 = V_12;
-		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_270, (7.0f), (7.0f), (3.0f), (180.0f), (270.0f), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:96>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_271 = V_12;
-		NullCheck(L_271);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_272;
-		L_272 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_271, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_272, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:96>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_267 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_268 = L_267;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_269 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____A2AF6E12ACF3B090C245497AF6524286D146FA4D7EADDD28CA7B47B46CBAD91F_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_268, L_269, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_268, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:94>
 		return;
 	}
 
-IL_0a9e:
+IL_0a3d:
 	{
-		//<source_info:Assets/Scripts/AurFXController.cs:98>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_273 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)16));
+		//<source_info:Assets/Scripts/AurFXController.cs:96>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_270 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_271 = L_270;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_272 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C8D9565979535493921D845694C5BCCC23E3250942BDC918CF34B9978CA36929_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_271, L_272, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_271, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:96>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_273 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_274 = L_273;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_275 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____78636BFC5D034D8EEC7B0707E27244C909F6D8AEA7A84C1BBE5503F466BBD4E6_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_275 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____49C34CCD05A48D9A413D697681D24FAFD69436B7D9B9A70375EB06DEBEC78C06_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_274, L_275, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_274, (&V_0), NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_274, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:97>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_276 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_277 = L_276;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_278 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____766C1BDE69C20BB0699A4F54E824A58FD9BAB6EE6142AAC5D843C9B99BE6E8E0_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_277, L_278, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_277, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:97>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_279 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_280 = L_279;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_281 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____4DF86665BBEA5314B7A50FF08BEA59FDB119265D92B8CDFC4757DBE75A87ECD6_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_280, L_281, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_280, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:97>
+		return;
+	}
+
+IL_0aa6:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:98>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_282 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_283 = L_282;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_284 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C61A7F77AFBFE3ED223CCDE90A77146CEC74FFB5E3979B7D735157C837DAA33_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_283, L_284, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_283, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:98>
+		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((19.0f), (5.0f), (1.5f), (bool)0, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:98>
 		return;
 	}
 
-IL_0aba:
+IL_0ad8:
 	{
-		//<source_info:Assets/Scripts/AurFXController.cs:101>
-		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((12.0f), (12.0f), (8.0f), (bool)0, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:102>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_276 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
-		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_276, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
-		V_13 = L_276;
-		//<source_info:Assets/Scripts/AurFXController.cs:102>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_277 = V_13;
-		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_277, (12.0f), (12.0f), (8.0f), (-90.0f), (90.0f), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:102>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_278 = V_13;
-		NullCheck(L_278);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_279;
-		L_279 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_278, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_279, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:102>
+		//<source_info:Assets/Scripts/AurFXController.cs:99>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_285 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_286 = L_285;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_287 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D366B7CC80B5673675084086CC31E98EFC70A6AA0AE5696C3651CAEC661C71DD_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_286, L_287, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_286, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:99>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_288 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_289 = L_288;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_290 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____448CFB4AA0D7CCED85E7B01CE6F9EBB7B900543A7F07B9EE2F08B53FFB111042_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_289, L_290, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_289, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:99>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_291 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_292 = L_291;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_293 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____3DA7F67832BF7E40C33D146946828F9CD17BD80B91457090183E2740CC7B7F81_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_292, L_293, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_292, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:99>
 		return;
 	}
 
-IL_0b09:
+IL_0b27:
 	{
+		//<source_info:Assets/Scripts/AurFXController.cs:102>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_294 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
+		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_294, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
+		V_16 = L_294;
+		//<source_info:Assets/Scripts/AurFXController.cs:103>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_295 = V_16;
+		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_295, (17.0f), (7.0f), (3.0f), (-90.0f), (0.0f), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:103>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_296 = V_16;
+		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_296, (17.0f), (17.0f), (3.0f), (0.0f), (90.0f), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:103>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_297 = V_16;
+		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_297, (7.0f), (17.0f), (3.0f), (90.0f), (180.0f), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:103>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_298 = V_16;
+		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_298, (7.0f), (7.0f), (3.0f), (180.0f), (270.0f), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:104>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_280 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_281 = L_280;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_282 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D7951A8762911AB7087D45EE8697EFB6AC6BB076A4A7E27E3DD25EB46CA1DD06_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_281, L_282, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_281, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:104>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_283 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_284 = L_283;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_285 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____47B8B23C88D4B7F38D7B00BB0C634610846D2F30429C0F1211A7021564A6F558_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_284, L_285, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_284, (&V_0), NULL);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_299 = V_16;
+		NullCheck(L_299);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_300;
+		L_300 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_299, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_300, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:104>
 		return;
 	}
 
-IL_0b3e:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:105>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_286 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_287 = L_286;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_288 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____AF03F61A817E9E07679ED8606F6CE00781D985C239D2D4957B30456F59CB7C60_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_287, L_288, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_287, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:105>
-		return;
-	}
-
-IL_0b59:
+IL_0bbf:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:106>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_289 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_290 = L_289;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_291 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C0C7CE2CE9636FB40478ED2BAA8B5ADB1E63272844C8E6C02D2BDA3C9BCB7842_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_290, L_291, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_290, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:106>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_292 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_293 = L_292;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_294 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D9D83B3D6BA5CE3E80444D76EDF91525AC3FC2EA2E534F4494199B2DBF88F9A1_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_293, L_294, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_293, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:106>
-		return;
-	}
-
-IL_0b8e:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:107>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_295 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_296 = L_295;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_297 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____E860AA559408FF0937C612EF77F4D716D3151503544BEBAD6D8557956A8F934B_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_296, L_297, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_296, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:107>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_298 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_299 = L_298;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_300 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____57928BC202788A924A993ADC35422BA16528B509FDB5CD0313DB24A6D27C1AF7_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_299, L_300, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_299, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:107>
-		return;
-	}
-
-IL_0bc3:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:108>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_301 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_301 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)16));
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_302 = L_301;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_303 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C9367057D786375ACD81C8FCCC488517E8E240D30A35E184E86398DE41751BF_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_303 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____78636BFC5D034D8EEC7B0707E27244C909F6D8AEA7A84C1BBE5503F466BBD4E6_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_302, L_303, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_302, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:108>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_304 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_305 = L_304;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_306 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F4D7F415C839143E5B5FD40041A4FC219DBA2CCDC4919325D9A7898C8AC83A45_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_305, L_306, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_305, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:108>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_307 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_308 = L_307;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_309 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8A3B8E96843178E8FF0EA2467E67AE986B10D3A727C89F7B9EC0A7BDDF44A73E_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_308, L_309, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_308, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:108>
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_302, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:106>
 		return;
 	}
 
-IL_0c12:
+IL_0bdb:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:109>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_310 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)14));
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_311 = L_310;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_312 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____36AA9BE28F32ABB203111A3AAC7258D9493D725299F024EAE541FCAC2857D9CF_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_311, L_312, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_311, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:109>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_313 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_314 = L_313;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_315 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____A20EA7C220386985721043F763FDE1388693742AD7D03E577D1D6A7BF3AF0491_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_314, L_315, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_314, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:109>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_316 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_317 = L_316;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_318 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8EF2EBE3B4F9A87DBE146E2457E52C7EFE623AF5DECAF575C62DE4BB3AE8ADF2_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_317, L_318, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_317, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:109>
-		return;
-	}
-
-IL_0c62:
-	{
+		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((12.0f), (12.0f), (8.0f), (bool)0, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:110>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_319 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_320 = L_319;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_321 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F32DF2ECEA0A9EFFC1536573D349B6B7240B8C9B6569959E7DFDB38E96901712_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_320, L_321, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_320, (&V_0), NULL);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_304 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
+		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_304, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
+		V_17 = L_304;
 		//<source_info:Assets/Scripts/AurFXController.cs:110>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_322 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_323 = L_322;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_324 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____CB8A1C85008817AB9941CC83690FB78BB090924064639733048AA5152C9A1F4B_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_323, L_324, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_323, (&V_0), NULL);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_305 = V_17;
+		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_305, (12.0f), (12.0f), (8.0f), (-90.0f), (90.0f), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:110>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_325 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_326 = L_325;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_327 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____6785C12E4B290B59B4779BAFBC2CC4C695C540150AE41D182B057A51A1CAF7C6_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_326, L_327, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_326, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:110>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_328 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_329 = L_328;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_330 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B26DD27940ACEA885B3D7AD1C698BC1DCFD521393473C75B434FA2DC018797CA_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_329, L_330, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_329, (&V_0), NULL);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_306 = V_17;
+		NullCheck(L_306);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_307;
+		L_307 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_306, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_307, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:110>
 		return;
 	}
 
-IL_0ccb:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:111>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_331 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_332 = L_331;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_333 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____77E02DB58A496FE4794CAAADAEEC48AFC351C0B78E09A4B3B5A409FABA62B2E3_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_332, L_333, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_332, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:111>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_334 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_335 = L_334;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_336 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____AA0D102A0E7F34803938D4717E253F2311565A620894726BE683A39D3E08F02F_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_335, L_336, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_335, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:111>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_337 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_338 = L_337;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_339 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____CE0AD2993479ABAA2BF78FA320D2823E88D70018622BB58DB8C35B3DD8B3F744_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_338, L_339, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_338, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:111>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_340 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_341 = L_340;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_342 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____277D1C127B8A9A720453ACD100C75EF8F7B62AE371E9B8F9DACD00B37C823965_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_341, L_342, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_341, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:111>
-		return;
-	}
-
-IL_0d34:
+IL_0c2a:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:112>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_343 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)16));
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_344 = L_343;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_345 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D25CB8DACB3ECBBC4DD86DE57B6B0C20ABDFC876B1E5F3BA2411F16F71982409_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_344, L_345, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_344, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_308 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_309 = L_308;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_310 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D7951A8762911AB7087D45EE8697EFB6AC6BB076A4A7E27E3DD25EB46CA1DD06_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_309, L_310, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_309, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:112>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_346 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)16));
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_347 = L_346;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_348 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____1DD2D2A473D031BD78033C59BF936223ACC3C2A9405F3C6A18A202EC76F8E931_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_347, L_348, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_347, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_311 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_312 = L_311;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_313 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____47B8B23C88D4B7F38D7B00BB0C634610846D2F30429C0F1211A7021564A6F558_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_312, L_313, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_312, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:112>
 		return;
 	}
 
-IL_0d6b:
+IL_0c5f:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:113>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_349 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_350 = L_349;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_351 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B037B54DABE2C14DD7371CBC3ACBFE791EF033E69148501EDBA3331DD2A531D3_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_350, L_351, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_350, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:113>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_352 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_353 = L_352;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_354 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____0F8169C8A472173F74B352129051F816C6CE67F32F622F0002F69A2B16F38AD5_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_353, L_354, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_353, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_314 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_315 = L_314;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_316 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____AF03F61A817E9E07679ED8606F6CE00781D985C239D2D4957B30456F59CB7C60_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_315, L_316, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_315, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:113>
 		return;
 	}
 
-IL_0da0:
+IL_0c7a:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:114>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_355 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_356 = L_355;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_357 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____EFFA2033950D052528194F543703739559720003F78B59E5226BFA2167006D9E_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_356, L_357, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_356, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_317 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_318 = L_317;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_319 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C0C7CE2CE9636FB40478ED2BAA8B5ADB1E63272844C8E6C02D2BDA3C9BCB7842_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_318, L_319, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_318, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:114>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_358 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_359 = L_358;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_360 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____04BACE025E44A3494A1AD801B1D4E691F6401E09694DC238D3BF54E71402D53A_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_359, L_360, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_359, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_320 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_321 = L_320;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_322 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D9D83B3D6BA5CE3E80444D76EDF91525AC3FC2EA2E534F4494199B2DBF88F9A1_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_321, L_322, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_321, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:114>
 		return;
 	}
 
-IL_0dd5:
+IL_0caf:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:115>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_361 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_362 = L_361;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_363 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B7057DC319EEAF4F2E25A041568907987EF88A523E6353D5A77E0AC384BFAA74_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_362, L_363, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_362, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_323 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_324 = L_323;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_325 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____E860AA559408FF0937C612EF77F4D716D3151503544BEBAD6D8557956A8F934B_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_324, L_325, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_324, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:115>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_364 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_365 = L_364;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_366 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____A176E586714E2739ECD26F0A8F5B557D405922A2DCC39F47FF8F8B2CF6B7FFB9_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_365, L_366, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_365, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_326 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_327 = L_326;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_328 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____57928BC202788A924A993ADC35422BA16528B509FDB5CD0313DB24A6D27C1AF7_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_327, L_328, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_327, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:115>
 		return;
 	}
 
-IL_0e0a:
+IL_0ce4:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:116>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_367 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_368 = L_367;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_369 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____74B8B73FB9F375B1A1B9F2BA6BC43A13670D837F1EE5B7A3789B6C0CA3B69E63_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_368, L_369, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_368, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_329 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_330 = L_329;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_331 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C9367057D786375ACD81C8FCCC488517E8E240D30A35E184E86398DE41751BF_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_330, L_331, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_330, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:116>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_370 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_371 = L_370;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_372 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8E2F16CB978C5C7D06492F911BFFF158AAEBE140759A47D0F44D045D89EE93A1_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_371, L_372, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_371, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_332 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_333 = L_332;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_334 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F4D7F415C839143E5B5FD40041A4FC219DBA2CCDC4919325D9A7898C8AC83A45_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_333, L_334, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_333, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:116>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_335 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_336 = L_335;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_337 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8A3B8E96843178E8FF0EA2467E67AE986B10D3A727C89F7B9EC0A7BDDF44A73E_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_336, L_337, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_336, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:116>
 		return;
 	}
 
-IL_0e3f:
+IL_0d33:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:117>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_373 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_374 = L_373;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_375 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____3E2A3FE0F7612535F125488F3E9E67EB07D926B5E505921802AA1F10F6D761C0_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_374, L_375, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_374, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_338 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)14));
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_339 = L_338;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_340 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____36AA9BE28F32ABB203111A3AAC7258D9493D725299F024EAE541FCAC2857D9CF_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_339, L_340, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_339, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:117>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_376 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_377 = L_376;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_378 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B9F5178E12C5B5491C908C99ADB9CE79FE8CEE6D7AC6A2FA700F88AA696D131E_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_377, L_378, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_377, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_341 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_342 = L_341;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_343 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____A20EA7C220386985721043F763FDE1388693742AD7D03E577D1D6A7BF3AF0491_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_342, L_343, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_342, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:117>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_379 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_380 = L_379;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_381 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F8041CD31ABEDFC6941EDB5F3D87FE12F3D4280283E672C007815A907544F4F9_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_380, L_381, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_380, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:117>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_382 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_383 = L_382;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_384 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____AD53D93A7C050324EA76BACAE84E63D4D389849430EB4F8A2A61A7EC3D268A08_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_383, L_384, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_383, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:117>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_385 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_386 = L_385;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_387 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____587B7022A7C05F7FD1161A8600621A80B76BC0D88901BC7DDB1D3DDC1599EDD7_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_386, L_387, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_386, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_344 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_345 = L_344;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_346 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8EF2EBE3B4F9A87DBE146E2457E52C7EFE623AF5DECAF575C62DE4BB3AE8ADF2_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_345, L_346, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_345, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:117>
 		return;
 	}
 
-IL_0ec2:
+IL_0d83:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:118>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_388 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_389 = L_388;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_390 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F9AF6F7201E63A74882221C721AE75A767D93857696A025BA9B8DB2077853680_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_389, L_390, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_389, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_347 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_348 = L_347;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_349 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F32DF2ECEA0A9EFFC1536573D349B6B7240B8C9B6569959E7DFDB38E96901712_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_348, L_349, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_348, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:118>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_391 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_392 = L_391;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_393 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____293EAB6FB551B8F89A3678752FB5406B2175A005625E4B35F4F337BCEEFB3ED2_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_392, L_393, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_392, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_350 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_351 = L_350;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_352 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____CB8A1C85008817AB9941CC83690FB78BB090924064639733048AA5152C9A1F4B_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_351, L_352, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_351, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:118>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_353 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_354 = L_353;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_355 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____6785C12E4B290B59B4779BAFBC2CC4C695C540150AE41D182B057A51A1CAF7C6_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_354, L_355, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_354, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:118>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_356 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_357 = L_356;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_358 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B26DD27940ACEA885B3D7AD1C698BC1DCFD521393473C75B434FA2DC018797CA_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_357, L_358, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_357, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:118>
 		return;
 	}
 
-IL_0ef7:
+IL_0dec:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:119>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_394 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_395 = L_394;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_396 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C9367057D786375ACD81C8FCCC488517E8E240D30A35E184E86398DE41751BF_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_395, L_396, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_395, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_359 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_360 = L_359;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_361 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____77E02DB58A496FE4794CAAADAEEC48AFC351C0B78E09A4B3B5A409FABA62B2E3_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_360, L_361, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_360, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:119>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_397 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_398 = L_397;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_399 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8A3B8E96843178E8FF0EA2467E67AE986B10D3A727C89F7B9EC0A7BDDF44A73E_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_398, L_399, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_398, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_362 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_363 = L_362;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_364 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____AA0D102A0E7F34803938D4717E253F2311565A620894726BE683A39D3E08F02F_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_363, L_364, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_363, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:119>
-		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((9.0f), (7.0f), (2.20000005f), (bool)1, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_365 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_366 = L_365;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_367 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____CE0AD2993479ABAA2BF78FA320D2823E88D70018622BB58DB8C35B3DD8B3F744_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_366, L_367, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_366, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:119>
-		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((15.0f), (17.0f), (2.20000005f), (bool)1, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_368 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_369 = L_368;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_370 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____277D1C127B8A9A720453ACD100C75EF8F7B62AE371E9B8F9DACD00B37C823965_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_369, L_370, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_369, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:119>
 		return;
 	}
 
-IL_0f5a:
+IL_0e55:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:120>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_371 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)16));
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_372 = L_371;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_373 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D25CB8DACB3ECBBC4DD86DE57B6B0C20ABDFC876B1E5F3BA2411F16F71982409_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_372, L_373, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_372, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:120>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_374 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)16));
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_375 = L_374;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_376 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____1DD2D2A473D031BD78033C59BF936223ACC3C2A9405F3C6A18A202EC76F8E931_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_375, L_376, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_375, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:120>
+		return;
+	}
+
+IL_0e8c:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:121>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_377 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_378 = L_377;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_379 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B037B54DABE2C14DD7371CBC3ACBFE791EF033E69148501EDBA3331DD2A531D3_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_378, L_379, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_378, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:121>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_380 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_381 = L_380;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_382 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____0F8169C8A472173F74B352129051F816C6CE67F32F622F0002F69A2B16F38AD5_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_381, L_382, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_381, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:121>
+		return;
+	}
+
+IL_0ec1:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:122>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_400 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
-		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_400, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
-		V_14 = L_400;
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_383 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_384 = L_383;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_385 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____EFFA2033950D052528194F543703739559720003F78B59E5226BFA2167006D9E_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_384, L_385, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_384, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:122>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_401 = V_14;
-		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_401, (12.0f), (15.0f), (8.0f), (180.0f), (360.0f), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_386 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_387 = L_386;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_388 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____04BACE025E44A3494A1AD801B1D4E691F6401E09694DC238D3BF54E71402D53A_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_387, L_388, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_387, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:122>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_402 = V_14;
-		NullCheck(L_402);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_403;
-		L_403 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_402, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_403, (&V_0), NULL);
+		return;
+	}
+
+IL_0ef6:
+	{
 		//<source_info:Assets/Scripts/AurFXController.cs:123>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_404 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_405 = L_404;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_406 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____4F568C5855F24EF7F4B2E4F397BA306E46589EF6AF2683B279151B5AA5AB1AAE_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_405, L_406, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_405, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_389 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_390 = L_389;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_391 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B7057DC319EEAF4F2E25A041568907987EF88A523E6353D5A77E0AC384BFAA74_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_390, L_391, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_390, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:123>
-		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((12.0f), (15.0f), (1.39999998f), (bool)1, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_392 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_393 = L_392;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_394 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____A176E586714E2739ECD26F0A8F5B557D405922A2DCC39F47FF8F8B2CF6B7FFB9_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_393, L_394, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_393, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:123>
 		return;
 	}
 
-IL_0fc3:
+IL_0f2b:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:124>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_395 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_396 = L_395;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_397 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____74B8B73FB9F375B1A1B9F2BA6BC43A13670D837F1EE5B7A3789B6C0CA3B69E63_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_396, L_397, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_396, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:124>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_398 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_399 = L_398;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_400 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8E2F16CB978C5C7D06492F911BFFF158AAEBE140759A47D0F44D045D89EE93A1_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_399, L_400, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)1, L_399, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:124>
+		return;
+	}
+
+IL_0f60:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:125>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_407 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)12));
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_401 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_402 = L_401;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_403 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____3E2A3FE0F7612535F125488F3E9E67EB07D926B5E505921802AA1F10F6D761C0_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_402, L_403, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_402, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:125>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_404 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_405 = L_404;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_406 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B9F5178E12C5B5491C908C99ADB9CE79FE8CEE6D7AC6A2FA700F88AA696D131E_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_405, L_406, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_405, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:125>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_407 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_408 = L_407;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_409 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7D6C7685FFC9F2028D4F69BD5F0416931CF6D1AC01E751026F0EEA7FDAAB8EF4_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_409 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F8041CD31ABEDFC6941EDB5F3D87FE12F3D4280283E672C007815A907544F4F9_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_408, L_409, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_408, (&V_0), NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_408, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:125>
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_410 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_411 = L_410;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_412 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____3112431EA8C87892929D81BA74577F87CBD5D18394DF738B21E181899C8731C1_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_412 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____AD53D93A7C050324EA76BACAE84E63D4D389849430EB4F8A2A61A7EC3D268A08_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_411, L_412, NULL);
 		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_411, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:125>
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_413 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_414 = L_413;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_415 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D7F11A8AAC870C3584ED0BB2DD4AB763B2F84AD962C8AAB953AE772E82C1C536_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_415 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____587B7022A7C05F7FD1161A8600621A80B76BC0D88901BC7DDB1D3DDC1599EDD7_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_414, L_415, NULL);
 		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_414, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:125>
 		return;
 	}
 
-IL_1013:
+IL_0fe3:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:126>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_416 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)12));
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_416 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_417 = L_416;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_418 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7D6C7685FFC9F2028D4F69BD5F0416931CF6D1AC01E751026F0EEA7FDAAB8EF4_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_418 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F9AF6F7201E63A74882221C721AE75A767D93857696A025BA9B8DB2077853680_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_417, L_418, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_417, (&V_0), NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_417, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:126>
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_419 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_420 = L_419;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_421 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____612216D7226A46D2F6AA120504BAF99E93BA4BFA585B680332CC0A0CCB4C04B7_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_421 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____293EAB6FB551B8F89A3678752FB5406B2175A005625E4B35F4F337BCEEFB3ED2_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_420, L_421, NULL);
 		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_420, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:126>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_422 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_423 = L_422;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_424 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____23B3386FC6FC44FE6A0AE547E1C298E06BDA58656EF6485B3DA48E042849D489_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_423, L_424, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_423, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:126>
 		return;
 	}
 
-IL_1063:
+IL_1018:
 	{
+		//<source_info:Assets/Scripts/AurFXController.cs:127>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_422 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_423 = L_422;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_424 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C9367057D786375ACD81C8FCCC488517E8E240D30A35E184E86398DE41751BF_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_423, L_424, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_423, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:127>
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_425 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_426 = L_425;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_427 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____BAFCD338FB3E2ABEE13D4FD36D81D3835DE62779B2BB513F927096E911EAFD31_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_427 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8A3B8E96843178E8FF0EA2467E67AE986B10D3A727C89F7B9EC0A7BDDF44A73E_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_426, L_427, NULL);
 		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_426, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:127>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_428 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_429 = L_428;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_430 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____6DA729537067F4A036391E3CCA31102A32088D916C90DF86A6E80EB4A9DEA3FA_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_429, L_430, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_429, (&V_0), NULL);
+		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((9.0f), (7.0f), (2.20000005f), (bool)1, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:127>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_431 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_432 = L_431;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_433 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D5BE5B6A51D0AFBC73856B54224E9AEC738DE2DF845899B936789E36CF59F7C7_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_432, L_433, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_432, (&V_0), NULL);
+		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((15.0f), (17.0f), (2.20000005f), (bool)1, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:127>
 		return;
 	}
 
-IL_10b2:
+IL_107b:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:130>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_434 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_435 = L_434;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_436 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____6C54B2DFF5C679D4FBD3BE6765ACD36C8F70402B96B1BBB5504AFA2DD971F20D_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_435, L_436, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_435, (&V_0), NULL);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_428 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
+		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_428, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
+		V_18 = L_428;
+		//<source_info:Assets/Scripts/AurFXController.cs:130>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_429 = V_18;
+		AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9(L_429, (12.0f), (15.0f), (8.0f), (180.0f), (360.0f), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:130>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_430 = V_18;
+		NullCheck(L_430);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_431;
+		L_431 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_430, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_431, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:131>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_437 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
-		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_437, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
-		V_15 = L_437;
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_432 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_433 = L_432;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_434 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____4F568C5855F24EF7F4B2E4F397BA306E46589EF6AF2683B279151B5AA5AB1AAE_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_433, L_434, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_433, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:131>
-		V_16 = 0;
-		goto IL_1129;
-	}
-
-IL_10d8:
-	{
+		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((12.0f), (15.0f), (1.39999998f), (bool)1, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:131>
-		int32_t L_438 = V_16;
-		V_17 = ((float)(((float)L_438)/(16.0f)));
-		//<source_info:Assets/Scripts/AurFXController.cs:131>
-		float L_439 = V_17;
-		float L_440 = V_17;
-		float L_441 = V_17;
-		V_18 = ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_439, L_440)), ((float)il2cpp_codegen_subtract((3.0f), ((float)il2cpp_codegen_multiply((2.0f), L_441))))));
-		//<source_info:Assets/Scripts/AurFXController.cs:131>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_442 = V_15;
-		float L_443 = V_17;
-		NullCheck(L_442);
-		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_442, ((float)il2cpp_codegen_add((6.0f), ((float)il2cpp_codegen_multiply(L_443, (13.0f))))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
-		//<source_info:Assets/Scripts/AurFXController.cs:131>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_444 = V_15;
-		float L_445 = V_18;
-		NullCheck(L_444);
-		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_444, ((float)il2cpp_codegen_subtract((18.0f), ((float)il2cpp_codegen_multiply(L_445, (13.0f))))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
-		//<source_info:Assets/Scripts/AurFXController.cs:131>
-		int32_t L_446 = V_16;
-		V_16 = ((int32_t)il2cpp_codegen_add(L_446, 1));
-	}
-
-IL_1129:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:131>
-		int32_t L_447 = V_16;
-		if ((((int32_t)L_447) <= ((int32_t)((int32_t)16))))
-		{
-			goto IL_10d8;
-		}
-	}
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:132>
-		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_448 = V_15;
-		NullCheck(L_448);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_449;
-		L_449 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_448, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_449, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:132>
 		return;
 	}
 
-IL_1140:
+IL_10e4:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:133>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_435 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)12));
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_436 = L_435;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_437 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7D6C7685FFC9F2028D4F69BD5F0416931CF6D1AC01E751026F0EEA7FDAAB8EF4_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_436, L_437, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_436, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:133>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_438 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_439 = L_438;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_440 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____3112431EA8C87892929D81BA74577F87CBD5D18394DF738B21E181899C8731C1_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_439, L_440, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_439, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:133>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_441 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_442 = L_441;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_443 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D7F11A8AAC870C3584ED0BB2DD4AB763B2F84AD962C8AAB953AE772E82C1C536_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_442, L_443, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_442, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:133>
+		return;
+	}
+
+IL_1134:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:134>
-		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((9.0f), (12.0f), (5.0f), (bool)0, (&V_0), NULL);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_444 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)((int32_t)12));
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_445 = L_444;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_446 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7D6C7685FFC9F2028D4F69BD5F0416931CF6D1AC01E751026F0EEA7FDAAB8EF4_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_445, L_446, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_445, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:134>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_447 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_448 = L_447;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_449 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____612216D7226A46D2F6AA120504BAF99E93BA4BFA585B680332CC0A0CCB4C04B7_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_448, L_449, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_448, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:134>
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_450 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_451 = L_450;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_452 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____4948995F5F53F03E9F12CEC3B91BD1E8A1EE3D36EF32FEBB1D4F6AA80B4F58FA_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_452 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____23B3386FC6FC44FE6A0AE547E1C298E06BDA58656EF6485B3DA48E042849D489_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_451, L_452, NULL);
 		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_451, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:134>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_453 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_454 = L_453;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_455 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____18D26233134B6FC14170359B0C0ED199FA4A29FE921077D35E5967418B2B0BF4_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_454, L_455, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_454, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:134>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_456 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_457 = L_456;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_458 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F5AD0439714F85B92C41777217767982B7B8326811DE6AD61309869C973519F6_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_457, L_458, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_457, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:134>
 		return;
 	}
 
-IL_11a6:
+IL_1184:
 	{
+		//<source_info:Assets/Scripts/AurFXController.cs:135>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_453 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_454 = L_453;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_455 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____BAFCD338FB3E2ABEE13D4FD36D81D3835DE62779B2BB513F927096E911EAFD31_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_454, L_455, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_454, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:135>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_456 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_457 = L_456;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_458 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____6DA729537067F4A036391E3CCA31102A32088D916C90DF86A6E80EB4A9DEA3FA_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_457, L_458, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_457, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:135>
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_459 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_460 = L_459;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_461 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____13CEB4129172D9E10A20F7B0A514FA48FC527434045EB78D1781510F64D4603F_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_461 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____D5BE5B6A51D0AFBC73856B54224E9AEC738DE2DF845899B936789E36CF59F7C7_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_460, L_461, NULL);
 		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_460, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:135>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_462 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		return;
+	}
+
+IL_11d3:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:138>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_462 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_463 = L_462;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_464 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____FCEC5E77B9FB3F9FE03A6FC7097094EAB35CDDD63BF2CE7B4CC6B4BC87646B50_FieldInfo_var) };
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_464 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____6C54B2DFF5C679D4FBD3BE6765ACD36C8F70402B96B1BBB5504AFA2DD971F20D_FieldInfo_var) };
 		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_463, L_464, NULL);
 		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_463, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:135>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_465 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_466 = L_465;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_467 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____90716BDAD749EA3D83C8C04D0BBC31C9020121218FDB07F5F6198E1C79945488_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_466, L_467, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_466, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:135>
-		return;
+		//<source_info:Assets/Scripts/AurFXController.cs:139>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_465 = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
+		List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(L_465, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
+		V_19 = L_465;
+		//<source_info:Assets/Scripts/AurFXController.cs:139>
+		V_20 = 0;
+		goto IL_124a;
 	}
 
-IL_11f5:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:136>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_468 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_469 = L_468;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_470 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C8D9565979535493921D845694C5BCCC23E3250942BDC918CF34B9978CA36929_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_469, L_470, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_469, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:136>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_471 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_472 = L_471;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_473 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____39EFEEAA513E1E3EC59EE3126D7930CA103171B3DFBED3E9DBE851802732FFCA_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_472, L_473, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_472, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:136>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_474 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_475 = L_474;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_476 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____3D3F8371492682ACAF95254101FEF87074090A11C42F2D8790B41A09AA003184_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_475, L_476, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_475, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:136>
-		return;
-	}
-
-IL_1244:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:137>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_477 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_478 = L_477;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_479 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C9367057D786375ACD81C8FCCC488517E8E240D30A35E184E86398DE41751BF_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_478, L_479, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_478, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:137>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_480 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_481 = L_480;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_482 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B603450E63213363BA6ACB2963A4008CD24A1829999A765FD3B19F5C1B22F15E_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_481, L_482, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_481, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:137>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_483 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_484 = L_483;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_485 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____78633E88D8788C78AA46EC03B4BFD543B09875D0CD133FBDFE67ECFB3F4C8D23_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_484, L_485, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_484, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:137>
-		return;
-	}
-
-IL_1293:
-	{
-		//<source_info:Assets/Scripts/AurFXController.cs:138>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_486 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_487 = L_486;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_488 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____1814D2E27325EF2E4D60AA2AFA0386EA091AE8AA3E9EC64CE1A4DCF2A43AE27D_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_487, L_488, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_487, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:138>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_489 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_490 = L_489;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_491 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____EEF7968B9662D673032131132C0F2650CD34EABDB895450F7DE27AB53E373D9A_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_490, L_491, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_490, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:138>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_492 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_493 = L_492;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_494 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C38B5C1F87A15E0840F7D00E45A333F580F0020270DDE0FD7504ED09AFAD89D5_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_493, L_494, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_493, (&V_0), NULL);
-		//<source_info:Assets/Scripts/AurFXController.cs:138>
-		return;
-	}
-
-IL_12e2:
+IL_11f9:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:139>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_495 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_496 = L_495;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_497 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7C55DD659E99498ADAA22C170DF036578ADD6F9D9DF939DFE2ADB19D1D3B836A_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_496, L_497, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_496, (&V_0), NULL);
+		int32_t L_466 = V_20;
+		V_21 = ((float)(((float)L_466)/(16.0f)));
 		//<source_info:Assets/Scripts/AurFXController.cs:139>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_498 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_499 = L_498;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_500 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____50F4F08BC7BB9300DC78717AA2F4CDCC9E0EA6CBC7AE2F35DB48C42B2851494B_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_499, L_500, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_499, (&V_0), NULL);
+		float L_467 = V_21;
+		float L_468 = V_21;
+		float L_469 = V_21;
+		V_22 = ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_467, L_468)), ((float)il2cpp_codegen_subtract((3.0f), ((float)il2cpp_codegen_multiply((2.0f), L_469))))));
 		//<source_info:Assets/Scripts/AurFXController.cs:139>
-		return;
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_470 = V_19;
+		float L_471 = V_21;
+		NullCheck(L_470);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_470, ((float)il2cpp_codegen_add((6.0f), ((float)il2cpp_codegen_multiply(L_471, (13.0f))))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		//<source_info:Assets/Scripts/AurFXController.cs:139>
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_472 = V_19;
+		float L_473 = V_22;
+		NullCheck(L_472);
+		List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L_472, ((float)il2cpp_codegen_subtract((18.0f), ((float)il2cpp_codegen_multiply(L_473, (13.0f))))), List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+		//<source_info:Assets/Scripts/AurFXController.cs:139>
+		int32_t L_474 = V_20;
+		V_20 = ((int32_t)il2cpp_codegen_add(L_474, 1));
 	}
 
-IL_1317:
+IL_124a:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:139>
+		int32_t L_475 = V_20;
+		if ((((int32_t)L_475) <= ((int32_t)((int32_t)16))))
+		{
+			goto IL_11f9;
+		}
+	}
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:140>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_501 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_502 = L_501;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_503 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____06580BA93AC8C96E906B8B065F87D84E89EFACC7210FFFBE3C6D264C9044DDD2_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_502, L_503, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_502, (&V_0), NULL);
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_476 = V_19;
+		NullCheck(L_476);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_477;
+		L_477 = List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658(L_476, List_1_ToArray_m7A70CC060DF87F0CCC73317BC6DE68C5D970C658_RuntimeMethod_var);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_477, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:140>
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_504 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
-		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_505 = L_504;
-		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_506 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8868C7731732A231AF0F26184B17803F48A15C678727DA76C4166CF5A1950404_FieldInfo_var) };
-		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_505, L_506, NULL);
-		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_505, (&V_0), NULL);
+		return;
+	}
+
+IL_1261:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:142>
+		AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC((9.0f), (12.0f), (5.0f), (bool)0, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:142>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_478 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_479 = L_478;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_480 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____4948995F5F53F03E9F12CEC3B91BD1E8A1EE3D36EF32FEBB1D4F6AA80B4F58FA_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_479, L_480, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_479, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:142>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_481 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_482 = L_481;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_483 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____18D26233134B6FC14170359B0C0ED199FA4A29FE921077D35E5967418B2B0BF4_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_482, L_483, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_482, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:142>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_484 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_485 = L_484;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_486 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____F5AD0439714F85B92C41777217767982B7B8326811DE6AD61309869C973519F6_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_485, L_486, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_485, (&V_0), NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:142>
 		return;
 	}
+
+IL_12c7:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:143>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_487 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_488 = L_487;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_489 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____13CEB4129172D9E10A20F7B0A514FA48FC527434045EB78D1781510F64D4603F_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_488, L_489, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_488, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:143>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_490 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_491 = L_490;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_492 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____FCEC5E77B9FB3F9FE03A6FC7097094EAB35CDDD63BF2CE7B4CC6B4BC87646B50_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_491, L_492, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_491, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:143>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_493 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_494 = L_493;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_495 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____90716BDAD749EA3D83C8C04D0BBC31C9020121218FDB07F5F6198E1C79945488_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_494, L_495, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_494, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:143>
+		return;
+	}
+
+IL_1316:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:144>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_496 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_497 = L_496;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_498 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C8D9565979535493921D845694C5BCCC23E3250942BDC918CF34B9978CA36929_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_497, L_498, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_497, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:144>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_499 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_500 = L_499;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_501 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____39EFEEAA513E1E3EC59EE3126D7930CA103171B3DFBED3E9DBE851802732FFCA_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_500, L_501, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_500, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:144>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_502 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_503 = L_502;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_504 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____3D3F8371492682ACAF95254101FEF87074090A11C42F2D8790B41A09AA003184_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_503, L_504, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_503, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:144>
+		return;
+	}
+
+IL_1365:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:145>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_505 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_506 = L_505;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_507 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8C9367057D786375ACD81C8FCCC488517E8E240D30A35E184E86398DE41751BF_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_506, L_507, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_506, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:145>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_508 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_509 = L_508;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_510 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____B603450E63213363BA6ACB2963A4008CD24A1829999A765FD3B19F5C1B22F15E_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_509, L_510, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_509, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:145>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_511 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_512 = L_511;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_513 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____78633E88D8788C78AA46EC03B4BFD543B09875D0CD133FBDFE67ECFB3F4C8D23_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_512, L_513, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_512, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:145>
+		return;
+	}
+
+IL_13b4:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:146>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_514 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_515 = L_514;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_516 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____1814D2E27325EF2E4D60AA2AFA0386EA091AE8AA3E9EC64CE1A4DCF2A43AE27D_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_515, L_516, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_515, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:146>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_517 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_518 = L_517;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_519 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____EEF7968B9662D673032131132C0F2650CD34EABDB895450F7DE27AB53E373D9A_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_518, L_519, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_518, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:146>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_520 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)4);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_521 = L_520;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_522 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____C38B5C1F87A15E0840F7D00E45A333F580F0020270DDE0FD7504ED09AFAD89D5_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_521, L_522, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_521, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:146>
+		return;
+	}
+
+IL_1403:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:147>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_523 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_524 = L_523;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_525 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____7C55DD659E99498ADAA22C170DF036578ADD6F9D9DF939DFE2ADB19D1D3B836A_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_524, L_525, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_524, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:147>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_526 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_527 = L_526;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_528 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____50F4F08BC7BB9300DC78717AA2F4CDCC9E0EA6CBC7AE2F35DB48C42B2851494B_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_527, L_528, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_527, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:147>
+		return;
+	}
+
+IL_1438:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:148>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_529 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)8);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_530 = L_529;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_531 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____06580BA93AC8C96E906B8B065F87D84E89EFACC7210FFFBE3C6D264C9044DDD2_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_530, L_531, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)1, (bool)0, L_530, (&V_0), NULL);
+		//<source_info:Assets/Scripts/AurFXController.cs:148>
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_532 = (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C*)SZArrayNew(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C_il2cpp_TypeInfo_var, (uint32_t)6);
+		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_533 = L_532;
+		RuntimeFieldHandle_t6E4C45B6D2EA12FC99185805A7E77527899B25C5 L_534 = { reinterpret_cast<intptr_t> (U3CPrivateImplementationDetailsU3E_t0F5473E849A5A5185A9F4C5246F0C32816C49FCA____8868C7731732A231AF0F26184B17803F48A15C678727DA76C4166CF5A1950404_FieldInfo_var) };
+		RuntimeHelpers_InitializeArray_m751372AA3F24FBF6DA9B9D687CBFA2DE436CAB9B((RuntimeArray*)L_533, L_534, NULL);
+		AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1((bool)0, (bool)0, L_533, (&V_0), NULL);
+	}
+
+IL_146c:
+	{
+		//<source_info:Assets/Scripts/AurFXController.cs:150>
+		return;
+	}
 }
-// Method Definition Index: 30642
+// Method Definition Index: 30658
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 AurIcon_U3CGenU3Eg__PU7C5_0_m93C6C3E7A8E387CB950891FAB2907A93D6E3D84F (float ___0_x, float ___1_y, U3CU3Ec__DisplayClass5_0_tA5DABBDDF0718384C0DB37FFD7E00133AE22EBC4* ___2_p, const RuntimeMethod* method) 
 {
 	{
@@ -6396,7 +6533,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D
 		return L_10;
 	}
 }
-// Method Definition Index: 30643
+// Method Definition Index: 30659
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_U3CGenU3Eg__PolyU7C5_1_m1BC91733F428DF8FF974C1AB5F61FEBE2C3385A1 (bool ___0_closed, bool ___1_fill, SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___2_p, U3CU3Ec__DisplayClass5_0_tA5DABBDDF0718384C0DB37FFD7E00133AE22EBC4* ___3_p, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -6508,7 +6645,7 @@ IL_0067:
 		return;
 	}
 }
-// Method Definition Index: 30644
+// Method Definition Index: 30660
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_U3CGenU3Eg__CircleU7C5_2_mE42359359064674C6AF7CCDAE36A8FA19020FBEC (float ___0_cx, float ___1_cy, float ___2_rad, bool ___3_fill, U3CU3Ec__DisplayClass5_0_tA5DABBDDF0718384C0DB37FFD7E00133AE22EBC4* ___4_p, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -6622,7 +6759,7 @@ IL_0086:
 		return;
 	}
 }
-// Method Definition Index: 30645
+// Method Definition Index: 30661
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurIcon_U3CGenU3Eg__ArcPtsU7C5_3_m6E4718BB08BCEDDD2671EF1DC11145DFD58341B9 (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* ___0_pts, float ___1_cx, float ___2_cy, float ___3_rad, float ___4_a0, float ___5_a1, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6701,7 +6838,7 @@ IL_0040:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30646
+// Method Definition Index: 30662
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Font_tC95270EA3198038970422D78B74A7F2E218A96B6* AurGlow_F_m5C09C172BA4BF0ABF5606353CCBF898CE339E076 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6742,7 +6879,7 @@ IL_001c:
 		return L_3;
 	}
 }
-// Method Definition Index: 30647
+// Method Definition Index: 30663
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AurGlow_Pad_m95D3305B131670E94114212D74D533D2C9F33D05 (float ___0_spread, const RuntimeMethod* method) 
 {
 	{
@@ -6753,7 +6890,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AurGlow_Pad_m95D3305B131670E94114212D
 		return L_1;
 	}
 }
-// Method Definition Index: 30648
+// Method Definition Index: 30664
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* AurGlow_Bake_m5B81CAD248DFF49342EA3E65782C79895369944F (String_t* ___0_text, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_tint, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___2_letter, float ___3_strength, float ___4_spread, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7812,7 +7949,7 @@ IL_05fa:
 		return L_292;
 	}
 }
-// Method Definition Index: 30649
+// Method Definition Index: 30665
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* AurGlow_Gauss_m50EBBCE30FA0C66F3CB05204349C37C8A5D49D7B (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_src, int32_t ___1_w, int32_t ___2_h, float ___3_sigma, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7887,7 +8024,7 @@ IL_003e:
 		return L_19;
 	}
 }
-// Method Definition Index: 30650
+// Method Definition Index: 30666
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurGlow_BoxH_m793B6205781A313AA3D62FD4CD50530BC6A3F67F (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_s, SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___1_d, int32_t ___2_w, int32_t ___3_h, int32_t ___4_r, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -8070,7 +8207,7 @@ IL_008b:
 		return;
 	}
 }
-// Method Definition Index: 30651
+// Method Definition Index: 30667
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurGlow_BoxV_m0D0F61968F3377C58799D7677B0FF25737A7A15B (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_s, SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___1_d, int32_t ___2_w, int32_t ___3_h, int32_t ___4_r, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -8252,7 +8389,7 @@ IL_0088:
 		return;
 	}
 }
-// Method Definition Index: 30652
+// Method Definition Index: 30668
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurGlow__cctor_m896DB73D745937119A272F6D44FFC48E68E5BBB9 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8272,7 +8409,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurGlow__cctor_m896DB73D745937119A272F6D
 		return;
 	}
 }
-// Method Definition Index: 30653
+// Method Definition Index: 30669
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AurGlow_U3CBakeU3Eg__AU7C5_0_mAC17E2597771E9C6BCF7E12C65200C8F88281FDD (float ___0_u, float ___1_v, U3CU3Ec__DisplayClass5_0_tAB0767D982F97910BD00CE398766DEF92D9E8E49* ___2_p, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -8401,7 +8538,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AurGlow_U3CBakeU3Eg__AU7C5_0_mAC17E2597
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30654
+// Method Definition Index: 30670
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR double AudioLayerSource_get_Length_m1FBAE0E10E31CD296EE223418B92714C79585945 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8440,7 +8577,7 @@ IL_0018:
 		return ((double)(((double)L_3)/((double)L_6)));
 	}
 }
-// Method Definition Index: 30655
+// Method Definition Index: 30671
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* AudioLayerSource_get_Current_mFA55C7B6B2E2BF2D2D193F7725DD86C8DEC7EDC5 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8449,7 +8586,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4
 		return L_0;
 	}
 }
-// Method Definition Index: 30656
+// Method Definition Index: 30672
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* AudioLayerSource_get_Peaks_m56721544E31C417B8BBBABE51BB1043EE88DB524 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8458,7 +8595,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52C
 		return L_0;
 	}
 }
-// Method Definition Index: 30657
+// Method Definition Index: 30673
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_SetPeaks_m376E3C32D4780E04C4EEFDD19B3BBC6618F34151 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_p, const RuntimeMethod* method) 
 {
 	{
@@ -8470,7 +8607,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_SetPeaks_m376E3C32D4780
 		return;
 	}
 }
-// Method Definition Index: 30658
+// Method Definition Index: 30674
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AudioLayerSource_get_Ready_mD79A6931713067A807BCCC76716667AFB4450FDB (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8503,7 +8640,7 @@ IL_001d:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 30659
+// Method Definition Index: 30675
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_Awake_m859B7F3EE89A840EC2D7B203636EA5C671A56823 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8578,7 +8715,7 @@ IL_00a4:
 		return;
 	}
 }
-// Method Definition Index: 30660
+// Method Definition Index: 30676
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_SetClip_mC53820561E59F7F0822A53B69E9995630AAC05F6 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* ___0_c, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8640,7 +8777,7 @@ IL_0033:
 		return;
 	}
 }
-// Method Definition Index: 30661
+// Method Definition Index: 30677
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_BuildPeaks_mF6E98016632F791C68740FC5C28C010E7FE5297A (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8882,7 +9019,7 @@ IL_010f:
 		return;
 	}
 }
-// Method Definition Index: 30662
+// Method Definition Index: 30678
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_PlayFrom_mA1980458A8040BCCCBC3D79150A6C8472E7E5582 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, double ___0_audioTime, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8942,7 +9079,7 @@ IL_001d:
 		return;
 	}
 }
-// Method Definition Index: 30663
+// Method Definition Index: 30679
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_PlaySync_m769BCE71EFF18BEB58F30C43FEC52253208C3AA0 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, double ___0_audioTime, bool ___1_on, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9069,7 +9206,7 @@ IL_008c:
 		return;
 	}
 }
-// Method Definition Index: 30664
+// Method Definition Index: 30680
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_Pause_m275E820A4ED75AAEF7B782AED3A35151152F05F9 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9104,7 +9241,7 @@ IL_0024:
 		return;
 	}
 }
-// Method Definition Index: 30665
+// Method Definition Index: 30681
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_Stop_m69C87FC2FCAA6FB571C0855AD64DFBB061A200BA (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9137,7 +9274,7 @@ IL_0019:
 		return;
 	}
 }
-// Method Definition Index: 30666
+// Method Definition Index: 30682
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_Seek_mC45330BDBFBB1550F2334416E19FB55C35DF6B6C (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, double ___0_audioTime, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9213,7 +9350,7 @@ IL_0067:
 		return;
 	}
 }
-// Method Definition Index: 30667
+// Method Definition Index: 30683
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AudioLayerSource_get_Muted_m2258CE5BFA591A1228FDE73DCA989E36C9E997F7 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9222,7 +9359,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AudioLayerSource_get_Muted_m2258CE5BFA59
 		return L_0;
 	}
 }
-// Method Definition Index: 30668
+// Method Definition Index: 30684
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_set_Muted_m588198344408727F9D5BA056465F9544C5BC00CA (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9259,7 +9396,7 @@ IL_0021:
 		return;
 	}
 }
-// Method Definition Index: 30669
+// Method Definition Index: 30685
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AudioLayerSource_get_Volume_m68A7075928B31DEB62185B772E7E881405103BA0 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9268,7 +9405,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AudioLayerSource_get_Volume_m68A7075928
 		return L_0;
 	}
 }
-// Method Definition Index: 30670
+// Method Definition Index: 30686
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_set_Volume_m58373F39B7680EB1830F4D350B64DF50794CA9F0 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9307,7 +9444,7 @@ IL_002b:
 		return;
 	}
 }
-// Method Definition Index: 30671
+// Method Definition Index: 30687
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_OnDestroy_m93E76628DB974A0405B06F727ABAA9B5A6BC956F (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9340,7 +9477,7 @@ IL_0019:
 		return;
 	}
 }
-// Method Definition Index: 30672
+// Method Definition Index: 30688
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource__ctor_mF051FB831E18E746812F0ADB8FEF30EFF36F2612 (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9360,7 +9497,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource__ctor_mF051FB831E18E746
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30673
+// Method Definition Index: 30689
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* AurBlur_get_Mat_mA7B7C5C2C1C9543C29748E3A95ED2D61929F071C (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9400,7 +9537,7 @@ IL_0023:
 		return L_5;
 	}
 }
-// Method Definition Index: 30674
+// Method Definition Index: 30690
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurBlur_Run_m4528ABEA1F197D034B52CB514BE74FEB710E8E4E (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_src, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_dst, float ___2_sx, float ___3_sy, bool ___4_repeat, bool ___5_box, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9962,7 +10099,7 @@ IL_01e5:
 		return;
 	}
 }
-// Method Definition Index: 30675
+// Method Definition Index: 30691
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* AurBlur_Tmp_m626226931324CF10EBA7BCF638865EC5BDE0A119 (int32_t ___0_w, int32_t ___1_h, const RuntimeMethod* method) 
 {
 	{
@@ -9991,7 +10128,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29F
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30676
+// Method Definition Index: 30692
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BeatResult__ctor_mD19D75889497AE3507AC3A552D767D5C0CC6FC8E (BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10024,7 +10161,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BeatResult__ctor_mD19D75889497AE3507AC3A
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30677
+// Method Definition Index: 30693
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* BeatDetector_Run_m4BFD2177213CFF37E6F98FF51D9211144A4E91CA (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_x, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10067,7 +10204,7 @@ IL_000e:
 		return L_6;
 	}
 }
-// Method Definition Index: 30678
+// Method Definition Index: 30694
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* BeatDetector_Steps_mB28510BC382C8E067A3F6BD04A6132002A18911C (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_x, BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* ___1_res, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10093,7 +10230,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* BeatDetector_Steps_mB28510BC38
 		return L_3;
 	}
 }
-// Method Definition Index: 30679
+// Method Definition Index: 30695
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* BeatDetector_Level_m59CF02512E2F5E722A2AA25500C37272CE84FCDC (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10385,7 +10522,7 @@ IL_0158:
 		return L_106;
 	}
 }
-// Method Definition Index: 30680
+// Method Definition Index: 30696
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BeatDetector_Fft_mF6544005E1750715EBB171FD4BCCB381D51AC5AD (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_re, SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___1_im, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10774,7 +10911,7 @@ IL_01d8:
 		return;
 	}
 }
-// Method Definition Index: 30681
+// Method Definition Index: 30697
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float BeatDetector_U3CStepsU3Eg__AtU7C7_4_m51C6528EBC760A6BF1557610AA6FB90ED238D5D0 (float ___0_L, U3CU3Ec__DisplayClass7_0_t06F754BDACB7CE450F07E30D1A96CDA374660E16* ___1_p, U3CU3Ec__DisplayClass7_1_tE2E6ECA0CA059946E0BC9277FEAF9132F44FC750* ___2_p, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -10823,7 +10960,7 @@ IL_0014:
 		return ((float)(((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_10, ((float)il2cpp_codegen_subtract((1.0f), L_11)))), ((float)il2cpp_codegen_multiply(L_16, L_17))))/L_19));
 	}
 }
-// Method Definition Index: 30682
+// Method Definition Index: 30698
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float BeatDetector_U3CStepsU3Eg__PeriodU7C7_0_mD319B6DF08CD258496AA79ADFAF875D3F9C812F4 (int32_t ___0_t, U3CU3Ec__DisplayClass7_0_t06F754BDACB7CE450F07E30D1A96CDA374660E16* ___1_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10888,7 +11025,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float BeatDetector_U3CStepsU3Eg__PeriodU7C7_0
 		return ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_21, ((float)il2cpp_codegen_subtract((1.0f), L_22)))), ((float)il2cpp_codegen_multiply(L_31, L_32))));
 	}
 }
-// Method Definition Index: 30683
+// Method Definition Index: 30699
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool BeatDetector_U3CStepsU3Eg__QuietU7C7_1_m626926D59C26D5E1C92405FF1E6CC678143B26A6 (int32_t ___0_t, U3CU3Ec__DisplayClass7_0_t06F754BDACB7CE450F07E30D1A96CDA374660E16* ___1_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10953,7 +11090,7 @@ IL_0025:
 		return (bool)((((float)L_15) < ((float)((float)il2cpp_codegen_multiply(L_17, (9.99999975E-05f)))))? 1 : 0);
 	}
 }
-// Method Definition Index: 30684
+// Method Definition Index: 30700
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float BeatDetector_U3CStepsU3Eg__FineU7C7_2_m3CA67919A5C155398A8F42C263E910917A7F6837 (int32_t ___0_t, U3CU3Ec__DisplayClass7_0_t06F754BDACB7CE450F07E30D1A96CDA374660E16* ___1_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11078,7 +11215,7 @@ IL_007d:
 		return ((float)il2cpp_codegen_add(G_B9_1, G_B9_0));
 	}
 }
-// Method Definition Index: 30685
+// Method Definition Index: 30701
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float BeatDetector_U3CStepsU3Eg__SecU7C7_3_mE6099202DBDA059A069265FA12AAA5C9C84FB346 (float ___0_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11104,7 +11241,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float BeatDetector_U3CStepsU3Eg__SecU7C7_3_mE
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30686
+// Method Definition Index: 30702
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Feed__ctor_m61077533D6D91D02A51BC61B58266526ED8BF348 (Feed_tFACC1E9655FDB2C063551D7751C597C974FB3B7F* __this, int32_t ___0_rate, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11129,7 +11266,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Feed__ctor_m61077533D6D91D02A51BC61B5826
 		return;
 	}
 }
-// Method Definition Index: 30687
+// Method Definition Index: 30703
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Feed_Add_m0FD3896ACE7C557747B5FB370F2195F6C86302AE (Feed_tFACC1E9655FDB2C063551D7751C597C974FB3B7F* __this, SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_d, int32_t ___1_frames, int32_t ___2_ch, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11258,7 +11395,7 @@ IL_00ca:
 		return;
 	}
 }
-// Method Definition Index: 30688
+// Method Definition Index: 30704
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* Feed_Done_m5AE4D546FDC685721D257E69C3ABEC1FCD9F7B0E (Feed_tFACC1E9655FDB2C063551D7751C597C974FB3B7F* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11300,7 +11437,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52C
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30689
+// Method Definition Index: 30705
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStepsU3Ed__7__ctor_m637BA23F7CE0EE1DC12A1324CECE142A09AD328F (U3CStepsU3Ed__7_tF15D3F97C9F854CB609914C9E67DF9B0CD0E090C* __this, int32_t ___0_U3CU3E1__state, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11311,7 +11448,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStepsU3Ed__7__ctor_m637BA23F7CE0EE1DC
 		return;
 	}
 }
-// Method Definition Index: 30690
+// Method Definition Index: 30706
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStepsU3Ed__7_System_IDisposable_Dispose_mF9ED0B1AFECCAF7821512F27982AFC3C13E26B14 (U3CStepsU3Ed__7_tF15D3F97C9F854CB609914C9E67DF9B0CD0E090C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11319,7 +11456,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStepsU3Ed__7_System_IDisposable_Dispo
 		return;
 	}
 }
-// Method Definition Index: 30691
+// Method Definition Index: 30707
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CStepsU3Ed__7_MoveNext_mB9F21A6D8835C96B3BBF0AD8565B1A2D72C3A4A3 (U3CStepsU3Ed__7_tF15D3F97C9F854CB609914C9E67DF9B0CD0E090C* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13845,7 +13982,7 @@ IL_10be:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 30692
+// Method Definition Index: 30708
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CStepsU3Ed__7_System_Collections_Generic_IEnumeratorU3CSystem_ObjectU3E_get_Current_m7FB16FC311F75F5F22DF02FC688981EC98AEEC2C (U3CStepsU3Ed__7_tF15D3F97C9F854CB609914C9E67DF9B0CD0E090C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13854,7 +13991,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CStepsU3Ed__7_System_Collect
 		return L_0;
 	}
 }
-// Method Definition Index: 30693
+// Method Definition Index: 30709
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStepsU3Ed__7_System_Collections_IEnumerator_Reset_m609960022AA48778957FB26E3346BD04CFDB7821 (U3CStepsU3Ed__7_tF15D3F97C9F854CB609914C9E67DF9B0CD0E090C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13864,7 +14001,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CStepsU3Ed__7_System_Collections_IEnum
 		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, ((RuntimeMethod*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&U3CStepsU3Ed__7_System_Collections_IEnumerator_Reset_m609960022AA48778957FB26E3346BD04CFDB7821_RuntimeMethod_var)));
 	}
 }
-// Method Definition Index: 30694
+// Method Definition Index: 30710
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CStepsU3Ed__7_System_Collections_IEnumerator_get_Current_mA4C298DB016EC215397F775417FB9F87EBC6D626 (U3CStepsU3Ed__7_tF15D3F97C9F854CB609914C9E67DF9B0CD0E090C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13881,7 +14018,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* U3CStepsU3Ed__7_System_Collect
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30695
+// Method Definition Index: 30711
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CapWord__ctor_m7535B43A1D713F46482315D0B737EBA8C5C55AC4 (CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13906,7 +14043,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CapWord__ctor_m7535B43A1D713F46482315D0B
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30696
+// Method Definition Index: 30712
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CapStyle__ctor_m1BD26ACE2C8E8659F9D3F55FD0F29FF1DE85D648 (CapStyle_t4B4F939892EE614293B07D3C070D742EC238EC8C* __this, const RuntimeMethod* method) 
 {
 	{
@@ -13934,7 +14071,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CapStyle__ctor_m1BD26ACE2C8E8659F9D3F55F
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30697
+// Method Definition Index: 30713
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_t973F7AB0EF5DD3619E518A966941F10D8098F52D CaptionTrack_Line_m3845CA5DB3116DF9265B097C81407504E9A36EFC (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14035,7 +14172,7 @@ IL_004c:
 		return L_18;
 	}
 }
-// Method Definition Index: 30698
+// Method Definition Index: 30714
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR List_1_t524AA52218730C1F34ECD6B5431C1EF28C50E95B* CaptionTrack_Lines_m5F3AD697EAB8C5590A615119998A66F1A3C633CF (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14133,7 +14270,7 @@ IL_0044:
 		return L_17;
 	}
 }
-// Method Definition Index: 30699
+// Method Definition Index: 30715
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* CaptionTrack_Text_m8E02E9A43AC8C8FE85EFAFEFD22E07275B987747 (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* __this, int32_t ___0_i0, int32_t ___1_i1, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14212,7 +14349,7 @@ IL_0033:
 		return L_16;
 	}
 }
-// Method Definition Index: 30700
+// Method Definition Index: 30716
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float CaptionTrack_End_mF3277493136768CA291A1AF34D59F53E2F46FBB0 (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* __this, int32_t ___0_i1, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14273,7 +14410,7 @@ IL_002a:
 		return L_18;
 	}
 }
-// Method Definition Index: 30701
+// Method Definition Index: 30717
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t CaptionTrack_At_mD1623B25B14167BFB47C5A3B9AA27CB9975D8619 (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* __this, float ___0_t, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14379,7 +14516,7 @@ IL_005a:
 		return L_19;
 	}
 }
-// Method Definition Index: 30702
+// Method Definition Index: 30718
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack_Group_mE4CA485A348594AB9E1831C07058BAC1DD992997 (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* __this, int32_t ___0_per, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14653,7 +14790,7 @@ IL_0102:
 		return;
 	}
 }
-// Method Definition Index: 30703
+// Method Definition Index: 30719
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack_Retext_mD76BC4A9E5A28D346D3282DEF4C0A2D1CF0CB8E0 (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* __this, int32_t ___0_i0, int32_t ___1_i1, String_t* ___2_text, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14711,7 +14848,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack_Retext_mD76BC4A9E5A28D346D3
 		return;
 	}
 }
-// Method Definition Index: 30704
+// Method Definition Index: 30720
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* CaptionTrack_Spread_m6B0042A6AE719D9FB3DB269D662CF38EF3783A75 (String_t* ___0_text, float ___1_a, float ___2_b, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14914,7 +15051,7 @@ IL_00df:
 		return L_53;
 	}
 }
-// Method Definition Index: 30705
+// Method Definition Index: 30721
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float CaptionTrack_Back_m2BFCE18B4B1AB1292359F028443AADCB979D2AFD (float ___0_u, const RuntimeMethod* method) 
 {
 	{
@@ -14932,7 +15069,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float CaptionTrack_Back_m2BFCE18B4B1AB1292359
 		return ((float)il2cpp_codegen_add(((float)il2cpp_codegen_add((1.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply((2.70000005f), L_2)), L_3)), L_4)))), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply((1.70000005f), L_5)), L_6))));
 	}
 }
-// Method Definition Index: 30706
+// Method Definition Index: 30722
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float CaptionTrack_Out_m7576A621B991AD736B703E2965715A98711498F5 (float ___0_u, const RuntimeMethod* method) 
 {
 	{
@@ -14948,7 +15085,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float CaptionTrack_Out_m7576A621B991AD736B703
 		return ((float)il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_2, L_3)), L_4))));
 	}
 }
-// Method Definition Index: 30707
+// Method Definition Index: 30723
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Look_t7C2EFD8193C9B32AD838EE6CF48C3B615A5BE36A CaptionTrack_At_m13492CCC19D28185F99D433B52F265F7227874D9 (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* __this, float ___0_t, int32_t ___1_w, int32_t ___2_i0, int32_t ___3_i1, int32_t ___4_ci, int32_t ___5_k, int32_t ___6_n, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15557,7 +15694,7 @@ IL_04f7:
 		return L_123;
 	}
 }
-// Method Definition Index: 30708
+// Method Definition Index: 30724
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack__ctor_m8E6AF67286F54ED97A151F5C593379959CD627EB (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15583,7 +15720,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack__ctor_m8E6AF67286F54ED97A15
 		return;
 	}
 }
-// Method Definition Index: 30709
+// Method Definition Index: 30725
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack__cctor_m0EA175C9DBE1B0AB6EA9A53239DFA43ED48434E7 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15763,7 +15900,7 @@ IL2CPP_EXTERN_C void Look_t7C2EFD8193C9B32AD838EE6CF48C3B615A5BE36A_marshal_com_
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30710
+// Method Definition Index: 30726
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float ClipAnim_OutCubic_mBB32893473CBD6967801AEC620A2F2365AB2240E (float ___0_u, const RuntimeMethod* method) 
 {
 	{
@@ -15777,7 +15914,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float ClipAnim_OutCubic_mBB32893473CBD6967801
 		return ((float)il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(L_1, L_2)), L_3))));
 	}
 }
-// Method Definition Index: 30711
+// Method Definition Index: 30727
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float ClipAnim_OutBack_m1F3878E0413C7F91225C253FA18EF0A93DA668B1 (float ___0_u, const RuntimeMethod* method) 
 {
 	{
@@ -15793,7 +15930,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float ClipAnim_OutBack_m1F3878E0413C7F91225C2
 		return ((float)il2cpp_codegen_add(((float)il2cpp_codegen_add((1.0f), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply((2.4000001f), L_1)), L_2)), L_3)))), ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply((1.39999998f), L_4)), L_5))));
 	}
 }
-// Method Definition Index: 30712
+// Method Definition Index: 30728
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float ClipAnim_OutBounce_m717DF1F519377275EC733E3D2148616F94A1C294 (float ___0_u, const RuntimeMethod* method) 
 {
 	{
@@ -15860,7 +15997,7 @@ IL_0054:
 		return ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_multiply((7.5625f), L_12)), L_13)), (0.984375f)));
 	}
 }
-// Method Definition Index: 30713
+// Method Definition Index: 30729
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6 ClipAnim_At_m3DE7965D287622F94484521CC5E8617D462AF259 (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, float ___1_t, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16048,7 +16185,7 @@ IL_0107:
 		return L_58;
 	}
 }
-// Method Definition Index: 30714
+// Method Definition Index: 30730
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ClipAnim_Edge_m31C95066609E1546CDA9EE21273D06455839DB0D (ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6* ___0_a, int32_t ___1_kind, float ___2_u, float ___3_dir, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16332,7 +16469,7 @@ IL_016e:
 		return;
 	}
 }
-// Method Definition Index: 30715
+// Method Definition Index: 30731
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ClipAnim_Loop_mE4B64177776678C3247B9E23E65D787AF7D58146 (ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6* ___0_a, int32_t ___1_kind, float ___2_t, float ___3_d, float ___4_len, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -16512,7 +16649,7 @@ IL_013a:
 		return;
 	}
 }
-// Method Definition Index: 30716
+// Method Definition Index: 30732
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ClipAnim__cctor_mD15B6FCA1609EA8C26536C5F07D468BE94A95931 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16628,7 +16765,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ClipAnim__cctor_mD15B6FCA1609EA8C26536C5
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30717
+// Method Definition Index: 30733
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition__ctor_m56D2450F6AF8DCC0FD20352BC97E8E8C355D4127 (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16687,7 +16824,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition__ctor_m56D2450F6AF8DCC0FD203
 		return;
 	}
 }
-// Method Definition Index: 30718
+// Method Definition Index: 30734
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_SetTile_mD10B157430C75017212C2A4AE5C2D81E16093E36 (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, int32_t ___0_mode, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16736,7 +16873,7 @@ IL_0057:
 		return;
 	}
 }
-// Method Definition Index: 30719
+// Method Definition Index: 30735
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A Composition_Inverse_mF3250C08C57C7B6EB89E1655C82588DD0F3FF2D5 (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, float ___1_t, float ___2_aspect, bool ___3_anim, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16936,7 +17073,7 @@ IL_0056:
 		return L_66;
 	}
 }
-// Method Definition Index: 30720
+// Method Definition Index: 30736
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A Composition_MapAt_mE5766DB6863EB75BB3DF9C01141DD43DB87B4B06 (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, float ___1_t, float ___2_aspect, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17013,7 +17150,7 @@ IL_0039:
 		return L_16;
 	}
 }
-// Method Definition Index: 30721
+// Method Definition Index: 30737
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_Box_m315BBB98B92372BE5D3EF54E4F7BD1E2F21FCAC5 (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, float ___1_t, float ___2_aspect, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___3_part, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* ___4_mid, float* ___5_scale, float* ___6_turn, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17120,7 +17257,7 @@ IL_0038:
 		return;
 	}
 }
-// Method Definition Index: 30722
+// Method Definition Index: 30738
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Composition_ParentMove_m3B0A561329A91E804F839D991B2A8227E96624EA (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, float ___1_t, float ___2_aspect, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___3_d, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17215,7 +17352,7 @@ IL_0051:
 		return L_29;
 	}
 }
-// Method Definition Index: 30723
+// Method Definition Index: 30739
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_Reparent_mDED235D6CFB49ACBC69A267275889CE4EB389E36 (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___1_np, float ___2_t, float ___3_aspect, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17666,7 +17803,7 @@ IL_01f8:
 		return;
 	}
 }
-// Method Definition Index: 30724
+// Method Definition Index: 30740
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Composition_OpacityAt_mE89F89243BB8889EDCFC41981743CD32467BDBB4 (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, float ___1_t, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17724,7 +17861,7 @@ IL_002d:
 		return L_10;
 	}
 }
-// Method Definition Index: 30725
+// Method Definition Index: 30741
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_PlaceAt_m225F8E24E91B82B8FE0C12C57F30C469404C50F3 (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_content, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___1_l, float ___2_t, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___3_outRT, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17804,7 +17941,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_PlaceAt_m225F8E24E91B82B8FE0
 		return;
 	}
 }
-// Method Definition Index: 30726
+// Method Definition Index: 30742
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Composition_Travel_mD72B47247A9F21649481BC3CBC5E38D73BF78527 (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, float ___1_t, float ___2_window, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___3_rt, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18058,7 +18195,7 @@ IL_016b:
 		return ((float)il2cpp_codegen_multiply(L_77, (2.0f)));
 	}
 }
-// Method Definition Index: 30727
+// Method Definition Index: 30743
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_Flatten_mE017EEDF3AAEF21D6B0C1B949DEE605F2CB2CFBA (Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* ___0_src, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_dst, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18107,7 +18244,7 @@ IL_0021:
 		return;
 	}
 }
-// Method Definition Index: 30728
+// Method Definition Index: 30744
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_Evaluate_m9019ADEF747F99B807253BA74485A53BA0A154F2 (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, float ___0_t, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18185,7 +18322,7 @@ IL_003b:
 		return;
 	}
 }
-// Method Definition Index: 30729
+// Method Definition Index: 30745
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_BlitSource_mE95B5B6F7106B591457D1EFC8421F247199CB94E (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_dst, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18376,7 +18513,7 @@ IL_00f4:
 		return;
 	}
 }
-// Method Definition Index: 30730
+// Method Definition Index: 30746
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_RenderLayer_m8F0F77C5A3D341AC569FFF4DAE2B0ECC86A662A2 (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_acc, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___2_placed, bool ___3_coverage, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19114,7 +19251,7 @@ IL_03d0:
 		return;
 	}
 }
-// Method Definition Index: 30731
+// Method Definition Index: 30747
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool Composition_Showing_mA7D16F28A6874D56B8FD883B61DA1B2024EEBFA5 (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, const RuntimeMethod* method) 
 {
 	{
@@ -19152,7 +19289,7 @@ IL_0037:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 30732
+// Method Definition Index: 30748
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_Matte_m809E16F24C9AC631A766552F80A0E4CABBA934DF (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___1_by, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___2_acc, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___3_pic, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___4_tmp, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19291,7 +19428,7 @@ IL_0078:
 		return;
 	}
 }
-// Method Definition Index: 30733
+// Method Definition Index: 30749
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_Render_m304E819DDE6DB589DF9A6A06A125D86819A8C17D (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_output, bool ___1_straight, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19823,7 +19960,7 @@ IL_0259:
 		return;
 	}
 }
-// Method Definition Index: 30734
+// Method Definition Index: 30750
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition__cctor_m824A3970823FDA56A4A8706ACCA4FECFE47C0EC3 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19985,7 +20122,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition__cctor_m824A3970823FDA56A4A8
 		return;
 	}
 }
-// Method Definition Index: 30735
+// Method Definition Index: 30751
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_U3CReparentU3Eg__EachU7C23_2_m4A6B3F6046C9FABCE7059D8B5DC9C6B6AC315944 (EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* ___0_p, Func_2_t2A7432CC4F64D0DF6D8629208B154CF139B39AF2* ___1_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20101,7 +20238,7 @@ IL_0065:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30736
+// Method Definition Index: 30752
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A Map_After_m3628D14F4C14A76F9170708562802272E5D65607 (Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A* __this, Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A ___0_p, const RuntimeMethod* method) 
 {
 	Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A V_0;
@@ -20166,7 +20303,7 @@ IL2CPP_EXTERN_C  Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A Map_After_m3628D1
 	_returnValue = Map_After_m3628D14F4C14A76F9170708562802272E5D65607(_thisAdjusted, ___0_p, method);
 	return _returnValue;
 }
-// Method Definition Index: 30737
+// Method Definition Index: 30753
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Map_At_m05EAE2D98E12ACA2B8884F35785CAD0113B3AECB (Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A* __this, float ___0_u, float ___1_v, const RuntimeMethod* method) 
 {
 	{
@@ -20204,7 +20341,7 @@ IL2CPP_EXTERN_C  Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Map_At_m05EAE
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30738
+// Method Definition Index: 30754
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass23_0__ctor_m062C268E40DEE96D3F108B310FD900D12D3E7FD9 (U3CU3Ec__DisplayClass23_0_t40853345D2C1AE7615A228276C4B53F37F07313D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -20213,7 +20350,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass23_0__ctor_m062C268
 		return;
 	}
 }
-// Method Definition Index: 30739
+// Method Definition Index: 30755
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_3_t9E30E9DB173B8CEB2BA09C0C642A052E6694E65D U3CU3Ec__DisplayClass23_0_U3CReparentU3Eg__ChainU7C0_m2585CC3C0472B60CAA1BAA7751CFDCAF9BC2D8F0 (U3CU3Ec__DisplayClass23_0_t40853345D2C1AE7615A228276C4B53F37F07313D* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20354,7 +20491,7 @@ IL_00a7:
 		return L_26;
 	}
 }
-// Method Definition Index: 30740
+// Method Definition Index: 30756
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 U3CU3Ec__DisplayClass23_0_U3CReparentU3Eg__MoveU7C1_m633620A517B3D955F1D63894F76FFE6F028400C2 (U3CU3Ec__DisplayClass23_0_t40853345D2C1AE7615A228276C4B53F37F07313D* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_pos, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -20405,7 +20542,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D
 		return L_32;
 	}
 }
-// Method Definition Index: 30741
+// Method Definition Index: 30757
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass23_0_U3CReparentU3Eb__3_mF7E81663153FD830F7B3AEE89293ABDD411BA476 (U3CU3Ec__DisplayClass23_0_t40853345D2C1AE7615A228276C4B53F37F07313D* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -20418,7 +20555,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass23_0_U3CReparentU3
 		return ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_add(L_0, L_2)), L_4));
 	}
 }
-// Method Definition Index: 30742
+// Method Definition Index: 30758
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass23_0_U3CReparentU3Eb__4_m97ED7109B379DBC8EAA0F9C5F18B78CE9AF586A8 (U3CU3Ec__DisplayClass23_0_t40853345D2C1AE7615A228276C4B53F37F07313D* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -20439,7 +20576,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass23_0_U3CReparentU3
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30743
+// Method Definition Index: 30759
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectRegistry_Register_m390B686AF4F21AA15D42970BEAC28A71B703A5DB (String_t* ___0_name, Func_1_tDBF806F7B0CCD55575D9EBB1F2CD8D196D2097BD* ___1_ctor, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20460,7 +20597,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectRegistry_Register_m390B686AF4F21AA
 		return;
 	}
 }
-// Method Definition Index: 30744
+// Method Definition Index: 30760
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* EffectRegistry_Create_mC771FE97091E08BE556D5CD81889A1EC12E419E6 (String_t* ___0_name, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20610,7 +20747,7 @@ IL_0079:
 		return L_19;
 	}
 }
-// Method Definition Index: 30745
+// Method Definition Index: 30761
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* EffectRegistry_get_All_m657F2A18C0EDEDCD92BCEC68D4099660CBB8D3D3 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20630,7 +20767,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* EffectRegistry_get_All_m657F2A
 		return L_1;
 	}
 }
-// Method Definition Index: 30746
+// Method Definition Index: 30762
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectRegistry_RegisterAll_m236BC0A943E449D55FE937562E49694B899190C2 (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25721,7 +25858,7 @@ IL_1734:
 		return;
 	}
 }
-// Method Definition Index: 30747
+// Method Definition Index: 30763
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectRegistry__cctor_mE94F8922E7F794103BB2DD75C9F1313AE42D8D1D (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25744,7 +25881,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectRegistry__cctor_mE94F8922E7F794103
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-// Method Definition Index: 33209
+// Method Definition Index: 33225
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* __this, float ___0_r, float ___1_g, float ___2_b, float ___3_a, const RuntimeMethod* method) 
 {
 	{
@@ -25784,7 +25921,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void VisualElement_set_generateVi
 		return;
 	}
 }
-// Method Definition Index: 33222
+// Method Definition Index: 33238
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Color_op_Inequality_mF1C733BA10E60B086AB950A71143678AE76C4D92_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_lhs, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_rhs, const RuntimeMethod* method) 
 {
 	{
@@ -25796,7 +25933,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Color_op_Inequality_mF1C733B
 		return (bool)((((int32_t)L_2) == ((int32_t)0))? 1 : 0);
 	}
 }
-// Method Definition Index: 32423
+// Method Definition Index: 32439
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_width_m620D67551372073C9C32C4C4624C2A5713F7F9A9_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -25805,7 +25942,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_width_m620D6755137
 		return L_0;
 	}
 }
-// Method Definition Index: 32425
+// Method Definition Index: 32441
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_height_mE1AA6C6C725CCD2D317BD2157396D3CF7D47C9D8_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -25814,7 +25951,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_height_mE1AA6C6C72
 		return L_0;
 	}
 }
-// Method Definition Index: 33401
+// Method Definition Index: 33417
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline (float ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -25853,7 +25990,7 @@ IL_000c:
 		return L_4;
 	}
 }
-// Method Definition Index: 33442
+// Method Definition Index: 33458
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, float ___0_x, float ___1_y, const RuntimeMethod* method) 
 {
 	{
@@ -25867,7 +26004,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFF
 		return;
 	}
 }
-// Method Definition Index: 33422
+// Method Definition Index: 33438
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -25890,7 +26027,7 @@ IL_0010:
 		return L_5;
 	}
 }
-// Method Definition Index: 33415
+// Method Definition Index: 33431
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_CeilToInt_mF2BF9F4261B3431DC20E10A46CFEEED103C48963_inline (float ___0_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25917,7 +26054,7 @@ IL_000c:
 		return L_2;
 	}
 }
-// Method Definition Index: 33257
+// Method Definition Index: 33273
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* ColorUtility_ToHtmlStringRGBA_m54909224DA2C5FA940C41FBAD832B0B838163409_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_color, const RuntimeMethod* method) 
 {
 	{
@@ -25927,7 +26064,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR String_t* ColorUtility_ToHtmlStri
 		return L_0;
 	}
 }
-// Method Definition Index: 32406
+// Method Definition Index: 32422
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, float ___0_x, float ___1_y, float ___2_width, float ___3_height, const RuntimeMethod* method) 
 {
 	{
@@ -25947,7 +26084,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Rect__ctor_m18C3033D135097BE
 		return;
 	}
 }
-// Method Definition Index: 33404
+// Method Definition Index: 33420
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline (float ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -25995,7 +26132,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t String_get_Length_m42625D
 		return L_0;
 	}
 }
-// Method Definition Index: 33417
+// Method Definition Index: 33433
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_RoundToInt_m60F8B66CF27F1FA75AA219342BD184B75771EB4B_inline (float ___0_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26022,7 +26159,7 @@ IL_000c:
 		return L_2;
 	}
 }
-// Method Definition Index: 33443
+// Method Definition Index: 33459
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_Lerp_m1A36103F7967F653A929556E26E6D052C298C00C_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, float ___2_t, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -26066,7 +26203,7 @@ IL_0047:
 		return L_17;
 	}
 }
-// Method Definition Index: 33421
+// Method Definition Index: 33437
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline (float ___0_value, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -26120,7 +26257,7 @@ IL_002d:
 		return L_5;
 	}
 }
-// Method Definition Index: 33242
+// Method Definition Index: 33258
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_get_white_m068F5AF879B0FCA584E3693F762EA41BB65532C6_inline (const RuntimeMethod* method) 
 {
 	{
@@ -26131,7 +26268,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_0;
 	}
 }
-// Method Definition Index: 33223
+// Method Definition Index: 33239
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_Lerp_mE79F87889843ECDC188E4CB5B5E1F1B2256E5EBE_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_a, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_b, float ___2_t, const RuntimeMethod* method) 
 {
 	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F V_0;
@@ -26190,7 +26327,7 @@ IL_0089:
 		return L_31;
 	}
 }
-// Method Definition Index: 33219
+// Method Definition Index: 33235
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_op_Multiply_m379B20A820266ACF82A21425B9CAE8DCD773CFBB_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F V_0;
@@ -26218,7 +26355,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_12;
 	}
 }
-// Method Definition Index: 33217
+// Method Definition Index: 33233
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_op_Addition_mA7A51CACA49ED8D23D3D9CA3A0092D32F657E053_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_a, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_b, const RuntimeMethod* method) 
 {
 	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F V_0;
@@ -26250,7 +26387,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_16;
 	}
 }
-// Method Definition Index: 33220
+// Method Definition Index: 33236
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_op_Division_m641F85C0191C56932E452CAAC8E4974C43675FEB_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F V_0;
@@ -26278,7 +26415,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_12;
 	}
 }
-// Method Definition Index: 33406
+// Method Definition Index: 33422
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline (int32_t ___0_a, int32_t ___1_b, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -26317,7 +26454,7 @@ IL_000c:
 		return L_4;
 	}
 }
-// Method Definition Index: 33419
+// Method Definition Index: 33435
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline (float ___0_value, float ___1_min, float ___2_max, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -26374,7 +26511,7 @@ IL_001d:
 		return L_9;
 	}
 }
-// Method Definition Index: 33403
+// Method Definition Index: 33419
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Min_m888083F74FF5655778F0403BB5E9608BEFDEA8CB_inline (int32_t ___0_a, int32_t ___1_b, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -26420,7 +26557,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_Invoke_m7126A54DACA72
 	typedef void (*FunctionPointerType) (RuntimeObject*, const RuntimeMethod*);
 	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, reinterpret_cast<RuntimeMethod*>(__this->___method));
 }
-// Method Definition Index: 33420
+// Method Definition Index: 33436
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline (int32_t ___0_value, int32_t ___1_min, int32_t ___2_max, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -26477,7 +26614,7 @@ IL_001d:
 		return L_9;
 	}
 }
-// Method Definition Index: 33514
+// Method Definition Index: 33530
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector4__ctor_m96B2CD8B862B271F513AF0BDC2EABD58E4DBC813_inline (Vector4_t58B63D32F48C0DBF50DE2C60794C4676C80EDBE3* __this, float ___0_x, float ___1_y, float ___2_z, float ___3_w, const RuntimeMethod* method) 
 {
 	{
@@ -26497,7 +26634,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector4__ctor_m96B2CD8B862B2
 		return;
 	}
 }
-// Method Definition Index: 32417
+// Method Definition Index: 32433
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Rect_get_center_mAA9A2E1F058B2C9F58E13CC4822F789F42975E5C_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -26515,7 +26652,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_4;
 	}
 }
-// Method Definition Index: 33462
+// Method Definition Index: 33478
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Subtraction_m44475FCDAD2DA2F98D78A6625EC2DCDFE8803837_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -26537,7 +26674,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_8;
 	}
 }
-// Method Definition Index: 33455
+// Method Definition Index: 33471
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_get_magnitude_m5C59B4056420AEFDB291AD0914A3F675330A75CE_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26558,7 +26695,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_get_magnitude_m5C59
 		return ((float)L_4);
 	}
 }
-// Method Definition Index: 33128
+// Method Definition Index: 33144
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void RenderTextureDescriptor_set_msaaSamples_m6910E09489372746391B14FBAF59A7237539D6C4_inline (RenderTextureDescriptor_t69845881CE6437E4E61F92074F2F84079F23FA46* __this, int32_t ___0_value, const RuntimeMethod* method) 
 {
 	{
@@ -26849,7 +26986,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR RuntimeObject* KeyValuePair_2_get
 		return L_0;
 	}
 }
-// Method Definition Index: 33221
+// Method Definition Index: 33237
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Color_op_Equality_mB2BDC39B0B367BA15AA8DF22F8CB0D02D20BDC71_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_lhs, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___1_rhs, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
