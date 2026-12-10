@@ -1056,6 +1056,7 @@ struct EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416  : public RuntimeOb
 	float ___sliderMin;
 	float ___sliderMax;
 	float ___fine;
+	bool ___whole;
 	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___edited;
 };
 struct EffectStack_t3E98553C62C11BECB7E3D9B6844289514C3E577A  : public RuntimeObject
@@ -5092,7 +5093,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Array_Clear_m50BAA3751899858B097D3FF2ED3
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29789
+// Method Definition Index: 29790
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass518_1__ctor_mF6B2D98C6748F07360CF3FB8A0BDC09EEC037B30 (U3CU3Ec__DisplayClass518_1_t9D171C248D4FBA38FC357A93069309889F388F60* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -5101,7 +5102,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass518_1__ctor_mF6B2D9
 		return;
 	}
 }
-// Method Definition Index: 29790
+// Method Definition Index: 29791
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass518_1_U3CPasteKeysU3Eb__1_m567012AE86E8164D305A4FAD5FFF039213989619 (U3CU3Ec__DisplayClass518_1_t9D171C248D4FBA38FC357A93069309889F388F60* __this, Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -5131,7 +5132,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass518_1_U3CPasteKeysU
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29791
+// Method Definition Index: 29792
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass527_1__ctor_m9C32DF800958DDECDE4163218861891E21868026 (U3CU3Ec__DisplayClass527_1_tC4857D66A1D1776231EAC2183772EB6D3F95AE22* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -5140,7 +5141,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass527_1__ctor_m9C32DF
 		return;
 	}
 }
-// Method Definition Index: 29792
+// Method Definition Index: 29793
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass527_1_U3CImportFlowU3Eb__2_m6D97ACDF2AA8743886D119888332F0611E8B3EC8 (U3CU3Ec__DisplayClass527_1_tC4857D66A1D1776231EAC2183772EB6D3F95AE22* __this, ValueTuple_5_tA277BFBFF514D2880437EF2814E239FBC624E610 ___0_u, const RuntimeMethod* method) 
 {
 	{
@@ -5161,7 +5162,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass527_1_U3CImportFlow
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29793
+// Method Definition Index: 29794
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0__ctor_m8532252A197D3BD4791EB1B7EAA545806B06E45E (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -5170,7 +5171,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0__ctor_m853225
 		return;
 	}
 }
-// Method Definition Index: 29794
+// Method Definition Index: 29795
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eg__ReadU7C0_mA8ED2A332194C93690364E93487CBD04ADB415D4 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -5355,7 +5356,7 @@ IL_00af:
 		return;
 	}
 }
-// Method Definition Index: 29795
+// Method Definition Index: 29796
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__18_mECF264091B140D57C787104C65D95466794D1BFE (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, MeshGenerationContext_tD1BD8DB52C7126A7987DE5DF1A4AF47A906EAF62* ___0_mgc, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6131,7 +6132,7 @@ IL_04f3:
 		return;
 	}
 }
-// Method Definition Index: 29796
+// Method Definition Index: 29797
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__19_m580D576796E04AE2F5B2844B04D9C5F29CFF3434 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, MeshGenerationContext_tD1BD8DB52C7126A7987DE5DF1A4AF47A906EAF62* ___0_mgc, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6410,7 +6411,7 @@ IL_0189:
 		return;
 	}
 }
-// Method Definition Index: 29797
+// Method Definition Index: 29798
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__2_m8C594748959DD6E52A830978A6C460A5EE0122BE (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -6437,7 +6438,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditor
 		return;
 	}
 }
-// Method Definition Index: 29798
+// Method Definition Index: 29799
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eg__HandleAtU7C3_m2A3957E8FEABB167F553CC454824E2E213689EA1 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_lp, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6564,7 +6565,7 @@ IL_0092:
 		return 0;
 	}
 }
-// Method Definition Index: 29799
+// Method Definition Index: 29800
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eg__DragU7C4_mBED15C79C5F1D32EB3D147831F1D1AA4787B50EF (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_pos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6766,7 +6767,7 @@ IL_0158:
 		return;
 	}
 }
-// Method Definition Index: 29800
+// Method Definition Index: 29801
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__5_m8A2CDCC1AA89558010512E1C2F2AD40200F3BAF1 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_pos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6872,7 +6873,7 @@ IL_0080:
 		return (bool)1;
 	}
 }
-// Method Definition Index: 29801
+// Method Definition Index: 29802
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__6_m187F7530720E69CF8CF48EAEE92D9BB6FE913607 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, int32_t ___0_id, const RuntimeMethod* method) 
 {
 	{
@@ -6905,7 +6906,7 @@ IL_002d:
 		return;
 	}
 }
-// Method Definition Index: 29802
+// Method Definition Index: 29803
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__7_m0F734F20A97E3968D6A814F2F4C8F759EA357CC9 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, PointerDownEvent_tABAAD1BACBB98156D6BCCED51E11883EAFE03A51* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6944,7 +6945,7 @@ IL_000a:
 		return;
 	}
 }
-// Method Definition Index: 29803
+// Method Definition Index: 29804
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__8_m8B2385EBDDB54F07734FCCF1DEA1DD76BE69F81E (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, PointerMoveEvent_t2C1E2E20A07034638F48C3EB94B8520549D770C3* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -6989,7 +6990,7 @@ IL_002a:
 		return;
 	}
 }
-// Method Definition Index: 29804
+// Method Definition Index: 29805
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__9_m09D8B9B6F96AAC1A77713AFA20AB9D79CE70E547 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, PointerUpEvent_tCE779E8B94675B6A2758B82F6A84771CB26913D9* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7034,7 +7035,7 @@ IL_0037:
 		return;
 	}
 }
-// Method Definition Index: 29805
+// Method Definition Index: 29806
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__10_m654D567400E8869651C895D94D647D2D4E8423FD (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7056,7 +7057,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditor
 		return;
 	}
 }
-// Method Definition Index: 29806
+// Method Definition Index: 29807
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__11_m7D304D406FD8CEEA4D59EE2D33C8B0ACCCF7B826 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -7075,7 +7076,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditor
 		return;
 	}
 }
-// Method Definition Index: 29807
+// Method Definition Index: 29808
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__12_m59217388B46DEB192A9B9A2044BA2F4277B5A030 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7114,7 +7115,7 @@ IL_002e:
 		return;
 	}
 }
-// Method Definition Index: 29808
+// Method Definition Index: 29809
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__13_mD52D78BC8284D56A413D4D710ADB5EE5BFEA957D (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7195,7 +7196,7 @@ IL_0089:
 		return;
 	}
 }
-// Method Definition Index: 29809
+// Method Definition Index: 29810
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__14_mC21386AA21DB333F3495E48F22C740FC6671FE00 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7302,7 +7303,7 @@ IL_0086:
 		return;
 	}
 }
-// Method Definition Index: 29810
+// Method Definition Index: 29811
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__20_m3503460935DBB23E519E6CF52579486D2B408F0F (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7469,7 +7470,7 @@ IL_0107:
 		return;
 	}
 }
-// Method Definition Index: 29811
+// Method Definition Index: 29812
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__15_m579051ABC2C378AEB08DE160F029C4939B1F845E (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7549,7 +7550,7 @@ IL_004e:
 		return;
 	}
 }
-// Method Definition Index: 29812
+// Method Definition Index: 29813
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eb__21_m788349C126EE967E4AC13261EDF39D64503A2717 (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7687,7 +7688,7 @@ IL_004c:
 		return;
 	}
 }
-// Method Definition Index: 29813
+// Method Definition Index: 29814
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_0_U3CFlowEditorGroupU3Eg__CardU7C16_mC96D413759170D9194DD168B3F689BC14C83112B (U3CU3Ec__DisplayClass536_0_t3BB99871E56B6096A7B6AEE81D5B0D131A6B85F8* __this, ValueTuple_5_tA277BFBFF514D2880437EF2814E239FBC624E610 ___0_ff, bool ___1_user, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7891,7 +7892,7 @@ IL_015f:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29814
+// Method Definition Index: 29815
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_1__ctor_m58E2855EFBBA6FADBCAFAF4D3D7D71C2DC79D0F2 (U3CU3Ec__DisplayClass536_1_tC5D016CB08F5D4317E3711F3B287A94091C9EC5D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -7900,7 +7901,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_1__ctor_m58E285
 		return;
 	}
 }
-// Method Definition Index: 29815
+// Method Definition Index: 29816
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_1_U3CFlowEditorGroupU3Eb__17_m0988F2AEAFFA4F91249F4CE7F5B3D89C1C0A966A (U3CU3Ec__DisplayClass536_1_tC5D016CB08F5D4317E3711F3B287A94091C9EC5D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -7929,7 +7930,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_1_U3CFlowEditor
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29816
+// Method Definition Index: 29817
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_2__ctor_mAFC538FBF2FF34E2D0A1251E6BCEFAF5BFB68890 (U3CU3Ec__DisplayClass536_2_t84524CE8147BCCFB647166072FDD0284B17AE890* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -7938,7 +7939,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_2__ctor_mAFC538
 		return;
 	}
 }
-// Method Definition Index: 29817
+// Method Definition Index: 29818
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass536_2_U3CFlowEditorGroupU3Eb__22_mAF48EBD83A7551F29BCC48430342399509DEFCFD (U3CU3Ec__DisplayClass536_2_t84524CE8147BCCFB647166072FDD0284B17AE890* __this, ValueTuple_5_tA277BFBFF514D2880437EF2814E239FBC624E610 ___0_u, const RuntimeMethod* method) 
 {
 	{
@@ -7959,7 +7960,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass536_2_U3CFlowEditor
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29818
+// Method Definition Index: 29819
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_3__ctor_mF27BB360ADCF2D4B0E4E652ED043E6A2A450DE37 (U3CU3Ec__DisplayClass536_3_tB9BCF21E759CB47C604F115ADDB29812703E4C8C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -7968,7 +7969,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_3__ctor_mF27BB3
 		return;
 	}
 }
-// Method Definition Index: 29819
+// Method Definition Index: 29820
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_3_U3CFlowEditorGroupU3Eb__25_m3B908CDA3726235982ED829759C87F1D83CA667B (U3CU3Ec__DisplayClass536_3_tB9BCF21E759CB47C604F115ADDB29812703E4C8C* __this, MeshGenerationContext_tD1BD8DB52C7126A7987DE5DF1A4AF47A906EAF62* ___0_mgc, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -7997,7 +7998,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_3_U3CFlowEditor
 		return;
 	}
 }
-// Method Definition Index: 29820
+// Method Definition Index: 29821
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_3_U3CFlowEditorGroupU3Eb__23_m6EFE50AE3A68D67EF6E8DCA510CC713B0DC5496D (U3CU3Ec__DisplayClass536_3_tB9BCF21E759CB47C604F115ADDB29812703E4C8C* __this, const RuntimeMethod* method) 
 {
 	{
@@ -8053,7 +8054,7 @@ IL_0076:
 		return;
 	}
 }
-// Method Definition Index: 29821
+// Method Definition Index: 29822
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_3_U3CFlowEditorGroupU3Eb__24_m4B271E161747EEB84FBB733DD06C227614FCBCDE (U3CU3Ec__DisplayClass536_3_tB9BCF21E759CB47C604F115ADDB29812703E4C8C* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8135,7 +8136,7 @@ IL_0064:
 		return;
 	}
 }
-// Method Definition Index: 29822
+// Method Definition Index: 29823
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_3_U3CFlowEditorGroupU3Eb__26_mDBE0D5CC3137A984B8CEB72E1CDD4B46AC1D8F83 (U3CU3Ec__DisplayClass536_3_tB9BCF21E759CB47C604F115ADDB29812703E4C8C* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8180,7 +8181,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_3_U3CFlowEditor
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29823
+// Method Definition Index: 29824
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_4__ctor_m4DC1820CEAF4FAAB155D7BA6AFEB0AFE3D60B54E (U3CU3Ec__DisplayClass536_4_tAC3706AAEA2F7A6F3195ED246C1B671E5D1B2097* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8189,7 +8190,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass536_4__ctor_m4DC182
 		return;
 	}
 }
-// Method Definition Index: 29824
+// Method Definition Index: 29825
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass536_4_U3CFlowEditorGroupU3Eb__27_m1CB829B2CACADFB203094CCB7C211D33FD98EFC0 (U3CU3Ec__DisplayClass536_4_tAC3706AAEA2F7A6F3195ED246C1B671E5D1B2097* __this, ValueTuple_5_tA277BFBFF514D2880437EF2814E239FBC624E610 ___0_d, const RuntimeMethod* method) 
 {
 	{
@@ -8246,7 +8247,7 @@ IL_007f:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29825
+// Method Definition Index: 29826
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_0__ctor_m4B471758867F0E7E921222A108EC64AF44A64D78 (U3CU3Ec__DisplayClass549_0_tC97947D9BC45C1E39AB9654EEA216BBF925D2D65* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8255,7 +8256,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_0__ctor_m4B4717
 		return;
 	}
 }
-// Method Definition Index: 29826
+// Method Definition Index: 29827
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_0_U3CBindResizersU3Eb__4_m46514BB40F0E6CD3C6DA38C073A43E273333B39A (U3CU3Ec__DisplayClass549_0_tC97947D9BC45C1E39AB9654EEA216BBF925D2D65* __this, PointerDownEvent_tABAAD1BACBB98156D6BCCED51E11883EAFE03A51* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8288,7 +8289,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_0_U3CBindResize
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29827
+// Method Definition Index: 29828
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_1__ctor_m573A3171D6D09784F316DD78D050373854F9B5B3 (U3CU3Ec__DisplayClass549_1_t2C040E3E74EB4FEA867E82F7539B37CDD3EEE1DC* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8297,7 +8298,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_1__ctor_m573A31
 		return;
 	}
 }
-// Method Definition Index: 29828
+// Method Definition Index: 29829
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass549_1_U3CBindResizersU3Eg__GrabU7C0_mD1BF445AC7371DEC445CC9A876665CBB3C1718CA (U3CU3Ec__DisplayClass549_1_t2C040E3E74EB4FEA867E82F7539B37CDD3EEE1DC* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8349,7 +8350,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass549_1_U3CBindResize
 		return (bool)1;
 	}
 }
-// Method Definition Index: 29829
+// Method Definition Index: 29830
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_1_U3CBindResizersU3Eg__LiftU7C1_mE981512691691651E7D001EE122D47DF86938FE4 (U3CU3Ec__DisplayClass549_1_t2C040E3E74EB4FEA867E82F7539B37CDD3EEE1DC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8425,7 +8426,7 @@ IL_0009:
 		return;
 	}
 }
-// Method Definition Index: 29830
+// Method Definition Index: 29831
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_1_U3CBindResizersU3Eb__2_m014D6C55488F5D4AB5E2FFCF0052BA375130E398 (U3CU3Ec__DisplayClass549_1_t2C040E3E74EB4FEA867E82F7539B37CDD3EEE1DC* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_p, const RuntimeMethod* method) 
 {
 	{
@@ -8455,7 +8456,7 @@ IL_002d:
 		return;
 	}
 }
-// Method Definition Index: 29831
+// Method Definition Index: 29832
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_1_U3CBindResizersU3Eb__3_mE912EE8117998FCF5B9F7DCB1D863491F31AD3FF (U3CU3Ec__DisplayClass549_1_t2C040E3E74EB4FEA867E82F7539B37CDD3EEE1DC* __this, int32_t ___0__, const RuntimeMethod* method) 
 {
 	{
@@ -8464,7 +8465,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_1_U3CBindResize
 		return;
 	}
 }
-// Method Definition Index: 29832
+// Method Definition Index: 29833
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_1_U3CBindResizersU3Eb__5_mE3AE9A34DD1FFF20CEF3923BCE83AE2F5E56F5C0 (U3CU3Ec__DisplayClass549_1_t2C040E3E74EB4FEA867E82F7539B37CDD3EEE1DC* __this, PointerUpEvent_tCE779E8B94675B6A2758B82F6A84771CB26913D9* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8513,7 +8514,7 @@ IL_002e:
 		return;
 	}
 }
-// Method Definition Index: 29833
+// Method Definition Index: 29834
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_1_U3CBindResizersU3Eb__6_mB136B5208A5521DC39CFF0F3062676A615713B02 (U3CU3Ec__DisplayClass549_1_t2C040E3E74EB4FEA867E82F7539B37CDD3EEE1DC* __this, PointerUpEvent_tCE779E8B94675B6A2758B82F6A84771CB26913D9* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8589,7 +8590,7 @@ IL_007a:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29834
+// Method Definition Index: 29835
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_2__ctor_m1C24F9C82F3607B58862C244C1830CC0B2389E49 (U3CU3Ec__DisplayClass549_2_tD814DF4A4149FA66AC9A7AA497A54BE0000C6D4B* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8598,7 +8599,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_2__ctor_m1C24F9
 		return;
 	}
 }
-// Method Definition Index: 29835
+// Method Definition Index: 29836
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass549_2_U3CBindResizersU3Eb__7_m09B1C4EB1876A7F0777928E19BB20F43B217FA52 (U3CU3Ec__DisplayClass549_2_tD814DF4A4149FA66AC9A7AA497A54BE0000C6D4B* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8675,7 +8676,7 @@ IL_0026:
 		return (bool)1;
 	}
 }
-// Method Definition Index: 29836
+// Method Definition Index: 29837
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_2_U3CBindResizersU3Eb__8_m999BA2E77EC40E21FF52D6659EADC7F75AA9E42C (U3CU3Ec__DisplayClass549_2_tD814DF4A4149FA66AC9A7AA497A54BE0000C6D4B* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8779,7 +8780,7 @@ IL_003f:
 		return;
 	}
 }
-// Method Definition Index: 29837
+// Method Definition Index: 29838
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_2_U3CBindResizersU3Eg__LiftU7C9_mA1927EBE1A0B068C0791BC166F9A47C92E02A3BD (U3CU3Ec__DisplayClass549_2_tD814DF4A4149FA66AC9A7AA497A54BE0000C6D4B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8846,7 +8847,7 @@ IL_006b:
 		return;
 	}
 }
-// Method Definition Index: 29838
+// Method Definition Index: 29839
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_2_U3CBindResizersU3Eb__10_m07ECDBD35EEE10C814BC19B0325C85C225319FD6 (U3CU3Ec__DisplayClass549_2_tD814DF4A4149FA66AC9A7AA497A54BE0000C6D4B* __this, int32_t ___0__, const RuntimeMethod* method) 
 {
 	{
@@ -8855,7 +8856,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_2_U3CBindResize
 		return;
 	}
 }
-// Method Definition Index: 29839
+// Method Definition Index: 29840
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_2_U3CBindResizersU3Eb__11_m9C9DDAD40890342EC93360EA9DE7906873D41ADA (U3CU3Ec__DisplayClass549_2_tD814DF4A4149FA66AC9A7AA497A54BE0000C6D4B* __this, PointerDownEvent_tABAAD1BACBB98156D6BCCED51E11883EAFE03A51* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8892,7 +8893,7 @@ IL_001f:
 		return;
 	}
 }
-// Method Definition Index: 29840
+// Method Definition Index: 29841
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass549_2_U3CBindResizersU3Eb__12_mE88557CCEAFDE12807D6C32D2F0C165795274773 (U3CU3Ec__DisplayClass549_2_tD814DF4A4149FA66AC9A7AA497A54BE0000C6D4B* __this, PointerUpEvent_tCE779E8B94675B6A2758B82F6A84771CB26913D9* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8945,7 +8946,7 @@ IL_0024:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29841
+// Method Definition Index: 29842
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0__ctor_m9D9F16756ED163882D63C410B3F89CB83EBC8D2D (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -8954,7 +8955,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0__ctor_m9D9F16
 		return;
 	}
 }
-// Method Definition Index: 29842
+// Method Definition Index: 29843
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__0_m3DB480AA1334D539248C9D9B38377B51AB41BB97 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -8983,7 +8984,7 @@ IL_0013:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 29843
+// Method Definition Index: 29844
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__1_m8A6025F23AC7408EEECE3FBCFFA7A3B1CD1F374C (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9010,7 +9011,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29844
+// Method Definition Index: 29845
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__2_m9C0FBF9998C5681D36AD8ED7CE54B6F1071E1111 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9021,7 +9022,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_1;
 	}
 }
-// Method Definition Index: 29845
+// Method Definition Index: 29846
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__3_m6EEFE681204EA27F30714CA939A7C80D6F809E1F (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -9038,7 +9039,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29846
+// Method Definition Index: 29847
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__4_m47A40807B00E6ED15166E49DA030F69F0A7FEED6 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9049,7 +9050,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStyl
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 29847
+// Method Definition Index: 29848
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__5_mE7393AA1E48A464F1BD13AF1E331D9D7B2B1AF5B (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -9068,7 +9069,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29848
+// Method Definition Index: 29849
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__7_m9A4024EAD40C9ED7ADF57102C8FFF70700DF0AAC (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9079,7 +9080,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStyl
 		return L_1;
 	}
 }
-// Method Definition Index: 29849
+// Method Definition Index: 29850
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__8_m8CDFBDB8D84CB4309E5210C07710CFB8FDC3DBE7 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -9098,7 +9099,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29850
+// Method Definition Index: 29851
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__10_m87BB5B46E563938A1F66D1A3253EDE04AAF66914 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9112,7 +9113,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStyl
 		return ((float)il2cpp_codegen_multiply(L_1, ((float)L_3)));
 	}
 }
-// Method Definition Index: 29851
+// Method Definition Index: 29852
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__11_mC7679B7C7EA5CCC78CD19FBC5B9F6D23B82AD5C0 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -9134,7 +9135,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29852
+// Method Definition Index: 29853
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__13_m8BB2848F00D7631E2D05D5DAF846A85A5ADBF0DA (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9148,7 +9149,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStyl
 		return ((float)il2cpp_codegen_multiply(((-L_1)), ((float)L_3)));
 	}
 }
-// Method Definition Index: 29853
+// Method Definition Index: 29854
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__14_m6B8E88A719B67B47183BB2CDB211AD527DDE8102 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -9170,7 +9171,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29854
+// Method Definition Index: 29855
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__16_m5C0D517A0DC6C324238D47860671B3B1E4211D62 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9199,7 +9200,7 @@ IL_0013:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 29855
+// Method Definition Index: 29856
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__17_mBEBCD4011CA2C3B6943CD4483F2D487B6FBE8C74 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9226,7 +9227,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29856
+// Method Definition Index: 29857
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__18_m778683B9131E94BF4369085854D9984B4FA6B422 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9237,7 +9238,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_1;
 	}
 }
-// Method Definition Index: 29857
+// Method Definition Index: 29858
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__19_mBF48F0C994A485AAEB6ACAE413C954982EE08D28 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -9254,7 +9255,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29858
+// Method Definition Index: 29859
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__20_m9E6D9613A2F8EBC0268562A31743183B3AD4737D (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9265,7 +9266,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStyl
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 29859
+// Method Definition Index: 29860
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__21_m83239FF45FFCCCA97627A900207BCCDD9607BC85 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -9284,7 +9285,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29860
+// Method Definition Index: 29861
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__23_mC10CDD44716B1DE3D601AE6CBA0390925A57950C (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9295,7 +9296,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStyl
 		return L_1;
 	}
 }
-// Method Definition Index: 29861
+// Method Definition Index: 29862
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__24_m89BBB9207FF5E3D5071352ECFF2D68C6771D41AC (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -9314,7 +9315,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29862
+// Method Definition Index: 29863
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__26_m9C46F548A4B3DD454A96334D96A920E0CE4B0359 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9343,7 +9344,7 @@ IL_0013:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 29863
+// Method Definition Index: 29864
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__27_m0DC589794DD5AF9D70B0200DA93E11A9A2979C68 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9370,7 +9371,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29864
+// Method Definition Index: 29865
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__28_mC52C949BEEE89142CE85A0FF9763B3B200D1B8B5 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9381,7 +9382,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_1;
 	}
 }
-// Method Definition Index: 29865
+// Method Definition Index: 29866
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__29_m60F7B47FA048E2620ED9733AC886E78B5D1CD1C4 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -9398,7 +9399,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 		return;
 	}
 }
-// Method Definition Index: 29866
+// Method Definition Index: 29867
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__30_m062F8FDE5475B1BC1CADC3482180BB292F6A13E2 (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9409,7 +9410,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass551_0_U3CPanelStyl
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 29867
+// Method Definition Index: 29868
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStylesU3Eb__31_mE9199BB6A5F805D35C9752972C1D808466AFF47C (U3CU3Ec__DisplayClass551_0_t3CAA191DC873A7E07076CE1AE4E75B6E513B42DC* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -9436,7 +9437,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass551_0_U3CPanelStyle
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29868
+// Method Definition Index: 29869
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_0__ctor_m65846AB5990A61F9EE2C6C40E5A93084F129AD39 (U3CU3Ec__DisplayClass553_0_tE543F5138A115DD6193C5A5C9F1AFD9156FA3191* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9445,7 +9446,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_0__ctor_m65846A
 		return;
 	}
 }
-// Method Definition Index: 29869
+// Method Definition Index: 29870
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_0_U3CExpressionSheetU3Eb__0_m1D015DFA0018B7CDA255BDA58A8CBF97876D1931 (U3CU3Ec__DisplayClass553_0_tE543F5138A115DD6193C5A5C9F1AFD9156FA3191* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9458,7 +9459,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_0_U3CExpression
 		return;
 	}
 }
-// Method Definition Index: 29870
+// Method Definition Index: 29871
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_0_U3CExpressionSheetU3Eb__1_m3A144C61FA0918D7DC1C64CD753940F09572C1DF (U3CU3Ec__DisplayClass553_0_tE543F5138A115DD6193C5A5C9F1AFD9156FA3191* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9471,7 +9472,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_0_U3CExpression
 		return;
 	}
 }
-// Method Definition Index: 29871
+// Method Definition Index: 29872
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_0_U3CExpressionSheetU3Eb__2_mAD3F957B568CE80FDE3E56ACE026D3D30DCFA14A (U3CU3Ec__DisplayClass553_0_tE543F5138A115DD6193C5A5C9F1AFD9156FA3191* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9497,7 +9498,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_0_U3CExpression
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29872
+// Method Definition Index: 29873
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_1__ctor_mBDAC65CB5A69916432C33226ED046BEA4B8A409D (U3CU3Ec__DisplayClass553_1_t842D8DD59907A6ACF89E22920EB5025A8CD5CC30* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9506,7 +9507,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_1__ctor_mBDAC65
 		return;
 	}
 }
-// Method Definition Index: 29873
+// Method Definition Index: 29874
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_1_U3CExpressionSheetU3Eb__3_mE898CA599BAE7E39B571C3E7BF82338A13A5809B (U3CU3Ec__DisplayClass553_1_t842D8DD59907A6ACF89E22920EB5025A8CD5CC30* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9531,7 +9532,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass553_1_U3CExpression
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29874
+// Method Definition Index: 29875
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass554_0__ctor_m1E3124B3E0F1D3096FF647C82BBFA24C91DB33B2 (U3CU3Ec__DisplayClass554_0_t2D398F7C5484C3B107FACAF0D016BEEB8CF939C2* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9540,7 +9541,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass554_0__ctor_m1E3124
 		return;
 	}
 }
-// Method Definition Index: 29875
+// Method Definition Index: 29876
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass554_0_U3CEditExpressionU3Eb__0_m312556DDC40104B21068F9C0FABE9EA27A111D89 (U3CU3Ec__DisplayClass554_0_t2D398F7C5484C3B107FACAF0D016BEEB8CF939C2* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9596,7 +9597,7 @@ IL_0016:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29876
+// Method Definition Index: 29877
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass564_0__ctor_m540B1982C726F309769A9A9DA8780FC0AAD001EC (U3CU3Ec__DisplayClass564_0_t5E2A39872C2FCBAA764A02F07ED96500199C21D9* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9605,7 +9606,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass564_0__ctor_m540B19
 		return;
 	}
 }
-// Method Definition Index: 29877
+// Method Definition Index: 29878
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass564_0_U3CSaveFxPresetU3Eb__0_m5C2AFBADD024590CD1E8131F12C6534B032AFA20 (U3CU3Ec__DisplayClass564_0_t5E2A39872C2FCBAA764A02F07ED96500199C21D9* __this, FxPreset_tE4FCB1B0A89FC64DCCBD7CF2F198EF5E756F9578* ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -9627,7 +9628,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass564_0_U3CSaveFxPres
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29878
+// Method Definition Index: 29879
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass565_0__ctor_mDAB6E5E6E6080B29E4DE59B9C4365B6C4207E552 (U3CU3Ec__DisplayClass565_0_t0B1CACAC27DF3A88A1A2202A3F823A324B618F09* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9644,7 +9645,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass565_0__ctor_mDAB6E5
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29879
+// Method Definition Index: 29880
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass565_1__ctor_m87B3E2A55ABA512D3315668EAFF14B15F0B68A45 (U3CU3Ec__DisplayClass565_1_tA1B0D1C1DFA44F95B1AC5F936F60906BDE3FB911* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9653,7 +9654,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass565_1__ctor_m87B3E2
 		return;
 	}
 }
-// Method Definition Index: 29880
+// Method Definition Index: 29881
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass565_1_U3CApplyFxPresetU3Eb__0_mA78E41D01205505694575B429AA478C5C8AE01D5 (U3CU3Ec__DisplayClass565_1_tA1B0D1C1DFA44F95B1AC5F936F60906BDE3FB911* __this, EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* ___0_q, const RuntimeMethod* method) 
 {
 	{
@@ -9677,7 +9678,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass565_1_U3CApplyFxPre
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29881
+// Method Definition Index: 29882
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass565_2__ctor_mC6005CB9E2F0B6FE5B424DD6942C22283A4643A9 (U3CU3Ec__DisplayClass565_2_t9A3246CD6D8A8EE39721AFA94F73624514039DA9* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9686,7 +9687,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass565_2__ctor_mC6005C
 		return;
 	}
 }
-// Method Definition Index: 29882
+// Method Definition Index: 29883
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass565_2_U3CApplyFxPresetU3Eb__1_mBC0E6BAFA94BC1DDF91781D8E989E34761BD1078 (U3CU3Ec__DisplayClass565_2_t9A3246CD6D8A8EE39721AFA94F73624514039DA9* __this, Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -9715,7 +9716,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass565_2_U3CApplyFxPre
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29883
+// Method Definition Index: 29884
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_0__ctor_mD33BEA86739F37C1609E159813AC83571EC05178 (U3CU3Ec__DisplayClass566_0_t2FDF268C08801E079F6178550E2910525F300ADE* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9724,7 +9725,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_0__ctor_mD33BEA
 		return;
 	}
 }
-// Method Definition Index: 29884
+// Method Definition Index: 29885
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_0_U3CFxPresetGroupU3Eb__0_mE9B7B406507402ED93F12B150EBB818E4EB833CF (U3CU3Ec__DisplayClass566_0_t2FDF268C08801E079F6178550E2910525F300ADE* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -9789,7 +9790,7 @@ IL_003f:
 		return;
 	}
 }
-// Method Definition Index: 29885
+// Method Definition Index: 29886
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_0_U3CFxPresetGroupU3Eb__1_m525114EAB92DD1C62F623485197E6F6BFFDDB334 (U3CU3Ec__DisplayClass566_0_t2FDF268C08801E079F6178550E2910525F300ADE* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	{
@@ -9810,7 +9811,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_0_U3CFxPresetGr
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29886
+// Method Definition Index: 29887
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1__ctor_m3ABE1D55528940D13B7EA754A946BE5A95A7C681 (U3CU3Ec__DisplayClass566_1_tA69AE89DE9860943CE8E26636794ADFC87E58C9D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -9819,7 +9820,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1__ctor_m3ABE1D
 		return;
 	}
 }
-// Method Definition Index: 29887
+// Method Definition Index: 29888
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGroupU3Eb__2_mC22562E33ACA8962D12F6B3B94C64C1A299608A4 (U3CU3Ec__DisplayClass566_1_tA69AE89DE9860943CE8E26636794ADFC87E58C9D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9836,7 +9837,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGr
 		return;
 	}
 }
-// Method Definition Index: 29888
+// Method Definition Index: 29889
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGroupU3Eb__3_m16F2FB0BB914D5039DA5A4D0192137A2ED435A7B (U3CU3Ec__DisplayClass566_1_tA69AE89DE9860943CE8E26636794ADFC87E58C9D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -9853,7 +9854,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGr
 		return;
 	}
 }
-// Method Definition Index: 29889
+// Method Definition Index: 29890
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGroupU3Eb__4_m983D6A4BC61E84BB1C83708E9EC21BDA99937FA8 (U3CU3Ec__DisplayClass566_1_tA69AE89DE9860943CE8E26636794ADFC87E58C9D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10020,7 +10021,7 @@ IL_00cd:
 		return;
 	}
 }
-// Method Definition Index: 29890
+// Method Definition Index: 29891
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGroupU3Eb__5_mDCC1A5DBE7DFE460401C60BDD3E0F1BFAD0A6831 (U3CU3Ec__DisplayClass566_1_tA69AE89DE9860943CE8E26636794ADFC87E58C9D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10037,7 +10038,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGr
 		return;
 	}
 }
-// Method Definition Index: 29891
+// Method Definition Index: 29892
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGroupU3Eb__6_mF7D8F1055A6714EF1396F8DBEFC757E6B18BED17 (U3CU3Ec__DisplayClass566_1_tA69AE89DE9860943CE8E26636794ADFC87E58C9D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10054,7 +10055,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGr
 		return;
 	}
 }
-// Method Definition Index: 29892
+// Method Definition Index: 29893
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass566_1_U3CFxPresetGroupU3Eb__7_m389C42546176E56F77DC29D02ED994F1D8E09F65 (U3CU3Ec__DisplayClass566_1_tA69AE89DE9860943CE8E26636794ADFC87E58C9D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10141,7 +10142,7 @@ IL_0036:
 		return;
 	}
 }
-// Method Definition Index: 29893
+// Method Definition Index: 29894
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass566_1_U3CFxPresetGroupU3Eb__8_m309666C031C6137F144FDAC4018251E2A82BAE66 (U3CU3Ec__DisplayClass566_1_tA69AE89DE9860943CE8E26636794ADFC87E58C9D* __this, FxPreset_tE4FCB1B0A89FC64DCCBD7CF2F198EF5E756F9578* ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -10165,7 +10166,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass566_1_U3CFxPresetGr
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29894
+// Method Definition Index: 29895
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass572_0__ctor_m40208BC8D6009C3010E864186450EDA65DB8C24C (U3CU3Ec__DisplayClass572_0_t2374FEAC9A33F88B2F4F3CB11D1248E8D904E87D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -10174,7 +10175,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass572_0__ctor_m40208B
 		return;
 	}
 }
-// Method Definition Index: 29895
+// Method Definition Index: 29896
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass572_0_U3CRemapFreezeU3Eb__0_m47EE3132FAA547147F784737E76BDAC300D85AB5 (U3CU3Ec__DisplayClass572_0_t2374FEAC9A33F88B2F4F3CB11D1248E8D904E87D* __this, Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* ___0_k, const RuntimeMethod* method) 
 {
 	{
@@ -10194,7 +10195,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass572_0_U3CRemapFreez
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29896
+// Method Definition Index: 29897
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass574_0__ctor_mAA23B6D9809FF8E503678F4849206C62571E0CA4 (U3CU3Ec__DisplayClass574_0_tF7F00A0D34E701788A424881332670B8494DFC64* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -10203,7 +10204,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass574_0__ctor_mAA23B6
 		return;
 	}
 }
-// Method Definition Index: 29897
+// Method Definition Index: 29898
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass574_0_U3CRemapRampU3Eb__0_mCDB3D5AD8DA2FC7BA5163D746FBA6DE031F5F2E0 (U3CU3Ec__DisplayClass574_0_tF7F00A0D34E701788A424881332670B8494DFC64* __this, Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* ___0_k, const RuntimeMethod* method) 
 {
 	{
@@ -10223,7 +10224,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass574_0_U3CRemapRampU
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29898
+// Method Definition Index: 29899
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0__ctor_m4B34B6D6A675D1A8B7F40A87DD6F8B304407D18B (U3CU3Ec__DisplayClass575_0_tA7D97007A3D7466EF061A1832F1A228572B8E427* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -10232,7 +10233,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0__ctor_m4B34B6
 		return;
 	}
 }
-// Method Definition Index: 29899
+// Method Definition Index: 29900
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass575_0_U3CTimeRemapGroupU3Eb__0_mF653676FB3836C98ABED8A4BCD49DB8EEEDC637B (U3CU3Ec__DisplayClass575_0_tA7D97007A3D7466EF061A1832F1A228572B8E427* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10263,7 +10264,7 @@ IL_0019:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 29900
+// Method Definition Index: 29901
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0_U3CTimeRemapGroupU3Eb__1_m1BDE3284C325FFCCDF8C3E8BEB0A6513EE980EC1 (U3CU3Ec__DisplayClass575_0_tA7D97007A3D7466EF061A1832F1A228572B8E427* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10298,7 +10299,7 @@ IL_0025:
 		return;
 	}
 }
-// Method Definition Index: 29901
+// Method Definition Index: 29902
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0_U3CTimeRemapGroupU3Eb__2_mDBD722206F2E09BD404504F34B93495E355BDD09 (U3CU3Ec__DisplayClass575_0_tA7D97007A3D7466EF061A1832F1A228572B8E427* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10310,7 +10311,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0_U3CTimeRemapG
 		return;
 	}
 }
-// Method Definition Index: 29902
+// Method Definition Index: 29903
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0_U3CTimeRemapGroupU3Eb__3_mA2ABF35A62CB6A4AE6F7A7B9A01DFF0A2ACE247C (U3CU3Ec__DisplayClass575_0_tA7D97007A3D7466EF061A1832F1A228572B8E427* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10322,7 +10323,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0_U3CTimeRemapG
 		return;
 	}
 }
-// Method Definition Index: 29903
+// Method Definition Index: 29904
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0_U3CTimeRemapGroupU3Eb__4_m9621D837F86B0264F9B86B8B3520C37BE1B9EB19 (U3CU3Ec__DisplayClass575_0_tA7D97007A3D7466EF061A1832F1A228572B8E427* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10334,7 +10335,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0_U3CTimeRemapG
 		return;
 	}
 }
-// Method Definition Index: 29904
+// Method Definition Index: 29905
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0_U3CTimeRemapGroupU3Eb__5_m09BB2152FA8F228CC1AD90281E14ADF3CA2BFED8 (U3CU3Ec__DisplayClass575_0_tA7D97007A3D7466EF061A1832F1A228572B8E427* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10354,7 +10355,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass575_0_U3CTimeRemapG
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29905
+// Method Definition Index: 29906
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass576_0__ctor_m1BEB64A477672E10A037D4E24D052064D1043DB7 (U3CU3Ec__DisplayClass576_0_t3B53BA9CB2147E0D29511E67DA46AA335A0231A7* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -10363,7 +10364,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass576_0__ctor_m1BEB64
 		return;
 	}
 }
-// Method Definition Index: 29906
+// Method Definition Index: 29907
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass576_0_U3CAddWaveformU3Eb__0_mE6625853C9C1B2DCE3B95987AC0CC817F2AA0E20 (U3CU3Ec__DisplayClass576_0_t3B53BA9CB2147E0D29511E67DA46AA335A0231A7* __this, MeshGenerationContext_tD1BD8DB52C7126A7987DE5DF1A4AF47A906EAF62* ___0_mgc, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10673,7 +10674,7 @@ IL_01dd:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29907
+// Method Definition Index: 29908
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass57_0__ctor_m4D338E44F25AFDF29D2944B7662919F80F780BAA (U3CU3Ec__DisplayClass57_0_t6145D0A7AB702B06B1F6249B7414321858DAC952* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -10682,7 +10683,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass57_0__ctor_m4D338E4
 		return;
 	}
 }
-// Method Definition Index: 29908
+// Method Definition Index: 29909
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass57_0_U3CClipExportItemU3Eb__0_m26A763699698D3437BE8BCAD80B09DD5AB39A705 (U3CU3Ec__DisplayClass57_0_t6145D0A7AB702B06B1F6249B7414321858DAC952* __this, const RuntimeMethod* method) 
 {
 	{
@@ -10702,7 +10703,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass57_0_U3CClipExportI
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29909
+// Method Definition Index: 29910
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_0__ctor_m6EC0368B0EC6020C941CD8D2D96DFFDB815174DD (U3CU3Ec__DisplayClass58_0_tE47A419033575333CECF13AED8CA771A16605EE6* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -10711,7 +10712,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_0__ctor_m6EC0368
 		return;
 	}
 }
-// Method Definition Index: 29910
+// Method Definition Index: 29911
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_0_U3COpenClipExportU3Eg__BuildU7C0_mBB38E6171D5EBA09F3759E997CEDBB9AA7C6624F (U3CU3Ec__DisplayClass58_0_tE47A419033575333CECF13AED8CA771A16605EE6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11157,7 +11158,7 @@ IL_0292:
 		return;
 	}
 }
-// Method Definition Index: 29911
+// Method Definition Index: 29912
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_0_U3COpenClipExportU3Eb__2_m8B505D3DC8AB9BDA37FF5EB5BE0FC287F5077D47 (U3CU3Ec__DisplayClass58_0_tE47A419033575333CECF13AED8CA771A16605EE6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11184,7 +11185,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_0_U3COpenClipExp
 		return;
 	}
 }
-// Method Definition Index: 29912
+// Method Definition Index: 29913
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_0_U3COpenClipExportU3Eb__1_m788BBBC18A885C43BBB06283D386FEE3A41761AD (U3CU3Ec__DisplayClass58_0_tE47A419033575333CECF13AED8CA771A16605EE6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11250,7 +11251,7 @@ IL_0046:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29913
+// Method Definition Index: 29914
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_1__ctor_mF439CEC373DF3A41777851F9EA8AC9755FDD4CAC (U3CU3Ec__DisplayClass58_1_t3BC65D829D34E9ACADA3A5080E44E7B82BF0D62D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11259,7 +11260,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_1__ctor_mF439CEC
 		return;
 	}
 }
-// Method Definition Index: 29914
+// Method Definition Index: 29915
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_1_U3COpenClipExportU3Eb__3_m705F108168AF1AF6EAA7A70ED3F0B9DEC4F82FC7 (U3CU3Ec__DisplayClass58_1_t3BC65D829D34E9ACADA3A5080E44E7B82BF0D62D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11286,7 +11287,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_1_U3COpenClipExp
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29915
+// Method Definition Index: 29916
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_2__ctor_m9D41AC2D2E16E7C421AFD578CE8A058633E59718 (U3CU3Ec__DisplayClass58_2_t4F3A7D2E53267A06EEE436CB2C0BE9616222B82A* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11295,7 +11296,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_2__ctor_m9D41AC2
 		return;
 	}
 }
-// Method Definition Index: 29916
+// Method Definition Index: 29917
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_2_U3COpenClipExportU3Eb__4_m103941CEB9CF8D809811444274024A53303FD81A (U3CU3Ec__DisplayClass58_2_t4F3A7D2E53267A06EEE436CB2C0BE9616222B82A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11322,7 +11323,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass58_2_U3COpenClipExp
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29917
+// Method Definition Index: 29918
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass602_0__ctor_m4C9DED2D4257373168807E3DC4F59FFDBFD2F4A8 (U3CU3Ec__DisplayClass602_0_t2744A15DEFA26F0C3605C77D32EE4E16A2536640* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11331,7 +11332,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass602_0__ctor_m4C9DED
 		return;
 	}
 }
-// Method Definition Index: 29918
+// Method Definition Index: 29919
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass602_0_U3CToggleU3Eb__0_m933D3EC7EC4B20A096BEDC896B4796498B6288FF (U3CU3Ec__DisplayClass602_0_t2744A15DEFA26F0C3605C77D32EE4E16A2536640* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11363,7 +11364,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass602_0_U3CToggleU3Eb
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29919
+// Method Definition Index: 29920
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass606_0__ctor_m4433A3616EA80B21AB9E9626B72C5EC4DB80980F (U3CU3Ec__DisplayClass606_0_t068E7DB04B2F7232EE309BBC3B4A4403EC6F2A53* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11372,7 +11373,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass606_0__ctor_m4433A3
 		return;
 	}
 }
-// Method Definition Index: 29920
+// Method Definition Index: 29921
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass606_0_U3COpenSavePageU3Eb__10_mB7FD74E92606C5AFC50C7DB5B242853023679AAA (U3CU3Ec__DisplayClass606_0_t068E7DB04B2F7232EE309BBC3B4A4403EC6F2A53* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11392,7 +11393,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass606_0_U3COpenS
 		return L_3;
 	}
 }
-// Method Definition Index: 29921
+// Method Definition Index: 29922
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass606_0_U3COpenSavePageU3Eb__11_mD4DEB51695E3DFE0BAFC6089D92E090FD4019E64 (U3CU3Ec__DisplayClass606_0_t068E7DB04B2F7232EE309BBC3B4A4403EC6F2A53* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11425,7 +11426,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass606_0_U3COpenSavePa
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29922
+// Method Definition Index: 29923
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass609_0__ctor_m5225D7EC9D09CA6F06164C779E63603947D0C9BE (U3CU3Ec__DisplayClass609_0_t0118CFAB0BDCE8EB12DA1D16EEF74325F2AE4322* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11434,7 +11435,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass609_0__ctor_m5225D7
 		return;
 	}
 }
-// Method Definition Index: 29923
+// Method Definition Index: 29924
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass609_0_U3COpenPreferencesU3Eb__0_m59949B3E715216B397D4027744867E78256D297E (U3CU3Ec__DisplayClass609_0_t0118CFAB0BDCE8EB12DA1D16EEF74325F2AE4322* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11463,7 +11464,7 @@ IL_0013:
 		return _stringLiteral94053C596DE24F169CD0B51E350BFF273CF88EB7;
 	}
 }
-// Method Definition Index: 29924
+// Method Definition Index: 29925
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass609_0_U3COpenPreferencesU3Eb__1_m754D2116BBD9B8C3F6EC7ED12EDAF961B17CD8F8 (U3CU3Ec__DisplayClass609_0_t0118CFAB0BDCE8EB12DA1D16EEF74325F2AE4322* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11477,7 +11478,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass609_0_U3COpenPrefer
 		return;
 	}
 }
-// Method Definition Index: 29925
+// Method Definition Index: 29926
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass609_0_U3COpenPreferencesU3Eb__2_m0EB1B750EE7BEBA79E089BC7639435E37491213A (U3CU3Ec__DisplayClass609_0_t0118CFAB0BDCE8EB12DA1D16EEF74325F2AE4322* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11508,7 +11509,7 @@ IL_0018:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 29926
+// Method Definition Index: 29927
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass609_0_U3COpenPreferencesU3Eb__3_mE902B2C6A4CCE06107F342A1ED99431CF3B90BD5 (U3CU3Ec__DisplayClass609_0_t0118CFAB0BDCE8EB12DA1D16EEF74325F2AE4322* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11526,7 +11527,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass609_0_U3COpenPrefer
 		return;
 	}
 }
-// Method Definition Index: 29927
+// Method Definition Index: 29928
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass609_0_U3COpenPreferencesU3Eb__4_m4114CB55335D758B22356D610633813F974A2712 (U3CU3Ec__DisplayClass609_0_t0118CFAB0BDCE8EB12DA1D16EEF74325F2AE4322* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -11540,7 +11541,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass609_0_U3COpenPrefer
 		return L_3;
 	}
 }
-// Method Definition Index: 29928
+// Method Definition Index: 29929
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass609_0_U3COpenPreferencesU3Eb__5_mDBA696F1960C86ECFB3EB673B74892908557E0A8 (U3CU3Ec__DisplayClass609_0_t0118CFAB0BDCE8EB12DA1D16EEF74325F2AE4322* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11553,7 +11554,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass609_0_U3COpenP
 		return L_3;
 	}
 }
-// Method Definition Index: 29929
+// Method Definition Index: 29930
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass609_0_U3COpenPreferencesU3Eb__6_m2679982AAE6A435BA3533DEF2C26C17E2388DF13 (U3CU3Ec__DisplayClass609_0_t0118CFAB0BDCE8EB12DA1D16EEF74325F2AE4322* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11579,7 +11580,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass609_0_U3COpenPrefer
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29930
+// Method Definition Index: 29931
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0__ctor_m46E42A724249ECB83419FFA54AEE39F7F180D147 (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11588,7 +11589,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0__ctor_m46E42A
 		return;
 	}
 }
-// Method Definition Index: 29931
+// Method Definition Index: 29932
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eg__BU7C0_mCBBCE4C43EC3135F714FA0E89D69F27F5C7A4E60 (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, String_t* ___0_icon, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___1_act, bool ___2_proOnly, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11679,7 +11680,7 @@ IL_001f:
 		return;
 	}
 }
-// Method Definition Index: 29932
+// Method Definition Index: 29933
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eg__NeedClipU7C1_mCE5F7E3CD56EC805270BB6268CB477AB1FB62D1D (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, String_t* ___0_what, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11735,7 +11736,7 @@ IL_0039:
 		return (bool)1;
 	}
 }
-// Method Definition Index: 29933
+// Method Definition Index: 29934
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eb__2_mD45E44D08E4E75BA5C11FFF880F91293259D11E6 (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11746,7 +11747,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuick
 		return;
 	}
 }
-// Method Definition Index: 29934
+// Method Definition Index: 29935
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eb__3_m04D827F1DCC65906C57C8824124F4A0EE2A055F9 (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11757,7 +11758,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuick
 		return;
 	}
 }
-// Method Definition Index: 29935
+// Method Definition Index: 29936
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eb__4_m1B397428AFFFD5029AAB94D2CA019A58A2A8BD46 (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11774,7 +11775,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuick
 		return;
 	}
 }
-// Method Definition Index: 29936
+// Method Definition Index: 29937
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eb__5_m985F91313D070CEEC84D14A4972872B2BB9394F3 (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11805,7 +11806,7 @@ IL_0019:
 		return;
 	}
 }
-// Method Definition Index: 29937
+// Method Definition Index: 29938
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eb__6_m3FEAA14896B7E85BDCBAC92A1BD3B1CEED64AECB (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11836,7 +11837,7 @@ IL_0019:
 		return;
 	}
 }
-// Method Definition Index: 29938
+// Method Definition Index: 29939
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eb__7_mAF68943E047074229B9F00A4EA7271EDF819AE97 (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11853,7 +11854,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuick
 		return;
 	}
 }
-// Method Definition Index: 29939
+// Method Definition Index: 29940
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eb__8_m2C2EBFD061AE93DBA69AB2BFD6294C02CF0BC3E4 (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11864,7 +11865,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuick
 		return;
 	}
 }
-// Method Definition Index: 29940
+// Method Definition Index: 29941
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eb__9_mDFF478DDCB146455C7C5493C1EAE64DB3416CAEF (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11875,7 +11876,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuick
 		return;
 	}
 }
-// Method Definition Index: 29941
+// Method Definition Index: 29942
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass613_0_U3CBuildQuickBarU3Eb__10_m0061CDC39C8578E8D75CED5231691E6B567D7767 (U3CU3Ec__DisplayClass613_0_t77F5FBC857FEFF69512E20EA3D101132C571D780* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11961,7 +11962,7 @@ IL_0063:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29942
+// Method Definition Index: 29943
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass632_0__ctor_m4E0B39D3FE23E7B450E3B19F640E5955A185EAC8 (U3CU3Ec__DisplayClass632_0_t071709F15C569AB82CEEBD4B508F87359CC4CE4F* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11970,7 +11971,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass632_0__ctor_m4E0B39
 		return;
 	}
 }
-// Method Definition Index: 29943
+// Method Definition Index: 29944
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass632_0_U3CBuildRailU3Eb__0_m08EC9509530E3AD47EF341AE25D680D80D4DFBE9 (U3CU3Ec__DisplayClass632_0_t071709F15C569AB82CEEBD4B508F87359CC4CE4F* __this, const RuntimeMethod* method) 
 {
 	{
@@ -11990,7 +11991,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass632_0_U3CBuildRailU
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29944
+// Method Definition Index: 29945
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass636_0__ctor_mA1F1A6F0ED318476F13B420FBF1EC722ED137532 (U3CU3Ec__DisplayClass636_0_t6BAF025763C545D74A38CE691C2CE16239FF684D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -11999,7 +12000,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass636_0__ctor_mA1F1A6
 		return;
 	}
 }
-// Method Definition Index: 29945
+// Method Definition Index: 29946
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass636_0_U3CSetSeparatePosU3Eb__0_m4F16EE71786D501F83794FE59E03A3CD4CB1D346 (U3CU3Ec__DisplayClass636_0_t6BAF025763C545D74A38CE691C2CE16239FF684D* __this, Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* ___0_k, const RuntimeMethod* method) 
 {
 	{
@@ -12013,7 +12014,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass636_0_U3CSetSeparat
 		return (bool)((((float)L_3) < ((float)(0.00100000005f)))? 1 : 0);
 	}
 }
-// Method Definition Index: 29946
+// Method Definition Index: 29947
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass636_0_U3CSetSeparatePosU3Eb__1_mDBAAD3FB8F537AC23429F31417A8441B273D011E (U3CU3Ec__DisplayClass636_0_t6BAF025763C545D74A38CE691C2CE16239FF684D* __this, Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* ___0_k, const RuntimeMethod* method) 
 {
 	{
@@ -12035,7 +12036,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass636_0_U3CSetSeparat
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29947
+// Method Definition Index: 29948
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0__ctor_m1D5BA3DEDA3FE9A9101AAD4170E536B1479B88AE (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12044,7 +12045,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0__ctor_m1D5BA3
 		return;
 	}
 }
-// Method Definition Index: 29948
+// Method Definition Index: 29949
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__0_mAE31B87B7971B0B641D9597794ECAB05ACBE106F (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, String_t* ___0_v, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12081,7 +12082,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29949
+// Method Definition Index: 29950
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__1_m7544A2E9501AD19A38BF24A9E5EE1AB362961F6C (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12110,7 +12111,7 @@ IL_0013:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 29950
+// Method Definition Index: 29951
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__2_m869723398569E6E4E987C78947B08F752525B926 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12148,7 +12149,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29951
+// Method Definition Index: 29952
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__3_m569950FF52C3412BB80AB34F4E28178C4DCEE53B (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12177,7 +12178,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass649_0_U3CPanel
 		return L_7;
 	}
 }
-// Method Definition Index: 29952
+// Method Definition Index: 29953
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__4_m232327B2C67CDBDDE17E76B7C3B350FEF41F951B (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12189,7 +12190,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29953
+// Method Definition Index: 29954
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__5_mCBB18401F686F06C7A91A555A2F624F160CEEB3A (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12214,7 +12215,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass649_0_U3CPanel
 		return L_6;
 	}
 }
-// Method Definition Index: 29954
+// Method Definition Index: 29955
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__6_m2B0605D380C99C450E272AD189E1C5BA7090CC15 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12282,7 +12283,7 @@ IL_003b:
 		return;
 	}
 }
-// Method Definition Index: 29955
+// Method Definition Index: 29956
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__25_m39D6614260DFD9165743AEC5C0F1BD77AD112A35 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
 	{
@@ -12299,7 +12300,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29956
+// Method Definition Index: 29957
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__7_mDB4E6ED2FDD6D46BF3B66DE1ADC3ABD555F04297 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12342,7 +12343,7 @@ IL_0024:
 		return L_5;
 	}
 }
-// Method Definition Index: 29957
+// Method Definition Index: 29958
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__8_mFD3B449221A75CFC8ADB83E3A7644F99D6F2A7A0 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12354,7 +12355,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29958
+// Method Definition Index: 29959
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__9_m1E62211EE4B58AA1A75D3725B245E2B22B8D5E46 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12383,7 +12384,7 @@ IL_0013:
 		return _stringLiteralF519FEC3DF7080DEDEBBC44A43B510FCF8875007;
 	}
 }
-// Method Definition Index: 29959
+// Method Definition Index: 29960
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__10_mF09816B0CDA9CC2D4B8AE1E174D92CFBB411EA4D (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12398,7 +12399,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29960
+// Method Definition Index: 29961
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__11_m185DF6E671305F7FE3B375861E8CD9D5E41B28BE (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12461,7 +12462,7 @@ IL_0036:
 		return L_5;
 	}
 }
-// Method Definition Index: 29961
+// Method Definition Index: 29962
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__12_mBE3223CC0B0CF734DE1381E7016E4E2A5225EB65 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12480,7 +12481,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29962
+// Method Definition Index: 29963
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__13_mE1BC8B7093DC364865172ABC0E515522D89B8434 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12491,7 +12492,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass649_0_U3CPanelLaye
 		return L_1;
 	}
 }
-// Method Definition Index: 29963
+// Method Definition Index: 29964
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__14_m5C4445B1828C754993C703A4062B0051FDB3D5D3 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -12520,7 +12521,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29964
+// Method Definition Index: 29965
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__16_m361643B5123C4E75371CB7FBFA826845BC5CAE40 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12538,7 +12539,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass649_0_U3CPanelLaye
 		return L_5;
 	}
 }
-// Method Definition Index: 29965
+// Method Definition Index: 29966
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__17_m9D825077DBBF334A1C11F7F3DE5D41920B756AD5 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -12565,7 +12566,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29966
+// Method Definition Index: 29967
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__19_m4AA408477A68A30FC46C060103BF16F911399CA5 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12579,7 +12580,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29967
+// Method Definition Index: 29968
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__20_mA6B154F598F9D9A90EC54F0EE80A440667F018ED (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12593,7 +12594,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29968
+// Method Definition Index: 29969
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__21_mA8540D3D332CE0D96DC78793B7BCDB4A63D47428 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12604,7 +12605,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29969
+// Method Definition Index: 29970
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__22_m976D4B295B5E6B300C3BF6A47C64AFAD76EFD410 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12615,7 +12616,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29970
+// Method Definition Index: 29971
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__23_mF509075A3299607D3912D631808CB1D45DF498CB (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12626,7 +12627,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 		return;
 	}
 }
-// Method Definition Index: 29971
+// Method Definition Index: 29972
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayerU3Eb__24_m8B740D37659D72FC2CDE961544FB282D33790253 (U3CU3Ec__DisplayClass649_0_tCF82776DD584F42EBBB2E84D6B096233511E6DD9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12645,7 +12646,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_0_U3CPanelLayer
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29972
+// Method Definition Index: 29973
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_1__ctor_m1765B36E69D20B58F065ED60727AA979629926B3 (U3CU3Ec__DisplayClass649_1_t88563E4FED555ECC35E3A30113FE25FDEEFC5482* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12654,7 +12655,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_1__ctor_m1765B3
 		return;
 	}
 }
-// Method Definition Index: 29973
+// Method Definition Index: 29974
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass649_1_U3CPanelLayerU3Eb__29_m6E26562874E548E0346070896458262FAE48CE8C (U3CU3Ec__DisplayClass649_1_t88563E4FED555ECC35E3A30113FE25FDEEFC5482* __this, const RuntimeMethod* method) 
 {
 	{
@@ -12674,7 +12675,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_6;
 	}
 }
-// Method Definition Index: 29974
+// Method Definition Index: 29975
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_1_U3CPanelLayerU3Eb__30_m4C3A3AB7598A07954CA40E9D77501D0237459A0A (U3CU3Ec__DisplayClass649_1_t88563E4FED555ECC35E3A30113FE25FDEEFC5482* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -12714,7 +12715,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass649_1_U3CPanelLayer
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29975
+// Method Definition Index: 29976
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass650_0__ctor_mAE5A4789310FCBCE2ED58ACBFC128E1D3A144A47 (U3CU3Ec__DisplayClass650_0_t63807ABBF17277D5DCD78E996C5F7864CDF874F7* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12723,7 +12724,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass650_0__ctor_mAE5A47
 		return;
 	}
 }
-// Method Definition Index: 29976
+// Method Definition Index: 29977
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass650_0_U3CPickParentU3Eb__0_m3F595F71C4811386BEF32DA5340837BE91F5859F (U3CU3Ec__DisplayClass650_0_t63807ABBF17277D5DCD78E996C5F7864CDF874F7* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12776,7 +12777,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass650_0_U3CPickParent
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29977
+// Method Definition Index: 29978
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass651_0__ctor_mCD13997BBAD71E22A9167B35E215BE7745B218DA (U3CU3Ec__DisplayClass651_0_t4E8C9E1CE4C95C0850C841BBA1310120A6012C7C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12785,11 +12786,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass651_0__ctor_mCD1399
 		return;
 	}
 }
-// Method Definition Index: 29978
+// Method Definition Index: 29979
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass651_0_U3CPanelEffectsU3Eb__0_mF2B2139AC27D37744F8B4E5A8E4E1E6BDA0CC60B (U3CU3Ec__DisplayClass651_0_t4E8C9E1CE4C95C0850C841BBA1310120A6012C7C* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:291>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:290>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = __this->___l;
 		NullCheck(L_0);
@@ -12805,7 +12806,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass651_0_U3CPanelEffec
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29979
+// Method Definition Index: 29980
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass652_0__ctor_m820399123EE6523D130AE3BBDD18A3DD0841D72D (U3CU3Ec__DisplayClass652_0_t570701927533E62F25B8BDCC8E5769A353152405* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12814,11 +12815,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass652_0__ctor_m820399
 		return;
 	}
 }
-// Method Definition Index: 29980
+// Method Definition Index: 29981
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass652_0_U3CColorSwatchesU3Eb__0_mF0B95846B8F3AB291620408CC4A535F889139494 (U3CU3Ec__DisplayClass652_0_t570701927533E62F25B8BDCC8E5769A353152405* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:303>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:302>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___r;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
@@ -12855,11 +12856,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_18;
 	}
 }
-// Method Definition Index: 29981
+// Method Definition Index: 29982
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass652_0_U3CColorSwatchesU3Eb__1_m2B277E02C8CA2B877F46C7745B8BD8F64BD6B440 (U3CU3Ec__DisplayClass652_0_t570701927533E62F25B8BDCC8E5769A353152405* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:304>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:303>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_1 = __this->___r;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_2 = ___0_c;
@@ -12867,7 +12868,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass652_0_U3CColorSwatc
 		float L_4 = __this->___m;
 		NullCheck(L_0);
 		AurFXController_SetParam_m7CC1EF4D66B4391F625EAC3DADA0E3C974088920(L_0, L_1, ((float)il2cpp_codegen_multiply(L_3, L_4)), (bool)1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:304>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:303>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_5 = __this->___U3CU3E4__this;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_6 = __this->___g;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_7 = ___0_c;
@@ -12875,7 +12876,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass652_0_U3CColorSwatc
 		float L_9 = __this->___m;
 		NullCheck(L_5);
 		AurFXController_SetParam_m7CC1EF4D66B4391F625EAC3DADA0E3C974088920(L_5, L_6, ((float)il2cpp_codegen_multiply(L_8, L_9)), (bool)1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:304>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:303>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_10 = __this->___U3CU3E4__this;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_11 = __this->___b;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_12 = ___0_c;
@@ -12883,11 +12884,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass652_0_U3CColorSwatc
 		float L_14 = __this->___m;
 		NullCheck(L_10);
 		AurFXController_SetParam_m7CC1EF4D66B4391F625EAC3DADA0E3C974088920(L_10, L_11, ((float)il2cpp_codegen_multiply(L_13, L_14)), (bool)1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:304>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:303>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_15 = __this->___U3CU3E4__this;
 		NullCheck(L_15);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_15, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:304>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:303>
 		return;
 	}
 }
@@ -12899,7 +12900,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass652_0_U3CColorSwatc
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29982
+// Method Definition Index: 29983
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0__ctor_m3042AC3AF01BEDED7BC3EE6A0B9C5828A1ABE4B1 (U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -12908,55 +12909,55 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0__ctor_m3042AC
 		return;
 	}
 }
-// Method Definition Index: 29983
+// Method Definition Index: 29984
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0_U3CPanelTextU3Eb__0_m36772134315312CCD7D9432ED0933F7E74767341 (U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* __this, String_t* ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:318>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:317>
 		TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* L_0 = __this->___ts;
 		String_t* L_1 = ___0_v;
 		NullCheck(L_0);
 		L_0->___text = L_1;
 		Il2CppCodeGenWriteBarrier((void**)(&L_0->___text), (void*)L_1);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:318>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:317>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
 		NullCheck(L_2);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_2, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:318>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:317>
 		return;
 	}
 }
-// Method Definition Index: 29984
+// Method Definition Index: 29985
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass653_0_U3CPanelTextU3Eb__1_m929AA70A2CDBA27F92C83D0C622D156DC38CC5BA (U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:319>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:318>
 		TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* L_0 = __this->___ts;
 		NullCheck(L_0);
 		float L_1 = L_0->___fontSize;
 		return L_1;
 	}
 }
-// Method Definition Index: 29985
+// Method Definition Index: 29986
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0_U3CPanelTextU3Eb__2_m866DC5F300EE4198F29681BF6EAFB5215A34AF53 (U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:319>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:318>
 		TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* L_0 = __this->___ts;
 		float L_1 = ___0_v;
 		float L_2;
 		L_2 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_1, (4.0f), (1000.0f), NULL);
 		NullCheck(L_0);
 		L_0->___fontSize = L_2;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:319>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:318>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:319>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:318>
 		return;
 	}
 }
-// Method Definition Index: 29986
+// Method Definition Index: 29987
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0_U3CPanelTextU3Eg__AlU7C4_m06425432E8423859AB85F1C749ED82D7E528D6BC (U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* __this, String_t* ___0_n, int32_t ___1_a, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12980,7 +12981,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0_U3CPanelTextU
 		int32_t L_3 = ___1_a;
 		NullCheck(L_2);
 		L_2->___a = L_3;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:324>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:323>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_4 = __this->___U3CU3E4__this;
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_5 = __this->___g;
 		String_t* L_6 = ___0_n;
@@ -12999,7 +13000,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0_U3CPanelTextU
 		return;
 	}
 }
-// Method Definition Index: 29987
+// Method Definition Index: 29988
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0_U3CPanelTextU3Eb__5_m12BECD541AA6A5F133151E8350810D4537BCB687 (U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13029,7 +13030,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0_U3CPanelTextU
 	String_t* G_B1_3 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_4 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:329>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:328>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_1 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)6);
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_2 = L_1;
@@ -13089,11 +13090,11 @@ IL_0061:
 		return;
 	}
 }
-// Method Definition Index: 29988
+// Method Definition Index: 29989
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0_U3CPanelTextU3Eb__7_mA384AF1828DAD213C496B0FF8E3746600DDFA7FD (U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:329>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:328>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* L_1 = __this->___ts;
 		int32_t L_2 = ___0_i;
@@ -13110,7 +13111,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_0_U3CPanelTextU
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29989
+// Method Definition Index: 29990
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_1__ctor_m01438C17084F59C850309C19F1FB0F64F0C16DD1 (U3CU3Ec__DisplayClass653_1_t3AE383C45395E12599C00D7B31245A19D02DF2A0* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13119,36 +13120,36 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_1__ctor_m01438C
 		return;
 	}
 }
-// Method Definition Index: 29990
+// Method Definition Index: 29991
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_1_U3CPanelTextU3Eb__6_m5AF5CF04D3BBDF176E2B5DAABDAAC9F5822B0E76 (U3CU3Ec__DisplayClass653_1_t3AE383C45395E12599C00D7B31245A19D02DF2A0* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:324>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:323>
 		U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* L_0 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
 		NullCheck(L_1);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:324>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:323>
 		U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* L_2 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_2);
 		TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* L_3 = L_2->___ts;
 		int32_t L_4 = __this->___a;
 		NullCheck(L_3);
 		L_3->___align = L_4;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:324>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:323>
 		U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* L_5 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_5);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_6 = L_5->___U3CU3E4__this;
 		NullCheck(L_6);
 		L_6->___inspectorDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:324>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:323>
 		U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* L_7 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_7);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_8 = L_7->___U3CU3E4__this;
 		NullCheck(L_8);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_8, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:324>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:323>
 		return;
 	}
 }
@@ -13160,7 +13161,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_1_U3CPanelTextU
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29991
+// Method Definition Index: 29992
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_2__ctor_m7982FC8F799F32BDCF9E578AC2912A672223079A (U3CU3Ec__DisplayClass653_2_t6F6B889F9FF5E393E7467DB4578ED51E040AFF98* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13169,7 +13170,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_2__ctor_m7982FC
 		return;
 	}
 }
-// Method Definition Index: 29992
+// Method Definition Index: 29993
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_2_U3CPanelTextU3Eb__8_m3209070355E3F70CFBC5E4B29D1712ADA2A007A9 (U3CU3Ec__DisplayClass653_2_t6F6B889F9FF5E393E7467DB4578ED51E040AFF98* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13180,13 +13181,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_2_U3CPanelTextU
 	}
 	bool V_0 = false;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:336>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:335>
 		U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* L_0 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
 		NullCheck(L_1);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:336>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:335>
 		U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* L_2 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_2);
 		TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* L_3 = L_2->___ts;
@@ -13195,7 +13196,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_2_U3CPanelTextU
 		int32_t L_5 = __this->___idx;
 		NullCheck(L_4);
 		List_1_RemoveAt_m186AED5D2B72C340E463E4CA4F259D6B4502415D(L_4, L_5, List_1_RemoveAt_m186AED5D2B72C340E463E4CA4F259D6B4502415D_RuntimeMethod_var);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:336>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:335>
 		U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* L_6 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_6);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_7 = L_6->___U3CU3E4__this;
@@ -13209,13 +13210,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_2_U3CPanelTextU
 		bool L_11 = V_0;
 		NullCheck(L_7);
 		L_7->___inspectorDirty = L_11;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:336>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:335>
 		U3CU3Ec__DisplayClass653_0_t998CD55D048D423693B043F5A53E2779DF0BC412* L_12 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_12);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_13 = L_12->___U3CU3E4__this;
 		NullCheck(L_13);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_13, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:336>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:335>
 		return;
 	}
 }
@@ -13235,7 +13236,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass653_2_U3CPanelTextU
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 29993
+// Method Definition Index: 29994
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0__ctor_mF6D0E60DAFB653E817E7FEA85A133804B150C126 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13244,7 +13245,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0__ctor_mF6D0E6
 		return;
 	}
 }
-// Method Definition Index: 29994
+// Method Definition Index: 29995
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__0_m265109EB367E411FFFE9B0B7257387003B6955B0 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13254,7 +13255,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass655_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:366>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:365>
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_0 = __this->___kinds;
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_1 = __this->___ss;
 		NullCheck(L_1);
@@ -13269,7 +13270,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass655_0_U3CPanel
 		return L_6;
 	}
 }
-// Method Definition Index: 29995
+// Method Definition Index: 29996
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__1_m86D74A400F95192544DEB013EA06A8B312AAFB5F (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13292,7 +13293,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShape
 	String_t* G_B1_3 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_4 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:366>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:365>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_1 = __this->___kinds;
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_2 = __this->___ss;
@@ -13337,196 +13338,196 @@ IL_003b:
 		return;
 	}
 }
-// Method Definition Index: 29996
+// Method Definition Index: 29997
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__18_m70087495AE83E179238249B3D4DEE4B555878F39 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:366>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:365>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:366>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:365>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_1 = __this->___ss;
 		int32_t L_2 = ___0_i;
 		NullCheck(L_1);
 		L_1->___shapeType = L_2;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:366>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:365>
 		return;
 	}
 }
-// Method Definition Index: 29997
+// Method Definition Index: 29998
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__2_mBAD38D8C049D4410B5045CE4EC30A35A513D19B5 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:367>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:366>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		NullCheck(L_0);
 		float L_1 = L_0->___sizeX;
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 29998
+// Method Definition Index: 29999
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__3_mD4E1659C6CB3D35648B01A765AA27C73444B7474 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:367>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:366>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		float L_1 = ___0_v;
 		float L_2;
 		L_2 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(((float)(L_1/(100.0f))), (0.00999999978f), (2.0f), NULL);
 		NullCheck(L_0);
 		L_0->___sizeX = L_2;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:367>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:366>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:367>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:366>
 		return;
 	}
 }
-// Method Definition Index: 29999
+// Method Definition Index: 30000
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__5_m9D40FA1738FDB01F1B0C6781BEDD2F089C72E77D (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:368>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:367>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		NullCheck(L_0);
 		float L_1 = L_0->___sizeY;
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 30000
+// Method Definition Index: 30001
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__6_m10C3FBAD0609B97CEC473197384E92CCDB124D95 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:368>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:367>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		float L_1 = ___0_v;
 		float L_2;
 		L_2 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(((float)(L_1/(100.0f))), (0.00999999978f), (2.0f), NULL);
 		NullCheck(L_0);
 		L_0->___sizeY = L_2;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:368>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:367>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:368>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:367>
 		return;
 	}
 }
-// Method Definition Index: 30001
+// Method Definition Index: 30002
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__8_m88E03FB2DA39F714FC8BF13FAD625CB7E3DC475E (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:369>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:368>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		NullCheck(L_0);
 		float L_1 = L_0->___corner;
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 30002
+// Method Definition Index: 30003
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__9_mE9DE80C3054A67AF2599D7D0BD8AAC7C0E2476C4 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:369>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:368>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		float L_1 = ___0_v;
 		float L_2;
 		L_2 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(((float)(L_1/(100.0f))), (0.0f), (0.5f), NULL);
 		NullCheck(L_0);
 		L_0->___corner = L_2;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:369>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:368>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:369>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:368>
 		return;
 	}
 }
-// Method Definition Index: 30003
+// Method Definition Index: 30004
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__11_m37B3F40D36E856E412ABCB75BAD5F758C10E7C41 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:370>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:369>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		NullCheck(L_0);
 		float L_1 = L_0->___strokeWidth;
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 30004
+// Method Definition Index: 30005
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__12_m60E98BBEFBC13851D04060EA1D935C6AF2C4F286 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:370>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:369>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		float L_1 = ___0_v;
 		float L_2;
 		L_2 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(((float)(L_1/(100.0f))), (0.0f), (0.200000003f), NULL);
 		NullCheck(L_0);
 		L_0->___strokeWidth = L_2;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:370>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:369>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:370>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:369>
 		return;
 	}
 }
-// Method Definition Index: 30005
+// Method Definition Index: 30006
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__14_mED1075E7E6C3F9C30FD56D7DE56E91D47536433C (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:371>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:370>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		NullCheck(L_0);
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_1 = L_0->___fill;
 		return L_1;
 	}
 }
-// Method Definition Index: 30006
+// Method Definition Index: 30007
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__15_m256C9C5A2C14D5C26919BAA681903646F8F99389 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:371>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:370>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_1 = ___0_c;
 		NullCheck(L_0);
 		L_0->___fill = L_1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:371>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:370>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
 		NullCheck(L_2);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_2, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:371>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:370>
 		return;
 	}
 }
-// Method Definition Index: 30007
+// Method Definition Index: 30008
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__16_m517A25ECD5E0D638EE39356BF2BE5D12826C0DA9 (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:372>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:371>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		NullCheck(L_0);
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_1 = L_0->___stroke;
 		return L_1;
 	}
 }
-// Method Definition Index: 30008
+// Method Definition Index: 30009
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShapeU3Eb__17_m29135D5A07B2999404970A898A1CD5E5E7FA1FEB (U3CU3Ec__DisplayClass655_0_t6548475106C7AE80C5133D9736BF689CD92E5860* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:372>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:371>
 		ShapeSource_t765D0C6A8A728E8442AB6071DA7069AEB0A59CF9* L_0 = __this->___ss;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_1 = ___0_c;
 		NullCheck(L_0);
 		L_0->___stroke = L_1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:372>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:371>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
 		NullCheck(L_2);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_2, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:372>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:371>
 		return;
 	}
 }
@@ -13538,7 +13539,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass655_0_U3CPanelShape
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30009
+// Method Definition Index: 30010
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0__ctor_m76F4CCB24728E2A5167F192BB7CB4D15A7430E10 (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13547,7 +13548,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0__ctor_m76F4CC
 		return;
 	}
 }
-// Method Definition Index: 30010
+// Method Definition Index: 30011
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__2_m4FD8DA0227639E6974916F6CEF8340704DC7543F (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13558,7 +13559,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:382>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:381>
 		Mask_t7410EBC544A759814F521D132386FDEB6F03330F* L_0 = __this->___m;
 		NullCheck(L_0);
 		bool L_1 = L_0->___enabled;
@@ -13576,30 +13577,30 @@ IL_0013:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 30011
+// Method Definition Index: 30012
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__3_mB9D09AFEF6F696092A1706D289E8DB19AD8020B0 (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:382>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:381>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:382>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:381>
 		Mask_t7410EBC544A759814F521D132386FDEB6F03330F* L_1 = __this->___m;
 		Mask_t7410EBC544A759814F521D132386FDEB6F03330F* L_2 = __this->___m;
 		NullCheck(L_2);
 		bool L_3 = L_2->___enabled;
 		NullCheck(L_1);
 		L_1->___enabled = (bool)((((int32_t)L_3) == ((int32_t)0))? 1 : 0);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:382>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:381>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_4 = __this->___U3CU3E4__this;
 		NullCheck(L_4);
 		L_4->___timelineDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:382>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:381>
 		return;
 	}
 }
-// Method Definition Index: 30012
+// Method Definition Index: 30013
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__4_mB02853B8E53C4BBE9BD2117DAC41A6C6D8E596F9 (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13609,7 +13610,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:383>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:382>
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_0 = __this->___modes;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_1 = __this->___modeP;
 		NullCheck(L_1);
@@ -13626,7 +13627,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanel
 		return L_7;
 	}
 }
-// Method Definition Index: 30013
+// Method Definition Index: 30014
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__5_m170593C6E343F8A9157C1BEC21F7FE70972CE20B (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13649,7 +13650,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU
 	String_t* G_B1_3 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_4 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:384>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:383>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_1 = __this->___modes;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_2 = __this->___modeP;
@@ -13696,16 +13697,16 @@ IL_0040:
 		return;
 	}
 }
-// Method Definition Index: 30014
+// Method Definition Index: 30015
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__12_mCC5701FEDCFAA3656608892C88C1EF257A9C91A1 (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:384>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:383>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:384>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:383>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_1 = __this->___modeP;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_2 = __this->___modeP;
 		int32_t L_3 = ___0_i;
@@ -13716,15 +13717,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU
 		float L_5 = V_0;
 		NullCheck(L_1);
 		L_1->___staticValue = L_5;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:384>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:383>
 		Mask_t7410EBC544A759814F521D132386FDEB6F03330F* L_6 = __this->___m;
 		NullCheck(L_6);
 		L_6->___enabled = (bool)1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:384>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:383>
 		return;
 	}
 }
-// Method Definition Index: 30015
+// Method Definition Index: 30016
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__6_m4D1EB9BA4B1CDAF7C1AA914D093334D3A06C4B36 (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13737,7 +13738,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanel
 	}
 	String_t* G_B3_0 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:385>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:384>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___shapeP;
 		NullCheck(L_0);
 		float L_1 = L_0->___staticValue;
@@ -13763,7 +13764,7 @@ IL_001e:
 		return L_2;
 	}
 }
-// Method Definition Index: 30016
+// Method Definition Index: 30017
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__7_m53CEE7FA852374EE225DB97F4CD7B32CED0249C5 (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13789,7 +13790,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU
 	String_t* G_B1_3 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_4 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:386>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:385>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_1 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)2);
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_2 = L_1;
@@ -13842,16 +13843,16 @@ IL_0050:
 		return;
 	}
 }
-// Method Definition Index: 30017
+// Method Definition Index: 30018
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__13_mB60FCC57C4815A63EB581A20E50F4A663EBCF21B (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:386>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:385>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:386>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:385>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_1 = __this->___shapeP;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_2 = __this->___shapeP;
 		int32_t L_3 = ___0_i;
@@ -13862,11 +13863,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU
 		float L_5 = V_0;
 		NullCheck(L_1);
 		L_1->___staticValue = L_5;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:386>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:385>
 		return;
 	}
 }
-// Method Definition Index: 30018
+// Method Definition Index: 30019
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__8_m53CFD6330D7A6822934685C370924C2074A5605F (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13877,7 +13878,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:387>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:386>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		bool L_1 = L_0->___maskEdit;
@@ -13895,7 +13896,7 @@ IL_0013:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 30019
+// Method Definition Index: 30020
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__9_mB6F0757578E08F6A2DC57880E11D39307A0A7E3F (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13910,7 +13911,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU
 	String_t* G_B3_0 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B3_1 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:387>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:386>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
@@ -13941,7 +13942,7 @@ IL_001f:
 		return;
 	}
 }
-// Method Definition Index: 30020
+// Method Definition Index: 30021
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__10_mECB4CEC4A64159D5A224E51ABFFDB91D4DC60655 (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13953,7 +13954,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanel
 	}
 	int32_t V_0 = 0;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:388>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:387>
 		Mask_t7410EBC544A759814F521D132386FDEB6F03330F* L_0 = __this->___m;
 		NullCheck(L_0);
 		List_1_t8F3790B7F8C471B3A1336522C7415FB0AC36D47B* L_1 = L_0->___points;
@@ -13968,7 +13969,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass656_0_U3CPanel
 		return L_4;
 	}
 }
-// Method Definition Index: 30021
+// Method Definition Index: 30022
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU3Eb__11_mBBCF1A0803BF123D971C533BE91EA311EC6A2B55 (U3CU3Ec__DisplayClass656_0_t5962E56284AE7447424B82D163959ED728BF3646* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13978,17 +13979,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:388>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:387>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:388>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:387>
 		Mask_t7410EBC544A759814F521D132386FDEB6F03330F* L_1 = __this->___m;
 		NullCheck(L_1);
 		List_1_t8F3790B7F8C471B3A1336522C7415FB0AC36D47B* L_2 = L_1->___points;
 		NullCheck(L_2);
 		List_1_Clear_m4F04D407852735E68667980C26DA866BAE103B37_inline(L_2, List_1_Clear_m4F04D407852735E68667980C26DA866BAE103B37_RuntimeMethod_var);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:388>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:387>
 		return;
 	}
 }
@@ -14000,7 +14001,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass656_0_U3CPanelMaskU
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30022
+// Method Definition Index: 30023
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_0__ctor_m4D6D14BD5760733033447F80F1A9229A1747DBD1 (U3CU3Ec__DisplayClass657_0_t50331D4F7CFDB79AA8E2AF0994FEA7713B72DE6B* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14009,22 +14010,22 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_0__ctor_m4D6D14
 		return;
 	}
 }
-// Method Definition Index: 30023
+// Method Definition Index: 30024
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass657_0_U3CPanelSpeedU3Eb__0_m45D4E2239290203E6A3E019FA76E619D724F3D0E (U3CU3Ec__DisplayClass657_0_t50331D4F7CFDB79AA8E2AF0994FEA7713B72DE6B* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:398>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:397>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___l;
 		NullCheck(L_0);
 		float L_1 = L_0->___playbackSpeedPct;
 		return L_1;
 	}
 }
-// Method Definition Index: 30024
+// Method Definition Index: 30025
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_0_U3CPanelSpeedU3Eb__1_mA778A77421A830670036386372EE01D6E7D7AB88 (U3CU3Ec__DisplayClass657_0_t50331D4F7CFDB79AA8E2AF0994FEA7713B72DE6B* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:398>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:397>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = __this->___l;
 		float L_2 = ___0_v;
@@ -14033,7 +14034,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_0_U3CPanelSpeed
 		return;
 	}
 }
-// Method Definition Index: 30025
+// Method Definition Index: 30026
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_0_U3CPanelSpeedU3Eb__3_mBAD243D06CAF1D7D4D26C6A962ECC16868CF8F2D (U3CU3Ec__DisplayClass657_0_t50331D4F7CFDB79AA8E2AF0994FEA7713B72DE6B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14055,7 +14056,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_0_U3CPanelSpeed
 	String_t* G_B1_2 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_3 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:402>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:401>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = __this->___l;
 		NullCheck(L_1);
@@ -14099,12 +14100,12 @@ IL_003a:
 		return;
 	}
 }
-// Method Definition Index: 30026
+// Method Definition Index: 30027
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_0_U3CPanelSpeedU3Eb__5_mE0EA6BE90F26F7D206980F7533FFF42A3A5E9B65 (U3CU3Ec__DisplayClass657_0_t50331D4F7CFDB79AA8E2AF0994FEA7713B72DE6B* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:402>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:401>
 		String_t* L_0 = ___0_s;
 		bool L_1;
 		L_1 = Single_TryParse_mC39FC2D8F1F33DE64685F3A8CE6BDD2164FB9423(L_0, (&V_0), NULL);
@@ -14114,7 +14115,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_0_U3CPanelSpeed
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:402>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:401>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_3 = __this->___l;
 		float L_4 = V_0;
@@ -14124,7 +14125,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_0_U3CPanelSpeed
 
 IL_001c:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:402>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:401>
 		return;
 	}
 }
@@ -14136,7 +14137,7 @@ IL_001c:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30027
+// Method Definition Index: 30028
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_1__ctor_m80F39FFD0C9F5C05D264FB3166F9248288F2F79B (U3CU3Ec__DisplayClass657_1_t0C2FF225BFD8B5E9EE0567223FF839E79CE58733* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14145,11 +14146,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_1__ctor_m80F39F
 		return;
 	}
 }
-// Method Definition Index: 30028
+// Method Definition Index: 30029
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_1_U3CPanelSpeedU3Eb__4_mBFBFF79BEE630E2351A1677EC090F1FB915B81E6 (U3CU3Ec__DisplayClass657_1_t0C2FF225BFD8B5E9EE0567223FF839E79CE58733* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:401>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:400>
 		U3CU3Ec__DisplayClass657_0_t50331D4F7CFDB79AA8E2AF0994FEA7713B72DE6B* L_0 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
@@ -14170,7 +14171,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass657_1_U3CPanelSpeed
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30029
+// Method Definition Index: 30030
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0__ctor_mDB7B6A62C28C51D12A58BA343CB00953B89B00E6 (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14179,37 +14180,37 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0__ctor_mDB7B6A
 		return;
 	}
 }
-// Method Definition Index: 30030
+// Method Definition Index: 30031
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass659_0_U3CPanelAudioU3Eb__0_m058B83D947EE77A26C1A24806FE0CB29FE53B5EA (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:420>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:419>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___l;
 		NullCheck(L_0);
 		float L_1 = L_0->___audioVolume;
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 30031
+// Method Definition Index: 30032
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudioU3Eb__1_mF6DCE8DAE956E3121C47DD5FFE240EC8E40E9D8B (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:420>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:419>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___l;
 		float L_1 = ___0_v;
 		float L_2;
 		L_2 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)(L_1/(100.0f))), NULL);
 		NullCheck(L_0);
 		L_0->___audioVolume = L_2;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:420>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:419>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:420>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:419>
 		return;
 	}
 }
-// Method Definition Index: 30032
+// Method Definition Index: 30033
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass659_0_U3CPanelAudioU3Eb__3_m707C2FE13274CD4EC58566750B9535F903623012 (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14220,7 +14221,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass659_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:421>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:420>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___l;
 		NullCheck(L_0);
 		bool L_1 = L_0->___audioMute;
@@ -14238,34 +14239,34 @@ IL_0013:
 		return _stringLiteralB57E091B21707DD83963C1F1C810DCFC950BE13E;
 	}
 }
-// Method Definition Index: 30033
+// Method Definition Index: 30034
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudioU3Eb__4_m08E834BD1DD323F35A893EB5644D59F514D0FAB0 (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:421>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:420>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:421>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:420>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = __this->___l;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_2 = __this->___l;
 		NullCheck(L_2);
 		bool L_3 = L_2->___audioMute;
 		NullCheck(L_1);
 		L_1->___audioMute = (bool)((((int32_t)L_3) == ((int32_t)0))? 1 : 0);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:421>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:420>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_4 = __this->___U3CU3E4__this;
 		NullCheck(L_4);
 		L_4->___timelineDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:421>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:420>
 		return;
 	}
 }
-// Method Definition Index: 30034
+// Method Definition Index: 30035
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudioU3Eb__7_m538B2DAC756971E6732FDC0E50C1A724A8AF4AA1 (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:427>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:426>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_2 = __this->___l;
@@ -14278,7 +14279,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudio
 		return;
 	}
 }
-// Method Definition Index: 30035
+// Method Definition Index: 30036
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudioU3Eb__8_m23ACEEC9409BD0B0ECCB9F50E14D5D19FED6121E (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14288,7 +14289,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudio
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:428>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:427>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = __this->___l;
 		NullCheck(L_0);
@@ -14296,7 +14297,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudio
 		return;
 	}
 }
-// Method Definition Index: 30036
+// Method Definition Index: 30037
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudioU3Eb__9_m6CB149D9B92B756D087B1ECAFC41E56A53F45592 (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14306,7 +14307,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudio
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:429>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:428>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = __this->___l;
 		NullCheck(L_0);
@@ -14314,7 +14315,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudio
 		return;
 	}
 }
-// Method Definition Index: 30037
+// Method Definition Index: 30038
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass659_0_U3CPanelAudioU3Eb__5_m3FBAF86350A51DF203A89CD2B2DAFE03CB350B89 (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14325,7 +14326,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass659_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:431>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:430>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		bool L_1 = L_0->___muted;
@@ -14343,18 +14344,18 @@ IL_0013:
 		return _stringLiteralB57E091B21707DD83963C1F1C810DCFC950BE13E;
 	}
 }
-// Method Definition Index: 30038
+// Method Definition Index: 30039
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudioU3Eb__6_mC899F38E337B9F2A409FAE2D4E56D20EDC1B6FD9 (U3CU3Ec__DisplayClass659_0_t6BACBA47E63D52E8807E9584F44A4C7BE2BDB4A6* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:431>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:430>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
 		bool L_2 = L_1->___muted;
 		NullCheck(L_0);
 		L_0->___muted = (bool)((((int32_t)L_2) == ((int32_t)0))? 1 : 0);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:431>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:430>
 		return;
 	}
 }
@@ -14366,7 +14367,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass659_0_U3CPanelAudio
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30039
+// Method Definition Index: 30040
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0__ctor_m776FA65894DA2024AD2915FF055AFA01C142B89B (U3CU3Ec__DisplayClass660_0_t411ABA5B8148508EF7B9A592744E1FFF92ABCEDE* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14375,103 +14376,103 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0__ctor_m776FA6
 		return;
 	}
 }
-// Method Definition Index: 30040
+// Method Definition Index: 30041
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0_U3CPanelAlignU3Eb__0_m208696F49CE8C54547587380B7D6E6352B374177 (U3CU3Ec__DisplayClass660_0_t411ABA5B8148508EF7B9A592744E1FFF92ABCEDE* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:440>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:439>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_AlignSel_mCD158E298903DE5B2D7DF9F012876ADBCAF65026(L_0, (-1), 2, (bool)1, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30041
+// Method Definition Index: 30042
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0_U3CPanelAlignU3Eb__1_mF1432E101603E1DCE3621E6025BD7B6D18186514 (U3CU3Ec__DisplayClass660_0_t411ABA5B8148508EF7B9A592744E1FFF92ABCEDE* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:441>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:440>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_AlignSel_mCD158E298903DE5B2D7DF9F012876ADBCAF65026(L_0, 0, 2, (bool)1, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30042
+// Method Definition Index: 30043
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0_U3CPanelAlignU3Eb__2_m1F9AE733A5333EEB201E8244EE7A3A8C7B6DF5B4 (U3CU3Ec__DisplayClass660_0_t411ABA5B8148508EF7B9A592744E1FFF92ABCEDE* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:442>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:441>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_AlignSel_mCD158E298903DE5B2D7DF9F012876ADBCAF65026(L_0, 1, 2, (bool)1, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30043
+// Method Definition Index: 30044
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0_U3CPanelAlignU3Eb__3_m696BA7EB3F6E07E652D31AE37CF0D686EB90FAE9 (U3CU3Ec__DisplayClass660_0_t411ABA5B8148508EF7B9A592744E1FFF92ABCEDE* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:444>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:443>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_AlignSel_mCD158E298903DE5B2D7DF9F012876ADBCAF65026(L_0, 2, 1, (bool)1, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30044
+// Method Definition Index: 30045
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0_U3CPanelAlignU3Eb__4_m09BC2FD14CDAAF543E66AED1FFC9C6A6A4C82725 (U3CU3Ec__DisplayClass660_0_t411ABA5B8148508EF7B9A592744E1FFF92ABCEDE* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:445>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:444>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_AlignSel_mCD158E298903DE5B2D7DF9F012876ADBCAF65026(L_0, 2, 0, (bool)1, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30045
+// Method Definition Index: 30046
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0_U3CPanelAlignU3Eb__5_m3FCB9B4FDB51AF36980CA88A02AE4AA2BA913D6B (U3CU3Ec__DisplayClass660_0_t411ABA5B8148508EF7B9A592744E1FFF92ABCEDE* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:446>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:445>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_AlignSel_mCD158E298903DE5B2D7DF9F012876ADBCAF65026(L_0, 2, (-1), (bool)1, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30046
+// Method Definition Index: 30047
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0_U3CPanelAlignU3Eb__6_mD45AB4755AC5858A304A640F745E2DB57E0D60D4 (U3CU3Ec__DisplayClass660_0_t411ABA5B8148508EF7B9A592744E1FFF92ABCEDE* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:448>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:447>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_AlignSel_mCD158E298903DE5B2D7DF9F012876ADBCAF65026(L_0, 0, 0, (bool)1, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30047
+// Method Definition Index: 30048
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0_U3CPanelAlignU3Eb__7_mB7906B3648CBBD8094BB56E690EE6A4D650A6B1E (U3CU3Ec__DisplayClass660_0_t411ABA5B8148508EF7B9A592744E1FFF92ABCEDE* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:449>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:448>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:449>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:448>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_2 = __this->___l;
 		NullCheck(L_2);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_3 = L_2->___scale;
 		NullCheck(L_1);
 		AurFXController_SetParam_m7CC1EF4D66B4391F625EAC3DADA0E3C974088920(L_1, L_3, (100.0f), (bool)1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:449>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:448>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_4 = __this->___U3CU3E4__this;
 		NullCheck(L_4);
 		AurFXController_AlignSel_mCD158E298903DE5B2D7DF9F012876ADBCAF65026(L_4, 0, 0, (bool)0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:449>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:448>
 		return;
 	}
 }
@@ -14483,7 +14484,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass660_0_U3CPanelAlign
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30048
+// Method Definition Index: 30049
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0__ctor_mC7D710F86B72B61ADF87D7DA817743BC6AA9D122 (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14492,33 +14493,33 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0__ctor_mC7D710
 		return;
 	}
 }
-// Method Definition Index: 30049
+// Method Definition Index: 30050
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__0_m0C4130C7D32143D920F93533666DCAF0A4D0FE6F (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:482>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:481>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_JumpKey_m6A6DF001371833E98412D46115A33B9B2EE9F2B0(L_0, (-1), NULL);
 		return;
 	}
 }
-// Method Definition Index: 30050
+// Method Definition Index: 30051
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__1_m3CD0D686DE20E24E8C91D84E726933A4B716FF86 (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:484>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:483>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_JumpKey_m6A6DF001371833E98412D46115A33B9B2EE9F2B0(L_0, 1, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30051
+// Method Definition Index: 30052
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__2_m6CA52F10D819479F6AE7599C27595D09CA9A68B9 (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:488>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:487>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = __this->___l;
 		NullCheck(L_0);
@@ -14526,39 +14527,39 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraph
 		return;
 	}
 }
-// Method Definition Index: 30052
+// Method Definition Index: 30053
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__3_mD7D2EF6C56A9CDC5A169F3067CB4CCA0E4D2B6A7 (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:500>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:499>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		L_0->___graphWholeLayer = (bool)0;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:500>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:499>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
 		L_1->___inspectorDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:500>
-		return;
-	}
-}
-// Method Definition Index: 30053
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__4_m8C3A2970F2D354CEA7CF217971033144077288A2 (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
-{
-	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:501>
-		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
-		NullCheck(L_0);
-		L_0->___graphWholeLayer = (bool)1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:501>
-		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
-		NullCheck(L_1);
-		L_1->___inspectorDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:501>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:499>
 		return;
 	}
 }
 // Method Definition Index: 30054
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__4_m8C3A2970F2D354CEA7CF217971033144077288A2 (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:Assets/Scripts/AurFXPanels.cs:500>
+		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
+		NullCheck(L_0);
+		L_0->___graphWholeLayer = (bool)1;
+		//<source_info:Assets/Scripts/AurFXPanels.cs:500>
+		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
+		NullCheck(L_1);
+		L_1->___inspectorDirty = (bool)1;
+		//<source_info:Assets/Scripts/AurFXPanels.cs:500>
+		return;
+	}
+}
+// Method Definition Index: 30055
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__5_m84BBE24A716D61CF67F460B9FA6FA60FA6E42D8A (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14568,14 +14569,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraph
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:505>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:504>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_ApplyInterp_mC6DA2A01DC7D9F03D6C32CF35E8C37676F5EE287(L_0, 2, _stringLiteral0D314C3A07F92C527DE14BD102C3477A7E891F04, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30055
+// Method Definition Index: 30056
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__6_mFCE1EF1A8BD01350366643991592B24E72837E96 (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14585,14 +14586,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraph
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:506>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:505>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_ApplyInterp_mC6DA2A01DC7D9F03D6C32CF35E8C37676F5EE287(L_0, 3, _stringLiteralDCC2F55BA83D781D8F082A6DAB5D5078BBD6102D, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30056
+// Method Definition Index: 30057
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__7_m59B5C94067D7C7B6943AA4B1653143D1722D4148 (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14602,14 +14603,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraph
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:507>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:506>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_ApplyInterp_mC6DA2A01DC7D9F03D6C32CF35E8C37676F5EE287(L_0, 4, _stringLiteral5897EEDCD056A8D66AB15F43F308590DFF32C7EA, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30057
+// Method Definition Index: 30058
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__8_mBD1062AAC0464285CCF62D83F4FCBBCEA6D2CD04 (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14619,14 +14620,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraph
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:508>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:507>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_ApplyInterp_mC6DA2A01DC7D9F03D6C32CF35E8C37676F5EE287(L_0, 0, _stringLiteralEFA23828C5B631B519C736336B17C10DD1F3279C, NULL);
 		return;
 	}
 }
-// Method Definition Index: 30058
+// Method Definition Index: 30059
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraphU3Eb__9_mAC8F2CE720763858E78298258CB72BFF677628EF (U3CU3Ec__DisplayClass663_0_tAB31FF4CFF2A9979462405AED698C8CB8B4D2742* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14636,7 +14637,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraph
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:509>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:508>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_ApplyInterp_mC6DA2A01DC7D9F03D6C32CF35E8C37676F5EE287(L_0, 1, _stringLiteral7D832450EB8F529B98D1D7829EE23B628D4FD794, NULL);
@@ -14659,7 +14660,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass663_0_U3CPanelGraph
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30059
+// Method Definition Index: 30060
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass670_0__ctor_mC16108C2F1640D5CE6CB082101BB533FABCEE60A (U3CU3Ec__DisplayClass670_0_tDBEA367EEFA589B56EF7F4EF951283F41F86C0EE* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14668,11 +14669,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass670_0__ctor_mC16108
 		return;
 	}
 }
-// Method Definition Index: 30060
+// Method Definition Index: 30061
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass670_0_U3CDeleteKeysHereU3Eb__0_m8372E44D5A6B63BB7D28A0404E818911F493EB7A (U3CU3Ec__DisplayClass670_0_tDBEA367EEFA589B56EF7F4EF951283F41F86C0EE* __this, Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* ___0_k, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:617>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:616>
 		Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* L_0 = ___0_k;
 		NullCheck(L_0);
 		float L_1 = L_0->___time;
@@ -14691,7 +14692,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass670_0_U3CDeleteKeys
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30061
+// Method Definition Index: 30062
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0__ctor_mA79F6249EF6F7599A1EF0FB5C86FB9F53C7BE471 (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -14700,11 +14701,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0__ctor_mA79F62
 		return;
 	}
 }
-// Method Definition Index: 30062
+// Method Definition Index: 30063
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__0_m1CEA640C40FB4F54A1CE37025E6BE76141C05BBB (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:629>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:628>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_1 = L_0->___timeline;
@@ -14713,11 +14714,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass671_0_U3CPanelComp
 		return L_2;
 	}
 }
-// Method Definition Index: 30063
+// Method Definition Index: 30064
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__1_m7E41A50F5C091E47AEE2179D0DC9C0EFF2EFE65A (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:629>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:628>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		float L_1 = ___0_v;
 		NullCheck(L_0);
@@ -14725,7 +14726,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU
 		return;
 	}
 }
-// Method Definition Index: 30064
+// Method Definition Index: 30065
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__3_m3B02B4DB49C26AFF178385B43FD25F074F845EFD (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14736,7 +14737,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass671_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:630>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:629>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_1 = L_0->___timeline;
@@ -14750,7 +14751,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass671_0_U3CPanel
 		return L_4;
 	}
 }
-// Method Definition Index: 30065
+// Method Definition Index: 30066
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eg__ResU7C4_m861797666B68235B241B0AC50C3941CF4B74DBDA (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, String_t* ___0_n, float ___1_s, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14779,7 +14780,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU
 		NullCheck(L_4);
 		L_4->___n = L_5;
 		Il2CppCodeGenWriteBarrier((void**)(&L_4->___n), (void*)L_5);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:639>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:638>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_6 = __this->___U3CU3E4__this;
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_7 = __this->___g;
 		U3CU3Ec__DisplayClass671_1_t3D4FB2E8E9C13D2FAC20CB6BC03C00101ABE15E4* L_8 = V_0;
@@ -14802,7 +14803,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU
 		return;
 	}
 }
-// Method Definition Index: 30066
+// Method Definition Index: 30067
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__5_m427950C545BD22D4C1880D5F34B406BE826DAAF9 (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14813,7 +14814,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass671_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:641>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:640>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_1 = L_0->___timeline;
@@ -14833,11 +14834,11 @@ IL_0018:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 30067
+// Method Definition Index: 30068
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__6_mF81EC9B6BE138EC0D39851BFA09C73FC2072A46E (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:641>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:640>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_1 = L_0->___timeline;
@@ -14851,7 +14852,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU
 		return;
 	}
 }
-// Method Definition Index: 30068
+// Method Definition Index: 30069
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__7_m6C5B2C71ACB5BF9EC35CDC8AAEA3699C2415B887 (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14862,7 +14863,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass671_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:642>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:641>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		bool L_1 = L_0->___returnOnStop;
@@ -14880,26 +14881,26 @@ IL_0013:
 		return _stringLiteral94053C596DE24F169CD0B51E350BFF273CF88EB7;
 	}
 }
-// Method Definition Index: 30069
+// Method Definition Index: 30070
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__8_mFEEEDCD9A9CE66177CD28D85A5D018C6750B9D19 (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:642>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:641>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
 		bool L_2 = L_1->___returnOnStop;
 		NullCheck(L_0);
 		L_0->___returnOnStop = (bool)((((int32_t)L_2) == ((int32_t)0))? 1 : 0);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:642>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:641>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_SavePrefs_m42884795D4F18CB444164BDA4140F0B125E01AA8(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:642>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:641>
 		return;
 	}
 }
-// Method Definition Index: 30070
+// Method Definition Index: 30071
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__9_m47FAA88B7A7F0ACE9ECD5ABDF52A746704940AC9 (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14910,7 +14911,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass671_0_U3CPanel
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:645>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:644>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* L_1 = L_0->___comp;
@@ -14930,15 +14931,15 @@ IL_0018:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 30071
+// Method Definition Index: 30072
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__10_m0A9604F10B32BE13E5FB04E269F81EEC9ADB624B (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:645>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:644>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:645>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:644>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
 		Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* L_2 = L_1->___comp;
@@ -14949,19 +14950,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU
 		bool L_5 = L_4->___motionBlur;
 		NullCheck(L_2);
 		L_2->___motionBlur = (bool)((((int32_t)L_5) == ((int32_t)0))? 1 : 0);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:645>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:644>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_6 = __this->___U3CU3E4__this;
 		NullCheck(L_6);
 		AurFXController_UpdateChips_mFEB6789FCE07A3AE0A76C987648E99B7CEFD4E1A(L_6, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:645>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:644>
 		return;
 	}
 }
-// Method Definition Index: 30072
+// Method Definition Index: 30073
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__11_mA3624F734D7DE8016D40C63943727534D01DF4FF (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:646>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:645>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* L_1 = L_0->___comp;
@@ -14970,11 +14971,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass671_0_U3CPanelComp
 		return L_2;
 	}
 }
-// Method Definition Index: 30073
+// Method Definition Index: 30074
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU3Eb__12_m98F7566AA3F76F3D2B68AA8829EDACFB4880037D (U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:646>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:645>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* L_1 = L_0->___comp;
@@ -14983,11 +14984,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU
 		L_3 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_2, (0.0f), (720.0f), NULL);
 		NullCheck(L_1);
 		L_1->___shutter = L_3;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:646>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:645>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_4 = __this->___U3CU3E4__this;
 		NullCheck(L_4);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_4, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:646>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:645>
 		return;
 	}
 }
@@ -14999,7 +15000,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_0_U3CPanelCompU
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30074
+// Method Definition Index: 30075
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_1__ctor_m266CCC9391B0C0C4C6C9A2239D6C3837E59A4B8C (U3CU3Ec__DisplayClass671_1_t3D4FB2E8E9C13D2FAC20CB6BC03C00101ABE15E4* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -15008,7 +15009,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_1__ctor_m266CCC
 		return;
 	}
 }
-// Method Definition Index: 30075
+// Method Definition Index: 30076
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_1_U3CPanelCompU3Eb__14_m9587A5F8EED8EE6907A9E4326EB7C71B5A081EBE (U3CU3Ec__DisplayClass671_1_t3D4FB2E8E9C13D2FAC20CB6BC03C00101ABE15E4* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15018,26 +15019,26 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_1_U3CPanelCompU
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:639>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:638>
 		U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* L_0 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
 		float L_2 = __this->___s;
 		NullCheck(L_1);
 		L_1->___previewScale = L_2;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:639>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:638>
 		U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* L_3 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_3);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_4 = L_3->___U3CU3E4__this;
 		NullCheck(L_4);
 		AurFXController_SavePrefs_m42884795D4F18CB444164BDA4140F0B125E01AA8(L_4, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:639>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:638>
 		U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* L_5 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_5);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_6 = L_5->___U3CU3E4__this;
 		NullCheck(L_6);
 		L_6->___inspectorDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:639>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:638>
 		U3CU3Ec__DisplayClass671_0_tAB6E770C616B36AF9714F9F2EB5D459AAD484259* L_7 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_7);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_8 = L_7->___U3CU3E4__this;
@@ -15046,7 +15047,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_1_U3CPanelCompU
 		L_10 = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(_stringLiteral601E8679DE64FFF15C5AB99A942C0A93E119208C, L_9, NULL);
 		NullCheck(L_8);
 		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(L_8, L_10, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:639>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:638>
 		return;
 	}
 }
@@ -15058,7 +15059,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass671_1_U3CPanelCompU
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30076
+// Method Definition Index: 30077
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0__ctor_m16378E1E065D46970BB17634754ECDEDE2B22647 (U3CU3Ec__DisplayClass673_0_t4912698A1812154FCFEB33787DD106845FE3701C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -15067,11 +15068,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0__ctor_m16378E
 		return;
 	}
 }
-// Method Definition Index: 30077
+// Method Definition Index: 30078
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass673_0_U3CPickFpsU3Eb__0_m1A3A28DD9B8954C67A34CA5B24A708431B42BB29 (U3CU3Ec__DisplayClass673_0_t4912698A1812154FCFEB33787DD106845FE3701C* __this, float ___0_r, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:660>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:659>
 		float L_0 = ___0_r;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
@@ -15083,7 +15084,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 		return (bool)((((float)L_4) < ((float)(0.00999999978f)))? 1 : 0);
 	}
 }
-// Method Definition Index: 30078
+// Method Definition Index: 30079
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3Eb__1_mB426463FA89E2B41AC9FA14AA28071A177B280EF (U3CU3Ec__DisplayClass673_0_t4912698A1812154FCFEB33787DD106845FE3701C* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15099,7 +15100,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* G_B3_0 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B3_1 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:663>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:662>
 		int32_t L_0 = ___0_i;
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_1 = __this->___rates;
 		NullCheck(L_1);
@@ -15109,11 +15110,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:663>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:662>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
 		NullCheck(L_2);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_2, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:663>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:662>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		NullCheck(L_3);
 		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_4 = L_3->___timeline;
@@ -15124,7 +15125,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 		float L_8 = (L_5)->GetAt(static_cast<il2cpp_array_size_t>(L_7));
 		NullCheck(L_4);
 		L_4->___fps = L_8;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:663>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:662>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_9 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_10 = __this->___U3CU3E4__this;
 		NullCheck(L_10);
@@ -15133,26 +15134,26 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 		float L_12 = L_11->___time;
 		NullCheck(L_9);
 		AurFXController_SeekTo_mE7FDC9C48B1EFC2950C0FFF1902F758B29E21764(L_9, L_12, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:663>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:662>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_13 = __this->___U3CU3E4__this;
 		NullCheck(L_13);
 		AurFXController_BuildRuler_mCC9B850E9E65A15E50473AF153122FDF9335BBBA(L_13, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:663>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:662>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_14 = __this->___U3CU3E4__this;
 		NullCheck(L_14);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_14, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:663>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:662>
 		return;
 	}
 
 IL_0060:
 	{
+		//<source_info:Assets/Scripts/AurFXPanels.cs:663>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:664>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:665>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:666>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:667>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:668>
-		//<source_info:Assets/Scripts/AurFXPanels.cs:669>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_15 = __this->___U3CU3E4__this;
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_16 = __this->___U3CU3E9__2;
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_17 = L_16;
@@ -15182,11 +15183,11 @@ IL_0085:
 		NullCheck(G_B4_1);
 		G_B4_1->___schedulePrompt = G_B4_0;
 		Il2CppCodeGenWriteBarrier((void**)(&G_B4_1->___schedulePrompt), (void*)G_B4_0);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:670>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:669>
 		return;
 	}
 }
-// Method Definition Index: 30079
+// Method Definition Index: 30080
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3Eb__2_mAF0B47A0501959C7CC2D2108A781E78DCDCA3D3B (U3CU3Ec__DisplayClass673_0_t4912698A1812154FCFEB33787DD106845FE3701C* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15208,12 +15209,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 	String_t* G_B1_2 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_3 = NULL;
 	{
+		//<source_info:Assets/Scripts/AurFXPanels.cs:663>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:664>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:665>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:666>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:667>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:668>
-		//<source_info:Assets/Scripts/AurFXPanels.cs:669>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
@@ -15259,7 +15260,7 @@ IL_003f:
 		return;
 	}
 }
-// Method Definition Index: 30080
+// Method Definition Index: 30081
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3Eb__3_m106B22F1A4EF4877DAF04F83B2FBA963A7ADF7B2 (U3CU3Ec__DisplayClass673_0_t4912698A1812154FCFEB33787DD106845FE3701C* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15272,7 +15273,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 	float V_0 = 0.0f;
 	bool V_1 = false;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:666>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:665>
 		String_t* L_0 = ___0_s;
 		il2cpp_codegen_runtime_class_init_inline(CultureInfo_t9BA817D41AD55AC8BD07480DD8AC22F8FFA378E0_il2cpp_TypeInfo_var);
 		CultureInfo_t9BA817D41AD55AC8BD07480DD8AC22F8FFA378E0* L_1;
@@ -15299,18 +15300,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:667>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:666>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_5 = __this->___U3CU3E4__this;
 		NullCheck(L_5);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_5, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:667>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:666>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_6 = __this->___U3CU3E4__this;
 		NullCheck(L_6);
 		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_7 = L_6->___timeline;
 		float L_8 = V_0;
 		NullCheck(L_7);
 		L_7->___fps = L_8;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:667>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:666>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_9 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_10 = __this->___U3CU3E4__this;
 		NullCheck(L_10);
@@ -15319,11 +15320,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 		float L_12 = L_11->___time;
 		NullCheck(L_9);
 		AurFXController_SeekTo_mE7FDC9C48B1EFC2950C0FFF1902F758B29E21764(L_9, L_12, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:667>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:666>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_13 = __this->___U3CU3E4__this;
 		NullCheck(L_13);
 		AurFXController_BuildRuler_mCC9B850E9E65A15E50473AF153122FDF9335BBBA(L_13, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:667>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:666>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_14 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_15 = __this->___U3CU3E4__this;
 		int32_t L_16 = 1;
@@ -15333,7 +15334,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 		bool L_17 = V_1;
 		NullCheck(L_14);
 		L_14->___timelineDirty = L_17;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:667>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:666>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_18 = __this->___U3CU3E4__this;
 		NullCheck(L_18);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_18, NULL);
@@ -15342,11 +15343,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass673_0_U3CPickFpsU3E
 
 IL_008c:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:668>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:667>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_19 = __this->___U3CU3E4__this;
 		NullCheck(L_19);
 		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(L_19, _stringLiteral72C595F1C4DF0E27D1234DC618045297233CC454, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:669>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:668>
 		return;
 	}
 }
@@ -15358,7 +15359,7 @@ IL_008c:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30081
+// Method Definition Index: 30082
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_0__ctor_m58DA4D3CC053B6DEE9352F6C1E91DCD4C405B0A7 (U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -15367,7 +15368,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_0__ctor_m58DA4D
 		return;
 	}
 }
-// Method Definition Index: 30082
+// Method Definition Index: 30083
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass689_0_U3CBuildTwirlRowsU3Eg__HeadU7C0_m6F57951362FAF25F0D427709A84B535AA4BB7482 (U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* __this, String_t* ___0_key, String_t* ___1_title, bool ___2_defOpen, String_t* ___3_sub, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15405,7 +15406,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass689_0_U3CBuildTwirl
 		bool L_3 = ___2_defOpen;
 		NullCheck(L_2);
 		L_2->___defOpen = L_3;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:763>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:762>
 		U3CU3Ec__DisplayClass689_1_t1BE09942D17599108FCF14CE04553322D5ED84EC* L_4 = V_0;
 		String_t* L_5 = __this->___lk;
 		String_t* L_6 = ___0_key;
@@ -15414,7 +15415,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass689_0_U3CBuildTwirl
 		NullCheck(L_4);
 		L_4->___fk = L_7;
 		Il2CppCodeGenWriteBarrier((void**)(&L_4->___fk), (void*)L_7);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:764>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:763>
 		U3CU3Ec__DisplayClass689_1_t1BE09942D17599108FCF14CE04553322D5ED84EC* L_8 = V_0;
 		NullCheck(L_8);
 		bool L_9 = L_8->___defOpen;
@@ -15454,7 +15455,7 @@ IL_0046:
 IL_005f:
 	{
 		V_1 = (bool)G_B3_0;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:765>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:764>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_20 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_21 = __this->___U3CU3E4__this;
 		NullCheck(L_21);
@@ -15463,11 +15464,11 @@ IL_005f:
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_23;
 		L_23 = AurFXController_Clone_m5B82CFBFE6317D312248CE93C1A3A58588D591F0(L_20, L_22, NULL);
 		V_2 = L_23;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:765>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:764>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_24 = V_2;
 		NullCheck(L_24);
 		VisualElement_AddToClassList_mAF0DD8D8CFD5130229A0471DD260E01ED82117F1(L_24, _stringLiteralAA5A53119B076D5B76AF3E088B69502E85C72463, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:766>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:765>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_25 = V_2;
 		il2cpp_codegen_runtime_class_init_inline(UQueryExtensions_t1271382882DF1B8FEEDE5EFA510405ABA7BD3426_il2cpp_TypeInfo_var);
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_26;
@@ -15475,32 +15476,32 @@ IL_005f:
 		bool L_27 = V_1;
 		NullCheck(L_26);
 		VisualElement_EnableInClassList_m8576D29AB2E6772EBAAA0E0EC2698244C8C87365(L_26, _stringLiteral963D8FD233ED8F4791C80833301C4D3C330D3E01, L_27, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:767>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:766>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_28 = V_2;
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_29;
 		L_29 = UQueryExtensions_Q_TisLabel_tC160668F9119CE0F5567021FB208E64A5B1C5B70_m8F4BED0AE8A46A7D6F84F222B4154231ED2DAC9F(L_28, _stringLiteralF70F1DE16980815DA66C3574CDA9639489F7A03B, (String_t*)NULL, UQueryExtensions_Q_TisLabel_tC160668F9119CE0F5567021FB208E64A5B1C5B70_m8F4BED0AE8A46A7D6F84F222B4154231ED2DAC9F_RuntimeMethod_var);
 		String_t* L_30 = ___1_title;
 		NullCheck(L_29);
 		VirtualActionInvoker1< String_t* >::Invoke(208, L_29, L_30);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:768>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:767>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_31 = V_2;
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_32;
 		L_32 = UQueryExtensions_Q_TisLabel_tC160668F9119CE0F5567021FB208E64A5B1C5B70_m8F4BED0AE8A46A7D6F84F222B4154231ED2DAC9F(L_31, _stringLiteral7310DF0813B6A60B3D1E11A00666B2077E093FB0, (String_t*)NULL, UQueryExtensions_Q_TisLabel_tC160668F9119CE0F5567021FB208E64A5B1C5B70_m8F4BED0AE8A46A7D6F84F222B4154231ED2DAC9F_RuntimeMethod_var);
 		String_t* L_33 = ___3_sub;
 		NullCheck(L_32);
 		VirtualActionInvoker1< String_t* >::Invoke(208, L_32, L_33);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:769>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:768>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_34 = __this->___U3CU3E4__this;
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_35 = V_2;
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_36;
 		L_36 = UQueryExtensions_Q_m95306617BF08AC2853EABB5299786D2095BE631E(L_35, _stringLiteral7D843060C5740601962A5188D113B98C3A932DA7, (String_t*)NULL, NULL);
 		NullCheck(L_34);
 		AurFXController_RegisterScrub_m0D61174D149B31D895B7A04D03694CE271EA669A(L_34, L_36, NULL);
+		//<source_info:Assets/Scripts/AurFXPanels.cs:769>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:770>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:771>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:772>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:773>
-		//<source_info:Assets/Scripts/AurFXPanels.cs:774>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_37 = V_2;
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_38;
 		L_38 = UQueryExtensions_Q_m95306617BF08AC2853EABB5299786D2095BE631E(L_37, (String_t*)NULL, _stringLiteral4E4602B1130574DC42C22FC1318C8FED0B88C422, NULL);
@@ -15509,23 +15510,23 @@ IL_005f:
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_40, L_39, (intptr_t)((void*)U3CU3Ec__DisplayClass689_1_U3CBuildTwirlRowsU3Eb__5_mB87DD53474425512027F0B552B948A4B29A4B4EC_RuntimeMethod_var), NULL);
 		il2cpp_codegen_runtime_class_init_inline(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6_il2cpp_TypeInfo_var);
 		AurFXController_Tap_m26CDC57880F93A2D6C1218ACD2449F2F9C04DDE7(L_38, L_40, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:775>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:774>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_41 = __this->___U3CU3E4__this;
 		NullCheck(L_41);
 		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_42 = L_41->___tracks;
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_43 = V_2;
 		NullCheck(L_42);
 		VisualElement_Add_mE2571CCB23C09103F8732EEC73833683F7236A7F(L_42, L_43, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:775>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:774>
 		bool L_44 = V_1;
 		return L_44;
 	}
 }
-// Method Definition Index: 30083
+// Method Definition Index: 30084
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_0_U3CBuildTwirlRowsU3Eg__TU7C1_m0711EDE16F202275BE327688DDE91DD9060EE49F (U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:778>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:777>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_1 = L_0->___timeline;
@@ -15534,37 +15535,37 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_0_U3CBuildTwir
 		return L_2;
 	}
 }
-// Method Definition Index: 30084
+// Method Definition Index: 30085
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_0_U3CBuildTwirlRowsU3Eb__2_mD55F4B35E7BE925FF57AD2A906538E6A2B7BA563 (U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:819>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:818>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___l;
 		NullCheck(L_0);
 		float L_1 = L_0->___audioVolume;
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 30085
+// Method Definition Index: 30086
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_0_U3CBuildTwirlRowsU3Eb__3_m7FE25AB7FD6CC5644F8A87D5046539B6A8C4935D (U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:819>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:818>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___l;
 		float L_1 = ___0_v;
 		float L_2;
 		L_2 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)(L_1/(100.0f))), NULL);
 		NullCheck(L_0);
 		L_0->___audioVolume = L_2;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:819>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:818>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:819>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:818>
 		return;
 	}
 }
-// Method Definition Index: 30086
+// Method Definition Index: 30087
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_0_U3CBuildTwirlRowsU3Eb__4_mEEA24DFD723B07DCCE22E2C3876F388785A5988E (U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15576,7 +15577,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_0_U3CBuild
 	}
 	int32_t V_0 = 0;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:820>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:819>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___l;
 		NullCheck(L_0);
 		bool L_1 = L_0->___audioMute;
@@ -15612,7 +15613,7 @@ IL_0036:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30087
+// Method Definition Index: 30088
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_1__ctor_m0A9B38CE83B0443EB378FA7AC70B883A2DE1BE31 (U3CU3Ec__DisplayClass689_1_t1BE09942D17599108FCF14CE04553322D5ED84EC* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -15621,7 +15622,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_1__ctor_m0A9B38
 		return;
 	}
 }
-// Method Definition Index: 30088
+// Method Definition Index: 30089
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_1_U3CBuildTwirlRowsU3Eb__5_mB87DD53474425512027F0B552B948A4B29A4B4EC (U3CU3Ec__DisplayClass689_1_t1BE09942D17599108FCF14CE04553322D5ED84EC* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15632,7 +15633,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_1_U3CBuildTwirl
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:772>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:771>
 		bool L_0 = __this->___defOpen;
 		if (!L_0)
 		{
@@ -15640,7 +15641,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_1_U3CBuildTwirl
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:772>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:771>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_1 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_1);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = L_1->___U3CU3E4__this;
@@ -15656,7 +15657,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_1_U3CBuildTwirl
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:772>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:771>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_6 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_6);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_7 = L_6->___U3CU3E4__this;
@@ -15671,7 +15672,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_1_U3CBuildTwirl
 
 IL_0043:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:772>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:771>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_11 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_11);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_12 = L_11->___U3CU3E4__this;
@@ -15687,7 +15688,7 @@ IL_0043:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:772>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:771>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_16 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_16);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_17 = L_16->___U3CU3E4__this;
@@ -15701,13 +15702,13 @@ IL_0043:
 
 IL_007c:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:773>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:772>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_21 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_21);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_22 = L_21->___U3CU3E4__this;
 		NullCheck(L_22);
 		L_22->___timelineDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:774>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:773>
 		return;
 	}
 }
@@ -15719,7 +15720,7 @@ IL_007c:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30089
+// Method Definition Index: 30090
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2__ctor_m9966DF2EC778AC22D3D81D3DA397441764B45915 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -15728,11 +15729,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2__ctor_m9966DF
 		return;
 	}
 }
-// Method Definition Index: 30090
+// Method Definition Index: 30091
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__6_mE1001A652257AD55A5D278E996BCC8D27E2F8AE9 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:784>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:783>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___ax;
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_1 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_1);
@@ -15749,11 +15750,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_2_U3CBuildTwir
 		return ((float)il2cpp_codegen_multiply(L_3, ((float)L_6)));
 	}
 }
-// Method Definition Index: 30091
+// Method Definition Index: 30092
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__7_mF05DA05684EF11D49B277AA38E049EC904A0AAA4 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:784>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:783>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___ay;
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_1 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_1);
@@ -15770,11 +15771,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_2_U3CBuildTwir
 		return ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract((1.0f), L_3)), ((float)L_6)));
 	}
 }
-// Method Definition Index: 30092
+// Method Definition Index: 30093
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__8_m0FE2F707B2AF293780D13EC9E9A763A5E0822627 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:785>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:784>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_0 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
@@ -15790,11 +15791,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 		return;
 	}
 }
-// Method Definition Index: 30093
+// Method Definition Index: 30094
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__9_m05B757A791EA8F3EF7EAA4E1C662E3993E9FDECE (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:785>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:784>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_0 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
@@ -15810,7 +15811,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 		return;
 	}
 }
-// Method Definition Index: 30094
+// Method Definition Index: 30095
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__10_mB462CEBB2B9C4A6963E7E5C15A629C3C693B3CD7 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15821,7 +15822,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuild
 	}
 	int32_t V_0 = 0;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:786>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:785>
 		Func_1_t11C3830580201E0A3A3A2C76523B7905EF40BCF7* L_0 = __this->___agx;
 		NullCheck(L_0);
 		float L_1;
@@ -15845,11 +15846,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuild
 		return L_8;
 	}
 }
-// Method Definition Index: 30095
+// Method Definition Index: 30096
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__11_m6ED8217F82C3A8ED1EF2DED78891F2037DF545E1 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:789>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:788>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___px;
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_1 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_1);
@@ -15866,11 +15867,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_2_U3CBuildTwir
 		return ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_add((0.5f), L_3)), ((float)L_6)));
 	}
 }
-// Method Definition Index: 30096
+// Method Definition Index: 30097
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__12_m955A101532AAEDCB009C4023072D8CDA19F1CBE3 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:789>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:788>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___py;
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_1 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_1);
@@ -15887,11 +15888,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass689_2_U3CBuildTwir
 		return ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract((0.5f), L_3)), ((float)L_6)));
 	}
 }
-// Method Definition Index: 30097
+// Method Definition Index: 30098
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__13_m5813BEE4C8D3C58A0EA77A372AB9238861C575F1 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:790>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:789>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_0 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
@@ -15907,11 +15908,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 		return;
 	}
 }
-// Method Definition Index: 30098
+// Method Definition Index: 30099
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__14_mD4613A63797880B85D34DBA06073F7BA6DD202D7 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:790>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:789>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_0 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
@@ -15927,12 +15928,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 		return;
 	}
 }
-// Method Definition Index: 30099
+// Method Definition Index: 30100
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__15_m60F8E42100803591B596BD4B72A8611F77DB0BBA (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:793>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:792>
 		Func_1_t11C3830580201E0A3A3A2C76523B7905EF40BCF7* L_0 = __this->___pgx;
 		NullCheck(L_0);
 		float L_1;
@@ -15945,7 +15946,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuild
 		return L_3;
 	}
 }
-// Method Definition Index: 30100
+// Method Definition Index: 30101
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__16_mBA7EE555D45F5DE0F5E2A2CE547BE846BBC82BEB (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15967,7 +15968,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 	String_t* G_B1_2 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_3 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:794>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:793>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_0 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
@@ -16016,12 +16017,12 @@ IL_0047:
 		return;
 	}
 }
-// Method Definition Index: 30101
+// Method Definition Index: 30102
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__23_m528FCCADA91555050B02C7AD8D8EF47DF6117B2A (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:794>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:793>
 		String_t* L_0 = ___0_s;
 		bool L_1;
 		L_1 = Single_TryParse_mC39FC2D8F1F33DE64685F3A8CE6BDD2164FB9423(L_0, (&V_0), NULL);
@@ -16031,18 +16032,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:794>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:793>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_2 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_2);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = L_2->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:794>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:793>
 		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_4 = __this->___psx;
 		float L_5 = V_0;
 		NullCheck(L_4);
 		Action_1_Invoke_mA8F89FB04FEA0F48A4F22EC84B5F9ADB2914341F_inline(L_4, L_5, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:794>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:793>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_6 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_6);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_7 = L_6->___U3CU3E4__this;
@@ -16052,16 +16053,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 
 IL_0037:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:794>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:793>
 		return;
 	}
 }
-// Method Definition Index: 30102
+// Method Definition Index: 30103
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__17_m38B64D004E71CBA44D585682AF805B666E9C5626 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:795>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:794>
 		Func_1_t11C3830580201E0A3A3A2C76523B7905EF40BCF7* L_0 = __this->___pgy;
 		NullCheck(L_0);
 		float L_1;
@@ -16074,7 +16075,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuild
 		return L_3;
 	}
 }
-// Method Definition Index: 30103
+// Method Definition Index: 30104
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__18_mA464462C8DD8101D87F3DAD3A03F1347B6A67B06 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16096,7 +16097,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 	String_t* G_B1_2 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_3 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:796>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:795>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_0 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_0);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = L_0->___U3CU3E4__this;
@@ -16145,12 +16146,12 @@ IL_0047:
 		return;
 	}
 }
-// Method Definition Index: 30104
+// Method Definition Index: 30105
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__24_mD980670795B7B922AC0CE9806FA90AA062D40542 (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:796>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:795>
 		String_t* L_0 = ___0_s;
 		bool L_1;
 		L_1 = Single_TryParse_mC39FC2D8F1F33DE64685F3A8CE6BDD2164FB9423(L_0, (&V_0), NULL);
@@ -16160,18 +16161,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:796>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:795>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_2 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_2);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = L_2->___U3CU3E4__this;
 		NullCheck(L_3);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:796>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:795>
 		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_4 = __this->___psy;
 		float L_5 = V_0;
 		NullCheck(L_4);
 		Action_1_Invoke_mA8F89FB04FEA0F48A4F22EC84B5F9ADB2914341F_inline(L_4, L_5, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:796>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:795>
 		U3CU3Ec__DisplayClass689_0_t98196F8BB3E1B20AAA8AE615E5FF2C4C9634EB9F* L_6 = __this->___CSU24U3CU3E8__locals2;
 		NullCheck(L_6);
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_7 = L_6->___U3CU3E4__this;
@@ -16181,11 +16182,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass689_2_U3CBuildTwirl
 
 IL_0037:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:796>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:795>
 		return;
 	}
 }
-// Method Definition Index: 30105
+// Method Definition Index: 30106
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuildTwirlRowsU3Eb__19_mAE0CCAEF5BB4D9EF10200181508A3F1336EE5EEB (U3CU3Ec__DisplayClass689_2_t133D2E28EF071F89A0DFCF18C525BA051AA89968* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16196,7 +16197,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuild
 	}
 	int32_t V_0 = 0;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:798>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:797>
 		Func_1_t11C3830580201E0A3A3A2C76523B7905EF40BCF7* L_0 = __this->___pgx;
 		NullCheck(L_0);
 		float L_1;
@@ -16228,7 +16229,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass689_2_U3CBuild
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30106
+// Method Definition Index: 30107
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass690_0__ctor_m4248B4D8639E7B33D8C9985769223015FCE2273E (U3CU3Ec__DisplayClass690_0_tFFA0313FB5D32D9F93BF2128E5B6FC8B1B06845A* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -16237,7 +16238,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass690_0__ctor_m4248B4
 		return;
 	}
 }
-// Method Definition Index: 30107
+// Method Definition Index: 30108
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass690_0_U3CVec2PromptU3Eb__0_mD61F90C0FFFDD93B35E6A2F3BFE21CD254FA6766 (U3CU3Ec__DisplayClass690_0_tFFA0313FB5D32D9F93BF2128E5B6FC8B1B06845A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16260,11 +16261,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass690_0_U3CVec2Prompt
 	String_t* G_B1_2 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_3 = NULL;
 	{
+		//<source_info:Assets/Scripts/AurFXPanels.cs:823>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:824>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:825>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:826>
 		//<source_info:Assets/Scripts/AurFXPanels.cs:827>
-		//<source_info:Assets/Scripts/AurFXPanels.cs:828>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		String_t* L_1 = __this->___label;
 		String_t* L_2;
@@ -16325,20 +16326,20 @@ IL_006f:
 		return;
 	}
 }
-// Method Definition Index: 30108
+// Method Definition Index: 30109
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass690_0_U3CVec2PromptU3Eb__1_m76DD0748FBCCB368CD733176616A280F4C92D068 (U3CU3Ec__DisplayClass690_0_tFFA0313FB5D32D9F93BF2128E5B6FC8B1B06845A* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* V_0 = NULL;
 	float V_1 = 0.0f;
 	float V_2 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:826>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:825>
 		String_t* L_0 = ___0_s;
 		NullCheck(L_0);
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_1;
 		L_1 = String_Split_m9530B73D02054692283BF35C3A27C8F2230946F4(L_0, ((int32_t)44), 0, NULL);
 		V_0 = L_1;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:827>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:826>
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_2 = V_0;
 		NullCheck(L_2);
 		if ((!(((uint32_t)((int32_t)(((RuntimeArray*)L_2)->max_length))) == ((uint32_t)2))))
@@ -16371,21 +16372,21 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass690_0_U3CVec2Prompt
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:827>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:826>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_11 = __this->___U3CU3E4__this;
 		NullCheck(L_11);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_11, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:827>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:826>
 		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_12 = __this->___sx;
 		float L_13 = V_1;
 		NullCheck(L_12);
 		Action_1_Invoke_mA8F89FB04FEA0F48A4F22EC84B5F9ADB2914341F_inline(L_12, L_13, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:827>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:826>
 		Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* L_14 = __this->___sy;
 		float L_15 = V_2;
 		NullCheck(L_14);
 		Action_1_Invoke_mA8F89FB04FEA0F48A4F22EC84B5F9ADB2914341F_inline(L_14, L_15, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:827>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:826>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_16 = __this->___U3CU3E4__this;
 		NullCheck(L_16);
 		L_16->___timelineDirty = (bool)1;
@@ -16393,7 +16394,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass690_0_U3CVec2Prompt
 
 IL_0057:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:828>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:827>
 		return;
 	}
 }
@@ -16405,7 +16406,7 @@ IL_0057:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30109
+// Method Definition Index: 30110
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0__ctor_m238B55EF3AAA81C9A0112D42E8D7FD88DBCC514D (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -16414,11 +16415,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0__ctor_m238B55
 		return;
 	}
 }
-// Method Definition Index: 30110
+// Method Definition Index: 30111
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eg__CurU7C0_mFC1404E2D79F404A6E334C6AA423D9F7A5D4F895 (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:834>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:833>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___p;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
@@ -16433,7 +16434,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t U3CU3Ec__DisplayClass691_0_U3CNumTlU3
 		return L_5;
 	}
 }
-// Method Definition Index: 30111
+// Method Definition Index: 30112
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eg__TxtU7C1_mE756E066BB29963AA47F97C1BEFF05DE11B59E9D (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16444,7 +16445,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass691_0_U3CNumTl
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:835>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:834>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___p;
 		NullCheck(L_0);
 		bool L_1 = L_0->___toggle;
@@ -16489,7 +16490,7 @@ IL_0044:
 		return _stringLiteral616FA8FACA4BD63856D14D13CE36C30A22C4AE73;
 	}
 }
-// Method Definition Index: 30112
+// Method Definition Index: 30113
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eg__ChangeU7C2_mD9AD0C897835D7A058237568F558A5B14D73AAE3 (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16508,7 +16509,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eg_
 	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* G_B4_1 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B4_2 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:838>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:837>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___p;
 		NullCheck(L_0);
 		bool L_1 = L_0->___toggle;
@@ -16518,11 +16519,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eg_
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:838>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:837>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
 		NullCheck(L_2);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_2, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:838>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:837>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_4 = __this->___p;
 		int32_t L_5;
@@ -16554,7 +16555,7 @@ IL_0039:
 	{
 		NullCheck(G_B4_2);
 		AurFXController_SetParam_m7CC1EF4D66B4391F625EAC3DADA0E3C974088920(G_B4_2, G_B4_1, G_B4_0, (bool)1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:838>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:837>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_6 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_7 = __this->___U3CU3E4__this;
 		int32_t L_8 = 1;
@@ -16569,7 +16570,7 @@ IL_0039:
 
 IL_005a:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:839>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:838>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_10 = __this->___U3CU3E4__this;
 		String_t* L_11 = __this->___label;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_12 = __this->___p;
@@ -16587,26 +16588,26 @@ IL_005a:
 		Action_1__ctor_m1BA854F3F4319EA4A4294DDFDA21C395B8D0FF87(L_18, __this, (intptr_t)((void*)U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb__9_m8F40921A1E6E05634B1FB195ED1BD8856E05289A_RuntimeMethod_var), NULL);
 		NullCheck(L_10);
 		AurFXController_Pick_m803D14B8352776B619882549E4C3CD874DFEB120(L_10, L_11, L_13, L_17, L_18, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:840>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:839>
 		return;
 	}
 }
-// Method Definition Index: 30113
+// Method Definition Index: 30114
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb__9_m8F40921A1E6E05634B1FB195ED1BD8856E05289A (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:839>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:838>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:839>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:838>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_2 = __this->___p;
 		int32_t L_3 = ___0_i;
 		NullCheck(L_1);
 		AurFXController_SetParam_m7CC1EF4D66B4391F625EAC3DADA0E3C974088920(L_1, L_2, ((float)L_3), (bool)1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:839>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:838>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_4 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_5 = __this->___U3CU3E4__this;
 		int32_t L_6 = 1;
@@ -16616,15 +16617,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb_
 		bool L_7 = V_0;
 		NullCheck(L_4);
 		L_4->___timelineDirty = L_7;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:839>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:838>
 		return;
 	}
 }
-// Method Definition Index: 30114
+// Method Definition Index: 30115
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb__3_m09A527E8E948622FB9FC23CD782B03F662DD9E09 (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:841>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:840>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___p;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
@@ -16637,7 +16638,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb
 		return L_4;
 	}
 }
-// Method Definition Index: 30115
+// Method Definition Index: 30116
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb__4_m20341E78688C758C7227D37D7ED57DCABC75FC02 (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* G_B2_0 = NULL;
@@ -16652,7 +16653,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb_
 	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* G_B3_0 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B3_1 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:841>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:840>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_1 = __this->___p;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_2 = __this->___p;
@@ -16718,11 +16719,11 @@ IL_0050:
 		return;
 	}
 }
-// Method Definition Index: 30116
+// Method Definition Index: 30117
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb__5_m04FFD3460CA5303A6A6433A9AAAD815A524118BB (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:846>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:845>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___p;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_1 = __this->___U3CU3E4__this;
 		NullCheck(L_1);
@@ -16735,11 +16736,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb
 		return L_4;
 	}
 }
-// Method Definition Index: 30117
+// Method Definition Index: 30118
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb__6_m66514219C1BE2A424DEF8716CADD5A5126F7EB7D (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:846>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:845>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_1 = __this->___p;
 		float L_2 = ___0_v;
@@ -16748,28 +16749,67 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb_
 		return;
 	}
 }
-// Method Definition Index: 30118
+// Method Definition Index: 30119
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb__7_m15816B72F6B2C96D1785A0B864C4834F51C6E3C5 (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, const RuntimeMethod* method) 
 {
+	Func_2_t5ACB813DEA6873041E3CE5A28AE88A73E01E6EF8* G_B2_0 = NULL;
+	Func_2_t5ACB813DEA6873041E3CE5A28AE88A73E01E6EF8* G_B1_0 = NULL;
+	float G_B3_0 = 0.0f;
+	Func_2_t5ACB813DEA6873041E3CE5A28AE88A73E01E6EF8* G_B3_1 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:846>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:845>
 		Func_2_t5ACB813DEA6873041E3CE5A28AE88A73E01E6EF8* L_0 = __this->___fmt;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_1 = __this->___p;
-		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
-		NullCheck(L_2);
-		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_3 = L_2->___timeline;
-		NullCheck(L_3);
-		float L_4 = L_3->___time;
 		NullCheck(L_1);
-		float L_5;
-		L_5 = EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(L_1, L_4, NULL);
-		NullCheck(L_0);
-		String_t* L_6;
-		L_6 = Func_2_Invoke_m2E13EDAB65255DA2D6030CF2C2ED7F321EB968A4_inline(L_0, L_5, NULL);
-		return L_6;
+		bool L_2 = L_1->___whole;
+		if (L_2)
+		{
+			G_B2_0 = L_0;
+			goto IL_0030;
+		}
+		G_B1_0 = L_0;
+	}
+	{
+		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_3 = __this->___p;
+		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_4 = __this->___U3CU3E4__this;
+		NullCheck(L_4);
+		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_5 = L_4->___timeline;
+		NullCheck(L_5);
+		float L_6 = L_5->___time;
+		NullCheck(L_3);
+		float L_7;
+		L_7 = EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(L_3, L_6, NULL);
+		G_B3_0 = L_7;
+		G_B3_1 = G_B1_0;
+		goto IL_0050;
+	}
+
+IL_0030:
+	{
+		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_8 = __this->___p;
+		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_9 = __this->___U3CU3E4__this;
+		NullCheck(L_9);
+		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_10 = L_9->___timeline;
+		NullCheck(L_10);
+		float L_11 = L_10->___time;
+		NullCheck(L_8);
+		float L_12;
+		L_12 = EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(L_8, L_11, NULL);
+		float L_13;
+		L_13 = bankers_roundf(L_12);
+		G_B3_0 = L_13;
+		G_B3_1 = G_B2_0;
+	}
+
+IL_0050:
+	{
+		NullCheck(G_B3_1);
+		String_t* L_14;
+		L_14 = Func_2_Invoke_m2E13EDAB65255DA2D6030CF2C2ED7F321EB968A4_inline(G_B3_1, G_B3_0, NULL);
+		return L_14;
 	}
 }
-// Method Definition Index: 30119
+// Method Definition Index: 30120
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb__8_mA16924B8C6B45261DBE29983E81556C080299D78 (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16791,7 +16831,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb_
 	String_t* G_B1_2 = NULL;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B1_3 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:847>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:846>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		String_t* L_1 = __this->___label;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_2 = __this->___p;
@@ -16842,12 +16882,12 @@ IL_0053:
 		return;
 	}
 }
-// Method Definition Index: 30120
+// Method Definition Index: 30121
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb__10_m9C4C2F2438DABB7BE5F9B3C8D3FB87E839E9A1DC (U3CU3Ec__DisplayClass691_0_t6C331825B2D7BD1175C65D1430438A29DFC7202D* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:847>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:846>
 		String_t* L_0 = ___0_s;
 		bool L_1;
 		L_1 = Single_TryParse_mC39FC2D8F1F33DE64685F3A8CE6BDD2164FB9423(L_0, (&V_0), NULL);
@@ -16857,17 +16897,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb_
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:847>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:846>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
 		NullCheck(L_2);
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(L_2, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:847>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:846>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_4 = __this->___p;
 		float L_5 = V_0;
 		NullCheck(L_3);
 		AurFXController_SetParam_m7CC1EF4D66B4391F625EAC3DADA0E3C974088920(L_3, L_4, L_5, (bool)1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:847>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:846>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_6 = __this->___U3CU3E4__this;
 		NullCheck(L_6);
 		L_6->___timelineDirty = (bool)1;
@@ -16875,7 +16915,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass691_0_U3CNumTlU3Eb_
 
 IL_0034:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:847>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:846>
 		return;
 	}
 }
@@ -16887,7 +16927,7 @@ IL_0034:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30121
+// Method Definition Index: 30122
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass692_0__ctor_mA2A9610CCD82C9341B44FF54A3F1E7256D33D883 (U3CU3Ec__DisplayClass692_0_t88851CA80B0BC0DCA47FD1EEB72DE51B7C615152* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -16896,11 +16936,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass692_0__ctor_mA2A961
 		return;
 	}
 }
-// Method Definition Index: 30122
+// Method Definition Index: 30123
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass692_0_U3CTlRowU3Eb__0_m25FBDD6BD7540E325D1D7B6A65564DA25EBBB4AA (U3CU3Ec__DisplayClass692_0_t88851CA80B0BC0DCA47FD1EEB72DE51B7C615152* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:859>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:858>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		EffectParamU5BU5D_t4A589731C48D020E5120D5E48A5F2464593BA755* L_1 = __this->___keyed;
 		NullCheck(L_0);
@@ -16908,7 +16948,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass692_0_U3CTlRowU3Eb_
 		return;
 	}
 }
-// Method Definition Index: 30123
+// Method Definition Index: 30124
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass692_0_U3CTlRowU3Eb__1_mE74F7BBA7BFFF7BEF2F5FB4AE8E8BFE91900DF22 (U3CU3Ec__DisplayClass692_0_t88851CA80B0BC0DCA47FD1EEB72DE51B7C615152* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16920,7 +16960,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass692_0_U3CTlRowU3Eb_
 	}
 	int32_t V_0 = 0;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:863>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:862>
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_0 = __this->___val;
 		Func_1_t367387BB2C476D3F32DB12161B5FDC128DC3231C* L_1 = __this->___text;
 		NullCheck(L_1);
@@ -16928,7 +16968,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass692_0_U3CTlRowU3Eb_
 		L_2 = Func_1_Invoke_m731CAFD8102845345E28040B091301A1B469C9DE_inline(L_1, NULL);
 		NullCheck(L_0);
 		VirtualActionInvoker1< String_t* >::Invoke(208, L_0, L_2);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:864>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:863>
 		EffectParamU5BU5D_t4A589731C48D020E5120D5E48A5F2464593BA755* L_3 = __this->___keyed;
 		if (!L_3)
 		{
@@ -16936,19 +16976,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass692_0_U3CTlRowU3Eb_
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:864>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:863>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_4 = __this->___U3CU3E4__this;
 		EffectParamU5BU5D_t4A589731C48D020E5120D5E48A5F2464593BA755* L_5 = __this->___keyed;
 		NullCheck(L_4);
 		int32_t L_6;
 		L_6 = AurFXController_KeyState_m82DC0814E95BE1CD9063A2F53D05F7DEE0BC4291(L_4, L_5, NULL);
 		V_0 = L_6;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:864>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:863>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_7 = __this->___key;
 		int32_t L_8 = V_0;
 		NullCheck(L_7);
 		VisualElement_EnableInClassList_m8576D29AB2E6772EBAAA0E0EC2698244C8C87365(L_7, _stringLiteral6F531D091DEFD1AFE9482485551BED2FDAAA1A44, (bool)((((int32_t)L_8) == ((int32_t)1))? 1 : 0), NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:864>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:863>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_9 = __this->___key;
 		int32_t L_10 = V_0;
 		NullCheck(L_9);
@@ -16957,7 +16997,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass692_0_U3CTlRowU3Eb_
 
 IL_0058:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:865>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:864>
 		return;
 	}
 }
@@ -16969,7 +17009,7 @@ IL_0058:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30124
+// Method Definition Index: 30125
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0__ctor_mE9B1A5FF01F63E6FF694EE9E1601779BA16D7150 (U3CU3Ec__DisplayClass695_0_t2C5DEE7D2BACBFF5171DA50DE45F3D8B6FE78CF0* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -16978,11 +17018,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0__ctor_mE9B1A5
 		return;
 	}
 }
-// Method Definition Index: 30125
+// Method Definition Index: 30126
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0_U3CBindTimelineExtrasU3Eb__1_mADFD22FD82446D7538B8972990821713E1C8A77B (U3CU3Ec__DisplayClass695_0_t2C5DEE7D2BACBFF5171DA50DE45F3D8B6FE78CF0* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_pos, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:884>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:883>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		float L_1 = L_0->___viewSpan;
@@ -16992,7 +17032,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0_U3CBindTimeli
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:884>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:883>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_3 = __this->___U3CU3E4__this;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_4 = ___0_pos;
@@ -17014,11 +17054,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0_U3CBindTimeli
 
 IL_0047:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:884>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:883>
 		return;
 	}
 }
-// Method Definition Index: 30126
+// Method Definition Index: 30127
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0_U3CBindTimelineExtrasU3Eb__2_m84EF3FE899A914CFAE4B3E3D78AF2034CBDB0B9F (U3CU3Ec__DisplayClass695_0_t2C5DEE7D2BACBFF5171DA50DE45F3D8B6FE78CF0* __this, PointerDownEvent_tABAAD1BACBB98156D6BCCED51E11883EAFE03A51* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17037,7 +17077,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0_U3CBindTimeli
 	float G_B6_0 = 0.0f;
 	U3CU3Ec__DisplayClass695_0_t2C5DEE7D2BACBFF5171DA50DE45F3D8B6FE78CF0* G_B6_1 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:887>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:886>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		float L_1 = L_0->___viewSpan;
@@ -17047,13 +17087,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0_U3CBindTimeli
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:887>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:886>
 		return;
 	}
 
 IL_0013:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:888>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:887>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_2 = __this->___U3CU3E4__this;
 		NullCheck(L_2);
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_3 = L_2->___tlNav;
@@ -17062,11 +17102,11 @@ IL_0013:
 		int32_t L_5;
 		L_5 = PointerEventBase_1_get_pointerId_m2666488A68716BD85D3277905899BDE7CF3826C8_inline(L_4, PointerEventBase_1_get_pointerId_m2666488A68716BD85D3277905899BDE7CF3826C8_RuntimeMethod_var);
 		PointerCaptureHelper_CapturePointer_m7A647567160ADA0E052A7277C5B531D7A01E5F7F(L_3, L_5, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:888>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:887>
 		PointerDownEvent_tABAAD1BACBB98156D6BCCED51E11883EAFE03A51* L_6 = ___0_e;
 		NullCheck(L_6);
 		EventBase_StopPropagation_mEFC7E5AB7164157065FF19064A6ADCBB0D8AF6FB(L_6, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:889>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:888>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_7 = __this->___U3CU3E4__this;
 		PointerDownEvent_tABAAD1BACBB98156D6BCCED51E11883EAFE03A51* L_8 = ___0_e;
 		NullCheck(L_8);
@@ -17078,7 +17118,7 @@ IL_0013:
 		float L_11;
 		L_11 = AurFXController_U3CBindTimelineExtrasU3Eg__FracU7C695_0_mE6604FB265C71D58A4C40FDC31C47E3E76F80955(L_7, L_10, NULL);
 		V_0 = L_11;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:889>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:888>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_12 = __this->___U3CU3E4__this;
 		NullCheck(L_12);
 		float L_13;
@@ -17088,7 +17128,7 @@ IL_0013:
 		float L_15;
 		L_15 = AurFXController_get_VDur_m8B09DAAD9D82FD41F4D42FCA43B4B436241F1E4A(L_14, NULL);
 		V_1 = ((float)(L_13/L_15));
-		//<source_info:Assets/Scripts/AurFXPanels.cs:889>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:888>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_16 = __this->___U3CU3E4__this;
 		NullCheck(L_16);
 		float L_17;
@@ -17098,7 +17138,7 @@ IL_0013:
 		float L_19;
 		L_19 = AurFXController_get_VDur_m8B09DAAD9D82FD41F4D42FCA43B4B436241F1E4A(L_18, NULL);
 		V_2 = ((float)(L_17/L_19));
-		//<source_info:Assets/Scripts/AurFXPanels.cs:890>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:889>
 		float L_20 = V_0;
 		float L_21 = V_1;
 		if ((!(((float)L_20) >= ((float)L_21))))
@@ -17140,7 +17180,7 @@ IL_008d:
 	{
 		NullCheck(G_B6_1);
 		G_B6_1->___grab = G_B6_0;
-		//<source_info:Assets/Scripts/AurFXPanels.cs:891>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:890>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_28 = __this->___U3CU3E4__this;
 		float L_29 = V_0;
 		float L_30 = __this->___grab;
@@ -17154,11 +17194,11 @@ IL_008d:
 		L_34 = AurFXController_get_VSpan_mC512B8D3C303ECB2A4B6ED71FA4B58BC113244B8(L_33, NULL);
 		NullCheck(L_28);
 		AurFXController_SetView_m6BEC8F9BC6BC2212E76CE90DE892D72B87EC3E99(L_28, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract(L_29, L_30)), L_32)), L_34, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:892>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:891>
 		return;
 	}
 }
-// Method Definition Index: 30127
+// Method Definition Index: 30128
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0_U3CBindTimelineExtrasU3Eb__3_m6D934C6EB752DD35F414A293CC452BEA8BE1A4BB (U3CU3Ec__DisplayClass695_0_t2C5DEE7D2BACBFF5171DA50DE45F3D8B6FE78CF0* __this, PointerMoveEvent_t2C1E2E20A07034638F48C3EB94B8520549D770C3* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17169,7 +17209,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0_U3CBindTimeli
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:893>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:892>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_1 = L_0->___tlNav;
@@ -17185,17 +17225,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass695_0_U3CBindTimeli
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:893>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:892>
 		return;
 	}
 
 IL_0019:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:893>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:892>
 		PointerMoveEvent_t2C1E2E20A07034638F48C3EB94B8520549D770C3* L_5 = ___0_e;
 		NullCheck(L_5);
 		EventBase_StopPropagation_mEFC7E5AB7164157065FF19064A6ADCBB0D8AF6FB(L_5, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:893>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:892>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_6 = __this->___U3CU3E4__this;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_7 = __this->___U3CU3E4__this;
 		PointerMoveEvent_t2C1E2E20A07034638F48C3EB94B8520549D770C3* L_8 = ___0_e;
@@ -17218,7 +17258,7 @@ IL_0019:
 		L_16 = AurFXController_get_VSpan_mC512B8D3C303ECB2A4B6ED71FA4B58BC113244B8(L_15, NULL);
 		NullCheck(L_6);
 		AurFXController_SetView_m6BEC8F9BC6BC2212E76CE90DE892D72B87EC3E99(L_6, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract(L_11, L_12)), L_14)), L_16, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:893>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:892>
 		return;
 	}
 }
@@ -17230,7 +17270,7 @@ IL_0019:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30128
+// Method Definition Index: 30129
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass6_0__ctor_mBC7E6AD8F1A803AF34E4A22716F317D4F58BB8EF (U3CU3Ec__DisplayClass6_0_t39938ADD650F565558E0CCAB0AB65CB1EB9B072D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -17239,7 +17279,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass6_0__ctor_mBC7E6AD8
 		return;
 	}
 }
-// Method Definition Index: 30129
+// Method Definition Index: 30130
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* U3CU3Ec__DisplayClass6_0_U3CDetectBeatsU3Eb__0_m87D256B6F88F359EC75BF414C452ECDE74FFC330 (U3CU3Ec__DisplayClass6_0_t39938ADD650F565558E0CCAB0AB65CB1EB9B072D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -17258,7 +17298,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR BeatResult_t84636C3046955D9C00573C4CA03DD3E74
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30130
+// Method Definition Index: 30131
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass730_0__ctor_mA148BC5A7BA46759DE1B8C60C1F67B3095EA09C5 (U3CU3Ec__DisplayClass730_0_t8678191F101FA5D46C30DABDBE24114D3E1507B2* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -17267,11 +17307,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass730_0__ctor_mA148BC
 		return;
 	}
 }
-// Method Definition Index: 30131
+// Method Definition Index: 30132
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass730_0_U3CBindDragRoutingU3Eb__4_m424608095E8A9D051E8167026C695293B29DB9CB (U3CU3Ec__DisplayClass730_0_t8678191F101FA5D46C30DABDBE24114D3E1507B2* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:1069>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:1068>
 		Action_1_tD69A6DC9FBE94131E52F5A73B2A9D4AB51EEC404* L_0 = __this->___lift;
 		int32_t L_1 = __this->___id;
 		NullCheck(L_0);
@@ -17287,7 +17327,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass730_0_U3CBindDragRo
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30132
+// Method Definition Index: 30133
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass731_0__ctor_mBE9DF89B78931FE0A08A2DD8720863FAD7B41071 (U3CU3Ec__DisplayClass731_0_t612224C416689CCF1DD9334C3B313DBAC17049CB* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -17296,7 +17336,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass731_0__ctor_mBE9DF8
 		return;
 	}
 }
-// Method Definition Index: 30133
+// Method Definition Index: 30134
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass731_0_U3CReleaseAfterLiftU3Eb__0_m72963E68A75080A6A8D6DF0F73EE94C243FEAFC9 (U3CU3Ec__DisplayClass731_0_t612224C416689CCF1DD9334C3B313DBAC17049CB* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17310,7 +17350,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass731_0_U3CReleaseAft
 	RuntimeObject* G_B1_0 = NULL;
 	RuntimeObject* G_B3_0 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:1082>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:1081>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_1 = L_0->___root;
@@ -17348,7 +17388,7 @@ IL_0022:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:1082>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:1081>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_7 = V_0;
 		int32_t L_8 = __this->___id;
 		PointerCaptureHelper_ReleasePointer_m0FF47D46D610A94601B72E011344700B0EA7E1B9(L_7, L_8, NULL);
@@ -17356,7 +17396,7 @@ IL_0022:
 
 IL_0037:
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:1083>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:1082>
 		return;
 	}
 }
@@ -17368,7 +17408,7 @@ IL_0037:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30134
+// Method Definition Index: 30135
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass732_0__ctor_m38113C49CB02269D671AEE8EC2ECE225A1383F6F (U3CU3Ec__DisplayClass732_0_t52C0DD81454772DA855326ECCADEEF860D5D1B00* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -17377,8 +17417,20 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass732_0__ctor_m38113C
 		return;
 	}
 }
-// Method Definition Index: 30135
+// Method Definition Index: 30136
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass732_0_U3CBindScrollLockU3Eb__3_m6E41A5506D134FE212A7B1F668AE498794382AF6 (U3CU3Ec__DisplayClass732_0_t52C0DD81454772DA855326ECCADEEF860D5D1B00* __this, float ___0_v, const RuntimeMethod* method) 
+{
+	{
+		//<source_info:Assets/Scripts/AurFXPanels.cs:1101>
+		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
+		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_1 = __this->___s;
+		NullCheck(L_0);
+		AurFXController_Repin_m2F269E6CA08F0A9C72B2B1FAE9C01C4B5D3A2525(L_0, L_1, NULL);
+		return;
+	}
+}
+// Method Definition Index: 30137
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass732_0_U3CBindScrollLockU3Eb__4_m15553CB731859F7C26434DB7A4FC2E3C2AC31B12 (U3CU3Ec__DisplayClass732_0_t52C0DD81454772DA855326ECCADEEF860D5D1B00* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
 		//<source_info:Assets/Scripts/AurFXPanels.cs:1102>
@@ -17389,18 +17441,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass732_0_U3CBindScroll
 		return;
 	}
 }
-// Method Definition Index: 30136
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass732_0_U3CBindScrollLockU3Eb__4_m15553CB731859F7C26434DB7A4FC2E3C2AC31B12 (U3CU3Ec__DisplayClass732_0_t52C0DD81454772DA855326ECCADEEF860D5D1B00* __this, float ___0_v, const RuntimeMethod* method) 
-{
-	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:1103>
-		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
-		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_1 = __this->___s;
-		NullCheck(L_0);
-		AurFXController_Repin_m2F269E6CA08F0A9C72B2B1FAE9C01C4B5D3A2525(L_0, L_1, NULL);
-		return;
-	}
-}
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
@@ -17409,7 +17449,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass732_0_U3CBindScroll
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30137
+// Method Definition Index: 30138
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass736_0__ctor_m30B631E825CD1E3D84F9E60A2D650675428086AA (U3CU3Ec__DisplayClass736_0_t89495CA705FFE9276A1F001696105B9E887D124D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -17418,21 +17458,21 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass736_0__ctor_m30B631
 		return;
 	}
 }
-// Method Definition Index: 30138
+// Method Definition Index: 30139
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass736_0_U3CEndPtrU3Eb__0_m5D02BE620F98F730E0B6032CC9FDB553E64DF4C2 (U3CU3Ec__DisplayClass736_0_t89495CA705FFE9276A1F001696105B9E887D124D* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXPanels.cs:1132>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:1131>
 		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_0 = __this->___sv;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_1 = __this->___o;
 		NullCheck(L_0);
 		ScrollView_set_scrollOffset_m220AFAC09FA2E3784CBB76EB53D6AD71C056A1D5(L_0, L_1, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:1132>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:1131>
 		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_2 = __this->___sv;
 		float L_3 = __this->___dec;
 		NullCheck(L_2);
 		ScrollView_set_scrollDecelerationRate_m5488890E58182A0F67E48A0A6BA1EEEE381FCE01(L_2, L_3, NULL);
-		//<source_info:Assets/Scripts/AurFXPanels.cs:1132>
+		//<source_info:Assets/Scripts/AurFXPanels.cs:1131>
 		return;
 	}
 }
@@ -17444,7 +17484,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass736_0_U3CEndPtrU3Eb
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30139
+// Method Definition Index: 30140
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass757_0__ctor_m87C8379351D2BDEDD89BE4FDA62A05A4FCD1ECB6 (U3CU3Ec__DisplayClass757_0_t8D98461E723C94D46B7372F642CBB0351FC3C88A* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -17453,7 +17493,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass757_0__ctor_m87C837
 		return;
 	}
 }
-// Method Definition Index: 30140
+// Method Definition Index: 30141
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass757_0_U3CFinishPhoneVideoU3Eb__0_mAD9B736E09935C332D119DEAA59FA00EC3BF872A (U3CU3Ec__DisplayClass757_0_t8D98461E723C94D46B7372F642CBB0351FC3C88A* __this, String_t* ___0_better, String_t* ___1_msg, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17513,7 +17553,7 @@ IL_002e:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30141
+// Method Definition Index: 30142
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_0__ctor_mB5DBB988AF39E80344BE6691FCDC67EFB7F9C1A6 (U3CU3Ec__DisplayClass768_0_t688BE86B2A15EF9D9006D8ED70C8F1D1EA466977* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -17522,7 +17562,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_0__ctor_mB5DBB9
 		return;
 	}
 }
-// Method Definition Index: 30142
+// Method Definition Index: 30143
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_0_U3CPanelPresetsU3Eg__CatU7C0_m33600CC17F2CA8B05657E0E450B8E42B908D6AAE (U3CU3Ec__DisplayClass768_0_t688BE86B2A15EF9D9006D8ED70C8F1D1EA466977* __this, String_t* ___0_key, String_t* ___1_label, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17584,7 +17624,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_0_U3CPanelPrese
 		return;
 	}
 }
-// Method Definition Index: 30143
+// Method Definition Index: 30144
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_0_U3CPanelPresetsU3Eb__1_m46AA46325A5320079A287ECE4A6A15DE1AF5A765 (U3CU3Ec__DisplayClass768_0_t688BE86B2A15EF9D9006D8ED70C8F1D1EA466977* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18289,7 +18329,7 @@ IL_0374:
 		return;
 	}
 }
-// Method Definition Index: 30144
+// Method Definition Index: 30145
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_0_U3CPanelPresetsU3Eb__4_mE8F351979E151884DF3B03B073662F73F5C2E730 (U3CU3Ec__DisplayClass768_0_t688BE86B2A15EF9D9006D8ED70C8F1D1EA466977* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18308,7 +18348,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_0_U3CPanelPrese
 		return;
 	}
 }
-// Method Definition Index: 30145
+// Method Definition Index: 30146
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_0_U3CPanelPresetsU3Eb__2_mF06CBA68EA0E0C96A9BE3D606B662011FC07A551 (U3CU3Ec__DisplayClass768_0_t688BE86B2A15EF9D9006D8ED70C8F1D1EA466977* __this, ChangeEvent_1_tC8920B8153267870361787158B3897821AA4522F* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18369,7 +18409,7 @@ IL_0015:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30146
+// Method Definition Index: 30147
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_1__ctor_m17150474738B371D3405ACB5E1C5BA1222B30CF7 (U3CU3Ec__DisplayClass768_1_tA46A96583E7A244540E191FEFDD884FD54454F80* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18378,7 +18418,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_1__ctor_m171504
 		return;
 	}
 }
-// Method Definition Index: 30147
+// Method Definition Index: 30148
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_1_U3CPanelPresetsU3Eb__3_m9D76D107C6578AA6B18A574ADE52652C03A75D02 (U3CU3Ec__DisplayClass768_1_tA46A96583E7A244540E191FEFDD884FD54454F80* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18496,7 +18536,7 @@ IL_0087:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30148
+// Method Definition Index: 30149
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_2__ctor_m59C01EAD62EAEF888F1E756AD5BCFFBE20EF9D9D (U3CU3Ec__DisplayClass768_2_t85932A290CC631D0F49554F36FF8E8C159423BB0* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18505,7 +18545,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_2__ctor_m59C01E
 		return;
 	}
 }
-// Method Definition Index: 30149
+// Method Definition Index: 30150
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_2_U3CPanelPresetsU3Eb__5_mA1EEBFD4AA661805B06743D33A62298FAEB6B9B9 (U3CU3Ec__DisplayClass768_2_t85932A290CC631D0F49554F36FF8E8C159423BB0* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18533,7 +18573,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_2_U3CPanelPrese
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30150
+// Method Definition Index: 30151
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_3__ctor_m0D2C371CE81225C8F581A69E829FBE352794D79D (U3CU3Ec__DisplayClass768_3_t74880B61E97E804A8BE6FE8E71D91E058345C582* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18542,7 +18582,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_3__ctor_m0D2C37
 		return;
 	}
 }
-// Method Definition Index: 30151
+// Method Definition Index: 30152
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_3_U3CPanelPresetsU3Eb__7_mD3CE239EFFF8ED05CD3159BAA03C53BE1F51881F (U3CU3Ec__DisplayClass768_3_t74880B61E97E804A8BE6FE8E71D91E058345C582* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18562,7 +18602,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_3_U3CPanelPrese
 		return;
 	}
 }
-// Method Definition Index: 30152
+// Method Definition Index: 30153
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_3_U3CPanelPresetsU3Eb__8_m8591C7828B84D9ED54251D669795312A9C09030D (U3CU3Ec__DisplayClass768_3_t74880B61E97E804A8BE6FE8E71D91E058345C582* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18587,7 +18627,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass768_3_U3CPanelPrese
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30153
+// Method Definition Index: 30154
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass770_0__ctor_m64CAD27F6AE7A1189680C2695399B4625DC49AFE (U3CU3Ec__DisplayClass770_0_t008F6A59D94FD54E4D81D0B4854BB3A4EDC02978* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18596,7 +18636,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass770_0__ctor_m64CAD2
 		return;
 	}
 }
-// Method Definition Index: 30154
+// Method Definition Index: 30155
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass770_0_U3CAePresetMenuU3Eb__0_mBB856E40BB478EED5C0CAD38A9693305149D11DE (U3CU3Ec__DisplayClass770_0_t008F6A59D94FD54E4D81D0B4854BB3A4EDC02978* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18612,7 +18652,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass770_0_U3CAePresetMe
 		return;
 	}
 }
-// Method Definition Index: 30155
+// Method Definition Index: 30156
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass770_0_U3CAePresetMenuU3Eb__1_mCA4F58D2FADD08B4BC80F6FBAAA733FD8CFECA3F (U3CU3Ec__DisplayClass770_0_t008F6A59D94FD54E4D81D0B4854BB3A4EDC02978* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18628,7 +18668,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass770_0_U3CAePresetMe
 		return;
 	}
 }
-// Method Definition Index: 30156
+// Method Definition Index: 30157
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass770_0_U3CAePresetMenuU3Eb__2_m2D7F469F0672B9C8F3E5EAD6BC2044813D9E4E2D (U3CU3Ec__DisplayClass770_0_t008F6A59D94FD54E4D81D0B4854BB3A4EDC02978* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18703,7 +18743,7 @@ IL_0042:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30157
+// Method Definition Index: 30158
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_0__ctor_mA013E043A6C0369139580A1CCBECCA1FBDE007D9 (U3CU3Ec__DisplayClass773_0_t55500F545EEA0F90141906C1BC249400860B6D08* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18712,7 +18752,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_0__ctor_mA013E0
 		return;
 	}
 }
-// Method Definition Index: 30158
+// Method Definition Index: 30159
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass773_0_U3CApplyAePresetU3Eb__0_m9606A2824DE25DC5F32453DF2FB69DDF7B18BF31 (U3CU3Ec__DisplayClass773_0_t55500F545EEA0F90141906C1BC249400860B6D08* __this, Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* ___0_q, const RuntimeMethod* method) 
 {
 	{
@@ -18734,7 +18774,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass773_0_U3CApplyAePre
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30159
+// Method Definition Index: 30160
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_1__ctor_m8286BB4CF701CACC3D063D4D0321E818F1868554 (U3CU3Ec__DisplayClass773_1_t024AB8B577D50713BF719D9A47A454B5329BE0E0* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18743,7 +18783,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_1__ctor_m8286BB
 		return;
 	}
 }
-// Method Definition Index: 30160
+// Method Definition Index: 30161
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass773_1_U3CApplyAePresetU3Eb__1_mDD29B3DD996BCEC8F76343538786A729C9B80441 (U3CU3Ec__DisplayClass773_1_t024AB8B577D50713BF719D9A47A454B5329BE0E0* __this, EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* ___0_q, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18773,7 +18813,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass773_1_U3CApplyAePre
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30161
+// Method Definition Index: 30162
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_2__ctor_m4182903EF147BC1DA34A9189C2873D205960E85B (U3CU3Ec__DisplayClass773_2_tEF125F91397F85547C989864C8BD833E0BB299DC* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18782,7 +18822,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_2__ctor_m418290
 		return;
 	}
 }
-// Method Definition Index: 30162
+// Method Definition Index: 30163
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass773_2_U3CApplyAePresetU3Eb__2_m0C836E6ECDB0318CA36D38722DCBA75E2EA4A556 (U3CU3Ec__DisplayClass773_2_tEF125F91397F85547C989864C8BD833E0BB299DC* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -18807,7 +18847,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass773_2_U3CApplyAePr
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30163
+// Method Definition Index: 30164
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_3__ctor_mFB02831437E0AC81B4B854E143B797E3CCA3796E (U3CU3Ec__DisplayClass773_3_t2DFDC2C70B23BFB1153D4B9256CA8B8416744715* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18816,7 +18856,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_3__ctor_mFB0283
 		return;
 	}
 }
-// Method Definition Index: 30164
+// Method Definition Index: 30165
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass773_3_U3CApplyAePresetU3Eb__3_m45C10E4D321AD58DBC9A38A180AC72986CE44993 (U3CU3Ec__DisplayClass773_3_t2DFDC2C70B23BFB1153D4B9256CA8B8416744715* __this, EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* ___0_q, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18846,7 +18886,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass773_3_U3CApplyAePre
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30165
+// Method Definition Index: 30166
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_4__ctor_m26E8AB56E9C4A67BBC8DBC4BE463168164989A6C (U3CU3Ec__DisplayClass773_4_tF6526E0C281DD20B3948505063D017AF28A6263F* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18855,7 +18895,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass773_4__ctor_m26E8AB
 		return;
 	}
 }
-// Method Definition Index: 30166
+// Method Definition Index: 30167
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass773_4_U3CApplyAePresetU3Eb__4_m12D950E3AC778BB2BA8A6524CB0EAE0E870455AF (U3CU3Ec__DisplayClass773_4_tF6526E0C281DD20B3948505063D017AF28A6263F* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -18887,7 +18927,7 @@ IL_0011:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30167
+// Method Definition Index: 30168
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass784_0__ctor_mDCD6B57DF9F27C3C580A0121BFB627F90693155F (U3CU3Ec__DisplayClass784_0_tAA23C1594839E05DECF4B3D5741324BE249B3231* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18896,7 +18936,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass784_0__ctor_mDCD6B5
 		return;
 	}
 }
-// Method Definition Index: 30168
+// Method Definition Index: 30169
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass784_0_U3CQFindU3Eb__0_mD95F9EA8A10A67B6D8696D60F42CE6FD1593A995 (U3CU3Ec__DisplayClass784_0_tAA23C1594839E05DECF4B3D5741324BE249B3231* __this, Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* ___0_e, const RuntimeMethod* method) 
 {
 	{
@@ -18918,7 +18958,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass784_0_U3CQFindU3Eb_
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30169
+// Method Definition Index: 30170
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass791_0__ctor_m7530317AD9018C5A6B913EADF6D2E837197E4F05 (U3CU3Ec__DisplayClass791_0_t004FABD36205FDF1552E1A8376ACB74C6628C6C7* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -18927,7 +18967,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass791_0__ctor_m753031
 		return;
 	}
 }
-// Method Definition Index: 30170
+// Method Definition Index: 30171
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass791_0_U3CQSliderU3Eb__0_mCBE5817903C009AB937B1FFD88594796149AA13F (U3CU3Ec__DisplayClass791_0_t004FABD36205FDF1552E1A8376ACB74C6628C6C7* __this, const RuntimeMethod* method) 
 {
 	{
@@ -18944,7 +18984,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass791_0_U3CQSliderU3
 		return L_4;
 	}
 }
-// Method Definition Index: 30171
+// Method Definition Index: 30172
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass791_0_U3CQSliderU3Eb__1_mE88E5E8457492091FDCF71B990CD864A73803BBA (U3CU3Ec__DisplayClass791_0_t004FABD36205FDF1552E1A8376ACB74C6628C6C7* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -18957,7 +18997,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass791_0_U3CQSliderU3E
 		return;
 	}
 }
-// Method Definition Index: 30172
+// Method Definition Index: 30173
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass791_0_U3CQSliderU3Eb__2_mBA2D087A12DCA335E147DE075540AC68F824A8A8 (U3CU3Ec__DisplayClass791_0_t004FABD36205FDF1552E1A8376ACB74C6628C6C7* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -19006,7 +19046,7 @@ IL_003e:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30173
+// Method Definition Index: 30174
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass812_0__ctor_m0EBB2446759F325E95929EDDFEE7C995FE34A9F7 (U3CU3Ec__DisplayClass812_0_tB000E9CF7F67BE0FB5381DE8DFEBAC4C57485872* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19015,7 +19055,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass812_0__ctor_m0EBB24
 		return;
 	}
 }
-// Method Definition Index: 30174
+// Method Definition Index: 30175
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass812_0_U3CQNiceU3Eb__0_m4792E62D6AF848AC884339672A7C85328701BA73 (U3CU3Ec__DisplayClass812_0_tB000E9CF7F67BE0FB5381DE8DFEBAC4C57485872* __this, QFx_tD126FD227E995057F181CEAD9E6D916E951D3BD4* ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -19037,7 +19077,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass812_0_U3CQNiceU3Eb_
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30175
+// Method Definition Index: 30176
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_0__ctor_mA2B928AD133952523FBB61B8F0F0485B0BE4CD35 (U3CU3Ec__DisplayClass813_0_tA4281BFCB1D606E3333D251E177615FC1CCE65B9* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19046,7 +19086,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_0__ctor_mA2B928
 		return;
 	}
 }
-// Method Definition Index: 30176
+// Method Definition Index: 30177
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_0_U3CQPanelFxU3Eb__0_m44E3E119B319CE618FFD9B8B989909A5AEDA50DB (U3CU3Ec__DisplayClass813_0_tA4281BFCB1D606E3333D251E177615FC1CCE65B9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -19062,7 +19102,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_0_U3CQPanelFxU3
 		return;
 	}
 }
-// Method Definition Index: 30177
+// Method Definition Index: 30178
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_0_U3CQPanelFxU3Eb__1_mEF088624A76505B9B178CA11119416C9E6F86712 (U3CU3Ec__DisplayClass813_0_tA4281BFCB1D606E3333D251E177615FC1CCE65B9* __this, const RuntimeMethod* method) 
 {
 	{
@@ -19078,7 +19118,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_0_U3CQPanelFxU3
 		return;
 	}
 }
-// Method Definition Index: 30178
+// Method Definition Index: 30179
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_0_U3CQPanelFxU3Eg__FillU7C2_m78C03462105D04096CB9777F5C3023DA7BE2027D (U3CU3Ec__DisplayClass813_0_tA4281BFCB1D606E3333D251E177615FC1CCE65B9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19275,7 +19315,7 @@ IL_00fa:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30179
+// Method Definition Index: 30180
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_1__ctor_m6A29E70184220FD1FD5D7E5ED0578E507C9BCFDD (U3CU3Ec__DisplayClass813_1_t6D4FF9C772ADB34237FCACC538F92D066D03FF3B* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19284,7 +19324,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_1__ctor_m6A29E7
 		return;
 	}
 }
-// Method Definition Index: 30180
+// Method Definition Index: 30181
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass813_1_U3CQPanelFxU3Eb__3_m0E1BB836196B709A972500BDF8F81B33C523B9E0 (U3CU3Ec__DisplayClass813_1_t6D4FF9C772ADB34237FCACC538F92D066D03FF3B* __this, QFx_tD126FD227E995057F181CEAD9E6D916E951D3BD4* ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -19300,7 +19340,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass813_1_U3CQPanelFxU3
 		return L_4;
 	}
 }
-// Method Definition Index: 30181
+// Method Definition Index: 30182
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_1_U3CQPanelFxU3Eb__4_m7D1D16198E1D12D9E768D1116BA886F4CDBFEA97 (U3CU3Ec__DisplayClass813_1_t6D4FF9C772ADB34237FCACC538F92D066D03FF3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19361,7 +19401,7 @@ IL_0048:
 		return;
 	}
 }
-// Method Definition Index: 30182
+// Method Definition Index: 30183
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_1_U3CQPanelFxU3Eb__5_m363DD0ED3C83EE6A638505DD6C76855A62522D42 (U3CU3Ec__DisplayClass813_1_t6D4FF9C772ADB34237FCACC538F92D066D03FF3B* __this, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -19407,7 +19447,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_1_U3CQPanelFxU3
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30183
+// Method Definition Index: 30184
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_2__ctor_m611EA4347015608A34B1ABD9EE370B7100D9059D (U3CU3Ec__DisplayClass813_2_t27447ACEFC373B1F3D5AE4CB50FC1D4C0BB9F7F4* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19416,7 +19456,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_2__ctor_m611EA4
 		return;
 	}
 }
-// Method Definition Index: 30184
+// Method Definition Index: 30185
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass813_2_U3CQPanelFxU3Eb__6_m5991372ED1A99425135AFA1C76B605F56C2F46DE (U3CU3Ec__DisplayClass813_2_t27447ACEFC373B1F3D5AE4CB50FC1D4C0BB9F7F4* __this, EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -19438,7 +19478,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CU3Ec__DisplayClass813_2_U3CQPanelFxU3
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30185
+// Method Definition Index: 30186
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_3__ctor_m231BFE7723D0ECB9A1E0C3EC86341D4EA4BC457F (U3CU3Ec__DisplayClass813_3_tFE209CA86AED5BD6C5026AB6E2B87127E763E511* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19447,7 +19487,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_3__ctor_m231BFE
 		return;
 	}
 }
-// Method Definition Index: 30186
+// Method Definition Index: 30187
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_3_U3CQPanelFxU3Eb__7_mD20A4ADBED644E364D4A62DBFFA7873F8FC789D9 (U3CU3Ec__DisplayClass813_3_tFE209CA86AED5BD6C5026AB6E2B87127E763E511* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19550,7 +19590,7 @@ IL_0035:
 		return;
 	}
 }
-// Method Definition Index: 30187
+// Method Definition Index: 30188
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* U3CU3Ec__DisplayClass813_3_U3CQPanelFxU3Eb__8_mB079182282CCD15844AC713EB455FA1D2230CBDA (U3CU3Ec__DisplayClass813_3_tFE209CA86AED5BD6C5026AB6E2B87127E763E511* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19576,7 +19616,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30188
+// Method Definition Index: 30189
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_4__ctor_m07FFBBB73491953B27852363922888EB0964FBC0 (U3CU3Ec__DisplayClass813_4_t9DF94D6D8A472F1740672222082D2C006DA05E01* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19585,7 +19625,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_4__ctor_m07FFBB
 		return;
 	}
 }
-// Method Definition Index: 30189
+// Method Definition Index: 30190
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass813_4_U3CQPanelFxU3Eb__9_m5B59356B622BDDE4189B00C49660BA3D25FBC548 (U3CU3Ec__DisplayClass813_4_t9DF94D6D8A472F1740672222082D2C006DA05E01* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19695,7 +19735,7 @@ IL_0075:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30190
+// Method Definition Index: 30191
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass814_0__ctor_mFB446C1EEA3DA7F696A8AFC95A99ACAEFE3A880D (U3CU3Ec__DisplayClass814_0_t3E6B3FD1156F9ABCFE83E9CCA3A89AE579870978* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19704,7 +19744,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass814_0__ctor_mFB446C
 		return;
 	}
 }
-// Method Definition Index: 30191
+// Method Definition Index: 30192
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass814_0_U3CQPanelFilterU3Eb__0_mE2899ABF0256857DC734A7C592ED16C613A0F7AE (U3CU3Ec__DisplayClass814_0_t3E6B3FD1156F9ABCFE83E9CCA3A89AE579870978* __this, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -19756,7 +19796,7 @@ IL_0009:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30192
+// Method Definition Index: 30193
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass814_1__ctor_m34EF39053769F7B8B81E3E151BAEB6D1ABB6CB99 (U3CU3Ec__DisplayClass814_1_t9407043CBDAE63544F3BC135D02F003805B8EBFA* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19765,7 +19805,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass814_1__ctor_m34EF39
 		return;
 	}
 }
-// Method Definition Index: 30193
+// Method Definition Index: 30194
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* U3CU3Ec__DisplayClass814_1_U3CQPanelFilterU3Eg__MakeU7C1_m18C4076F541FAC12D07FED90FF585F3E43261948 (U3CU3Ec__DisplayClass814_1_t9407043CBDAE63544F3BC135D02F003805B8EBFA* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19793,7 +19833,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083
 		return L_3;
 	}
 }
-// Method Definition Index: 30194
+// Method Definition Index: 30195
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass814_1_U3CQPanelFilterU3Eb__2_m8F06C983FDB1F6DA23B41806508279E83F747B01 (U3CU3Ec__DisplayClass814_1_t9407043CBDAE63544F3BC135D02F003805B8EBFA* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -19899,7 +19939,7 @@ IL_0052:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30195
+// Method Definition Index: 30196
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass815_0__ctor_m39530EDB134E49F689590A4C726F7281D77A12D8 (U3CU3Ec__DisplayClass815_0_t5CBE3BF7FCA678A890A0F62A8FCC824465AEFD03* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19908,7 +19948,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass815_0__ctor_m39530E
 		return;
 	}
 }
-// Method Definition Index: 30196
+// Method Definition Index: 30197
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass815_0_U3CQPanelAdjustU3Eb__0_mA0E7F3E20CE42DECE78EE6CF2958D4046167947D (U3CU3Ec__DisplayClass815_0_t5CBE3BF7FCA678A890A0F62A8FCC824465AEFD03* __this, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -19946,7 +19986,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass815_0_U3CQPanelAdju
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30197
+// Method Definition Index: 30198
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass815_1__ctor_mECC4E88F0B25DB4E11FB5DCC2E4A9DE8BBB54CB5 (U3CU3Ec__DisplayClass815_1_t394EFCFB1F201FCFB578331DAD4DABC7EB0860E8* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -19955,7 +19995,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass815_1__ctor_mECC4E8
 		return;
 	}
 }
-// Method Definition Index: 30198
+// Method Definition Index: 30199
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass815_1_U3CQPanelAdjustU3Eb__1_mEF1628C39D34ED2CC618AACD8F7DE78B3FE340E3 (U3CU3Ec__DisplayClass815_1_t394EFCFB1F201FCFB578331DAD4DABC7EB0860E8* __this, const RuntimeMethod* method) 
 {
 	{
@@ -19974,7 +20014,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass815_1_U3CQPanelAdj
 		return L_5;
 	}
 }
-// Method Definition Index: 30199
+// Method Definition Index: 30200
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass815_1_U3CQPanelAdjustU3Eb__2_m89934126F14DF454A0275EE6780DB724360CAAD1 (U3CU3Ec__DisplayClass815_1_t394EFCFB1F201FCFB578331DAD4DABC7EB0860E8* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20051,7 +20091,7 @@ IL_0048:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30200
+// Method Definition Index: 30201
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_0__ctor_m583FE37A5638F728CA9627BD8AEECD10909E8EBA (U3CU3Ec__DisplayClass818_0_tE2059982ED55E33C2B601D3453DA3D2353C0EB91* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -20060,7 +20100,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_0__ctor_m583FE3
 		return;
 	}
 }
-// Method Definition Index: 30201
+// Method Definition Index: 30202
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass818_0_U3CQPanelAnimU3Eb__0_m8553DCDB6809B86E449D2D39AFC00A844136D8B2 (U3CU3Ec__DisplayClass818_0_tE2059982ED55E33C2B601D3453DA3D2353C0EB91* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20101,7 +20141,7 @@ IL_0029:
 		return L_7;
 	}
 }
-// Method Definition Index: 30202
+// Method Definition Index: 30203
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_0_U3CQPanelAnimU3Eb__1_m078849F7C86030AEC21598EEA06B08D9B86C3E51 (U3CU3Ec__DisplayClass818_0_tE2059982ED55E33C2B601D3453DA3D2353C0EB91* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -20163,7 +20203,7 @@ IL_004b:
 		return;
 	}
 }
-// Method Definition Index: 30203
+// Method Definition Index: 30204
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_0_U3CQPanelAnimU3Eb__3_m70766D5E55212DFB363FA5AC15FB8804640958EE (U3CU3Ec__DisplayClass818_0_tE2059982ED55E33C2B601D3453DA3D2353C0EB91* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20375,7 +20415,7 @@ IL_0123:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30204
+// Method Definition Index: 30205
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_1__ctor_mEE6FFDC2DE882E36A13FBA54503C034FA459ED2A (U3CU3Ec__DisplayClass818_1_t80D6F4E65FC964E2BE5E276CEDFF05651CBD7D2C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -20384,7 +20424,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_1__ctor_mEE6FFD
 		return;
 	}
 }
-// Method Definition Index: 30205
+// Method Definition Index: 30206
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_1_U3CQPanelAnimU3Eb__4_m20B90AD96C84524E2F8FB281229BD3320642E295 (U3CU3Ec__DisplayClass818_1_t80D6F4E65FC964E2BE5E276CEDFF05651CBD7D2C* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20413,7 +20453,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_1_U3CQPanelAnim
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30206
+// Method Definition Index: 30207
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_2__ctor_m4410E13DC2920C0A0B2407FE337FCBC28A7C1EC1 (U3CU3Ec__DisplayClass818_2_t821E7DBC8138592377CF1929C14E65D6D7118A0C* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -20422,7 +20462,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_2__ctor_m4410E1
 		return;
 	}
 }
-// Method Definition Index: 30207
+// Method Definition Index: 30208
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass818_2_U3CQPanelAnimU3Eb__5_mBD43A052ABB68761B084869CC116DBF99A0EC313 (U3CU3Ec__DisplayClass818_2_t821E7DBC8138592377CF1929C14E65D6D7118A0C* __this, const RuntimeMethod* method) 
 {
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B9_0 = NULL;
@@ -20597,7 +20637,7 @@ IL_011e:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30208
+// Method Definition Index: 30209
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_0__ctor_m7041A51FDB67A16FC4047FCC316AB40395141C7B (U3CU3Ec__DisplayClass821_0_t35B38CB01DF776DB2BD1A1788D9B43C5B938BFC0* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -20606,7 +20646,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_0__ctor_m7041A5
 		return;
 	}
 }
-// Method Definition Index: 30209
+// Method Definition Index: 30210
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass821_0_U3CQPanelSpeedU3Eb__1_mADB2E8308B004B132560A36DBEA74F9ECA7BCBD3 (U3CU3Ec__DisplayClass821_0_t35B38CB01DF776DB2BD1A1788D9B43C5B938BFC0* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20617,7 +20657,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass821_0_U3CQPanelSpe
 		return ((float)(L_1/(100.0f)));
 	}
 }
-// Method Definition Index: 30210
+// Method Definition Index: 30211
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_0_U3CQPanelSpeedU3Eb__2_m3E39CDA09ED901943C532C750D5BD9EF55245D67 (U3CU3Ec__DisplayClass821_0_t35B38CB01DF776DB2BD1A1788D9B43C5B938BFC0* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -20630,7 +20670,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_0_U3CQPanelSpee
 		return;
 	}
 }
-// Method Definition Index: 30211
+// Method Definition Index: 30212
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_0_U3CQPanelSpeedU3Eb__4_m32C97B162FA0A4A16C53E4B561F60B10D963BD10 (U3CU3Ec__DisplayClass821_0_t35B38CB01DF776DB2BD1A1788D9B43C5B938BFC0* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20642,7 +20682,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_0_U3CQPanelSpee
 		return;
 	}
 }
-// Method Definition Index: 30212
+// Method Definition Index: 30213
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_0_U3CQPanelSpeedU3Eb__5_m0FA607F2A3C5D5D884313B57A2C4E17E7F52E126 (U3CU3Ec__DisplayClass821_0_t35B38CB01DF776DB2BD1A1788D9B43C5B938BFC0* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20717,7 +20757,7 @@ IL_006d:
 		return;
 	}
 }
-// Method Definition Index: 30213
+// Method Definition Index: 30214
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_0_U3CQPanelSpeedU3Eb__0_m2164937813F463750A9C7FFF01A3DF0AB8169402 (U3CU3Ec__DisplayClass821_0_t35B38CB01DF776DB2BD1A1788D9B43C5B938BFC0* __this, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -20778,7 +20818,7 @@ IL_007c:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30214
+// Method Definition Index: 30215
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_1__ctor_m14929C15396F80474F335896623C0225750F3C12 (U3CU3Ec__DisplayClass821_1_t6D03909CF75A6C47CBE5DD40E511A886A8B30618* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -20787,7 +20827,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_1__ctor_m14929C
 		return;
 	}
 }
-// Method Definition Index: 30215
+// Method Definition Index: 30216
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_1_U3CQPanelSpeedU3Eb__6_m0BBF3333540386AEA0B554577DA61F45420A4D65 (U3CU3Ec__DisplayClass821_1_t6D03909CF75A6C47CBE5DD40E511A886A8B30618* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20812,7 +20852,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_1_U3CQPanelSpee
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30216
+// Method Definition Index: 30217
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_2__ctor_mC10144E227B4907B59346E04CA65255E4FF80213 (U3CU3Ec__DisplayClass821_2_t4815192B0073A9B96185C62A17A68BDD6B588F96* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -20821,7 +20861,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_2__ctor_mC10144
 		return;
 	}
 }
-// Method Definition Index: 30217
+// Method Definition Index: 30218
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_2_U3CQPanelSpeedU3Eb__7_m95F75C96C1F7669B93D92D7C8E039DF9D42EE9E1 (U3CU3Ec__DisplayClass821_2_t4815192B0073A9B96185C62A17A68BDD6B588F96* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20839,7 +20879,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_2_U3CQPanelSpee
 		return;
 	}
 }
-// Method Definition Index: 30218
+// Method Definition Index: 30219
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass821_2_U3CQPanelSpeedU3Eb__8_mC3AF2D01847B6988D01A02D4B942C4EB7F4D067D (U3CU3Ec__DisplayClass821_2_t4815192B0073A9B96185C62A17A68BDD6B588F96* __this, MeshGenerationContext_tD1BD8DB52C7126A7987DE5DF1A4AF47A906EAF62* ___0_mgc, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21001,7 +21041,7 @@ IL_00ce:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30219
+// Method Definition Index: 30220
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0__ctor_m06C03DC1CC2824183069B2E28B090F3016394220 (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21010,7 +21050,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0__ctor_m06C03D
 		return;
 	}
 }
-// Method Definition Index: 30220
+// Method Definition Index: 30221
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__0_mBDEA2EB96AF1917E71DC91FF47F2C5EA847335D3 (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21029,7 +21069,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass823_0_U3CQPanelSiz
 		return L_5;
 	}
 }
-// Method Definition Index: 30221
+// Method Definition Index: 30222
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__1_m96B96F3DC88E6AAEC82942D35C7672505124E52A (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -21044,7 +21084,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSize
 		return;
 	}
 }
-// Method Definition Index: 30222
+// Method Definition Index: 30223
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__3_mD76112C0591052C7E63C44963D2076A13DC821CC (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21063,7 +21103,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass823_0_U3CQPanelSiz
 		return L_5;
 	}
 }
-// Method Definition Index: 30223
+// Method Definition Index: 30224
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__4_mE1BCCBD40465E1E357F9486D97A0D14CF683325E (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -21078,7 +21118,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSize
 		return;
 	}
 }
-// Method Definition Index: 30224
+// Method Definition Index: 30225
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__6_m36221E99F9995F21566BA955270681EC60C428D3 (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21097,7 +21137,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass823_0_U3CQPanelSiz
 		return L_5;
 	}
 }
-// Method Definition Index: 30225
+// Method Definition Index: 30226
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__7_m2236E5332F040C57B73DAB384D369ED845198C2F (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -21112,7 +21152,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSize
 		return;
 	}
 }
-// Method Definition Index: 30226
+// Method Definition Index: 30227
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__9_mF9E61A87B6592E247D9984628BA3B2D999CE52F5 (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21123,7 +21163,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSize
 		return;
 	}
 }
-// Method Definition Index: 30227
+// Method Definition Index: 30228
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__10_mF4BB839C810BF76FD56F554C007A50D35D8170A2 (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21134,7 +21174,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSize
 		return;
 	}
 }
-// Method Definition Index: 30228
+// Method Definition Index: 30229
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__11_m7A7AA3153EDAB631BC36455B462A852FB41DB390 (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21145,7 +21185,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSize
 		return;
 	}
 }
-// Method Definition Index: 30229
+// Method Definition Index: 30230
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__12_mC568A7F21C10F78941D9797443DB512312A46748 (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21174,7 +21214,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass823_0_U3CQPane
 		return L_7;
 	}
 }
-// Method Definition Index: 30230
+// Method Definition Index: 30231
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSizeU3Eb__13_mE443CF4C8F1AAAE87BF72F90082EAF6B5F1EAE56 (U3CU3Ec__DisplayClass823_0_t07A686076E52274E2A859E336694E75FBE40252D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21194,7 +21234,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass823_0_U3CQPanelSize
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30231
+// Method Definition Index: 30232
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass825_0__ctor_m76AFCB4883F082F5B95CA466BFAD234448F5DA42 (U3CU3Ec__DisplayClass825_0_t07F32E4CA014E407ED55506BA257BBFCAF984B05* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21211,7 +21251,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass825_0__ctor_m76AFCB
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30232
+// Method Definition Index: 30233
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass825_1__ctor_m3B6A3EF1BF9A27E2422FC75953B8DDC60CBC1D90 (U3CU3Ec__DisplayClass825_1_tB74165112EAC7D9188940F64DB0B98876B9D864D* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21220,7 +21260,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass825_1__ctor_m3B6A3E
 		return;
 	}
 }
-// Method Definition Index: 30233
+// Method Definition Index: 30234
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass825_1_U3CFitButtonsU3Eb__0_mF1275D8A4E1D3FFEC6BFF61E7FDDD4573E328311 (U3CU3Ec__DisplayClass825_1_tB74165112EAC7D9188940F64DB0B98876B9D864D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21261,7 +21301,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass825_1_U3CFitButtons
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30234
+// Method Definition Index: 30235
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass826_0__ctor_mDFA634BD19F09A1BCF8386355FF6BEE8DDC8AAD3 (U3CU3Ec__DisplayClass826_0_t4AF5BD0DA820DC5BA741A9AB417A218F2FE592A3* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21270,7 +21310,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass826_0__ctor_mDFA634
 		return;
 	}
 }
-// Method Definition Index: 30235
+// Method Definition Index: 30236
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass826_0_U3CQPanelCanvasU3Eb__6_m461D255F6DDEC9B1406BF7CAAFDF491DFCD4EF4E (U3CU3Ec__DisplayClass826_0_t4AF5BD0DA820DC5BA741A9AB417A218F2FE592A3* __this, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -21359,7 +21399,7 @@ IL_0059:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30236
+// Method Definition Index: 30237
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0__ctor_m580BEFC99AC3B7C9849B666087A2EEBF4AF7AFB5 (U3CU3Ec__DisplayClass828_0_t12E28F5C540FA697BBA3606CF9A974DEBB9E6A0F* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21368,7 +21408,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0__ctor_m580BEF
 		return;
 	}
 }
-// Method Definition Index: 30237
+// Method Definition Index: 30238
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0_U3CQPanelTextU3Eb__0_mF5D69EC54F33681F4E89DBE329714D534DB15177 (U3CU3Ec__DisplayClass828_0_t12E28F5C540FA697BBA3606CF9A974DEBB9E6A0F* __this, String_t* ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -21386,7 +21426,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0_U3CQPanelText
 		return;
 	}
 }
-// Method Definition Index: 30238
+// Method Definition Index: 30239
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass828_0_U3CQPanelTextU3Eb__1_m2ACC0EFE27E1ED8E16BBA6240F4FDC5A572D931C (U3CU3Ec__DisplayClass828_0_t12E28F5C540FA697BBA3606CF9A974DEBB9E6A0F* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21397,7 +21437,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass828_0_U3CQPanelTex
 		return L_1;
 	}
 }
-// Method Definition Index: 30239
+// Method Definition Index: 30240
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0_U3CQPanelTextU3Eb__2_m69BD934C2D9AF6902F91A4302745A5F7BBB4A4BE (U3CU3Ec__DisplayClass828_0_t12E28F5C540FA697BBA3606CF9A974DEBB9E6A0F* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -21416,7 +21456,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0_U3CQPanelText
 		return;
 	}
 }
-// Method Definition Index: 30240
+// Method Definition Index: 30241
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0_U3CQPanelTextU3Eg__AlU7C4_m2EB41F80C7647474879EA628A40D5EAED6C88866 (U3CU3Ec__DisplayClass828_0_t12E28F5C540FA697BBA3606CF9A974DEBB9E6A0F* __this, String_t* ___0_n, int32_t ___1_a, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21459,7 +21499,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0_U3CQPanelText
 		return;
 	}
 }
-// Method Definition Index: 30241
+// Method Definition Index: 30242
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0_U3CQPanelTextU3Eb__5_m2C70DE78937A7720787D950F3128270392D65009 (U3CU3Ec__DisplayClass828_0_t12E28F5C540FA697BBA3606CF9A974DEBB9E6A0F* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21506,7 +21546,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_0_U3CQPanelText
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30242
+// Method Definition Index: 30243
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_1__ctor_mB813B79908FBAF1577D7757A0E95532147EF46AB (U3CU3Ec__DisplayClass828_1_t3782E66F723CCFF4B6F47F3CFBF939CDA592F6D7* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21515,7 +21555,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_1__ctor_mB813B7
 		return;
 	}
 }
-// Method Definition Index: 30243
+// Method Definition Index: 30244
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_1_U3CQPanelTextU3Eb__6_m8552B56326B8ADB3B67D0D0CAFEAD9E1EC455AF0 (U3CU3Ec__DisplayClass828_1_t3782E66F723CCFF4B6F47F3CFBF939CDA592F6D7* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21633,7 +21673,7 @@ IL_0086:
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30244
+// Method Definition Index: 30245
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_2__ctor_mA0DF965A470C00D281A47E82A7ABDD7F4C7A77E7 (U3CU3Ec__DisplayClass828_2_tD3A7C2180041E0DE05E578681FC452B722DD206B* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21642,7 +21682,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_2__ctor_mA0DF96
 		return;
 	}
 }
-// Method Definition Index: 30245
+// Method Definition Index: 30246
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_2_U3CQPanelTextU3Eb__7_m7DD7D196E05D33A0D11A9A911E87CA6C7FFF40C7 (U3CU3Ec__DisplayClass828_2_tD3A7C2180041E0DE05E578681FC452B722DD206B* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21683,7 +21723,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_2_U3CQPanelText
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30246
+// Method Definition Index: 30247
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_3__ctor_m0AA267680D0C7EA6CF60295247FD06B2E19819BA (U3CU3Ec__DisplayClass828_3_t898F2D10370C1F2837E01F14A45236B67200CC67* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21692,7 +21732,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_3__ctor_m0AA267
 		return;
 	}
 }
-// Method Definition Index: 30247
+// Method Definition Index: 30248
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_3_U3CQPanelTextU3Eb__8_mB205D5B97202A452C4A2ACE4B9D2A30A0C57FBA3 (U3CU3Ec__DisplayClass828_3_t898F2D10370C1F2837E01F14A45236B67200CC67* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21780,7 +21820,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_3_U3CQPanelText
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30248
+// Method Definition Index: 30249
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_4__ctor_m5E2086085344C462DCDCB8828682395B06C6D8AB (U3CU3Ec__DisplayClass828_4_t909163D84E5642E7D5C896C6561D5E1215A0ACE4* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21789,7 +21829,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_4__ctor_m5E2086
 		return;
 	}
 }
-// Method Definition Index: 30249
+// Method Definition Index: 30250
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_4_U3CQPanelTextU3Eb__9_m5B1B8ADAD40BB509E26A343143D1097463B655A3 (U3CU3Ec__DisplayClass828_4_t909163D84E5642E7D5C896C6561D5E1215A0ACE4* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21822,7 +21862,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass828_4_U3CQPanelText
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30250
+// Method Definition Index: 30251
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0__ctor_m42A432FF4113E7F9B57F54DAEE0F387195C1C779 (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21831,7 +21871,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0__ctor_m42A432
 		return;
 	}
 }
-// Method Definition Index: 30251
+// Method Definition Index: 30252
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__0_mB074F039D1DB34B56855CB71CE0CAC6A06B16B74 (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21852,7 +21892,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 		return;
 	}
 }
-// Method Definition Index: 30252
+// Method Definition Index: 30253
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__1_m67A12CB255DF07F442D0CF7930D8E2819C15425F (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21864,7 +21904,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 		return;
 	}
 }
-// Method Definition Index: 30253
+// Method Definition Index: 30254
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__2_m5B7F60B861C24701325AE8D9A3475488DDC8BA98 (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21876,7 +21916,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 		return;
 	}
 }
-// Method Definition Index: 30254
+// Method Definition Index: 30255
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__3_mE74B404CFFD9F6D96D2B18AAB3C996F62D810E9E (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21887,7 +21927,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 		return;
 	}
 }
-// Method Definition Index: 30255
+// Method Definition Index: 30256
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__4_m8818D2FD7D4A82F4E6C54DE1DB628E67F453ECE0 (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21898,7 +21938,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 		return;
 	}
 }
-// Method Definition Index: 30256
+// Method Definition Index: 30257
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__5_mBF06AF5BF3E1A4994E02B4D55FB9AB0CC344BCD9 (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21910,7 +21950,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 		return;
 	}
 }
-// Method Definition Index: 30257
+// Method Definition Index: 30258
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__6_m36BF94A834CC272F027A0C1AF9351544FB99AD9A (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21927,7 +21967,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 		return;
 	}
 }
-// Method Definition Index: 30258
+// Method Definition Index: 30259
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__7_m9C0CB52664C6133ACF645BFC214A494D0E34B995 (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -21957,7 +21997,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 		return;
 	}
 }
-// Method Definition Index: 30259
+// Method Definition Index: 30260
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__8_m5CB0AA748BE24B1AE3634ADB680FE9AC4D3D205C (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21982,7 +22022,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 		return;
 	}
 }
-// Method Definition Index: 30260
+// Method Definition Index: 30261
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__9_mBA24798463AF979EF5799DE3EF26191F8C1AE85E (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22044,7 +22084,7 @@ IL_0035:
 		return;
 	}
 }
-// Method Definition Index: 30261
+// Method Definition Index: 30262
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__11_mC5266CCA24D1CA2B97D83600782D8F98F6286E00 (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -22092,7 +22132,7 @@ IL_0009:
 		return;
 	}
 }
-// Method Definition Index: 30262
+// Method Definition Index: 30263
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayerMenuU3Eb__10_m253E710370290AA0461505D767E478F7A9D59522 (U3CU3Ec__DisplayClass831_0_t17BA810E6DC1CF47D8DA4876EC7947A91377DB4A* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22116,7 +22156,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass831_0_U3CQuickLayer
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30263
+// Method Definition Index: 30264
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0__ctor_m9BDDAD07F2A14CE9253F91B0826C927B72A7F512 (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -22125,7 +22165,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0__ctor_m9BDDAD
 		return;
 	}
 }
-// Method Definition Index: 30264
+// Method Definition Index: 30265
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0_U3CColorRowU3Eb__0_mCE718EBB808F8C2D18B79F7450EF8CE23E4941F1 (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22170,7 +22210,7 @@ IL_002f:
 		return;
 	}
 }
-// Method Definition Index: 30265
+// Method Definition Index: 30266
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0_U3CColorRowU3Eg__SyncU7C1_mA0638AD1507348AF113383ACB0DC9EEF1C8C6F44 (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, const RuntimeMethod* method) 
 {
 	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F V_0;
@@ -22230,7 +22270,7 @@ IL_007b:
 		return;
 	}
 }
-// Method Definition Index: 30266
+// Method Definition Index: 30267
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0_U3CColorRowU3Eg__PutU7C2_m3B3B9242483223BC3726F172D2DE834C38D79892 (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22246,7 +22286,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0_U3CColorRowU3
 		return;
 	}
 }
-// Method Definition Index: 30267
+// Method Definition Index: 30268
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass832_0_U3CColorRowU3Eb__3_m10FA579477323375F1887200206CF47101077176 (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22257,7 +22297,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass832_0_U3CColorRowU
 		return ((float)il2cpp_codegen_multiply(L_0, (360.0f)));
 	}
 }
-// Method Definition Index: 30268
+// Method Definition Index: 30269
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0_U3CColorRowU3Eb__4_m0A5EB5D693404CF128BBCCCA77F01F553A382EA5 (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, float ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -22302,7 +22342,7 @@ IL_0052:
 		return;
 	}
 }
-// Method Definition Index: 30269
+// Method Definition Index: 30270
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass832_0_U3CColorRowU3Eb__6_mB2757D0889BC67AD5D07E1EC31494AB11689DA82 (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22313,7 +22353,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass832_0_U3CColorRowU
 		return ((float)il2cpp_codegen_multiply(L_0, (100.0f)));
 	}
 }
-// Method Definition Index: 30270
+// Method Definition Index: 30271
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0_U3CColorRowU3Eb__7_m2C3BEE4176636EFB06ECD5A518DB1AF1BCC9717C (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, float ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -22330,7 +22370,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0_U3CColorRowU3
 		return;
 	}
 }
-// Method Definition Index: 30271
+// Method Definition Index: 30272
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass832_0_U3CColorRowU3Eb__9_m6BDCC624539F4E8F0602B3933ACEA987DADF4FFA (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22341,7 +22381,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass832_0_U3CColorRowU
 		return ((float)il2cpp_codegen_multiply(L_0, (100.0f)));
 	}
 }
-// Method Definition Index: 30272
+// Method Definition Index: 30273
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0_U3CColorRowU3Eb__10_m5E25AE76980CEBCC26D789F9CB15E6A74D0B639E (U3CU3Ec__DisplayClass832_0_t5886ED914C2E5B5DDF8F7AE1194C6D7935A26305* __this, float ___0_x, const RuntimeMethod* method) 
 {
 	{
@@ -22366,7 +22406,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass832_0_U3CColorRowU3
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 30273
+// Method Definition Index: 30274
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0__ctor_m8B490357C4F01807F81C84C38816AC04AAF24B62 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -22375,7 +22415,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0__ctor_m8B4903
 		return;
 	}
 }
-// Method Definition Index: 30274
+// Method Definition Index: 30275
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eg__DidU7C0_m6AD981E62ADFFA67A90E4C4B8D075DA12CEAA8B0 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22394,7 +22434,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30275
+// Method Definition Index: 30276
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eg__FlipU7C1_m5A55F3BE301F0C1818EAF479DCD2AA84C9233FEE (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___0_a, const RuntimeMethod* method) 
 {
 	{
@@ -22416,7 +22456,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30276
+// Method Definition Index: 30277
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eg__NumU7C2_m0400850E7E2BF55DFFC2307708F647C42BD5EBEC (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___0_b, String_t* ___1_name, Func_1_t11C3830580201E0A3A3A2C76523B7905EF40BCF7* ___2_get, Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A* ___3_set, float ___4_min, float ___5_max, String_t* ___6_unit, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22478,7 +22518,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30277
+// Method Definition Index: 30278
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__3_m72EC0C9AA05E270D34A2477C03B36BEE4087A522 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22579,7 +22619,7 @@ IL_003d:
 		return;
 	}
 }
-// Method Definition Index: 30278
+// Method Definition Index: 30279
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__4_m5FD16D73FF838C3FBB27DA75789F15CBAF1187F9 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22626,7 +22666,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30279
+// Method Definition Index: 30280
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__75_mB6FE55AC7CCE0465DC193D56F70258A8A801A213 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -22710,7 +22750,7 @@ IL_0071:
 		return;
 	}
 }
-// Method Definition Index: 30280
+// Method Definition Index: 30281
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__5_m309C62F300EF4D39D9F730E4A4143BAD5602FB83 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22757,7 +22797,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30281
+// Method Definition Index: 30282
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__76_m064F3D58E7AB5D5C60CCC04B1ED154481CEC4E15 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22771,7 +22811,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30282
+// Method Definition Index: 30283
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__6_m12925C55586E7E36E3A3317909D7BCBDC62BFA0B (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22818,7 +22858,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30283
+// Method Definition Index: 30284
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__77_m71E1B2EFD8F43ACB9266A10E888597A5B27F2D60 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22832,7 +22872,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30284
+// Method Definition Index: 30285
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__7_mC356A1103D2EED94D39BB549A1923B53ABD48ADC (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22879,7 +22919,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30285
+// Method Definition Index: 30286
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__80_m8BF4436D8F70FA0604BF5AB6E78B68C7B1DC3BD8 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22893,7 +22933,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30286
+// Method Definition Index: 30287
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__8_m66173F3C2FBEBDEF69FF1899D577F2C1C9B39914 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22904,7 +22944,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_1;
 	}
 }
-// Method Definition Index: 30287
+// Method Definition Index: 30288
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__9_mE1A1B6ED085A3FB7711D34B11C99A0923C199E6E (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -22919,7 +22959,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30288
+// Method Definition Index: 30289
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__10_m5C56BDADD9BB8F6E9C1D0F20C33288C79C28C041 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22966,7 +23006,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30289
+// Method Definition Index: 30290
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__81_mAD202D99D27E56C9ED93E416F6E2F9D4506539D6 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22980,7 +23020,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30290
+// Method Definition Index: 30291
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__11_m6D215E75A33E625957338EDB8D01706979550BC6 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -22991,7 +23031,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_1;
 	}
 }
-// Method Definition Index: 30291
+// Method Definition Index: 30292
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__12_m1F960F6D3F596D8FF6658C7EFB95C3923A14036C (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -23006,7 +23046,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30292
+// Method Definition Index: 30293
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__13_m0C90908C440E3F76ECF33291BB1CAD8FD607D41D (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23017,7 +23057,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30293
+// Method Definition Index: 30294
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__14_m0801FBDF336C04FCD6D800AEBBE969F7890386B7 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23029,7 +23069,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30294
+// Method Definition Index: 30295
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__15_mFAA2360568953F6774ACAAA0E11E4EBCFE738539 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23040,7 +23080,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 30295
+// Method Definition Index: 30296
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__16_mDBFA13B18230738D2CE051B0B2F799DD71C98F23 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23052,7 +23092,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30296
+// Method Definition Index: 30297
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__17_m5EB93711461EA39B6E609207FD0F9AD8458954B9 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23071,7 +23111,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_5;
 	}
 }
-// Method Definition Index: 30297
+// Method Definition Index: 30298
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__18_m508C386CE18BB8C9F4F16999F36A0AA9CB749AE3 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23091,7 +23131,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30298
+// Method Definition Index: 30299
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__20_mBAF8B0D2E061516C647C6E77A190041D5DEB53B3 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23138,7 +23178,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30299
+// Method Definition Index: 30300
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__82_mF9A9F2E4B13598F54948D9B07A84374CC15C9CEC (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23149,7 +23189,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30300
+// Method Definition Index: 30301
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__21_m16C1F487344F52A53A2FCCDBF5BE1DEB3D1B3EDD (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23196,7 +23236,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30301
+// Method Definition Index: 30302
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__83_mEF6391F56DCB2BEE925D5A368306EA904530D34A (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23207,7 +23247,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30302
+// Method Definition Index: 30303
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__22_mD3D586AACD077A074850B23300A648B9F8CFB37B (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23218,7 +23258,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_1;
 	}
 }
-// Method Definition Index: 30303
+// Method Definition Index: 30304
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__23_m259E5276FABAD86A8BACE476F6914AF17BA4FAEA (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -23233,7 +23273,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30304
+// Method Definition Index: 30305
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__24_m469833105447B11925A27F30DEEE354D56ED7B41 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23244,7 +23284,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30305
+// Method Definition Index: 30306
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__25_mFA8D9AAB9AC8F54318336A660ACD081497AC6B64 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23256,7 +23296,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30306
+// Method Definition Index: 30307
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__26_m197E55DCF9FA487138B1211C79C389A0C8F3C6DD (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23303,7 +23343,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30307
+// Method Definition Index: 30308
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__84_m7528B32A1237DF2095EC265C30959E4480C54D9E (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23314,7 +23354,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30308
+// Method Definition Index: 30309
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__27_mE4E42B5E66909BB5F914A405FEC3E4AC3787D2BB (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23361,7 +23401,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30309
+// Method Definition Index: 30310
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__85_mDEE3EAECA0ECDC80AA1929BAE7D5F6D0DA525D25 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23372,7 +23412,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30310
+// Method Definition Index: 30311
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__28_m136C209B0789F7588A61DD8B92221C51A7FBD74D (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23383,7 +23423,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_1;
 	}
 }
-// Method Definition Index: 30311
+// Method Definition Index: 30312
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__29_m2227BC89AAACA1F2B1B0A7DB8947E3B6FFFD6F82 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -23398,7 +23438,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30312
+// Method Definition Index: 30313
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__30_m9351B46E2FBC28440D44540D92B9C559D1A69CA4 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23409,7 +23449,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 30313
+// Method Definition Index: 30314
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__31_m5716E69DB42B72E6E747C1DA25BC7AAD4F190BFF (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23421,7 +23461,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30314
+// Method Definition Index: 30315
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__32_m31107003F5F6A2B46D090BA846B18407E7C895ED (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23432,7 +23472,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30315
+// Method Definition Index: 30316
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__33_m8BBC9DB5C11D944B1004BBA01040D4D6FC3FB602 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23444,7 +23484,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30316
+// Method Definition Index: 30317
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__34_m077D4259403F3DA5AD7DB4ECF9E556F68EC029CA (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23455,7 +23495,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30317
+// Method Definition Index: 30318
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__35_m384056B12CD8DD7A2351D31116DE41A6FB3D6E0A (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23467,7 +23507,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30318
+// Method Definition Index: 30319
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__36_mF83A4832A528663D555F6914ABD96AFDCF4285C7 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23478,7 +23518,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30319
+// Method Definition Index: 30320
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__37_mA65946FCF233211E95F9A66EC637CA0980C8B7D8 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23490,7 +23530,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30320
+// Method Definition Index: 30321
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__38_m31D32CAFC5EA840C2FD2F31F168755B23C18B7D9 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23501,7 +23541,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30321
+// Method Definition Index: 30322
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__39_m6F10C83FCA35AD3DC30BAC97792BFB490B53FF39 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23513,7 +23553,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30322
+// Method Definition Index: 30323
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__40_m90ACFFA1D5AF85B02755EE75035C3679E14DDFA3 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23524,7 +23564,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30323
+// Method Definition Index: 30324
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__41_mBF1210A0157DD97573D67C9C4DE16964AB76DBB8 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23536,7 +23576,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30324
+// Method Definition Index: 30325
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__42_m08B7F6C3EC5E2657CF4235330340F3CFDCCEB86F (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23583,7 +23623,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30325
+// Method Definition Index: 30326
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__86_mD794444258D71CCA477AD439C6D45F0E65ECAC9D (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23594,7 +23634,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30326
+// Method Definition Index: 30327
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__43_mB87143D42981B54A505869E69A04141B7DE6D668 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23641,7 +23681,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30327
+// Method Definition Index: 30328
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__87_mA430C94C64DE7C045FAD03226E9B7D762DD7431B (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23652,7 +23692,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30328
+// Method Definition Index: 30329
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__44_m927C17497A7CE840D88EECFD70234D26033FA376 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23663,7 +23703,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_1;
 	}
 }
-// Method Definition Index: 30329
+// Method Definition Index: 30330
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__45_m8BE8A3364DF5E63C1A9DD36F6DBE46C952907596 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -23678,7 +23718,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30330
+// Method Definition Index: 30331
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__46_mD3C5FD2E77921487C3F78E2F00528A6563867D3E (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23689,7 +23729,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30331
+// Method Definition Index: 30332
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__47_mB894D3474E3D574EE4D95E83F79CB9E0422C5E30 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23701,7 +23741,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30332
+// Method Definition Index: 30333
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__48_m8C0978A81856EF26037DE87A68E0AE3E86D19CE3 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23712,7 +23752,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30333
+// Method Definition Index: 30334
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__49_m7EE6F98C70A27B8CB17FF6D3E232001D0813FF03 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23724,7 +23764,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30334
+// Method Definition Index: 30335
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__50_m96175E448C8DE2E746520BFA8598C0D67C26B761 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23735,7 +23775,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30335
+// Method Definition Index: 30336
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__51_m7ADA8769C199AEA67171F6A32EF6E414140B35A3 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23747,7 +23787,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30336
+// Method Definition Index: 30337
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__52_m966F637F86DE76E36A40B3BF7CF06D5E73C04AC8 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23758,7 +23798,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30337
+// Method Definition Index: 30338
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__53_m29B208B72CB4EB4548C6CFBA9F09FC7872A6EDDD (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23770,7 +23810,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30338
+// Method Definition Index: 30339
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__54_m6ACE8FBD71A32BEBD5E82EADB028ABF55C9AD7AD (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23817,7 +23857,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30339
+// Method Definition Index: 30340
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__88_mF902315822D101DC59C0F503E414851304E37322 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23828,7 +23868,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30340
+// Method Definition Index: 30341
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__55_m50F2C71B38289CD7928078960AD517888ECF2D3D (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23875,7 +23915,7 @@ IL_0020:
 		return;
 	}
 }
-// Method Definition Index: 30341
+// Method Definition Index: 30342
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__89_m7EEDDBD1167C28DA12D7A7F3B28B5C0ED9CC70C4 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23886,7 +23926,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30342
+// Method Definition Index: 30343
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__56_m688DEF2B71DB0966A9AFF2AF1C6B0B1438D93B9F (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23897,7 +23937,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C
 		return L_1;
 	}
 }
-// Method Definition Index: 30343
+// Method Definition Index: 30344
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__57_m2929062F2A191B33033B504D8B7246BEB0A433C5 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_c, const RuntimeMethod* method) 
 {
 	{
@@ -23912,7 +23952,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30344
+// Method Definition Index: 30345
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__58_mBE4814BBF4C1BBC6CCA75C6C0F927CDEA39A5B6C (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23923,7 +23963,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 30345
+// Method Definition Index: 30346
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__59_m70FB280CCCC32C17B00189B477A8E32A31119CFE (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23935,7 +23975,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30346
+// Method Definition Index: 30347
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__60_m7C9C39F8A0D21EC4DC4C3B6BCDCD13919705F5A5 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23946,7 +23986,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30347
+// Method Definition Index: 30348
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__61_mF8F10E81FD31710128E9E1A7C4606DABF1F8126E (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23958,7 +23998,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30348
+// Method Definition Index: 30349
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__62_m723D17BF3EE47884D8A79AA876C9E68064BEA5E9 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23969,7 +24009,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30349
+// Method Definition Index: 30350
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__63_mA8B62B29CDD11B583F0C76E9A15D7785EC1407CD (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -23981,7 +24021,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30350
+// Method Definition Index: 30351
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__64_m1E8CB456B68FDED95E3A2F6BA34E63894BC911D4 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -23992,7 +24032,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return ((float)il2cpp_codegen_multiply(L_1, (100.0f)));
 	}
 }
-// Method Definition Index: 30351
+// Method Definition Index: 30352
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__65_m24E843D0B0A211BDC3C36DE62CDFD74BFD72EF32 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	{
@@ -24004,7 +24044,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroups
 		return;
 	}
 }
-// Method Definition Index: 30352
+// Method Definition Index: 30353
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__66_mCE438D25D732C2FE450F5F4C84949A2C778E64E4 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, const RuntimeMethod* method) 
 {
 	{
@@ -24015,7 +24055,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass833_0_U3CTextGroup
 		return L_1;
 	}
 }
-// Method Definition Index: 30353
+// Method Definition Index: 30354
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass833_0_U3CTextGroupsU3Eb__67_mBE29A0536161A9D8DCE7612401349E3363BC2642 (U3CU3Ec__DisplayClass833_0_t65F2796987FEE78EFF9699E2B0D2C72B299BC77E* __this, float ___0_v, const RuntimeMethod* method) 
 {
 	TextLook_tAD0670A9CD2BC53A72A6D4ADD618DDA83F6ABA6A* G_B2_0 = NULL;
@@ -24058,7 +24098,7 @@ IL_001b:
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-// Method Definition Index: 32413
+// Method Definition Index: 32415
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_width_m620D67551372073C9C32C4C4624C2A5713F7F9A9_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -24067,7 +24107,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_width_m620D6755137
 		return L_0;
 	}
 }
-// Method Definition Index: 33199
+// Method Definition Index: 33201
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* __this, float ___0_r, float ___1_g, float ___2_b, float ___3_a, const RuntimeMethod* method) 
 {
 	{
@@ -24087,7 +24127,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_m3786F0D6E510D9C
 		return;
 	}
 }
-// Method Definition Index: 33200
+// Method Definition Index: 33202
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* __this, float ___0_r, float ___1_g, float ___2_b, const RuntimeMethod* method) 
 {
 	{
@@ -24106,7 +24146,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_mCD6889CDE39F187
 		return;
 	}
 }
-// Method Definition Index: 33411
+// Method Definition Index: 33413
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline (float ___0_value, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -24160,7 +24200,7 @@ IL_002d:
 		return L_5;
 	}
 }
-// Method Definition Index: 33232
+// Method Definition Index: 33234
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_get_white_m068F5AF879B0FCA584E3693F762EA41BB65532C6_inline (const RuntimeMethod* method) 
 {
 	{
@@ -24171,7 +24211,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_0;
 	}
 }
-// Method Definition Index: 32401
+// Method Definition Index: 32403
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_x_mB267B718E0D067F2BAE31BA477647FBF964916EB_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -24180,7 +24220,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_x_mB267B718E0D067F
 		return L_0;
 	}
 }
-// Method Definition Index: 32423
+// Method Definition Index: 32425
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_xMax_m2339C7D2FCDA98A9B007F815F6E2059BA6BE425F_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -24190,7 +24230,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_xMax_m2339C7D2FCDA
 		return ((float)il2cpp_codegen_add(L_0, L_1));
 	}
 }
-// Method Definition Index: 32403
+// Method Definition Index: 32405
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_y_mC733E8D49F3CE21B2A3D40A1B72D687F22C97F49_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -24199,7 +24239,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_y_mC733E8D49F3CE21
 		return L_0;
 	}
 }
-// Method Definition Index: 32415
+// Method Definition Index: 32417
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_height_mE1AA6C6C725CCD2D317BD2157396D3CF7D47C9D8_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -24208,7 +24248,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_height_mE1AA6C6C72
 		return L_0;
 	}
 }
-// Method Definition Index: 33432
+// Method Definition Index: 33434
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, float ___0_x, float ___1_y, const RuntimeMethod* method) 
 {
 	{
@@ -24222,7 +24262,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFF
 		return;
 	}
 }
-// Method Definition Index: 33413
+// Method Definition Index: 33415
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_LerpUnclamped_mF35042F9D25A221BDD4B3FD6251224610AFC1F35_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -24243,7 +24283,7 @@ IL_000b:
 		return L_4;
 	}
 }
-// Method Definition Index: 33447
+// Method Definition Index: 33449
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Vector2_Distance_mBACBB1609E1894D68F882D86A93519E311810C89_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24287,7 +24327,7 @@ IL_002e:
 		return L_13;
 	}
 }
-// Method Definition Index: 33391
+// Method Definition Index: 33393
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline (float ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -24326,7 +24366,7 @@ IL_000c:
 		return L_4;
 	}
 }
-// Method Definition Index: 33451
+// Method Definition Index: 33453
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Addition_m8136742CE6EE33BA4EB81C5F584678455917D2AE_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -24348,7 +24388,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_8;
 	}
 }
-// Method Definition Index: 33394
+// Method Definition Index: 33396
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline (float ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -24387,7 +24427,7 @@ IL_000c:
 		return L_4;
 	}
 }
-// Method Definition Index: 32425
+// Method Definition Index: 32427
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_yMax_mBC37BEE1CD632AADD8B9EAF9FE3BA143F79CAF8E_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -24397,7 +24437,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_yMax_mBC37BEE1CD63
 		return ((float)il2cpp_codegen_add(L_0, L_1));
 	}
 }
-// Method Definition Index: 33409
+// Method Definition Index: 33411
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline (float ___0_value, float ___1_min, float ___2_max, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -24454,7 +24494,7 @@ IL_001d:
 		return L_9;
 	}
 }
-// Method Definition Index: 33452
+// Method Definition Index: 33454
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Subtraction_m44475FCDAD2DA2F98D78A6625EC2DCDFE8803837_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -24476,7 +24516,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_8;
 	}
 }
-// Method Definition Index: 33461
+// Method Definition Index: 33463
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Implicit_mE8EBEE9291F11BB02F062D6E000F4798968CBD96_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_v, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -24514,7 +24554,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void VisualElement_set_generateVi
 		return;
 	}
 }
-// Method Definition Index: 33407
+// Method Definition Index: 33409
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_RoundToInt_m60F8B66CF27F1FA75AA219342BD184B75771EB4B_inline (float ___0_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24541,7 +24581,7 @@ IL_000c:
 		return L_2;
 	}
 }
-// Method Definition Index: 33410
+// Method Definition Index: 33412
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline (int32_t ___0_value, int32_t ___1_min, int32_t ___2_max, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -24598,7 +24638,7 @@ IL_001d:
 		return L_9;
 	}
 }
-// Method Definition Index: 33412
+// Method Definition Index: 33414
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -24621,7 +24661,7 @@ IL_0010:
 		return L_5;
 	}
 }
-// Method Definition Index: 33406
+// Method Definition Index: 33408
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_FloorToInt_m2A39AE881CAEE6B6A4B3BFEF9CA1ED40625F5AB7_inline (float ___0_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24655,7 +24695,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Action_Invoke_m7126A54DACA72
 	typedef void (*FunctionPointerType) (RuntimeObject*, const RuntimeMethod*);
 	((FunctionPointerType)__this->___invoke_impl)((Il2CppObject*)__this->___method_code, reinterpret_cast<RuntimeMethod*>(__this->___method));
 }
-// Method Definition Index: 33414
+// Method Definition Index: 33416
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR bool Mathf_Approximately_m1DADD012A8FC82E11FB282501AE2EBBF9A77150B_inline (float ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24693,7 +24733,7 @@ IL_0035:
 		return L_10;
 	}
 }
-// Method Definition Index: 33463
+// Method Definition Index: 33465
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -24708,7 +24748,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 33304
+// Method Definition Index: 33306
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, float ___0_x, float ___1_y, float ___2_z, const RuntimeMethod* method) 
 {
 	{
@@ -24734,7 +24774,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR VisualElement_t2667F9D19E62C7A315
 		return L_0;
 	}
 }
-// Method Definition Index: 33418
+// Method Definition Index: 33420
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_InverseLerp_mBD7EC6A7173CE082226077E1557D5BC2D2AE0D9D_inline (float ___0_a, float ___1_b, float ___2_value, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -24776,7 +24816,7 @@ IL_0023:
 		return L_8;
 	}
 }
-// Method Definition Index: 33393
+// Method Definition Index: 33395
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Min_m888083F74FF5655778F0403BB5E9608BEFDEA8CB_inline (int32_t ___0_a, int32_t ___1_b, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -24815,7 +24855,7 @@ IL_000c:
 		return L_4;
 	}
 }
-// Method Definition Index: 33222
+// Method Definition Index: 33224
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_HSVToRGB_m1E66966AAB74D56DB4D339B65E60E2AF435C8105_inline (float ___0_H, float ___1_S, float ___2_V, const RuntimeMethod* method) 
 {
 	{
@@ -24828,7 +24868,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_3;
 	}
 }
-// Method Definition Index: 33396
+// Method Definition Index: 33398
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline (int32_t ___0_a, int32_t ___1_b, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
