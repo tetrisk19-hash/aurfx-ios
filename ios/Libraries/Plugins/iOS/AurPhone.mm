@@ -5,6 +5,7 @@
 #import <AVFoundation/AVFoundation.h>
 #import <Photos/Photos.h>
 #import <PhotosUI/PhotosUI.h>
+#import <Speech/Speech.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 extern "C" void UnitySendMessage(const char* obj, const char* method, const char* msg);
@@ -445,6 +446,110 @@ static NSString* WriteWav(NSURL* src, NSURL* dst)   // nil when it worked, else 
     return !ok ? @"no space" : rd.error.localizedDescription ?: @"it has no sound";
 }
 
+// ---------------------------------------------------------------- what is said (Auto Captions)
+static bool NoWords(NSError* e) { return e && [e.domain isEqualToString:@"kAFAssistantErrorDomain"] && (e.code == 1110 || e.code == 203); }
+
+// one stretch of sound: its words with times (seconds inside the stretch)
+static NSArray* HearPart(SFSpeechRecognizer* rec, AVAudioPCMBuffer* buf, BOOL device, NSError* __strong * out)
+{
+    SFSpeechAudioBufferRecognitionRequest* rq = [SFSpeechAudioBufferRecognitionRequest new];
+    rq.shouldReportPartialResults = YES; rq.taskHint = SFSpeechRecognitionTaskHintDictation; rq.requiresOnDeviceRecognition = device;
+    if (@available(iOS 16.0, *)) rq.addsPunctuation = YES;
+    NSMutableArray* got = [NSMutableArray array]; dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    __block double upto = -1; __block BOOL fin = NO; __block NSError* why = nil; __block NSString* draft = @"";
+    SFSpeechRecognitionTask* task = [rec recognitionTaskWithRequest:rq resultHandler:^(SFSpeechRecognitionResult* r, NSError* err)
+    {
+        @synchronized (got)
+        {
+            if (fin) return;
+            if (r)
+            {
+                // the phone starts a fresh text after every pause: keep each finished piece as it comes
+                BOOL settled = r.isFinal;
+                if (@available(iOS 14.5, *)) { if (r.speechRecognitionMetadata) settled = YES; }
+                NSArray<SFTranscriptionSegment*>* segs = r.bestTranscription.segments;
+                if (r.bestTranscription.formattedString.length > draft.length) draft = r.bestTranscription.formattedString;
+                if (settled && segs.count && (segs.count == 1 || segs.lastObject.timestamp > 0))
+                {
+                    double top = upto;
+                    for (SFTranscriptionSegment* s in segs)
+                    {
+                        if (s.timestamp <= upto + 0.001 || s.substring.length == 0) continue;
+                        [got addObject:@{ @"t": @(s.timestamp), @"d": @(s.duration), @"w": s.substring }];
+                        top = MAX(top, (double)s.timestamp);
+                    }
+                    upto = top;
+                }
+            }
+            if (err || r.isFinal) { fin = YES; why = err; dispatch_semaphore_signal(sem); }
+        }
+    }];
+    [rq appendAudioPCMBuffer:buf]; [rq endAudio];
+    if (dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(60 * NSEC_PER_SEC)))) [task cancel];
+    @synchronized (got)
+    {
+        fin = YES;
+        if (got.count == 0 && draft.length)   // words but no times: spread them out
+        {
+            NSArray* ws = [draft componentsSeparatedByString:@" "]; double len = buf.frameLength / buf.format.sampleRate / MAX((NSUInteger)1, ws.count);
+            for (NSUInteger i = 0; i < ws.count; i++) [got addObject:@{ @"t": @(i * len), @"d": @(len), @"w": ws[i] }];
+        }
+        *out = got.count || NoWords(why) ? nil : why;
+        return [got copy];
+    }
+}
+
+static NSString* HearAll(NSURL* src, NSURL* tmp, double start, double dur, NSString* lang, NSMutableArray* words, void (^prog)(int))
+{
+    __block SFSpeechRecognizerAuthorizationStatus st = SFSpeechRecognizerAuthorizationStatusNotDetermined;
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    [SFSpeechRecognizer requestAuthorization:^(SFSpeechRecognizerAuthorizationStatus s) { st = s; dispatch_semaphore_signal(sem); }];
+    dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER);
+    if (st != SFSpeechRecognizerAuthorizationStatusAuthorized) return @"AurFX isn't allowed to use speech recognition. Turn it on in Settings, AurFX";
+    SFSpeechRecognizer* rec = [[SFSpeechRecognizer alloc] initWithLocale:[NSLocale localeWithLocaleIdentifier:lang]];
+    if (!rec) return @"this iPhone doesn't know that language";
+    rec.queue = [NSOperationQueue new];
+
+    [[NSFileManager defaultManager] removeItemAtURL:tmp error:nil];
+    NSString* bad = WriteWav(src, tmp); if (bad) return bad;
+    NSError* e = nil; AVAudioFile* f = [[AVAudioFile alloc] initForReading:tmp commonFormat:AVAudioPCMFormatFloat32 interleaved:NO error:&e];
+    if (!f) return e.localizedDescription ?: @"can't read the sound";
+    const double sr = f.processingFormat.sampleRate; const int chs = (int)f.processingFormat.channelCount;
+    AVAudioFormat* mono = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:sr channels:1];
+    int64_t at = (int64_t)(MAX(0.0, start) * sr), first = at, end = MIN((int64_t)f.length, (int64_t)((MAX(0.0, start) + dur) * sr));
+    BOOL device = rec.supportsOnDeviceRecognition; NSError* why = nil;
+    while (at < end - (int64_t)(sr * 0.2))
+    {
+        @autoreleasepool
+        {
+            AVAudioFrameCount want = (AVAudioFrameCount)MIN((int64_t)(sr * 24), end - at);
+            AVAudioPCMBuffer* b = [[AVAudioPCMBuffer alloc] initWithPCMFormat:f.processingFormat frameCapacity:want];
+            f.framePosition = at; if (!b || ![f readIntoBuffer:b frameCount:want error:nil] || b.frameLength == 0) break;
+            AVAudioFrameCount n = b.frameLength, cut = n;
+            AVAudioPCMBuffer* m = [[AVAudioPCMBuffer alloc] initWithPCMFormat:mono frameCapacity:n]; float* o = m.floatChannelData[0];
+            for (AVAudioFrameCount i = 0; i < n; i++) { float v = 0; for (int c = 0; c < chs; c++) v += b.floatChannelData[c][i]; o[i] = v / chs; }
+            if (at + n < end)   // cut where it is quietest, so no word is split
+            {
+                AVAudioFrameCount w = (AVAudioFrameCount)(sr * 0.2); double least = 1e30;
+                for (AVAudioFrameCount p = (AVAudioFrameCount)(sr * 13); p + w < n; p += w / 4) { double q = 0; for (AVAudioFrameCount i = p; i < p + w; i += 4) q += o[i] * o[i]; if (q < least) { least = q; cut = p + w / 2; } }
+            }
+            m.frameLength = cut;
+            NSError* err = nil; NSArray* got = HearPart(rec, m, device, &err);
+            if (err && got.count == 0 && rec.supportsOnDeviceRecognition)
+            {
+                device = !device; err = nil;   // the phone's own model isn't ready: ask Apple's (or the other way round)
+                got = HearPart(rec, m, device, &err);
+            }
+            if (err) why = err;
+            for (NSDictionary* g in got) [words addObject:@{ @"t": @([g[@"t"] doubleValue] + at / sr), @"d": g[@"d"], @"w": g[@"w"] }];
+            at += cut; prog((int)(100.0 * (at - first) / MAX((int64_t)1, end - first)));
+        }
+        if (why && words.count == 0 && at - first > (int64_t)(sr * 60)) break;   // a minute of nothing but errors
+    }
+    [[NSFileManager defaultManager] removeItemAtURL:tmp error:nil];
+    return words.count == 0 && why ? (why.localizedDescription ?: @"speech recognition failed") : @"";
+}
+
 // ---------------------------------------------------------------- sound into the finished video
 static volatile int gMux = 0;   // 1 working · 2 done · 3 nothing to add · -1 failed
 
@@ -550,6 +655,16 @@ extern "C"
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
             NSString* err = WriteWav(u, d);
             SendJson(g, @"OnAudioProcessed", @{ @"tag": t, @"url": err ? @"" : [@"file://" stringByAppendingString:d.path], @"error": err ?: @"" });
+        });
+    }
+
+    void AurPhoneSpeech(const char* go, const char* url, const char* tmp, double start, double dur, const char* lang, const char* tag)
+    {
+        NSString* g = Str(go); NSURL* u = FileUrl(Str(url)); NSURL* w = [NSURL fileURLWithPath:Str(tmp)]; NSString* la = Str(lang); NSString* t = Str(tag);
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            NSMutableArray* words = [NSMutableArray array];
+            NSString* err = HearAll(u, w, start, dur, la, words, ^(int p) { Send(g, @"OnSpeechProg", [NSString stringWithFormat:@"%d", p]); });
+            SendJson(g, @"OnSpeech", @{ @"tag": t, @"error": err ?: @"", @"words": words });
         });
     }
 

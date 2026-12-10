@@ -25,7 +25,7 @@
     <key>CFBundleShortVersionString</key>
     <string>1.0</string>
     <key>CFBundleVersion</key>
-    <string>4</string>
+    <string>5</string>
     <key>LSRequiresIPhoneOS</key>
     <true />
     <key>NSAppTransportSecurity</key>
@@ -88,6 +88,8 @@
     <string>AurFX saves your finished videos to Photos.</string>
     <key>NSLocalNetworkUsageDescription</key>
     <string>AurFX uses your PC for the AI features.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>AurFX listens to your clips to write captions and line up lyrics.</string>
     <key>UIFileSharingEnabled</key>
     <true/>
     <key>LSSupportsOpeningDocumentsInPlace</key>
