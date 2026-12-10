@@ -1,0 +1,50 @@
+name: Build iPhone app
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build
+  cancel-in-progress: true
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          xz -d ios/Libraries/libiPhone-lib.a.xz
+          find ios -name "*.sh" -exec chmod +x {} +
+          chmod +x ios/usymtool ios/usymtoolarm64
+          chmod -R +x ios/Il2CppOutputProject/IL2CPP/build
+          xcodebuild -version
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release \
+            -sdk iphoneos -destination generic/platform=iOS -derivedDataPath dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            DEBUG_INFORMATION_FORMAT=dwarf build > build.log 2>&1 || {
+              grep -nE "error:|fatal error|Undefined symbol|ld: |BUILD FAILED" build.log | head -60; tail -40 build.log; exit 1; }
+      - name: Package
+        run: |
+          mkdir Payload
+          cp -R dd/Build/Products/Release-iphoneos/*.app Payload/
+          ls -la Payload Payload/*.app
+          zip -qry AurFX.ipa Payload
+          ls -la AurFX.ipa
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: AurFX
+          path: AurFX.ipa
+          retention-days: 14
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: build.log
+          retention-days: 3
