@@ -622,6 +622,15 @@ static int Mux(NSURL* video, NSDictionary* mix, NSURL* out)
 
 extern "C"
 {
+    // an editor is a media app: its sound plays even with the phone on silent (Unity's own setting doesn't)
+    void AurPhoneSound()
+    {
+        AVAudioSession* s = [AVAudioSession sharedInstance]; NSError* e = nil;
+        if (![s.category isEqualToString:AVAudioSessionCategoryPlayback]) [s setCategory:AVAudioSessionCategoryPlayback error:&e];
+        if (!e) [s setActive:YES error:&e];
+        if (e) NSLog(@"AurFX sound: %@", e.localizedDescription);
+    }
+
     // photos: 1 = the Photos picker, 0 = Files
     void AurPhonePick(const char* go, const char* dir, int photos)
     {
