@@ -3151,6 +3151,7 @@ extern void VideoLayerSource_StepBackward_m1558EF5F71999ED76CA1FF5D8F064509A5B14
 extern void VideoLayerSource_DisplaySourceTime_m94161D3CE0AD70261C8F77E09F9E00E576BE9713 (void);
 extern void VideoLayerSource_EndFollow_m5E409E248BAFF32830642531F816716CDEA06CFE (void);
 extern void VideoLayerSource_FollowSeek_mD2BA9B3FA5AEDB946388A9AFDD025F44C19B1801 (void);
+extern void VideoLayerSource_Roll_m063947044CFE8FAA0B1C62A8307C5B09585FB0EC (void);
 extern void VideoLayerSource_FollowReel_mA1DAC45FFA6AE0DFD59138F61A7397A7D2932D24 (void);
 extern void VideoLayerSource_get_FollowReady_m747687EE5B18B4CE46700C8E35A19263F50A7428 (void);
 extern void VideoLayerSource_FollowOff_m8AF9CF15CF67FD346860584E054FC07CBDC84883 (void);
@@ -3170,6 +3171,7 @@ extern void VideoLayerSource_AurReelWant_m5F27FF0B7B899325EDEB6CA9732CA634244CEE
 extern void VideoLayerSource_AurReelSize_mA5C9F6B7D52D8536C620FE846C187050BF321837 (void);
 extern void VideoLayerSource_AurReelFind_mD055E6841BA8FCB0D83B62EA0EF4A846AF3E4A56 (void);
 extern void VideoLayerSource_AurReelCopy_m0392909FB01E71E694109CC2881E32FA8F79DE5E (void);
+extern void VideoLayerSource_AurReelPlay_mE105B8EB44B829C0C59412D48C44DDC53C732DDD (void);
 extern void VideoLayerSource_AurReelClose_mD150774B9D1F5CDF3324CE42DE4B1926B18C8401 (void);
 extern void VideoLayerSource_Fit_m2777417FFBFDFDE5135E624AAA63C4B12C0E3B5B (void);
 extern void VideoLayerSource_ShowReel_m512CA59C10C30A278FF1C1A7838565C36D63F52F (void);
@@ -3846,7 +3848,7 @@ extern void HotText_Init_m45966E13DE9EFA43A659365D289BBFB66F766790 (void);
 extern void HotText_OnDrag_mAD294FACDCE7CA9AB64402F2B657E8E296728681 (void);
 extern void HotText__ctor_mA866ADB8AA795A3D107DE1DA0244507FFB4FF81E (void);
 extern void U3CPrivateImplementationDetailsU3E_ComputeStringHash_m6EA1F233618497AEFF8902A5EDFA24C74E2F2876 (void);
-static Il2CppMethodPointer s_methodPointers[3843] = 
+static Il2CppMethodPointer s_methodPointers[3845] = 
 {
 	AEController_H_m15AE3DE0DB78D50A6BA25C587E0A5C3FDA50F981,
 	AEController_LabelColor_mD27AE77B3C6A017F47503C01AAE440231658B562,
@@ -6996,6 +6998,7 @@ static Il2CppMethodPointer s_methodPointers[3843] =
 	VideoLayerSource_DisplaySourceTime_m94161D3CE0AD70261C8F77E09F9E00E576BE9713,
 	VideoLayerSource_EndFollow_m5E409E248BAFF32830642531F816716CDEA06CFE,
 	VideoLayerSource_FollowSeek_mD2BA9B3FA5AEDB946388A9AFDD025F44C19B1801,
+	VideoLayerSource_Roll_m063947044CFE8FAA0B1C62A8307C5B09585FB0EC,
 	VideoLayerSource_FollowReel_mA1DAC45FFA6AE0DFD59138F61A7397A7D2932D24,
 	VideoLayerSource_get_FollowReady_m747687EE5B18B4CE46700C8E35A19263F50A7428,
 	VideoLayerSource_FollowOff_m8AF9CF15CF67FD346860584E054FC07CBDC84883,
@@ -7015,6 +7018,7 @@ static Il2CppMethodPointer s_methodPointers[3843] =
 	VideoLayerSource_AurReelSize_mA5C9F6B7D52D8536C620FE846C187050BF321837,
 	VideoLayerSource_AurReelFind_mD055E6841BA8FCB0D83B62EA0EF4A846AF3E4A56,
 	VideoLayerSource_AurReelCopy_m0392909FB01E71E694109CC2881E32FA8F79DE5E,
+	VideoLayerSource_AurReelPlay_mE105B8EB44B829C0C59412D48C44DDC53C732DDD,
 	VideoLayerSource_AurReelClose_mD150774B9D1F5CDF3324CE42DE4B1926B18C8401,
 	VideoLayerSource_Fit_m2777417FFBFDFDE5135E624AAA63C4B12C0E3B5B,
 	VideoLayerSource_ShowReel_m512CA59C10C30A278FF1C1A7838565C36D63F52F,
@@ -7699,9 +7703,9 @@ static Il2CppTokenAdjustorThunkPair s_adjustorThunks[3] =
 {
 	{ 0x06000A79, Map_After_m3628D14F4C14A76F9170708562802272E5D65607_AdjustorThunk },
 	{ 0x06000A7A, Map_At_m05EAE2D98E12ACA2B8884F35785CAD0113B3AECB_AdjustorThunk },
-	{ 0x06000D3A, Look__ctor_mA4E24269480AD94A7CECA5FE8539A4D86E7E0A60_AdjustorThunk },
+	{ 0x06000D3C, Look__ctor_mA4E24269480AD94A7CECA5FE8539A4D86E7E0A60_AdjustorThunk },
 };
-static const int32_t s_InvokerIndices[3843] = 
+static const int32_t s_InvokerIndices[3845] = 
 {
 	11819,
 	5075,
@@ -10851,6 +10855,7 @@ static const int32_t s_InvokerIndices[3843] =
 	6800,
 	8705,
 	6800,
+	6859,
 	1978,
 	8436,
 	8705,
@@ -10870,6 +10875,7 @@ static const int32_t s_InvokerIndices[3843] =
 	11916,
 	10216,
 	9606,
+	11298,
 	12294,
 	1385,
 	2036,
@@ -11562,7 +11568,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
 {
 	"Assembly-CSharp.dll",
-	3843,
+	3845,
 	s_methodPointers,
 	3,
 	s_adjustorThunks,

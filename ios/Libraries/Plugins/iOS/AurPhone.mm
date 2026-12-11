@@ -187,6 +187,7 @@ static NSMutableDictionary<NSNumber*, AurStill*>* gStills;
 static int gReelCount = 0;
 @interface AurReel : NSObject
 @property (atomic) BOOL closed;
+@property (atomic) int rolling;   // 1 = playing forwards, -1 = backwards, 0 = standing still or being dragged
 @property (atomic) int w, h;
 - (instancetype)initWithUrl:(NSURL*)u fps:(double)fps side:(int)side;
 - (void)want:(int)frame of:(int)frames;
@@ -265,10 +266,11 @@ static int gReelCount = 0;
         for (int side2 = 0; side2 < 2; side2++)
         {
             int m = center + (side2 == 0 ? dir : -dir) * d;
+            if ((self.rolling > 0 && m < center) || (self.rolling < 0 && m > center)) continue;   // already passed
             if (m < lo || m > hi || ![self missing:m]) continue;
             int a = m, b = m;
             if (m >= center) { while (b < hi && b - a < 23 && [self missing:b + 1]) b++; }
-            else { while (a > lo && b - a < 15 && [self missing:a - 1]) a--; }
+            else { while (a > lo && b - a < (self.rolling < 0 ? 40 : 15) && [self missing:a - 1]) a--; }
             *pa = a; *pb = b; return YES;
         }
     return NO;
@@ -300,6 +302,10 @@ static int gReelCount = 0;
 }
 - (void)decode:(int)a to:(int)b
 {
+    // playing: one reader runs on through the file, a little ahead of the playhead. Starting a new one for every
+    // stretch costs a jump back to the file's last full picture each time, and playback outruns that.
+    BOOL roll = NO;
+    @synchronized (self) { if (self.rolling > 0 && a >= center) { roll = YES; b = MAX(b, total - 1); } }
     AVAssetReader* rd = [AVAssetReader assetReaderWithAsset:comp error:NULL];
     AVAssetReaderVideoCompositionOutput* out = [AVAssetReaderVideoCompositionOutput assetReaderVideoCompositionOutputWithVideoTracks:[comp tracksWithMediaType:AVMediaTypeVideo]
         videoSettings:@{ (id)kCVPixelBufferPixelFormatTypeKey: @(kCVPixelFormatType_32BGRA) }];
@@ -321,6 +327,22 @@ static int gReelCount = 0;
             CVImageBufferRef pb = CMSampleBufferGetImageBuffer(sb);
             if (pb && f >= 0) { [self keep:pb as:f]; [made addIndex:f]; }
             CFRelease(sb);
+            if (roll)
+            {
+                while (true)
+                {
+                    BOOL full;
+                    @synchronized (self)
+                    {
+                        int lead = ([self room] - 1) * 6 / 10;
+                        gone = self.closed || self.rolling <= 0 || (center < a - 3 && [self missing:center]) || (center >= 0 && [made containsIndex:center] && [self missing:center]) || (center > f + 120 && center < total && [self missing:center]);
+                        full = f > center + lead - 2;
+                    }
+                    if (gone || !full) break;
+                    [NSThread sleepForTimeInterval:0.004];
+                }
+            }
+            else
             @synchronized (self) { gone = self.closed || ((center < a - 3 || center > b + 3) && center < total && [self missing:center]); }
         }
         if (gone) { [rd cancelReading]; break; }
@@ -771,6 +793,7 @@ extern "C"
         NSData* d = [gReels[@(ident)] frame:frame]; if (!d || (int)d.length != len) return 0;
         memcpy(dst, d.bytes, len); return 1;
     }
+    void AurReelPlay(int ident, int way) { AurReel* r = gReels[@(ident)]; if (r) r.rolling = way; }
     void AurReelClose(int ident) { AurReel* r = gReels[@(ident)]; if (r) { r.closed = YES; [gReels removeObjectForKey:@(ident)]; gReelCount = (int)gReels.count; } }
     void AurStillClose(int ident) { AurStill* s = gStills[@(ident)]; if (s) { s.closed = YES; [gStills removeObjectForKey:@(ident)]; } }
 
