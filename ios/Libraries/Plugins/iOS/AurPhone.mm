@@ -676,6 +676,13 @@ extern "C"
         if (e) NSLog(@"AurFX sound: %@", e.localizedDescription);
     }
 
+    // one small tap of the phone's vibration
+    void AurTick()
+    {
+        static UIImpactFeedbackGenerator* g = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleLight];
+        [g impactOccurred]; [g prepare];
+    }
+
     // photos: 1 = the Photos picker, 0 = Files
     void AurPhonePick(const char* go, const char* dir, int photos)
     {
