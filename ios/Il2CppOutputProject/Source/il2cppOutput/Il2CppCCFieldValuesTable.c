@@ -2699,7 +2699,7 @@ IL2CPP_EXTERN_C_CONST int32_t g_FieldOffsetTable3851[1];
 IL2CPP_EXTERN_C_CONST int32_t g_FieldOffsetTable3852[1];
 IL2CPP_EXTERN_C_CONST int32_t g_FieldOffsetTable3853[1];
 IL2CPP_EXTERN_C_CONST int32_t g_FieldOffsetTable3854[5];
-IL2CPP_EXTERN_C_CONST int32_t g_FieldOffsetTable3855[18];
+IL2CPP_EXTERN_C_CONST int32_t g_FieldOffsetTable3855[19];
 IL2CPP_EXTERN_C_CONST int32_t g_FieldOffsetTable3856[2];
 IL2CPP_EXTERN_C_CONST int32_t g_FieldOffsetTable3857[4];
 IL2CPP_EXTERN_C_CONST int32_t g_FieldOffsetTable3858[2];

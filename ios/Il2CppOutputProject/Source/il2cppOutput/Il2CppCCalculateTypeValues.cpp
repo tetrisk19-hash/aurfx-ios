@@ -28952,6 +28952,7 @@ struct U3CU3Ec__DisplayClass257_0_t04684321A05E8BD68E6BAEE8F6757FAE865BE71B  : p
 	float ___out0;
 	float ___off0;
 	int32_t ___mode;
+	bool ___first;
 	RuntimeObject* ___holdT;
 	int32_t ___idx;
 	List_1_t401E76125E096348D973F43ABBCE00368295B0FD* ___keys0;
