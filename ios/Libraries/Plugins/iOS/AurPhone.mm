@@ -806,6 +806,7 @@ static int Mux(NSURL* video, NSDictionary* mix, NSURL* out)
     {
         double start = [m[@"start"] doubleValue], off = [m[@"offset"] doubleValue], dur = [m[@"dur"] doubleValue];
         double vol = [m[@"vol"] doubleValue], rate = [m[@"rate"] doubleValue];
+        double fin = [m[@"fin"] doubleValue], fout = [m[@"fout"] doubleValue], s0 = start, e0 = start + dur;
         if (rate <= 0.01) rate = 1;
         if (start < 0) { off -= start * rate; dur += start; start = 0; }
         if (off < 0) off = 0;
@@ -823,6 +824,13 @@ static int Mux(NSURL* video, NSDictionary* mix, NSURL* out)
         if (fabs(rate - 1) > 0.001) [t scaleTimeRange:CMTimeRangeMake(Sec(start), Sec(take)) toDuration:Sec(take / rate)];
         AVMutableAudioMixInputParameters* p = [AVMutableAudioMixInputParameters audioMixInputParametersWithTrack:t];
         [p setVolume:(float)vol atTime:kCMTimeZero];
+        if (fin > 0.001 || fout > 0.001)
+        {
+            double (^G)(double) = ^double(double x) { double k = 1; if (fin > 0.001) k = MIN(k, MAX(0, (x - s0) / fin)); if (fout > 0.001) k = MIN(k, MAX(0, (e0 - x) / fout)); return vol * k; };
+            [p setVolume:(float)G(MAX(0, s0)) atTime:kCMTimeZero];
+            if (fin > 0.001) { double a = MAX(0, s0), b = s0 + fin; if (b > a) [p setVolumeRampFromStartVolume:(float)G(a) toEndVolume:(float)G(b) timeRange:CMTimeRangeMake(Sec(a), Sec(b - a))]; }
+            if (fout > 0.001) { double a = MAX(MAX(0, e0 - fout), s0 + fin), b = e0; if (b > a) [p setVolumeRampFromStartVolume:(float)G(a) toEndVolume:(float)G(b) timeRange:CMTimeRangeMake(Sec(a), Sec(b - a))]; }
+        }
         p.audioTimePitchAlgorithm = AVAudioTimePitchAlgorithmVarispeed;   // sped-up sound goes higher, like After Effects
         [params addObject:p];
     }
