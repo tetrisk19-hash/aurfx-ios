@@ -130704,105 +130704,114 @@ IL_00e1:
 		float L_40;
 		L_40 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_36, L_39, NULL);
 		V_6 = L_40;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:235>
-		float L_41 = V_0;
-		float L_42 = V_5;
-		float L_43;
-		L_43 = fabsf(((float)il2cpp_codegen_subtract(((float)(L_41/L_42)), (1.0f))));
-		V_7 = (bool)((((int32_t)((!(((float)L_43) <= ((float)(0.0399999991f))))? 1 : 0)) == ((int32_t)0))? 1 : 0);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:235>
-		float L_44 = V_0;
-		float L_45 = V_6;
-		float L_46;
-		L_46 = fabsf(((float)il2cpp_codegen_subtract(((float)(L_44/L_45)), (1.0f))));
-		V_8 = (bool)((((int32_t)((!(((float)L_46) <= ((float)(0.0399999991f))))? 1 : 0)) == ((int32_t)0))? 1 : 0);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:236>
-		bool L_47 = V_7;
-		bool L_48 = V_8;
-		if (!((int32_t)((int32_t)L_47&(int32_t)L_48)))
-		{
-			goto IL_0159;
-		}
-	}
-	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:236>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:237>
+		float L_41 = V_5;
+		int32_t L_42 = __this->___compW;
+		int32_t L_43 = __this->___compH;
+		int32_t L_44;
+		L_44 = Mathf_Min_m888083F74FF5655778F0403BB5E9608BEFDEA8CB_inline(L_42, L_43, NULL);
+		float L_45;
+		L_45 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), ((float)L_44), NULL);
+		V_5 = ((float)il2cpp_codegen_multiply(L_41, ((float)il2cpp_codegen_add((1.0f), ((float)((6.0f)/L_45))))));
+		//<source_info:Assets/Scripts/AurFXViewer.cs:238>
+		float L_46 = V_0;
+		float L_47 = V_5;
+		float L_48;
+		L_48 = fabsf(((float)il2cpp_codegen_subtract(((float)(L_46/L_47)), (1.0f))));
+		V_7 = (bool)((((int32_t)((!(((float)L_48) <= ((float)(0.0399999991f))))? 1 : 0)) == ((int32_t)0))? 1 : 0);
+		//<source_info:Assets/Scripts/AurFXViewer.cs:238>
 		float L_49 = V_0;
 		float L_50 = V_6;
 		float L_51;
-		L_51 = fabsf(((float)il2cpp_codegen_subtract(L_49, L_50)));
-		float L_52 = V_0;
-		float L_53 = V_5;
-		float L_54;
-		L_54 = fabsf(((float)il2cpp_codegen_subtract(L_52, L_53)));
-		if ((!(((float)L_51) < ((float)L_54))))
+		L_51 = fabsf(((float)il2cpp_codegen_subtract(((float)(L_49/L_50)), (1.0f))));
+		V_8 = (bool)((((int32_t)((!(((float)L_51) <= ((float)(0.0399999991f))))? 1 : 0)) == ((int32_t)0))? 1 : 0);
+		//<source_info:Assets/Scripts/AurFXViewer.cs:239>
+		bool L_52 = V_7;
+		bool L_53 = V_8;
+		if (!((int32_t)((int32_t)L_52&(int32_t)L_53)))
 		{
-			goto IL_0156;
+			goto IL_0186;
 		}
 	}
 	{
-		float L_55 = V_5;
-		float L_56 = V_6;
-		G_B15_0 = ((((float)((float)(L_55/L_56))) > ((float)(1.00199997f)))? 1 : 0);
-		goto IL_0157;
+		//<source_info:Assets/Scripts/AurFXViewer.cs:239>
+		float L_54 = V_0;
+		float L_55 = V_6;
+		float L_56;
+		L_56 = fabsf(((float)il2cpp_codegen_subtract(L_54, L_55)));
+		float L_57 = V_0;
+		float L_58 = V_5;
+		float L_59;
+		L_59 = fabsf(((float)il2cpp_codegen_subtract(L_57, L_58)));
+		if ((!(((float)L_56) < ((float)L_59))))
+		{
+			goto IL_0183;
+		}
+	}
+	{
+		float L_60 = V_5;
+		float L_61 = V_6;
+		G_B15_0 = ((((float)((float)(L_60/L_61))) > ((float)(1.00199997f)))? 1 : 0);
+		goto IL_0184;
 	}
 
-IL_0156:
+IL_0183:
 	{
 		G_B15_0 = 0;
 	}
 
-IL_0157:
+IL_0184:
 	{
 		V_8 = (bool)G_B15_0;
 	}
 
-IL_0159:
+IL_0186:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:237>
-		bool L_57 = V_8;
-		if (!L_57)
+		//<source_info:Assets/Scripts/AurFXViewer.cs:240>
+		bool L_62 = V_8;
+		if (!L_62)
 		{
-			goto IL_0172;
+			goto IL_019f;
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:237>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:240>
 		__this->___snapFill = _stringLiteralC422A0F859C0CEAFB5A571AD54A6C75E9F460FEF;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___snapFill), (void*)_stringLiteralC422A0F859C0CEAFB5A571AD54A6C75E9F460FEF);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:237>
-		float L_58 = V_6;
-		float L_59 = ___1_s;
-		float L_60;
-		L_60 = Mathf_Sign_m42EE1F0BC041AF14F89DED7F762BE996E2C50D8A_inline(L_59, NULL);
-		return ((float)il2cpp_codegen_multiply(L_58, L_60));
+		//<source_info:Assets/Scripts/AurFXViewer.cs:240>
+		float L_63 = V_6;
+		float L_64 = ___1_s;
+		float L_65;
+		L_65 = Mathf_Sign_m42EE1F0BC041AF14F89DED7F762BE996E2C50D8A_inline(L_64, NULL);
+		return ((float)il2cpp_codegen_multiply(L_63, L_65));
 	}
 
-IL_0172:
+IL_019f:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:238>
-		bool L_61 = V_7;
-		if (!L_61)
+		//<source_info:Assets/Scripts/AurFXViewer.cs:241>
+		bool L_66 = V_7;
+		if (!L_66)
 		{
-			goto IL_018b;
+			goto IL_01b8;
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:238>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:241>
 		__this->___snapFill = _stringLiteralA87494629332443BCB190D1BE4733B86174C509D;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___snapFill), (void*)_stringLiteralA87494629332443BCB190D1BE4733B86174C509D);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:238>
-		float L_62 = V_5;
-		float L_63 = ___1_s;
-		float L_64;
-		L_64 = Mathf_Sign_m42EE1F0BC041AF14F89DED7F762BE996E2C50D8A_inline(L_63, NULL);
-		return ((float)il2cpp_codegen_multiply(L_62, L_64));
+		//<source_info:Assets/Scripts/AurFXViewer.cs:241>
+		float L_67 = V_5;
+		float L_68 = ___1_s;
+		float L_69;
+		L_69 = Mathf_Sign_m42EE1F0BC041AF14F89DED7F762BE996E2C50D8A_inline(L_68, NULL);
+		return ((float)il2cpp_codegen_multiply(L_67, L_69));
 	}
 
-IL_018b:
+IL_01b8:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:239>
-		float L_65 = ___1_s;
-		return L_65;
+		//<source_info:Assets/Scripts/AurFXViewer.cs:242>
+		float L_70 = ___1_s;
+		return L_70;
 	}
 }
 // Method Definition Index: 29284
@@ -130818,7 +130827,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AurFXController_SetScale_mAAB8DCC92337B
 	float G_B3_0 = 0.0f;
 	int32_t G_B6_0 = 0;
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:244>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:247>
 		float L_0 = __this->___v0S;
 		if ((((float)L_0) < ((float)(0.0f))))
 		{
@@ -130844,13 +130853,13 @@ IL_001f:
 IL_002f:
 	{
 		___1_s = G_B3_0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:245>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:248>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_5 = ___0_l;
 		float L_6 = ___1_s;
 		float L_7;
 		L_7 = AurFXController_FillSnap_m211F24FE4C3E34490438EAE685FBECD969769524(__this, L_5, L_6, NULL);
 		___1_s = L_7;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:246>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:249>
 		String_t* L_8 = __this->___snapFill;
 		if (L_8)
 		{
@@ -130873,7 +130882,7 @@ IL_005b:
 IL_005c:
 	{
 		V_0 = (bool)G_B6_0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:247>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:250>
 		bool L_11 = V_0;
 		if (!L_11)
 		{
@@ -130888,13 +130897,13 @@ IL_005c:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:247>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:250>
 		___1_s = (100.0f);
 	}
 
 IL_006f:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:248>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:251>
 		bool L_13 = V_0;
 		if (!L_13)
 		{
@@ -130909,23 +130918,23 @@ IL_006f:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:248>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:251>
 		il2cpp_codegen_runtime_class_init_inline(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6_il2cpp_TypeInfo_var);
 		AurFXController_Buzz_m5DCB8DB5A5B1359FAE6D0B80DBD542B4C4EAAB23(NULL);
 	}
 
 IL_007f:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:248>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:251>
 		bool L_15 = V_0;
 		__this->___snapS = L_15;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:249>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:252>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_16 = ___0_l;
 		NullCheck(L_16);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_17 = L_16->___scale;
 		float L_18 = ___1_s;
 		AurFXController_SetParam_m7CC1EF4D66B4391F625EAC3DADA0E3C974088920(__this, L_17, L_18, (bool)0, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:250>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:253>
 		float L_19 = ___1_s;
 		return L_19;
 	}
@@ -130969,17 +130978,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Refresh_m57CA0DEF8376201
 	String_t* G_B18_1 = NULL;
 	Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* G_B18_2 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:255>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:258>
 		AurFXController_UpdateSelectionBox_mA4993B8AF2D90E95EE2C1AF0FC7F90795FB9B002(__this, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:256>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:259>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_0 = __this->___snapGuides;
 		NullCheck(L_0);
 		VisualElement_MarkDirtyRepaint_mB708A0EAFDE7A535A3E4131FF99F6ED6C61490B6(L_0, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:257>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:260>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1;
 		L_1 = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(__this, NULL);
 		V_0 = L_1;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:257>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:260>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_2 = V_0;
 		if (L_2)
 		{
@@ -130987,15 +130996,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Refresh_m57CA0DEF8376201
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:257>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:260>
 		return;
 	}
 
 IL_001c:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:258>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:261>
 		V_1 = (String_t*)NULL;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:259>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:262>
 		int32_t L_3 = __this->___vMode;
 		if ((((int32_t)L_3) == ((int32_t)1)))
 		{
@@ -131012,7 +131021,7 @@ IL_001c:
 
 IL_0030:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:259>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:262>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_5 = V_0;
 		NullCheck(L_5);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_6 = L_5->___scale;
@@ -131076,7 +131085,7 @@ IL_007f:
 
 IL_0085:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:260>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:263>
 		int32_t L_17 = __this->___vMode;
 		if ((!(((uint32_t)L_17) == ((uint32_t)2))))
 		{
@@ -131084,7 +131093,7 @@ IL_0085:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:260>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:263>
 		String_t* L_18 = V_1;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_19 = V_0;
 		NullCheck(L_19);
@@ -131109,7 +131118,7 @@ IL_0085:
 
 IL_00d8:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:261>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:264>
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_28 = __this->___snapBadge;
 		NullCheck(L_28);
 		RuntimeObject* L_29;
@@ -131140,7 +131149,7 @@ IL_00ea:
 		L_31 = StyleEnum_1_op_Implicit_mE2664CDFC678F602380EED12BA228071E6F49030(G_B14_0, StyleEnum_1_op_Implicit_mE2664CDFC678F602380EED12BA228071E6F49030_RuntimeMethod_var);
 		NullCheck(G_B14_1);
 		InterfaceActionInvoker1< StyleEnum_1_t3B02FFF55849C9C8E6A7C0AA9C7E5F65F10C9C69 >::Invoke(51, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, G_B14_1, L_31);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:262>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:265>
 		String_t* L_32 = V_1;
 		if (!L_32)
 		{
@@ -131148,12 +131157,12 @@ IL_00ea:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:262>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:265>
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_33 = __this->___snapBadge;
 		String_t* L_34 = V_1;
 		NullCheck(L_33);
 		VirtualActionInvoker1< String_t* >::Invoke(208, L_33, L_34);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:262>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:265>
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_35 = __this->___snapBadge;
 		bool L_36 = __this->___snapS;
 		if (L_36)
@@ -131188,7 +131197,7 @@ IL_011f:
 
 IL_0124:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:263>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:266>
 		return;
 	}
 }
@@ -131205,7 +131214,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ViewFinish_m3A61C02A709C
 	float V_0 = 0.0f;
 	bool V_1 = false;
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:267>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:270>
 		bool L_0 = __this->___vActive;
 		if (L_0)
 		{
@@ -131213,15 +131222,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ViewFinish_m3A61C02A709C
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:267>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:270>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:268>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:271>
 		__this->___vActive = (bool)0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:269>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:272>
 		bool L_1 = __this->___vPushed;
 		if (!L_1)
 		{
@@ -131229,34 +131238,34 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:269>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:272>
 		__this->___timelineDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:269>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:272>
 		__this->___inspectorDirty = (bool)1;
 	}
 
 IL_0026:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:270>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:273>
 		__this->___vPushed = (bool)0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:270>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:273>
 		float L_2 = (-1.0f);
 		V_0 = L_2;
 		__this->___guideY = L_2;
 		float L_3 = V_0;
 		__this->___guideX = L_3;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:270>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:273>
 		int32_t L_4 = 0;
 		V_1 = (bool)L_4;
 		__this->___snapR = (bool)L_4;
 		bool L_5 = V_1;
 		__this->___snapS = L_5;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:270>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:273>
 		__this->___snapFill = (String_t*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___snapFill), (void*)(String_t*)NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:270>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:273>
 		__this->___vMode = 0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:271>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:274>
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_6 = __this->___snapBadge;
 		NullCheck(L_6);
 		RuntimeObject* L_7;
@@ -131265,11 +131274,11 @@ IL_0026:
 		L_8 = StyleEnum_1_op_Implicit_mE2664CDFC678F602380EED12BA228071E6F49030(1, StyleEnum_1_op_Implicit_mE2664CDFC678F602380EED12BA228071E6F49030_RuntimeMethod_var);
 		NullCheck(L_7);
 		InterfaceActionInvoker1< StyleEnum_1_t3B02FFF55849C9C8E6A7C0AA9C7E5F65F10C9C69 >::Invoke(51, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, L_7, L_8);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:272>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:275>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_9 = __this->___snapGuides;
 		NullCheck(L_9);
 		VisualElement_MarkDirtyRepaint_mB708A0EAFDE7A535A3E4131FF99F6ED6C61490B6(L_9, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:273>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:276>
 		return;
 	}
 }
@@ -131296,11 +131305,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ViewWheel_m100CF1898C7B6
 	float G_B19_0 = 0.0f;
 	float G_B19_1 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:278>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:281>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0;
 		L_0 = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(__this, NULL);
 		V_0 = L_0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:278>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:281>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = V_0;
 		bool L_2;
 		L_2 = AurFXController_ViewEditable_m9DA9C6881F5E4E2AE3FD76873C21EF6969D3BCAE(__this, L_1, NULL);
@@ -131310,13 +131319,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ViewWheel_m100CF1898C7B6
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:278>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:281>
 		return;
 	}
 
 IL_0011:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:279>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:282>
 		WheelEvent_tDD5DB3A6F5F6FDB59AD7FF27491502FF18B9775E* L_3 = ___0_e;
 		NullCheck(L_3);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_4;
@@ -131357,7 +131366,7 @@ IL_0043:
 IL_0048:
 	{
 		V_1 = G_B7_0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:279>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:282>
 		float L_9 = V_1;
 		if ((!(((float)L_9) == ((float)(0.0f)))))
 		{
@@ -131365,13 +131374,13 @@ IL_0048:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:279>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:282>
 		return;
 	}
 
 IL_0052:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:280>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:283>
 		float L_10;
 		L_10 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		float L_11 = __this->___wheelUndoAt;
@@ -131381,22 +131390,22 @@ IL_0052:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:280>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:283>
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(__this, NULL);
 	}
 
 IL_006b:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:281>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:284>
 		float L_12;
 		L_12 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		__this->___wheelUndoAt = L_12;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:282>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:285>
 		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_13 = __this->___timeline;
 		NullCheck(L_13);
 		float L_14 = L_13->___time;
 		V_2 = L_14;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:283>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:286>
 		WheelEvent_tDD5DB3A6F5F6FDB59AD7FF27491502FF18B9775E* L_15 = ___0_e;
 		NullCheck(L_15);
 		bool L_16;
@@ -131407,7 +131416,7 @@ IL_006b:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:285>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:288>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_17 = V_0;
 		NullCheck(L_17);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_18 = L_17->___rotation;
@@ -131416,16 +131425,16 @@ IL_006b:
 		float L_20;
 		L_20 = EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(L_18, L_19, NULL);
 		V_3 = L_20;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:285>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:288>
 		float L_21 = V_3;
 		float L_22 = V_1;
 		V_4 = ((float)il2cpp_codegen_add(L_21, ((float)il2cpp_codegen_multiply(L_22, (5.0f)))));
-		//<source_info:Assets/Scripts/AurFXViewer.cs:286>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:289>
 		float L_23 = V_3;
 		float L_24;
 		L_24 = bankers_roundf(((float)(L_23/(90.0f))));
 		V_5 = ((float)il2cpp_codegen_multiply(L_24, (90.0f)));
-		//<source_info:Assets/Scripts/AurFXViewer.cs:287>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:290>
 		float L_25 = V_3;
 		float L_26 = V_5;
 		if ((((float)L_25) == ((float)L_26)))
@@ -131448,14 +131457,14 @@ IL_006b:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:287>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:290>
 		float L_33 = V_5;
 		V_4 = L_33;
 	}
 
 IL_00d4:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:288>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:291>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_34 = V_0;
 		NullCheck(L_34);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_35 = L_34->___rotation;
@@ -131466,7 +131475,7 @@ IL_00d4:
 
 IL_00e5:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:292>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:295>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_37 = V_0;
 		NullCheck(L_37);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_38 = L_37->___scale;
@@ -131475,7 +131484,7 @@ IL_00e5:
 		float L_40;
 		L_40 = EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(L_38, L_39, NULL);
 		V_6 = L_40;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:292>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:295>
 		float L_41 = V_6;
 		float L_42 = V_1;
 		if ((((float)L_42) > ((float)(0.0f))))
@@ -131500,7 +131509,7 @@ IL_0104:
 IL_0109:
 	{
 		V_7 = ((float)il2cpp_codegen_multiply(G_B19_1, G_B19_0));
-		//<source_info:Assets/Scripts/AurFXViewer.cs:293>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:296>
 		float L_43 = V_6;
 		if ((((float)L_43) == ((float)(100.0f))))
 		{
@@ -131520,13 +131529,13 @@ IL_0109:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:293>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:296>
 		V_7 = (100.0f);
 	}
 
 IL_0138:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:294>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:297>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_48 = V_0;
 		NullCheck(L_48);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_49 = L_48->___scale;
@@ -131538,15 +131547,15 @@ IL_0138:
 
 IL_0156:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:296>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:299>
 		AurFXController_UpdateSelectionBox_mA4993B8AF2D90E95EE2C1AF0FC7F90795FB9B002(__this, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:296>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:299>
 		__this->___inspectorDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:297>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:300>
 		WheelEvent_tDD5DB3A6F5F6FDB59AD7FF27491502FF18B9775E* L_52 = ___0_e;
 		NullCheck(L_52);
 		EventBase_StopPropagation_mEFC7E5AB7164157065FF19064A6ADCBB0D8AF6FB(L_52, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:298>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:301>
 		return;
 	}
 }
@@ -131565,23 +131574,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_DrawGuides_m2AA0E88B3E2E
 	float V_2 = 0.0f;
 	float V_3 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:302>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:305>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_0 = __this->___snapGuides;
 		NullCheck(L_0);
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_1;
 		L_1 = VisualElement_get_contentRect_m4D3C57AFA3D4DE425103F3AF9F2829EABA741A07(L_0, NULL);
 		V_0 = L_1;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:302>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:305>
 		MeshGenerationContext_tD1BD8DB52C7126A7987DE5DF1A4AF47A906EAF62* L_2 = ___0_mgc;
 		NullCheck(L_2);
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_3;
 		L_3 = MeshGenerationContext_get_painter2D_mB52B091DE4480F5C46ED877E8EDAA3F37F7D0613(L_2, NULL);
 		V_1 = L_3;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:303>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:306>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_4 = V_1;
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_5 = V_0;
 		AurFXController_DrawGuideMode_mECC43D1B74E7E77DBDC64AC95F0B9EBCBDAE1E7D(__this, L_4, L_5, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:304>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:307>
 		float L_6 = __this->___guideX;
 		if ((!(((float)L_6) < ((float)(0.0f)))))
 		{
@@ -131596,24 +131605,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_DrawGuides_m2AA0E88B3E2E
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:304>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:307>
 		return;
 	}
 
 IL_0036:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:305>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:308>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_8 = V_1;
 		NullCheck(L_8);
 		Painter2D_set_lineWidth_mF09874183F00CAD9DC9A9305451E59CC202F9B8D(L_8, (1.5f), NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:305>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:308>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_9 = V_1;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_10;
 		memset((&L_10), 0, sizeof(L_10));
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_10), (1.0f), (0.360000014f), (0.779999971f), (0.949999988f), NULL);
 		NullCheck(L_9);
 		Painter2D_set_strokeColor_mE41D9745704448EF5AF0C81AC7F5BFEAC0E1B9F7(L_9, L_10, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:306>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:309>
 		float L_11 = __this->___guideX;
 		if ((!(((float)L_11) >= ((float)(0.0f)))))
 		{
@@ -131621,7 +131630,7 @@ IL_0036:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:306>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:309>
 		float L_12 = __this->___guideX;
 		il2cpp_codegen_runtime_class_init_inline(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
 		float L_13;
@@ -131631,11 +131640,11 @@ IL_0036:
 		float L_15;
 		L_15 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(((float)il2cpp_codegen_multiply(L_12, L_13)), (1.0f), ((float)il2cpp_codegen_subtract(L_14, (1.0f))), NULL);
 		V_2 = L_15;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:306>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:309>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_16 = V_1;
 		NullCheck(L_16);
 		Painter2D_BeginPath_m1E6EF9D306AA440DF6BD9A088BE88F80AB0D381D(L_16, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:306>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:309>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_17 = V_1;
 		float L_18 = V_2;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_19;
@@ -131643,7 +131652,7 @@ IL_0036:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_19), L_18, (0.0f), NULL);
 		NullCheck(L_17);
 		Painter2D_MoveTo_m362F1C017AD9A39A9982C6D272C581822420D91F(L_17, L_19, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:306>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:309>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_20 = V_1;
 		float L_21 = V_2;
 		float L_22;
@@ -131653,7 +131662,7 @@ IL_0036:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_23), L_21, L_22, NULL);
 		NullCheck(L_20);
 		Painter2D_LineTo_m7D26AB440595332CC91EA1DDF7BA548D3B3454A5(L_20, L_23, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:306>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:309>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_24 = V_1;
 		NullCheck(L_24);
 		Painter2D_Stroke_m2CFB12B04D973753CC8EADE95CBC1090807CDCD0(L_24, NULL);
@@ -131661,7 +131670,7 @@ IL_0036:
 
 IL_00c3:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:307>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:310>
 		float L_25 = __this->___guideY;
 		if ((!(((float)L_25) >= ((float)(0.0f)))))
 		{
@@ -131669,7 +131678,7 @@ IL_00c3:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:307>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:310>
 		float L_26 = __this->___guideY;
 		il2cpp_codegen_runtime_class_init_inline(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
 		float L_27;
@@ -131679,11 +131688,11 @@ IL_00c3:
 		float L_29;
 		L_29 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract((1.0f), L_26)), L_27)), (1.0f), ((float)il2cpp_codegen_subtract(L_28, (1.0f))), NULL);
 		V_3 = L_29;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:307>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:310>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_30 = V_1;
 		NullCheck(L_30);
 		Painter2D_BeginPath_m1E6EF9D306AA440DF6BD9A088BE88F80AB0D381D(L_30, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:307>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:310>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_31 = V_1;
 		float L_32 = V_3;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_33;
@@ -131691,7 +131700,7 @@ IL_00c3:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_33), (0.0f), L_32, NULL);
 		NullCheck(L_31);
 		Painter2D_MoveTo_m362F1C017AD9A39A9982C6D272C581822420D91F(L_31, L_33, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:307>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:310>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_34 = V_1;
 		float L_35;
 		L_35 = Rect_get_width_m620D67551372073C9C32C4C4624C2A5713F7F9A9_inline((&V_0), NULL);
@@ -131701,7 +131710,7 @@ IL_00c3:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_37), L_35, L_36, NULL);
 		NullCheck(L_34);
 		Painter2D_LineTo_m7D26AB440595332CC91EA1DDF7BA548D3B3454A5(L_34, L_37, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:307>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:310>
 		Painter2D_t537467DC4761991243516EDAC5DA2949FEC24837* L_38 = V_1;
 		NullCheck(L_38);
 		Painter2D_Stroke_m2CFB12B04D973753CC8EADE95CBC1090807CDCD0(L_38, NULL);
@@ -131709,7 +131718,7 @@ IL_00c3:
 
 IL_012c:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:308>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:311>
 		return;
 	}
 }
@@ -131743,15 +131752,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_BeginReorder_mD135240751
 	memset((&G_B5_0), 0, sizeof(G_B5_0));
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* G_B5_1 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:323>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:326>
 		float L_0;
 		L_0 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		__this->___reorderAt = L_0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:323>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:326>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_1 = ___2_tap;
 		__this->___reorderTap = L_1;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___reorderTap), (void*)L_1);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:324>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:327>
 		bool L_2 = __this->___reorderHooked;
 		if (L_2)
 		{
@@ -131759,15 +131768,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_BeginReorder_mD135240751
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:326>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:329>
 		__this->___reorderHooked = (bool)1;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:327>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:330>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_3 = __this->___root;
 		EventCallback_1_t7C6768AD962B0B50514570724A38E07DA18FB1FA* L_4 = (EventCallback_1_t7C6768AD962B0B50514570724A38E07DA18FB1FA*)il2cpp_codegen_object_new(EventCallback_1_t7C6768AD962B0B50514570724A38E07DA18FB1FA_il2cpp_TypeInfo_var);
 		EventCallback_1__ctor_mF3F9B006713A25FE54BB4DD7611B7A56ABDC7596(L_4, __this, (intptr_t)((void*)AurFXController_U3CBeginReorderU3Eb__1100_0_m140EF584879399FA236ACB846DB1A3036FC3A682_RuntimeMethod_var), NULL);
 		NullCheck(L_3);
 		CallbackEventHandler_RegisterCallback_TisPointerMoveEvent_t2C1E2E20A07034638F48C3EB94B8520549D770C3_mA3E722BB63A92FD6550289D5155483E408E4795B(L_3, L_4, 1, CallbackEventHandler_RegisterCallback_TisPointerMoveEvent_t2C1E2E20A07034638F48C3EB94B8520549D770C3_mA3E722BB63A92FD6550289D5155483E408E4795B_RuntimeMethod_var);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:328>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:331>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_5 = __this->___root;
 		EventCallback_1_tE2BCC4FFB156A2716749F7BDD0036A743B039913* L_6 = (EventCallback_1_tE2BCC4FFB156A2716749F7BDD0036A743B039913*)il2cpp_codegen_object_new(EventCallback_1_tE2BCC4FFB156A2716749F7BDD0036A743B039913_il2cpp_TypeInfo_var);
 		EventCallback_1__ctor_mE64B79996B25171AA5DCBD2AFBB71A1A8C38B6E5(L_6, __this, (intptr_t)((void*)AurFXController_U3CBeginReorderU3Eb__1100_1_m12E2BFE228A9AFDE7936D9BEB6D8DE2F95676716_RuntimeMethod_var), NULL);
@@ -131777,11 +131786,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_BeginReorder_mD135240751
 
 IL_0051:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:330>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:333>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_7 = ___0_l;
 		__this->___reorderL = L_7;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___reorderL), (void*)L_7);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:330>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:333>
 		int32_t L_8 = 0;
 		V_3 = (bool)L_8;
 		__this->___reorderUp = (bool)L_8;
@@ -131791,15 +131800,15 @@ IL_0051:
 		__this->___reorderPushed = L_10;
 		bool L_11 = V_3;
 		__this->___reorderMoved = L_11;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:331>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:334>
 		bool L_12;
 		L_12 = AurFXController_RawPoll_mA9A7A78EC54F042E89B1191FE1AA80CD936740DC(__this, (&V_0), (&V_1), (&V_2), NULL);
 		bool L_13 = V_0;
 		__this->___reorderRaw = (bool)((int32_t)((int32_t)L_12&(int32_t)L_13));
-		//<source_info:Assets/Scripts/AurFXViewer.cs:332>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:335>
 		float L_14 = V_2;
 		__this->___reorderSeq = L_14;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:333>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:336>
 		bool L_15 = __this->___reorderRaw;
 		if (L_15)
 		{
@@ -131833,20 +131842,20 @@ IL_00a7:
 	{
 		NullCheck(G_B5_1);
 		G_B5_1->___reorderPtr = G_B5_0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:334>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:337>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_20 = (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)(&__this->___reorderPtr);
 		float L_21 = L_20->___y;
 		__this->___reorderY0 = L_21;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:335>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:338>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_22 = ___1_rowEl;
 		NullCheck(L_22);
 		VisualElement_AddToClassList_mAF0DD8D8CFD5130229A0471DD260E01ED82117F1(L_22, _stringLiteral927905A3951036E3A021254A3612A9BCF4D5B453, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:336>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:339>
 		AurFXController_LockNow_mC45043A61CCB433AF84460547086DBA5C8ED2AF4(__this, ((int32_t)9999), NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:337>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:340>
 		il2cpp_codegen_runtime_class_init_inline(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6_il2cpp_TypeInfo_var);
 		AurFXController_Buzz_m5DCB8DB5A5B1359FAE6D0B80DBD542B4C4EAAB23(NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:338>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:341>
 		return;
 	}
 }
@@ -131892,7 +131901,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ReorderTick_m1C49EED5834
 	memset((&V_14), 0, sizeof(V_14));
 	int32_t G_B8_0 = 0;
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:342>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:345>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___reorderL;
 		if (L_0)
 		{
@@ -131900,13 +131909,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ReorderTick_m1C49EED5834
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:342>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:345>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:344>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:347>
 		bool L_1 = __this->___reorderRaw;
 		if (!L_1)
 		{
@@ -131914,7 +131923,7 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:346>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:349>
 		bool L_2;
 		L_2 = AurFXController_RawPoll_mA9A7A78EC54F042E89B1191FE1AA80CD936740DC(__this, (&V_5), (&V_6), (&V_7), NULL);
 		if (L_2)
@@ -131923,14 +131932,14 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:346>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:349>
 		V_0 = (bool)1;
 		goto IL_004c;
 	}
 
 IL_0023:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:347>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:350>
 		bool L_3 = V_5;
 		if (!L_3)
 		{
@@ -131952,7 +131961,7 @@ IL_0036:
 IL_0037:
 	{
 		V_0 = (bool)G_B8_0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:347>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:350>
 		bool L_6 = V_0;
 		if (L_6)
 		{
@@ -131960,7 +131969,7 @@ IL_0037:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:347>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:350>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_7 = V_6;
 		__this->___reorderPtr = L_7;
 		goto IL_004c;
@@ -131968,14 +131977,14 @@ IL_0037:
 
 IL_0045:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:349>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:352>
 		bool L_8 = __this->___reorderUp;
 		V_0 = L_8;
 	}
 
 IL_004c:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:350>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:353>
 		bool L_9 = V_0;
 		if (!L_9)
 		{
@@ -131983,19 +131992,19 @@ IL_004c:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:350>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:353>
 		AurFXController_EndReorder_m40C887D15876F65DF7CE533F163B948C233B279A(__this, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:350>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:353>
 		return;
 	}
 
 IL_0056:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:352>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:355>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* L_10 = (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7*)(&__this->___reorderPtr);
 		float L_11 = L_10->___y;
 		V_1 = L_11;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:353>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:356>
 		bool L_12 = __this->___reorderMoved;
 		if (L_12)
 		{
@@ -132013,13 +132022,13 @@ IL_0056:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:353>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:356>
 		__this->___reorderMoved = (bool)1;
 	}
 
 IL_0085:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:354>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:357>
 		bool L_16 = __this->___reorderMoved;
 		if (L_16)
 		{
@@ -132027,21 +132036,21 @@ IL_0085:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:354>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:357>
 		return;
 	}
 
 IL_008e:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:357>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:360>
 		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_17 = __this->___tracks;
 		NullCheck(L_17);
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_18;
 		L_18 = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(L_17, NULL);
 		V_2 = L_18;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:357>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:360>
 		V_3 = (0.0f);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:358>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:361>
 		float L_19 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
 		float L_20;
@@ -132052,14 +132061,14 @@ IL_008e:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:358>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:361>
 		V_3 = (-7.0f);
 		goto IL_00ce;
 	}
 
 IL_00b8:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:358>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:361>
 		float L_21 = V_1;
 		il2cpp_codegen_runtime_class_init_inline(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
 		float L_22;
@@ -132070,13 +132079,13 @@ IL_00b8:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:358>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:361>
 		V_3 = (7.0f);
 	}
 
 IL_00ce:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:359>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:362>
 		float L_23 = V_3;
 		if ((((float)L_23) == ((float)(0.0f))))
 		{
@@ -132084,7 +132093,7 @@ IL_00ce:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:361>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:364>
 		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_24 = __this->___tracks;
 		NullCheck(L_24);
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_25;
@@ -132109,13 +132118,13 @@ IL_00ce:
 		float L_32;
 		L_32 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_27, L_31)), NULL);
 		V_8 = L_32;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:362>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:365>
 		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_33 = __this->___tracks;
 		NullCheck(L_33);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_34;
 		L_34 = ScrollView_get_scrollOffset_m487978FA69DE7783183FA219CA9642AEB93EC511(L_33, NULL);
 		V_9 = L_34;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:362>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:365>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_35 = V_9;
 		float L_36 = L_35.___y;
 		float L_37 = V_3;
@@ -132123,12 +132132,12 @@ IL_00ce:
 		float L_39;
 		L_39 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(((float)il2cpp_codegen_add(L_36, L_37)), (0.0f), L_38, NULL);
 		(&V_9)->___y = L_39;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:363>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:366>
 		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_40 = __this->___tracks;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_41 = V_9;
 		NullCheck(L_40);
 		ScrollView_set_scrollOffset_m220AFAC09FA2E3784CBB76EB53D6AD71C056A1D5(L_40, L_41, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:363>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:366>
 		Dictionary_2_t7564B11F9A75B40A83379446F7CB496180719A1F* L_42 = __this->___pinned;
 		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_43 = __this->___tracks;
 		NullCheck(L_42);
@@ -132140,7 +132149,7 @@ IL_00ce:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:363>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:366>
 		Dictionary_2_t7564B11F9A75B40A83379446F7CB496180719A1F* L_45 = __this->___pinned;
 		ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* L_46 = __this->___tracks;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_47 = V_9;
@@ -132150,7 +132159,7 @@ IL_00ce:
 
 IL_0174:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:366>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:369>
 		bool L_48 = __this->___timelineDirty;
 		if (!L_48)
 		{
@@ -132158,13 +132167,13 @@ IL_0174:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:366>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:369>
 		return;
 	}
 
 IL_017d:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:367>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:370>
 		Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* L_49 = __this->___comp;
 		NullCheck(L_49);
 		List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* L_50 = L_49->___layers;
@@ -132173,7 +132182,7 @@ IL_017d:
 		int32_t L_52;
 		L_52 = List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(L_50, L_51, List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var);
 		V_4 = L_52;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:367>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:370>
 		int32_t L_53 = V_4;
 		if ((((int32_t)L_53) >= ((int32_t)0)))
 		{
@@ -132181,15 +132190,15 @@ IL_017d:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:367>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:370>
 		AurFXController_EndReorder_m40C887D15876F65DF7CE533F163B948C233B279A(__this, NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:367>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:370>
 		return;
 	}
 
 IL_01a1:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:368>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:371>
 		List_1_tA0F6FF2C36CA2CC9F7536A81FCCB07B4FECB34CD* L_54 = __this->___reorderRows;
 		NullCheck(L_54);
 		Enumerator_t09FA404BEDD712DA36EEB1BF479DBAFCEC06F081 L_55;
@@ -132214,7 +132223,7 @@ FINALLY_0255:
 
 IL_01b3_1:
 			{
-				//<source_info:Assets/Scripts/AurFXViewer.cs:368>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:371>
 				ValueTuple_2_tFD6BAEDEBA63E0E8EA805C0C876457C72067ED13 L_56;
 				L_56 = Enumerator_get_Current_m67415220D0F42F72F111AB8EBD43B96296B84B56_inline((&V_11), Enumerator_get_Current_m67415220D0F42F72F111AB8EBD43B96296B84B56_RuntimeMethod_var);
 				ValueTuple_2_tFD6BAEDEBA63E0E8EA805C0C876457C72067ED13 L_57 = L_56;
@@ -132222,13 +132231,13 @@ IL_01b3_1:
 				V_12 = L_58;
 				int32_t L_59 = L_57.___Item2;
 				V_13 = L_59;
-				//<source_info:Assets/Scripts/AurFXViewer.cs:370>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:373>
 				VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_60 = V_12;
 				NullCheck(L_60);
 				Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_61;
 				L_61 = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(L_60, NULL);
 				V_14 = L_61;
-				//<source_info:Assets/Scripts/AurFXViewer.cs:371>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:374>
 				float L_62 = V_1;
 				il2cpp_codegen_runtime_class_init_inline(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
 				float L_63;
@@ -132257,7 +132266,7 @@ IL_01b3_1:
 				}
 			}
 			{
-				//<source_info:Assets/Scripts/AurFXViewer.cs:372>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:375>
 				bool L_68 = __this->___reorderPushed;
 				if (L_68)
 				{
@@ -132265,22 +132274,22 @@ IL_01b3_1:
 				}
 			}
 			{
-				//<source_info:Assets/Scripts/AurFXViewer.cs:372>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:375>
 				AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(__this, NULL);
-				//<source_info:Assets/Scripts/AurFXViewer.cs:372>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:375>
 				__this->___reorderPushed = (bool)1;
 			}
 
 IL_0201_1:
 			{
-				//<source_info:Assets/Scripts/AurFXViewer.cs:373>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:376>
 				Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* L_69 = __this->___comp;
 				NullCheck(L_69);
 				List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* L_70 = L_69->___layers;
 				int32_t L_71 = V_4;
 				NullCheck(L_70);
 				List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569(L_70, L_71, List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569_RuntimeMethod_var);
-				//<source_info:Assets/Scripts/AurFXViewer.cs:373>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:376>
 				Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* L_72 = __this->___comp;
 				NullCheck(L_72);
 				List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* L_73 = L_72->___layers;
@@ -132288,23 +132297,23 @@ IL_0201_1:
 				Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_75 = __this->___reorderL;
 				NullCheck(L_73);
 				List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF(L_73, L_74, L_75, List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
-				//<source_info:Assets/Scripts/AurFXViewer.cs:374>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:377>
 				int32_t L_76 = V_13;
 				__this->___sel = L_76;
-				//<source_info:Assets/Scripts/AurFXViewer.cs:374>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:377>
 				__this->___timelineDirty = (bool)1;
-				//<source_info:Assets/Scripts/AurFXViewer.cs:374>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:377>
 				AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(__this, NULL);
-				//<source_info:Assets/Scripts/AurFXViewer.cs:374>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:377>
 				il2cpp_codegen_runtime_class_init_inline(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6_il2cpp_TypeInfo_var);
 				AurFXController_Buzz_m5DCB8DB5A5B1359FAE6D0B80DBD542B4C4EAAB23(NULL);
-				//<source_info:Assets/Scripts/AurFXViewer.cs:375>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:378>
 				goto IL_0263;
 			}
 
 IL_0247_1:
 			{
-				//<source_info:Assets/Scripts/AurFXViewer.cs:368>
+				//<source_info:Assets/Scripts/AurFXViewer.cs:371>
 				bool L_77;
 				L_77 = Enumerator_MoveNext_m173500F40C2526156739CF5B4C1460B41FBE4BE3((&V_11), Enumerator_MoveNext_m173500F40C2526156739CF5B4C1460B41FBE4BE3_RuntimeMethod_var);
 				if (L_77)
@@ -132324,7 +132333,7 @@ IL_0247_1:
 
 IL_0263:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:377>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:380>
 		return;
 	}
 }
@@ -132347,17 +132356,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_EndReorder_m40C887D15876
 	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* G_B6_0 = NULL;
 	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* G_B5_0 = NULL;
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:381>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:384>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___reorderL;
 		V_0 = L_0;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:381>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:384>
 		__this->___reorderL = (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___reorderL), (void*)(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*)NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:382>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:385>
 		AurFXController_EndPtr_m0B7F440857CBB90D9A72F14CE719785F1FB939F1(__this, ((int32_t)9999), NULL);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:383>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:386>
 		__this->___timelineDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:384>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:387>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = V_0;
 		if (L_1)
 		{
@@ -132365,13 +132374,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_EndReorder_m40C887D15876
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:384>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:387>
 		return;
 	}
 
 IL_0024:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:385>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:388>
 		bool L_2 = __this->___reorderMoved;
 		if (L_2)
 		{
@@ -132379,7 +132388,7 @@ IL_0024:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:388>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:391>
 		float L_3;
 		L_3 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		float L_4 = __this->___reorderAt;
@@ -132389,7 +132398,7 @@ IL_0024:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:388>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:391>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_5 = __this->___reorderTap;
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_6 = L_5;
 		if (L_6)
@@ -132412,7 +132421,7 @@ IL_004a:
 
 IL_0050:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:389>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:392>
 		Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* L_7 = __this->___comp;
 		NullCheck(L_7);
 		List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* L_8 = L_7->___layers;
@@ -132421,7 +132430,7 @@ IL_0050:
 		int32_t L_10;
 		L_10 = List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(L_8, L_9, List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var);
 		V_1 = L_10;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:389>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:392>
 		int32_t L_11 = V_1;
 		if ((((int32_t)L_11) < ((int32_t)0)))
 		{
@@ -132429,7 +132438,7 @@ IL_0050:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:389>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:392>
 		int32_t L_12 = V_1;
 		AurFXController_OpenLayerMenu_m60D60F0C159E26B48C7C539B197E6AC1FE1DB6C4(__this, L_12, NULL);
 		return;
@@ -132437,9 +132446,9 @@ IL_0050:
 
 IL_0071:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:391>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:394>
 		__this->___inspectorDirty = (bool)1;
-		//<source_info:Assets/Scripts/AurFXViewer.cs:391>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:394>
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_13 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)5);
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_14 = L_13;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_15 = V_0;
@@ -132491,7 +132500,7 @@ IL_0071:
 
 IL_00ea:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:392>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:395>
 		return;
 	}
 }
@@ -133206,7 +133215,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController__ctor_mA01D4EA33F7AF404A
 		__this->___guideY = (-1.0f);
 		//<source_info:Assets/Scripts/AurFXViewer.cs:30>
 		__this->___wheelUndoAt = (-10.0f);
-		//<source_info:Assets/Scripts/AurFXViewer.cs:315>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:318>
 		List_1_tA0F6FF2C36CA2CC9F7536A81FCCB07B4FECB34CD* L_49 = (List_1_tA0F6FF2C36CA2CC9F7536A81FCCB07B4FECB34CD*)il2cpp_codegen_object_new(List_1_tA0F6FF2C36CA2CC9F7536A81FCCB07B4FECB34CD_il2cpp_TypeInfo_var);
 		List_1__ctor_m71FEDAC3910EF866D994FC5B31A180224FFBB3FD(L_49, List_1__ctor_m71FEDAC3910EF866D994FC5B31A180224FFBB3FD_RuntimeMethod_var);
 		__this->___reorderRows = L_49;
@@ -144326,7 +144335,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBeginReorderU3Eb__110
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:327>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:330>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___reorderL;
 		if (!L_0)
 		{
@@ -144341,7 +144350,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBeginReorderU3Eb__110
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:327>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:330>
 		PointerMoveEvent_t2C1E2E20A07034638F48C3EB94B8520549D770C3* L_2 = ___0_e;
 		NullCheck(L_2);
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_3;
@@ -144353,7 +144362,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBeginReorderU3Eb__110
 
 IL_0021:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:327>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:330>
 		return;
 	}
 }
@@ -144361,7 +144370,7 @@ IL_0021:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBeginReorderU3Eb__1100_1_m12E2BFE228A9AFDE7936D9BEB6D8DE2F95676716 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerUpEvent_tCE779E8B94675B6A2758B82F6A84771CB26913D9* ___0_e, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:328>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:331>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = __this->___reorderL;
 		if (!L_0)
 		{
@@ -144376,13 +144385,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBeginReorderU3Eb__110
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:328>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:331>
 		__this->___reorderUp = (bool)1;
 	}
 
 IL_0017:
 	{
-		//<source_info:Assets/Scripts/AurFXViewer.cs:328>
+		//<source_info:Assets/Scripts/AurFXViewer.cs:331>
 		return;
 	}
 }
