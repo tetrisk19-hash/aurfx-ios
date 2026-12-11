@@ -193,6 +193,7 @@ static int gReelCount = 0;
 - (void)want:(int)frame of:(int)frames;
 - (int)find:(int)frame within:(int)n;
 - (NSData*)frame:(int)f;
+- (NSString*)info;
 @end
 @implementation AurReel
 {
@@ -201,6 +202,7 @@ static int gReelCount = 0;
     dispatch_queue_t q;
     NSMutableDictionary<NSNumber*, NSData*>* have; NSMutableIndexSet* none;   // none = frames the file doesn't have
     AVMutableComposition* comp; AVMutableVideoComposition* vc;
+    AVURLAsset* src; AVAssetTrack* track; int turn; BOOL plain; int got; NSString* trouble;   // plain = the simple reader, for files the first one can't manage
 }
 - (instancetype)initWithUrl:(NSURL*)u fps:(double)f side:(int)sd
 {
@@ -235,6 +237,7 @@ static int gReelCount = 0;
     return -1;
 }
 - (NSData*)frame:(int)f { @synchronized (self) { return have[@(f)]; } }
+- (NSString*)info { @synchronized (self) { return [NSString stringWithFormat:@"got %d have %d none %d busy %d broken %d plain %d fails %d rolling %d center %d err %@", got, (int)have.count, (int)none.count, busy, broken, plain, fails, self.rolling, center, trouble ?: @"-"]; } }
 - (BOOL)missing:(int)f { return !have[@(f)] && !(f >= 0 && [none containsIndex:f]); }
 - (int)room
 {
@@ -281,6 +284,8 @@ static int gReelCount = 0;
     AVAssetTrack* t = [asset tracksWithMediaType:AVMediaTypeVideo].firstObject; if (!t) return NO;
     CGRect r = CGRectApplyAffineTransform(CGRectMake(0, 0, t.naturalSize.width, t.naturalSize.height), t.preferredTransform);
     if (r.size.width < 2 || r.size.height < 2) return NO;
+    src = asset; track = t;
+    turn = (((int)lround(atan2(t.preferredTransform.b, t.preferredTransform.a) * 180.0 / M_PI) % 360) + 360) % 360;
     double k = MIN(1.0, side / MAX(r.size.width, r.size.height));
     int rw = MAX(2, ((int)lround(r.size.width * k)) & ~1), rh = MAX(2, ((int)lround(r.size.height * k)) & ~1);
     // start a third of a frame in, so a rounding error never picks the frame before
@@ -306,7 +311,9 @@ static int gReelCount = 0;
     // stretch costs a jump back to the file's last full picture each time, and playback outruns that.
     BOOL roll = NO;
     @synchronized (self) { if (self.rolling > 0 && a >= center) { roll = YES; b = MAX(b, total - 1); } }
-    AVAssetReader* rd = [AVAssetReader assetReaderWithAsset:comp error:NULL];
+    if (plain) { [self simple:a to:b roll:roll]; return; }
+    NSError* why = nil;
+    AVAssetReader* rd = [AVAssetReader assetReaderWithAsset:comp error:&why];
     AVAssetReaderVideoCompositionOutput* out = [AVAssetReaderVideoCompositionOutput assetReaderVideoCompositionOutputWithVideoTracks:[comp tracksWithMediaType:AVMediaTypeVideo]
         videoSettings:@{ (id)kCVPixelBufferPixelFormatTypeKey: @(kCVPixelFormatType_32BGRA) }];
     out.videoComposition = vc; out.alwaysCopiesSampleData = NO;
@@ -315,7 +322,9 @@ static int gReelCount = 0;
     if (ok)
     {
         [rd addOutput:out];
-        rd.timeRange = CMTimeRangeMake(CMTimeMake((int64_t)a * 1000, vc.frameDuration.timescale), CMTimeMake((int64_t)(b - a + 1) * 1000, vc.frameDuration.timescale));
+        CMTime from = CMTimeMake((int64_t)a * 1000, vc.frameDuration.timescale), len = CMTimeMake((int64_t)(b - a + 1) * 1000, vc.frameDuration.timescale), left = CMTimeSubtract(comp.duration, from);
+        if (CMTIME_COMPARE_INLINE(left, >, kCMTimeZero)) len = CMTimeMinimum(len, left);   // never past the end
+        rd.timeRange = CMTimeRangeMake(from, len);
         ok = [rd startReading];
     }
     while (ok)
@@ -335,7 +344,7 @@ static int gReelCount = 0;
                     @synchronized (self)
                     {
                         int lead = ([self room] - 1) * 6 / 10;
-                        gone = self.closed || self.rolling <= 0 || (center < a - 3 && [self missing:center]) || (center >= 0 && [made containsIndex:center] && [self missing:center]) || (center > f + 120 && center < total && [self missing:center]);
+                        gone = [self passed:a at:f made:made];
                         full = f > center + lead - 2;
                     }
                     if (gone || !full) break;
@@ -352,9 +361,90 @@ static int gReelCount = 0;
     @synchronized (self)
     {
         if (done) { fails = 0; for (int i = a; i <= b; i++) if (![made containsIndex:i]) [none addIndex:i]; }
-        else if (++fails >= 4) broken = YES;
+        else { fails++; trouble = [NSString stringWithFormat:@"status %d made %d %@ %@", rd ? (int)rd.status : -1, (int)made.count, why, rd.error]; if (fails >= 2) { plain = YES; fails = 0; } }
     }
     if (!done) [NSThread sleepForTimeInterval:0.2];
+}
+// playing: should the running reader give up, because the playhead has gone somewhere else?
+- (BOOL)passed:(int)a at:(int)f made:(NSIndexSet*)made
+{
+    return self.closed || self.rolling <= 0 || (center < a - 3 && [self missing:center]) || (center >= 0 && [made containsIndex:center] && [self missing:center]) || (center > f + 120 && center < total && [self missing:center]);
+}
+// straight from the file, turned and shrunk by hand: fewer things that can go wrong
+- (void)simple:(int)a to:(int)b roll:(BOOL)roll
+{
+    NSError* why = nil;
+    AVAssetReader* rd = [AVAssetReader assetReaderWithAsset:src error:&why];
+    AVAssetReaderTrackOutput* out = [AVAssetReaderTrackOutput assetReaderTrackOutputWithTrack:track outputSettings:@{ (id)kCVPixelBufferPixelFormatTypeKey: @(kCVPixelFormatType_32BGRA) }];
+    out.alwaysCopiesSampleData = NO;
+    BOOL ok = rd && [rd canAddOutput:out], gone = NO; NSData* last = nil; int lastF = a;
+    NSMutableIndexSet* made = [NSMutableIndexSet new];
+    if (ok)
+    {
+        [rd addOutput:out];
+        rd.timeRange = CMTimeRangeMake(CMTimeAdd(track.timeRange.start, CMTimeMakeWithSeconds(MAX(0.0, (a - 1) / fps), 600000)), CMTimeMakeWithSeconds((b - a + 3) / fps, 600000));
+        ok = [rd startReading];
+    }
+    while (ok)
+    {
+        @autoreleasepool
+        {
+            CMSampleBufferRef sb = [out copyNextSampleBuffer]; if (!sb) break;
+            CVImageBufferRef pb = CMSampleBufferGetImageBuffer(sb);
+            double at = CMTimeGetSeconds(CMTimeSubtract(CMSampleBufferGetPresentationTimeStamp(sb), track.timeRange.start));
+            NSData* d = pb ? [self turned:pb] : nil; CFRelease(sb);
+            if (!d) continue;
+            int f = (int)ceil(at * fps - 0.3 - 1e-6);
+            if (last) for (int g = lastF; g < f && g <= b; g++) { [self put:last as:g]; [made addIndex:g]; }   // the last picture stays up until this one
+            last = d; lastF = MAX(a, f);
+            if (f >= a && f <= b) { [self put:d as:f]; [made addIndex:f]; }
+            while (true)
+            {
+                BOOL full = NO;
+                @synchronized (self)
+                {
+                    if (roll) { gone = [self passed:a at:lastF made:made]; full = lastF > center + ([self room] - 1) * 6 / 10 - 2; }
+                    else gone = self.closed || ((center < a - 3 || center > b + 3) && center < total && [self missing:center]);
+                }
+                if (gone || !full) break;
+                [NSThread sleepForTimeInterval:0.004];
+            }
+        }
+        if (gone) { [rd cancelReading]; break; }
+    }
+    if (gone) return;
+    BOOL done = ok && rd.status == AVAssetReaderStatusCompleted;
+    @synchronized (self)
+    {
+        if (done) { fails = 0; for (int i = a; i <= b; i++) if (![made containsIndex:i]) [none addIndex:i]; }
+        else { fails++; trouble = [NSString stringWithFormat:@"simple status %d made %d %@ %@", rd ? (int)rd.status : -1, (int)made.count, why, rd.error]; if (fails >= 4) broken = YES; }
+    }
+    if (!done) [NSThread sleepForTimeInterval:0.2];
+}
+- (NSData*)turned:(CVImageBufferRef)pb
+{
+    if (CVPixelBufferLockBaseAddress(pb, kCVPixelBufferLock_ReadOnly) != kCVReturnSuccess) return nil;
+    int iw = (int)CVPixelBufferGetWidth(pb), ih = (int)CVPixelBufferGetHeight(pb), ow = self.w, oh = self.h; size_t row = CVPixelBufferGetBytesPerRow(pb);
+    const uint8_t* from = (const uint8_t*)CVPixelBufferGetBaseAddress(pb); NSMutableData* d = nil;
+    if (from && iw > 0 && ih > 0)
+    {
+        d = [NSMutableData dataWithLength:(NSUInteger)ow * oh * 4]; uint32_t* dst = (uint32_t*)d.mutableBytes;
+        for (int y = 0; y < oh; y++)
+        {
+            uint32_t* line = dst + (size_t)(oh - 1 - y) * ow;   // bottom row first
+            for (int x = 0; x < ow; x++)
+            {
+                int sx, sy;
+                if (turn == 90) { sx = (int)((int64_t)y * iw / oh); sy = ih - 1 - (int)((int64_t)x * ih / ow); }
+                else if (turn == 270) { sx = iw - 1 - (int)((int64_t)y * iw / oh); sy = (int)((int64_t)x * ih / ow); }
+                else if (turn == 180) { sx = iw - 1 - (int)((int64_t)x * iw / ow); sy = ih - 1 - (int)((int64_t)y * ih / oh); }
+                else { sx = (int)((int64_t)x * iw / ow); sy = (int)((int64_t)y * ih / oh); }
+                line[x] = ((const uint32_t*)(from + (size_t)sy * row))[sx];
+            }
+        }
+    }
+    CVPixelBufferUnlockBaseAddress(pb, kCVPixelBufferLock_ReadOnly);
+    return d;
 }
 - (void)keep:(CVImageBufferRef)pb as:(int)f
 {
@@ -368,10 +458,14 @@ static int gReelCount = 0;
         for (int y = 0; y < ih; y++) memcpy(dst + (size_t)(ih - 1 - y) * iw * 4, src + y * row, (size_t)iw * 4);
     }
     CVPixelBufferUnlockBaseAddress(pb, kCVPixelBufferLock_ReadOnly);
-    if (!d) return;
+    if (!d) { @synchronized (self) { trouble = [NSString stringWithFormat:@"odd picture %dx%d", iw, ih]; plain = YES; } return; }
+    [self put:d as:f];
+}
+- (void)put:(NSData*)d as:(int)f
+{
     @synchronized (self)
     {
-        have[@(f)] = d;
+        have[@(f)] = d; got++;
         int room = [self room], lead = (room - 1) * 6 / 10, lag = room - 1 - lead;
         int lo = center - (dir > 0 ? lag : lead), hi = center + (dir > 0 ? lead : lag);
         while ((int)have.count > room)   // forget frames outside the window first, then the farthest
@@ -793,6 +887,7 @@ extern "C"
         NSData* d = [gReels[@(ident)] frame:frame]; if (!d || (int)d.length != len) return 0;
         memcpy(dst, d.bytes, len); return 1;
     }
+    char* AurReelInfo(int ident) { NSString* s = [gReels[@(ident)] info] ?: @"none"; return strdup(s.UTF8String); }
     void AurReelPlay(int ident, int way) { AurReel* r = gReels[@(ident)]; if (r) r.rolling = way; }
     void AurReelClose(int ident) { AurReel* r = gReels[@(ident)]; if (r) { r.closed = YES; [gReels removeObjectForKey:@(ident)]; gReelCount = (int)gReels.count; } }
     void AurStillClose(int ident) { AurStill* s = gStills[@(ident)]; if (s) { s.closed = YES; [gStills removeObjectForKey:@(ident)]; } }

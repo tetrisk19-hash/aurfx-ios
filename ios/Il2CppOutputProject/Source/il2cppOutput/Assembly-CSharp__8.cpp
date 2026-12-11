@@ -303,6 +303,7 @@ IL2CPP_EXTERN_C String_t* _stringLiteral2BCC6AF8A29EA07144635B99C87766595142C7EE
 IL2CPP_EXTERN_C String_t* _stringLiteral2C8CFC0549470CB3264CFACA97591FB34A5F0EA1;
 IL2CPP_EXTERN_C String_t* _stringLiteral30C271C46362193A99C0878D722A265200B63C8C;
 IL2CPP_EXTERN_C String_t* _stringLiteral32187DA949D3C28BE803004111EB8E5548B7A7A3;
+IL2CPP_EXTERN_C String_t* _stringLiteral32A348215EB679241012D9E2FABA503AD8C67023;
 IL2CPP_EXTERN_C String_t* _stringLiteral32F04B650E31ED2290D563930322FDDFAB76B9F7;
 IL2CPP_EXTERN_C String_t* _stringLiteral3371C9C28E563AFD0A683CA126F078F3F07B7306;
 IL2CPP_EXTERN_C String_t* _stringLiteral34E78274FE430E07A9A5038ACF1EA6C7945BA891;
@@ -1970,6 +1971,7 @@ struct VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7  : public Mono
 	bool ___followOn;
 	int32_t ___reelWay;
 	float ___stuckLog;
+	float ___reelDry;
 	bool ___followPlaced;
 	bool ___reelBad;
 	float ___reelStuck;
@@ -3040,6 +3042,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Time_get_unscaledDeltaTime_mF057EECA857
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int64_t Math_Min_mD731E8A02F13C67C1EAC7C1E7F81909FE466F079 (int64_t ___0_val1, int64_t ___1_val2, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_AurReelWant_m5F27FF0B7B899325EDEB6CA9732CA634244CEE33 (int32_t ___0_id, String_t* ___1_url, int32_t ___2_frame, int32_t ___3_frames, double ___4_fps, int32_t ___5_longSide, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_ShowReel_m512CA59C10C30A278FF1C1A7838565C36D63F52F (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, int64_t ___0_f, int32_t ___1_within, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t VideoLayerSource_AurReelFind_mD055E6841BA8FCB0D83B62EA0EF4A846AF3E4A56 (int32_t ___0_id, int32_t ___1_frame, int32_t ___2_within, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Application_get_persistentDataPath_mC58BD3E1A20732E0A536491DBCAE6505B1624399 (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR DateTime_t66193957C73913903DDAD89FEDC46139BCA5802D DateTime_get_Now_m636CB9651A9099D20BA1CF813A0C69637317325C (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* DateTime_ToString_m447C83E1F8FFFFF4D20C0F7D5C18DEB160F9833A (DateTime_t66193957C73913903DDAD89FEDC46139BCA5802D* __this, const RuntimeMethod* method) ;
@@ -3047,6 +3050,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Int64_ToString_m284E4E55662818E3865
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Double_ToString_m7499A5D792419537DCB9470A3675CEF5117DE339 (double* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Single_ToString_mE282EDA9CA4F7DF88432D807732837A629D04972 (float* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t VideoLayerSource_AurReelSize_mA5C9F6B7D52D8536C620FE846C187050BF321837 (int32_t ___0_id, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* VideoLayerSource_AurReelInfo_mC8B9522411DF17F1B7CFADE0AE01FA78C423FDDA (int32_t ___0_id, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* String_Concat_m647EBF831F54B6DF7D5AFA5FD012CF4EE7571B6A (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* ___0_values, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void File_AppendAllText_m08069DB321F56261289DCE3509565270F23DAEC6 (String_t* ___0_path, String_t* ___1_contents, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_EndFollow_m5E409E248BAFF32830642531F816716CDEA06CFE (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) ;
@@ -3059,7 +3063,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_Play_mCAC3DDDA19CD23C92
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Texture2D__ctor_mC3F84195D1DCEFC0536B3FBD40A8F8E865A4F32A (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* __this, int32_t ___0_width, int32_t ___1_height, int32_t ___2_textureFormat, bool ___3_mipChain, bool ___4_linear, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Texture_set_wrapMode_m1F74A690E3883EC9C5C371D502D09642F15D0F7E (Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* __this, int32_t ___0_value, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Texture_set_filterMode_mE423E58C0C16D059EA62BA87AD70F44AEA50CCC9 (Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* __this, int32_t ___0_value, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t VideoLayerSource_AurReelFind_mD055E6841BA8FCB0D83B62EA0EF4A846AF3E4A56 (int32_t ___0_id, int32_t ___1_frame, int32_t ___2_within, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* VideoLayerSource_Fit_m2777417FFBFDFDE5135E624AAA63C4B12C0E3B5B (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* ___0_t, int32_t ___1_w, int32_t ___2_h, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t VideoLayerSource_AurReelCopy_m0392909FB01E71E694109CC2881E32FA8F79DE5E (int32_t ___0_id, int32_t ___1_frame, ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* ___2_dst, int32_t ___3_len, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Texture2D_LoadRawTextureData_mB8D1DEB5FF8715A871D8043D48C9054FCFF4ED1B (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* __this, ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* ___0_data, const RuntimeMethod* method) ;
@@ -3346,6 +3349,7 @@ IL2CPP_EXTERN_C void DEFAULT_CALL AurReelWant(int32_t, char*, int32_t, int32_t, 
 IL2CPP_EXTERN_C int32_t DEFAULT_CALL AurReelSize(int32_t);
 IL2CPP_EXTERN_C int32_t DEFAULT_CALL AurReelFind(int32_t, int32_t, int32_t);
 IL2CPP_EXTERN_C int32_t DEFAULT_CALL AurReelCopy(int32_t, int32_t, uint8_t*, int32_t);
+IL2CPP_EXTERN_C char* DEFAULT_CALL AurReelInfo(int32_t);
 IL2CPP_EXTERN_C void DEFAULT_CALL AurReelPlay(int32_t, int32_t);
 IL2CPP_EXTERN_C void DEFAULT_CALL AurReelClose(int32_t);
 #ifdef __clang__
@@ -11489,6 +11493,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_EndFollow_m5E409E248BAF
 	{
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:276>
 		VideoLayerSource_Roll_m063947044CFE8FAA0B1C62A8307C5B09585FB0EC(__this, 0, NULL);
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:276>
+		float L_0 = (0.0f);
+		V_0 = L_0;
+		__this->___stuckLog = L_0;
+		float L_1 = V_0;
+		__this->___reelDry = L_1;
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:278>
 		__this->___followPlaced = (bool)0;
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:278>
@@ -11504,11 +11514,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_EndFollow_m5E409E248BAF
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:278>
 		__this->___seekBusy = (bool)0;
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:278>
-		float L_0 = (-9.0f);
-		V_0 = L_0;
-		__this->___seekAt = L_0;
-		float L_1 = V_0;
-		__this->___playAt = L_1;
+		float L_2 = (-9.0f);
+		V_0 = L_2;
+		__this->___seekAt = L_2;
+		float L_3 = V_0;
+		__this->___playAt = L_3;
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:279>
 		return;
 	}
@@ -11594,6 +11604,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_FollowReel_mA1DAC45FFA6
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral1D34B3DC46B57CC01AE1A8F07DBAEBFD6DE9C32F);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral2386E77CF610F786B06A91AF2C1B3FD2282D2745);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral2C8CFC0549470CB3264CFACA97591FB34A5F0EA1);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral32A348215EB679241012D9E2FABA503AD8C67023);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralC3C6675F50403A8C536632CC07ECF6D31455E0B6);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralE5EE957CF9978795A3D9DF30B3186097186F4640);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralF4D535CD6EE4477050B235869E561DD8DEFC7808);
@@ -11604,10 +11615,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_FollowReel_mA1DAC45FFA6
 	int64_t V_1 = 0;
 	int64_t V_2 = 0;
 	float V_3 = 0.0f;
-	DateTime_t66193957C73913903DDAD89FEDC46139BCA5802D V_4;
-	memset((&V_4), 0, sizeof(V_4));
-	double V_5 = 0.0;
-	int32_t V_6 = 0;
+	int32_t V_4 = 0;
+	int64_t V_5 = 0;
+	DateTime_t66193957C73913903DDAD89FEDC46139BCA5802D V_6;
+	memset((&V_6), 0, sizeof(V_6));
+	double V_7 = 0.0;
 	il2cpp::utils::ExceptionSupportStack<RuntimeObject*, 1> __active_exceptions;
 	VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* G_B14_0 = NULL;
 	VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* G_B13_0 = NULL;
@@ -11800,207 +11812,424 @@ IL_011c:
 		int64_t L_37 = V_0;
 		bool L_38;
 		L_38 = VideoLayerSource_ShowReel_m512CA59C10C30A278FF1C1A7838565C36D63F52F(__this, L_37, ((int32_t)600), NULL);
-		if (L_38)
+		if (!L_38)
 		{
-			goto IL_0159;
+			goto IL_0153;
 		}
 	}
-	{
-		int64_t L_39 = __this->___scrubFrame;
-		if ((((int64_t)L_39) < ((int64_t)((int64_t)0))))
-		{
-			goto IL_016d;
-		}
-	}
-	{
-		int64_t L_40 = __this->___scrubFrame;
-		int64_t L_41 = V_0;
-		il2cpp_codegen_runtime_class_init_inline(Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
-		int64_t L_42;
-		L_42 = il2cpp_codegen_abs(((int64_t)il2cpp_codegen_subtract(L_40, L_41)));
-		if ((((int64_t)L_42) > ((int64_t)((int64_t)((int32_t)12)))))
-		{
-			goto IL_016d;
-		}
-	}
-
-IL_0159:
 	{
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:304>
-		float L_43 = (0.0f);
-		V_3 = L_43;
-		__this->___stuckLog = L_43;
-		float L_44 = V_3;
-		__this->___reelStuck = L_44;
+		float L_39 = (0.0f);
+		V_3 = L_39;
+		__this->___reelDry = L_39;
+		float L_40 = V_3;
+		__this->___reelStuck = L_40;
+		goto IL_01a8;
 	}
 
-IL_016d:
+IL_0153:
 	{
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:305>
-		float L_45 = __this->___reelStuck;
-		if ((!(((float)L_45) > ((float)(1.0f)))))
+		int32_t L_41 = __this->___reelId;
+		int64_t L_42 = V_0;
+		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
+		int32_t L_43;
+		L_43 = VideoLayerSource_AurReelFind_mD055E6841BA8FCB0D83B62EA0EF4A846AF3E4A56(L_41, ((int32_t)L_42), 3, NULL);
+		if ((((int32_t)L_43) >= ((int32_t)0)))
 		{
-			goto IL_0298;
+			goto IL_017f;
 		}
 	}
 	{
-		float L_46 = __this->___stuckLog;
-		if ((!(((float)L_46) == ((float)(0.0f)))))
+		int64_t L_44 = __this->___scrubFrame;
+		if ((((int64_t)L_44) < ((int64_t)((int64_t)0))))
 		{
-			goto IL_0298;
+			goto IL_018c;
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:307>
+		int64_t L_45 = __this->___scrubFrame;
+		int64_t L_46 = V_0;
+		il2cpp_codegen_runtime_class_init_inline(Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
+		int64_t L_47;
+		L_47 = il2cpp_codegen_abs(((int64_t)il2cpp_codegen_subtract(L_45, L_46)));
+		if ((((int64_t)L_47) > ((int64_t)((int64_t)1))))
+		{
+			goto IL_018c;
+		}
+	}
+
+IL_017f:
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:305>
+		__this->___reelDry = (0.0f);
+		goto IL_01a8;
+	}
+
+IL_018c:
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:306>
+		float L_48 = __this->___reelDry;
+		float L_49;
+		L_49 = Time_get_unscaledDeltaTime_mF057EECA857E5C0F90A3F910D26D3EE59F27C4B5(NULL);
+		float L_50;
+		L_50 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline((0.100000001f), L_49, NULL);
+		__this->___reelDry = ((float)il2cpp_codegen_add(L_48, L_50));
+	}
+
+IL_01a8:
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:308>
+		int32_t L_51 = __this->___scrubFails;
+		if ((((int32_t)L_51) >= ((int32_t)4)))
+		{
+			goto IL_02db;
+		}
+	}
+	{
+		int64_t L_52 = __this->___scrubFrame;
+		if ((((int64_t)L_52) < ((int64_t)((int64_t)0))))
+		{
+			goto IL_01df;
+		}
+	}
+	{
+		int64_t L_53 = __this->___scrubFrame;
+		int64_t L_54 = V_0;
+		il2cpp_codegen_runtime_class_init_inline(Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
+		int64_t L_55;
+		L_55 = il2cpp_codegen_abs(((int64_t)il2cpp_codegen_subtract(L_53, L_54)));
+		if ((((int64_t)L_55) > ((int64_t)((int64_t)2))))
+		{
+			goto IL_01df;
+		}
+	}
+	{
+		float L_56 = __this->___reelDry;
+		if ((!(((float)L_56) > ((float)(0.0f)))))
+		{
+			goto IL_02db;
+		}
+	}
+
+IL_01df:
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:310>
+		int32_t L_57 = __this->___scrubId;
+		if (L_57)
+		{
+			goto IL_0214;
+		}
+	}
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:310>
+		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
+		int32_t L_58 = ((VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_StaticFields*)il2cpp_codegen_static_fields_for(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var))->___scrubIds;
+		int32_t L_59 = L_58;
+		((VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_StaticFields*)il2cpp_codegen_static_fields_for(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var))->___scrubIds = ((int32_t)il2cpp_codegen_add(L_59, 1));
+		__this->___scrubId = L_59;
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:310>
+		int32_t L_60 = 0;
+		V_4 = L_60;
+		__this->___scrubGot = L_60;
+		int32_t L_61 = V_4;
+		__this->___scrubNo = L_61;
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:310>
+		__this->___scrubAsked = ((int64_t)(-1));
+	}
+
+IL_0214:
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:311>
+		int64_t L_62 = __this->___scrubAsked;
+		bool L_63;
+		L_63 = VideoLayerSource_ShowStill_m3C37E8347C7690FEC881C34A430E4871DB428D17(__this, L_62, NULL);
+		if (!L_63)
+		{
+			goto IL_022d;
+		}
+	}
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:311>
+		__this->___reelStuck = (0.0f);
+	}
+
+IL_022d:
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:312>
+		int32_t L_64 = __this->___scrubId;
+		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
+		int32_t L_65;
+		L_65 = VideoLayerSource_AurStillDone_m3C0A58AC5650443527F9790444A6312C8173A67E(L_64, NULL);
+		int32_t L_66;
+		L_66 = Mathf_Abs_mD945EDDEA0D62D21BFDBAB7B1C0F18DFF1CEC905_inline(L_65, NULL);
+		int32_t L_67 = __this->___scrubNo;
+		if ((!(((uint32_t)L_66) == ((uint32_t)L_67))))
+		{
+			goto IL_02db;
+		}
+	}
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:314>
+		int64_t L_68 = V_1;
+		int64_t L_69 = V_0;
+		float L_70 = ___1_rate;
+		double L_71;
+		L_71 = VideoLayerSource_get_FrameRate_m43F33D14AE4428A45FA40CBCB3D415B631161E7C_inline(__this, NULL);
+		il2cpp_codegen_runtime_class_init_inline(Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
+		int64_t L_72;
+		L_72 = Math_Min_mD731E8A02F13C67C1EAC7C1E7F81909FE466F079(((int64_t)il2cpp_codegen_subtract(L_68, ((int64_t)1))), ((int64_t)il2cpp_codegen_add(L_69, il2cpp_codegen_cast_double_to_int<int64_t>(((double)il2cpp_codegen_multiply(((double)il2cpp_codegen_multiply(((double)L_70), L_71)), (0.050000000000000003)))))), NULL);
+		int64_t L_73;
+		L_73 = Math_Max_mD37411571F0547F04F280D5A8D1F044819AFA597(((int64_t)0), L_72, NULL);
+		V_5 = L_73;
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:315>
+		int64_t L_74 = V_5;
+		int64_t L_75 = __this->___scrubFrame;
+		if ((((int64_t)L_74) == ((int64_t)L_75)))
+		{
+			goto IL_02db;
+		}
+	}
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:315>
+		int64_t L_76 = V_5;
+		__this->___scrubAsked = L_76;
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:315>
+		int32_t L_77 = __this->___scrubId;
+		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_78 = __this->___vp;
+		NullCheck(L_78);
+		String_t* L_79;
+		L_79 = VideoPlayer_get_url_mEE83E6049A25789C1B5678B20D9B7400270A1E40(L_78, NULL);
+		int64_t L_80 = V_5;
+		double L_81;
+		L_81 = VideoLayerSource_get_FrameRate_m43F33D14AE4428A45FA40CBCB3D415B631161E7C_inline(__this, NULL);
+		int32_t L_82;
+		L_82 = VideoLayerSource_get_Width_mBE542656267ACD88E90DF1060E99ACCA23DF559E_inline(__this, NULL);
+		int32_t L_83;
+		L_83 = VideoLayerSource_get_Height_m513D1F904FB9C946C9979C0E8D758C290CF30F31_inline(__this, NULL);
+		int32_t L_84;
+		L_84 = Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline(L_82, L_83, NULL);
+		int32_t L_85;
+		L_85 = Mathf_Min_m888083F74FF5655778F0403BB5E9608BEFDEA8CB_inline(((int32_t)960), L_84, NULL);
+		int32_t L_86 = __this->___scrubNo;
+		V_4 = ((int32_t)il2cpp_codegen_add(L_86, 1));
+		int32_t L_87 = V_4;
+		__this->___scrubNo = L_87;
+		int32_t L_88 = V_4;
+		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
+		VideoLayerSource_AurStillAsk_mCB32C9CF4E70F6667A3F7993C3E8DCAC6E22C101(L_77, L_79, ((double)(((double)il2cpp_codegen_add(((double)L_80), (0.29999999999999999)))/L_81)), L_85, L_88, NULL);
+	}
+
+IL_02db:
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:318>
+		int64_t L_89 = __this->___scrubFrame;
+		if ((((int64_t)L_89) < ((int64_t)((int64_t)0))))
+		{
+			goto IL_0302;
+		}
+	}
+	{
+		int64_t L_90 = __this->___scrubFrame;
+		int64_t L_91 = V_0;
+		il2cpp_codegen_runtime_class_init_inline(Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
+		int64_t L_92;
+		L_92 = il2cpp_codegen_abs(((int64_t)il2cpp_codegen_subtract(L_90, L_91)));
+		if ((((int64_t)L_92) > ((int64_t)((int64_t)((int32_t)12)))))
+		{
+			goto IL_0302;
+		}
+	}
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:318>
+		__this->___reelStuck = (0.0f);
+	}
+
+IL_0302:
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:319>
+		float L_93 = __this->___reelDry;
+		if ((!(((float)L_93) > ((float)(1.0f)))))
+		{
+			goto IL_045d;
+		}
+	}
+	{
+		float L_94 = __this->___stuckLog;
+		if ((!(((float)L_94) == ((float)(0.0f)))))
+		{
+			goto IL_045d;
+		}
+	}
+	{
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:321>
 		__this->___stuckLog = (1.0f);
 	}
 	try
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:308>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:322>
 		il2cpp_codegen_runtime_class_init_inline(Application_tDB03BE91CDF0ACA614A5E0B67CFB77C44EB19B21_il2cpp_TypeInfo_var);
-		String_t* L_47;
-		L_47 = Application_get_persistentDataPath_mC58BD3E1A20732E0A536491DBCAE6505B1624399(NULL);
+		String_t* L_95;
+		L_95 = Application_get_persistentDataPath_mC58BD3E1A20732E0A536491DBCAE6505B1624399(NULL);
 		il2cpp_codegen_runtime_class_init_inline(Path_t8A38A801D0219E8209C1B1D90D82D4D755D998BC_il2cpp_TypeInfo_var);
-		String_t* L_48;
-		L_48 = Path_Combine_m1ADAC05CDA2D1D61B172DF65A81E86592696BEAE(L_47, _stringLiteralF59C1E12B1ADBD16F8C2312DC7D379EA0A79640A, NULL);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_49 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)((int32_t)18));
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_50 = L_49;
+		String_t* L_96;
+		L_96 = Path_Combine_m1ADAC05CDA2D1D61B172DF65A81E86592696BEAE(L_95, _stringLiteralF59C1E12B1ADBD16F8C2312DC7D379EA0A79640A, NULL);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_97 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)((int32_t)22));
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_98 = L_97;
 		il2cpp_codegen_runtime_class_init_inline(DateTime_t66193957C73913903DDAD89FEDC46139BCA5802D_il2cpp_TypeInfo_var);
-		DateTime_t66193957C73913903DDAD89FEDC46139BCA5802D L_51;
-		L_51 = DateTime_get_Now_m636CB9651A9099D20BA1CF813A0C69637317325C(NULL);
-		V_4 = L_51;
-		String_t* L_52;
-		L_52 = DateTime_ToString_m447C83E1F8FFFFF4D20C0F7D5C18DEB160F9833A((&V_4), NULL);
-		NullCheck(L_50);
-		(L_50)->SetAt(static_cast<il2cpp_array_size_t>(0), (String_t*)L_52);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_53 = L_50;
-		NullCheck(L_53);
-		(L_53)->SetAt(static_cast<il2cpp_array_size_t>(1), (String_t*)_stringLiteralC3C6675F50403A8C536632CC07ECF6D31455E0B6);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_54 = L_53;
-		String_t* L_55;
-		L_55 = Int64_ToString_m284E4E55662818E38654309A41C2B07CD436F36B((&V_0), NULL);
-		NullCheck(L_54);
-		(L_54)->SetAt(static_cast<il2cpp_array_size_t>(2), (String_t*)L_55);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_56 = L_54;
-		NullCheck(L_56);
-		(L_56)->SetAt(static_cast<il2cpp_array_size_t>(3), (String_t*)_stringLiteral1D34B3DC46B57CC01AE1A8F07DBAEBFD6DE9C32F);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_57 = L_56;
-		int64_t* L_58 = (int64_t*)(&__this->___scrubFrame);
-		String_t* L_59;
-		L_59 = Int64_ToString_m284E4E55662818E38654309A41C2B07CD436F36B(L_58, NULL);
-		NullCheck(L_57);
-		(L_57)->SetAt(static_cast<il2cpp_array_size_t>(4), (String_t*)L_59);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_60 = L_57;
-		NullCheck(L_60);
-		(L_60)->SetAt(static_cast<il2cpp_array_size_t>(5), (String_t*)_stringLiteralE5EE957CF9978795A3D9DF30B3186097186F4640);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_61 = L_60;
-		String_t* L_62;
-		L_62 = Int64_ToString_m284E4E55662818E38654309A41C2B07CD436F36B((&V_1), NULL);
-		NullCheck(L_61);
-		(L_61)->SetAt(static_cast<il2cpp_array_size_t>(6), (String_t*)L_62);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_63 = L_61;
-		NullCheck(L_63);
-		(L_63)->SetAt(static_cast<il2cpp_array_size_t>(7), (String_t*)_stringLiteral2C8CFC0549470CB3264CFACA97591FB34A5F0EA1);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_64 = L_63;
-		double L_65;
-		L_65 = VideoLayerSource_get_FrameRate_m43F33D14AE4428A45FA40CBCB3D415B631161E7C_inline(__this, NULL);
-		V_5 = L_65;
-		String_t* L_66;
-		L_66 = Double_ToString_m7499A5D792419537DCB9470A3675CEF5117DE339((&V_5), NULL);
-		NullCheck(L_64);
-		(L_64)->SetAt(static_cast<il2cpp_array_size_t>(8), (String_t*)L_66);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_67 = L_64;
-		NullCheck(L_67);
-		(L_67)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)9)), (String_t*)_stringLiteralF4D535CD6EE4477050B235869E561DD8DEFC7808);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_68 = L_67;
-		String_t* L_69;
-		L_69 = Single_ToString_mE282EDA9CA4F7DF88432D807732837A629D04972((&___1_rate), NULL);
-		NullCheck(L_68);
-		(L_68)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)10)), (String_t*)L_69);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_70 = L_68;
-		NullCheck(L_70);
-		(L_70)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)11)), (String_t*)_stringLiteral2386E77CF610F786B06A91AF2C1B3FD2282D2745);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_71 = L_70;
-		int32_t L_72;
-		L_72 = VideoLayerSource_get_Width_mBE542656267ACD88E90DF1060E99ACCA23DF559E_inline(__this, NULL);
-		V_6 = L_72;
-		String_t* L_73;
-		L_73 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_6), NULL);
-		NullCheck(L_71);
-		(L_71)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)12)), (String_t*)L_73);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_74 = L_71;
-		NullCheck(L_74);
-		(L_74)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)13)), (String_t*)_stringLiteral062DB096C728515E033CF8C48A1C1F0B9A79384B);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_75 = L_74;
-		int32_t L_76;
-		L_76 = VideoLayerSource_get_Height_m513D1F904FB9C946C9979C0E8D758C290CF30F31_inline(__this, NULL);
-		V_6 = L_76;
-		String_t* L_77;
-		L_77 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_6), NULL);
-		NullCheck(L_75);
-		(L_75)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)14)), (String_t*)L_77);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_78 = L_75;
-		NullCheck(L_78);
-		(L_78)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)15)), (String_t*)_stringLiteral077736A85A58150A068A236198A0E769B9D4B7E8);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_79 = L_78;
-		int32_t L_80 = __this->___reelId;
+		DateTime_t66193957C73913903DDAD89FEDC46139BCA5802D L_99;
+		L_99 = DateTime_get_Now_m636CB9651A9099D20BA1CF813A0C69637317325C(NULL);
+		V_6 = L_99;
+		String_t* L_100;
+		L_100 = DateTime_ToString_m447C83E1F8FFFFF4D20C0F7D5C18DEB160F9833A((&V_6), NULL);
+		NullCheck(L_98);
+		(L_98)->SetAt(static_cast<il2cpp_array_size_t>(0), (String_t*)L_100);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_101 = L_98;
+		NullCheck(L_101);
+		(L_101)->SetAt(static_cast<il2cpp_array_size_t>(1), (String_t*)_stringLiteralC3C6675F50403A8C536632CC07ECF6D31455E0B6);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_102 = L_101;
+		String_t* L_103;
+		L_103 = Int64_ToString_m284E4E55662818E38654309A41C2B07CD436F36B((&V_0), NULL);
+		NullCheck(L_102);
+		(L_102)->SetAt(static_cast<il2cpp_array_size_t>(2), (String_t*)L_103);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_104 = L_102;
+		NullCheck(L_104);
+		(L_104)->SetAt(static_cast<il2cpp_array_size_t>(3), (String_t*)_stringLiteral1D34B3DC46B57CC01AE1A8F07DBAEBFD6DE9C32F);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_105 = L_104;
+		int64_t* L_106 = (int64_t*)(&__this->___scrubFrame);
+		String_t* L_107;
+		L_107 = Int64_ToString_m284E4E55662818E38654309A41C2B07CD436F36B(L_106, NULL);
+		NullCheck(L_105);
+		(L_105)->SetAt(static_cast<il2cpp_array_size_t>(4), (String_t*)L_107);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_108 = L_105;
+		NullCheck(L_108);
+		(L_108)->SetAt(static_cast<il2cpp_array_size_t>(5), (String_t*)_stringLiteralE5EE957CF9978795A3D9DF30B3186097186F4640);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_109 = L_108;
+		String_t* L_110;
+		L_110 = Int64_ToString_m284E4E55662818E38654309A41C2B07CD436F36B((&V_1), NULL);
+		NullCheck(L_109);
+		(L_109)->SetAt(static_cast<il2cpp_array_size_t>(6), (String_t*)L_110);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_111 = L_109;
+		NullCheck(L_111);
+		(L_111)->SetAt(static_cast<il2cpp_array_size_t>(7), (String_t*)_stringLiteral2C8CFC0549470CB3264CFACA97591FB34A5F0EA1);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_112 = L_111;
+		double L_113;
+		L_113 = VideoLayerSource_get_FrameRate_m43F33D14AE4428A45FA40CBCB3D415B631161E7C_inline(__this, NULL);
+		V_7 = L_113;
+		String_t* L_114;
+		L_114 = Double_ToString_m7499A5D792419537DCB9470A3675CEF5117DE339((&V_7), NULL);
+		NullCheck(L_112);
+		(L_112)->SetAt(static_cast<il2cpp_array_size_t>(8), (String_t*)L_114);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_115 = L_112;
+		NullCheck(L_115);
+		(L_115)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)9)), (String_t*)_stringLiteralF4D535CD6EE4477050B235869E561DD8DEFC7808);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_116 = L_115;
+		String_t* L_117;
+		L_117 = Single_ToString_mE282EDA9CA4F7DF88432D807732837A629D04972((&___1_rate), NULL);
+		NullCheck(L_116);
+		(L_116)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)10)), (String_t*)L_117);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_118 = L_116;
+		NullCheck(L_118);
+		(L_118)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)11)), (String_t*)_stringLiteral2386E77CF610F786B06A91AF2C1B3FD2282D2745);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_119 = L_118;
+		int32_t L_120;
+		L_120 = VideoLayerSource_get_Width_mBE542656267ACD88E90DF1060E99ACCA23DF559E_inline(__this, NULL);
+		V_4 = L_120;
+		String_t* L_121;
+		L_121 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_4), NULL);
+		NullCheck(L_119);
+		(L_119)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)12)), (String_t*)L_121);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_122 = L_119;
+		NullCheck(L_122);
+		(L_122)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)13)), (String_t*)_stringLiteral062DB096C728515E033CF8C48A1C1F0B9A79384B);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_123 = L_122;
+		int32_t L_124;
+		L_124 = VideoLayerSource_get_Height_m513D1F904FB9C946C9979C0E8D758C290CF30F31_inline(__this, NULL);
+		V_4 = L_124;
+		String_t* L_125;
+		L_125 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_4), NULL);
+		NullCheck(L_123);
+		(L_123)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)14)), (String_t*)L_125);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_126 = L_123;
+		NullCheck(L_126);
+		(L_126)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)15)), (String_t*)_stringLiteral077736A85A58150A068A236198A0E769B9D4B7E8);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_127 = L_126;
+		int32_t L_128 = __this->___reelId;
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
-		int32_t L_81;
-		L_81 = VideoLayerSource_AurReelSize_mA5C9F6B7D52D8536C620FE846C187050BF321837(L_80, NULL);
-		V_6 = L_81;
-		String_t* L_82;
-		L_82 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_6), NULL);
-		NullCheck(L_79);
-		(L_79)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)16)), (String_t*)L_82);
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_83 = L_79;
-		NullCheck(L_83);
-		(L_83)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)17)), (String_t*)_stringLiteral00B28FF06B788B9B67C6B259800F404F9F3761FD);
-		String_t* L_84;
-		L_84 = String_Concat_m647EBF831F54B6DF7D5AFA5FD012CF4EE7571B6A(L_83, NULL);
-		File_AppendAllText_m08069DB321F56261289DCE3509565270F23DAEC6(L_48, L_84, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:308>
-		goto IL_0298;
+		int32_t L_129;
+		L_129 = VideoLayerSource_AurReelSize_mA5C9F6B7D52D8536C620FE846C187050BF321837(L_128, NULL);
+		V_4 = L_129;
+		String_t* L_130;
+		L_130 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5((&V_4), NULL);
+		NullCheck(L_127);
+		(L_127)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)16)), (String_t*)L_130);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_131 = L_127;
+		NullCheck(L_131);
+		(L_131)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)17)), (String_t*)_stringLiteral32A348215EB679241012D9E2FABA503AD8C67023);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_132 = L_131;
+		int32_t* L_133 = (int32_t*)(&__this->___scrubFails);
+		String_t* L_134;
+		L_134 = Int32_ToString_m030E01C24E294D6762FB0B6F37CB541581F55CA5(L_133, NULL);
+		NullCheck(L_132);
+		(L_132)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)18)), (String_t*)L_134);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_135 = L_132;
+		NullCheck(L_135);
+		(L_135)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)19)), (String_t*)_stringLiteral2386E77CF610F786B06A91AF2C1B3FD2282D2745);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_136 = L_135;
+		int32_t L_137 = __this->___reelId;
+		String_t* L_138;
+		L_138 = VideoLayerSource_AurReelInfo_mC8B9522411DF17F1B7CFADE0AE01FA78C423FDDA(L_137, NULL);
+		NullCheck(L_136);
+		(L_136)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)20)), (String_t*)L_138);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_139 = L_136;
+		NullCheck(L_139);
+		(L_139)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)21)), (String_t*)_stringLiteral00B28FF06B788B9B67C6B259800F404F9F3761FD);
+		String_t* L_140;
+		L_140 = String_Concat_m647EBF831F54B6DF7D5AFA5FD012CF4EE7571B6A(L_139, NULL);
+		File_AppendAllText_m08069DB321F56261289DCE3509565270F23DAEC6(L_96, L_140, NULL);
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:322>
+		goto IL_045d;
 	}
 	catch(Il2CppExceptionWrapper& e)
 	{
 		if(il2cpp_codegen_class_is_assignable_from (il2cpp_defaults.object_class, il2cpp_codegen_object_class(e.ex)))
 		{
 			IL2CPP_PUSH_ACTIVE_EXCEPTION(e.ex);
-			goto CATCH_0295;
+			goto CATCH_045a;
 		}
 		throw e;
 	}
 
-CATCH_0295:
+CATCH_045a:
 	{
-		RuntimeObject* L_85 = ((RuntimeObject*)IL2CPP_GET_ACTIVE_EXCEPTION(RuntimeObject*));;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:308>
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:308>
+		RuntimeObject* L_141 = ((RuntimeObject*)IL2CPP_GET_ACTIVE_EXCEPTION(RuntimeObject*));;
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:322>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:322>
 		IL2CPP_POP_ACTIVE_EXCEPTION(Exception_t*);
-		goto IL_0298;
+		goto IL_045d;
 	}
 
-IL_0298:
+IL_045d:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:310>
-		float L_86 = __this->___reelStuck;
-		if ((!(((float)L_86) > ((float)(5.0f)))))
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:324>
+		float L_142 = __this->___reelStuck;
+		if ((!(((float)L_142) > ((float)(5.0f)))))
 		{
-			goto IL_02b4;
+			goto IL_0479;
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:310>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:324>
 		__this->___reelBad = (bool)1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:310>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:324>
 		VideoLayerSource_CloseScrub_m399EB8A5AD988F3207CB596379F129B4AF4A3D98(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:310>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:324>
 		return (bool)0;
 	}
 
-IL_02b4:
+IL_0479:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:311>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:325>
 		return (bool)1;
 	}
 }
@@ -12014,7 +12243,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_get_FollowReady_m747687
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:322>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:336>
 		bool L_0 = __this->___prepared;
 		if (!L_0)
 		{
@@ -12072,7 +12301,7 @@ IL_0046:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_FollowOff_m8AF9CF15CF67FD346860584E054FC07CBDC84883 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:330>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:344>
 		bool L_0 = __this->___prepared;
 		if (L_0)
 		{
@@ -12080,13 +12309,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_FollowOff_m8AF9CF15CF67
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:330>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:344>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:331>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:345>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_1 = __this->___vp;
 		NullCheck(L_1);
 		bool L_2;
@@ -12097,7 +12326,7 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:331>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:345>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_3 = __this->___vp;
 		NullCheck(L_3);
 		VideoPlayer_Pause_m1975BF6BEE27064602EEB8191C963888CF5B226E(L_3, NULL);
@@ -12105,13 +12334,13 @@ IL_0009:
 
 IL_0021:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:332>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:346>
 		__this->___reelAt = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:332>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:346>
 		VideoLayerSource_EndFollow_m5E409E248BAFF32830642531F816716CDEA06CFE(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:332>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:346>
 		VideoLayerSource_CloseScrub_m399EB8A5AD988F3207CB596379F129B4AF4A3D98(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:333>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:347>
 		return;
 	}
 }
@@ -12129,7 +12358,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_FollowTime_m443795865BC
 	double V_2 = 0.0;
 	float V_3 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:336>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:350>
 		bool L_0 = __this->___prepared;
 		if (L_0)
 		{
@@ -12137,13 +12366,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_FollowTime_m443795865BC
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:336>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:350>
 		return;
 	}
 
 IL_0009:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:337>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:351>
 		bool L_1 = ___2_frames;
 		if (!L_1)
 		{
@@ -12161,19 +12390,19 @@ IL_0009:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:337>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:351>
 		return;
 	}
 
 IL_0017:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:338>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:352>
 		float L_5;
 		L_5 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		V_0 = L_5;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:338>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:352>
 		VideoLayerSource_LeaveScrub_m321A3ADB7D77F2CAB0D281B56BCDE8027112EA28(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:339>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:353>
 		bool L_6 = __this->___seekBusy;
 		if (!L_6)
 		{
@@ -12189,13 +12418,13 @@ IL_0017:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:339>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:353>
 		__this->___seekBusy = (bool)0;
 	}
 
 IL_0041:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:340>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:354>
 		float L_9 = ___1_rate;
 		if ((!(((float)L_9) >= ((float)(0.0599999987f)))))
 		{
@@ -12214,9 +12443,9 @@ IL_0041:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:342>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:356>
 		__this->___followFrame = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:343>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:357>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_13 = __this->___vp;
 		NullCheck(L_13);
 		bool L_14;
@@ -12227,7 +12456,7 @@ IL_0041:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:345>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:359>
 		bool L_15 = __this->___seekBusy;
 		if (L_15)
 		{
@@ -12245,13 +12474,13 @@ IL_0041:
 
 IL_0098:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:345>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:359>
 		return;
 	}
 
 IL_0099:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:346>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:360>
 		bool L_18 = __this->___followPlaced;
 		if (L_18)
 		{
@@ -12273,49 +12502,49 @@ IL_0099:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:346>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:360>
 		__this->___followPlaced = (bool)1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:346>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:360>
 		double L_23 = ___0_src;
 		VideoLayerSource_FollowSeek_mD2BA9B3FA5AEDB946388A9AFDD025F44C19B1801(__this, L_23, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:346>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:360>
 		return;
 	}
 
 IL_00cd:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:347>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:361>
 		__this->___followPlaced = (bool)0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:347>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:361>
 		float L_24 = V_0;
 		__this->___playAt = L_24;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:347>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:361>
 		__this->___followRate = (-1.0f);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:348>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:362>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_25 = __this->___vp;
 		float L_26 = ___1_rate;
 		float L_27;
 		L_27 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_26, (0.0625f), (10.0f), NULL);
 		NullCheck(L_25);
 		VideoPlayer_set_playbackSpeed_mD57C135A94C988D209390B879D84464A13CB91FD(L_25, L_27, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:348>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:362>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_28 = __this->___vp;
 		NullCheck(L_28);
 		VideoPlayer_Play_m8E99607F39F1D214BDD704F3E130DD2418787ACE(L_28, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:349>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:363>
 		return;
 	}
 
 IL_010d:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:351>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:365>
 		double L_29 = ___0_src;
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_30 = __this->___vp;
 		NullCheck(L_30);
 		double L_31;
 		L_31 = VideoPlayer_get_time_mEDEA9BEF22122704F3EC6F4F521A9F2DC4C0CF48(L_30, NULL);
 		V_2 = ((double)il2cpp_codegen_subtract(L_29, L_31));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:352>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:366>
 		double L_32 = V_2;
 		il2cpp_codegen_runtime_class_init_inline(Math_tEB65DE7CA8B083C412C969C92981C030865486CE_il2cpp_TypeInfo_var);
 		double L_33;
@@ -12327,7 +12556,7 @@ IL_010d:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:354>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:368>
 		bool L_35 = __this->___seekBusy;
 		if (L_35)
 		{
@@ -12343,20 +12572,20 @@ IL_010d:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:354>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:368>
 		double L_38 = ___0_src;
 		VideoLayerSource_FollowSeek_mD2BA9B3FA5AEDB946388A9AFDD025F44C19B1801(__this, L_38, NULL);
 	}
 
 IL_0157:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:355>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:369>
 		V_2 = (0.0);
 	}
 
 IL_0161:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:357>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:371>
 		float L_39 = ___1_rate;
 		double L_40 = V_2;
 		float L_41 = ___1_rate;
@@ -12366,7 +12595,7 @@ IL_0161:
 		float L_44;
 		L_44 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_43, (0.0625f), (10.0f), NULL);
 		V_3 = L_44;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:358>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:372>
 		float L_45 = __this->___followRate;
 		if ((((float)L_45) < ((float)(0.0f))))
 		{
@@ -12387,10 +12616,10 @@ IL_0161:
 
 IL_01b6:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:358>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:372>
 		float L_50 = V_3;
 		__this->___followRate = L_50;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:358>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:372>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_51 = __this->___vp;
 		float L_52 = V_3;
 		NullCheck(L_51);
@@ -12399,13 +12628,13 @@ IL_01b6:
 
 IL_01c9:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:359>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:373>
 		return;
 	}
 
 IL_01ca:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:361>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:375>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_53 = __this->___vp;
 		NullCheck(L_53);
 		bool L_54;
@@ -12416,7 +12645,7 @@ IL_01ca:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:361>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:375>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_55 = __this->___vp;
 		NullCheck(L_55);
 		VideoPlayer_Pause_m1975BF6BEE27064602EEB8191C963888CF5B226E(L_55, NULL);
@@ -12424,16 +12653,16 @@ IL_01ca:
 
 IL_01e2:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:362>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:376>
 		__this->___playAt = (-9.0f);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:362>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:376>
 		__this->___followRate = (-1.0f);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:363>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:377>
 		double L_56 = ___0_src;
 		int64_t L_57;
 		L_57 = VideoLayerSource_FrameForTime_mEE4FB4BB8FFD866C093A5167EFEE8E7C1BA6CA63(__this, L_56, NULL);
 		V_1 = L_57;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:364>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:378>
 		int64_t L_58 = V_1;
 		int64_t L_59 = __this->___followFrame;
 		if ((((int64_t)L_58) == ((int64_t)L_59)))
@@ -12451,19 +12680,19 @@ IL_01e2:
 
 IL_0211:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:364>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:378>
 		return;
 	}
 
 IL_0212:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:365>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:379>
 		int64_t L_61 = V_1;
 		__this->___followFrame = L_61;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:365>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:379>
 		double L_62 = ___0_src;
 		VideoLayerSource_FollowSeek_mD2BA9B3FA5AEDB946388A9AFDD025F44C19B1801(__this, L_62, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:366>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:380>
 		return;
 	}
 }
@@ -12471,7 +12700,7 @@ IL_0212:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int64_t VideoLayerSource_get_CurrentFrame_m23DE42970417D16747EC3272B423E5B1642A0629 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:368>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:382>
 		bool L_0 = __this->___prepared;
 		if (L_0)
 		{
@@ -12495,7 +12724,7 @@ IL_000b:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR double VideoLayerSource_get_CurrentTime_m49BE4E6A7489BF2F80A0916528E4B52BD538B2F6 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:369>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:383>
 		bool L_0 = __this->___prepared;
 		if (!L_0)
 		{
@@ -12543,9 +12772,9 @@ IL_0035:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_Play_mCAC3DDDA19CD23C9205A3202435EAA03340F7B44 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:372>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:386>
 		VideoLayerSource_LeaveScrub_m321A3ADB7D77F2CAB0D281B56BCDE8027112EA28(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:372>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:386>
 		bool L_0 = __this->___prepared;
 		if (!L_0)
 		{
@@ -12553,7 +12782,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_Play_mCAC3DDDA19CD23C92
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:372>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:386>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_1 = __this->___vp;
 		NullCheck(L_1);
 		VideoPlayer_Play_m8E99607F39F1D214BDD704F3E130DD2418787ACE(L_1, NULL);
@@ -12561,7 +12790,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_Play_mCAC3DDDA19CD23C92
 
 IL_0019:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:372>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:386>
 		return;
 	}
 }
@@ -12569,9 +12798,9 @@ IL_0019:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_Pause_m612D5972B8A4FB653CB531BA81F3F369ADE53029 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:373>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:387>
 		__this->___calmFrame = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:373>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:387>
 		bool L_0 = __this->___prepared;
 		if (!L_0)
 		{
@@ -12579,7 +12808,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_Pause_m612D5972B8A4FB65
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:373>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:387>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_1 = __this->___vp;
 		NullCheck(L_1);
 		VideoPlayer_Pause_m1975BF6BEE27064602EEB8191C963888CF5B226E(L_1, NULL);
@@ -12587,7 +12816,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_Pause_m612D5972B8A4FB65
 
 IL_001b:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:373>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:387>
 		return;
 	}
 }
@@ -12596,17 +12825,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_CuePlay_m30A6E5576CDE36
 {
 	float V_0 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:379>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
 		__this->___placed = (bool)0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:379>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
 		__this->___seekBusy = (bool)0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:379>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
 		float L_0 = (-9.0f);
 		V_0 = L_0;
 		__this->___playAt = L_0;
 		float L_1 = V_0;
 		__this->___seekAt = L_1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:379>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
 		bool L_2 = __this->___prepared;
 		if (!L_2)
 		{
@@ -12624,7 +12853,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_CuePlay_m30A6E5576CDE36
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:379>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_5 = __this->___vp;
 		NullCheck(L_5);
 		VideoPlayer_Pause_m1975BF6BEE27064602EEB8191C963888CF5B226E(L_5, NULL);
@@ -12632,7 +12861,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_CuePlay_m30A6E5576CDE36
 
 IL_0042:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:379>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
 		return;
 	}
 }
@@ -12649,7 +12878,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_PlaySync_mA0902D79AC1FD
 	int64_t V_1 = 0;
 	double V_2 = 0.0;
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:384>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:398>
 		bool L_0 = __this->___prepared;
 		if (L_0)
 		{
@@ -12657,24 +12886,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_PlaySync_mA0902D79AC1FD
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:384>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:398>
 		return (bool)1;
 	}
 
 IL_000a:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:385>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:399>
 		__this->___followOn = (bool)0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:386>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:400>
 		float L_1;
 		L_1 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		V_0 = L_1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:386>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:400>
 		double L_2 = ___0_src;
 		int64_t L_3;
 		L_3 = VideoLayerSource_FrameForTime_mEE4FB4BB8FFD866C093A5167EFEE8E7C1BA6CA63(__this, L_2, NULL);
 		V_1 = L_3;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:387>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:401>
 		bool L_4 = __this->___seekBusy;
 		if (!L_4)
 		{
@@ -12690,13 +12919,13 @@ IL_000a:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:387>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:401>
 		__this->___seekBusy = (bool)0;
 	}
 
 IL_003d:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:388>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:402>
 		bool L_7 = ___1_onScreen;
 		if (L_7)
 		{
@@ -12704,7 +12933,7 @@ IL_003d:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:390>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:404>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_8 = __this->___vp;
 		NullCheck(L_8);
 		bool L_9;
@@ -12715,7 +12944,7 @@ IL_003d:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:390>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:404>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_10 = __this->___vp;
 		NullCheck(L_10);
 		VideoPlayer_Pause_m1975BF6BEE27064602EEB8191C963888CF5B226E(L_10, NULL);
@@ -12723,20 +12952,20 @@ IL_003d:
 
 IL_0058:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:391>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:405>
 		__this->___placed = (bool)0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:391>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:405>
 		VideoLayerSource_CloseScrub_m399EB8A5AD988F3207CB596379F129B4AF4A3D98(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:391>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:405>
 		int64_t L_11 = V_1;
 		VideoLayerSource_CalmSeek_m1C665B458254AFC5A3DD75D0209D2D99ABBB4891(__this, L_11, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:391>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:405>
 		return (bool)1;
 	}
 
 IL_006e:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:407>
 		double L_12 = ___0_src;
 		double L_13;
 		L_13 = VideoLayerSource_get_Length_m4346FD4533B2472C5BFB25E301C0523593B4D052_inline(__this, NULL);
@@ -12748,7 +12977,7 @@ IL_006e:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:407>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_15 = __this->___vp;
 		NullCheck(L_15);
 		bool L_16;
@@ -12759,7 +12988,7 @@ IL_006e:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:407>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_17 = __this->___vp;
 		NullCheck(L_17);
 		VideoPlayer_Pause_m1975BF6BEE27064602EEB8191C963888CF5B226E(L_17, NULL);
@@ -12767,16 +12996,16 @@ IL_006e:
 
 IL_00a0:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:407>
 		int64_t L_18 = V_1;
 		VideoLayerSource_CalmSeek_m1C665B458254AFC5A3DD75D0209D2D99ABBB4891(__this, L_18, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:393>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:407>
 		return (bool)1;
 	}
 
 IL_00a9:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:394>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:408>
 		double L_19 = ___0_src;
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_20 = __this->___vp;
 		NullCheck(L_20);
@@ -12786,7 +13015,7 @@ IL_00a9:
 		double L_22;
 		L_22 = fabs(((double)il2cpp_codegen_subtract(L_19, L_21)));
 		V_2 = L_22;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:395>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:409>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_23 = __this->___vp;
 		NullCheck(L_23);
 		bool L_24;
@@ -12797,7 +13026,7 @@ IL_00a9:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:397>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:411>
 		bool L_25 = __this->___seekBusy;
 		if (!L_25)
 		{
@@ -12805,13 +13034,13 @@ IL_00a9:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:397>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:411>
 		return (bool)0;
 	}
 
 IL_00d3:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:398>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:412>
 		bool L_26 = __this->___placed;
 		if (L_26)
 		{
@@ -12819,9 +13048,9 @@ IL_00d3:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:400>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:414>
 		__this->___placed = (bool)1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:401>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:415>
 		double L_27 = V_2;
 		double L_28;
 		L_28 = VideoLayerSource_get_FrameRate_m43F33D14AE4428A45FA40CBCB3D415B631161E7C_inline(__this, NULL);
@@ -12831,21 +13060,21 @@ IL_00d3:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:401>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:415>
 		__this->___seekBusy = (bool)1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:401>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:415>
 		float L_29 = V_0;
 		__this->___seekAt = L_29;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:401>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:415>
 		int64_t L_30 = V_1;
 		VideoLayerSource_Seek_m084CDA83FA37054A8A8A5F2AE9477C6389F845F5(__this, L_30, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:401>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:415>
 		return (bool)0;
 	}
 
 IL_010c:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:403>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:417>
 		bool L_31 = ___2_run;
 		if (!L_31)
 		{
@@ -12861,28 +13090,28 @@ IL_010c:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:403>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:417>
 		float L_34 = V_0;
 		__this->___playAt = L_34;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:403>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:417>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_35 = __this->___vp;
 		float L_36 = __this->___speed;
 		NullCheck(L_35);
 		VideoPlayer_set_playbackSpeed_mD57C135A94C988D209390B879D84464A13CB91FD(L_35, L_36, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:403>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:417>
 		VideoLayerSource_Play_mCAC3DDDA19CD23C9205A3202435EAA03340F7B44(__this, NULL);
 	}
 
 IL_013c:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:404>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:418>
 		bool L_37 = ___2_run;
 		return (bool)((((int32_t)L_37) == ((int32_t)0))? 1 : 0);
 	}
 
 IL_0141:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:406>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:420>
 		double L_38 = V_2;
 		float L_39 = __this->___speed;
 		if ((!(((double)L_38) > ((double)((double)il2cpp_codegen_add((0.29999999999999999), ((double)il2cpp_codegen_multiply((0.10000000000000001), ((double)L_39)))))))))
@@ -12914,19 +13143,19 @@ IL_0141:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:406>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:420>
 		__this->___seekBusy = (bool)1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:406>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:420>
 		float L_45 = V_0;
 		__this->___seekAt = L_45;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:406>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:420>
 		int64_t L_46 = V_1;
 		VideoLayerSource_Seek_m084CDA83FA37054A8A8A5F2AE9477C6389F845F5(__this, L_46, NULL);
 	}
 
 IL_019a:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:407>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:421>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_47 = __this->___vp;
 		NullCheck(L_47);
 		double L_48;
@@ -13047,6 +13276,22 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t VideoLayerSource_AurReelCopy_m0392909
 	return returnValue;
 }
 // Method Definition Index: 31329
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* VideoLayerSource_AurReelInfo_mC8B9522411DF17F1B7CFADE0AE01FA78C423FDDA (int32_t ___0_id, const RuntimeMethod* method) 
+{
+	//<source_info:<no-source>:1>
+	typedef char* (DEFAULT_CALL *PInvokeFunc) (int32_t);
+
+	char* returnValue = reinterpret_cast<PInvokeFunc>(AurReelInfo)(___0_id);
+
+	String_t* _returnValue_unmarshaled = NULL;
+	_returnValue_unmarshaled = il2cpp_codegen_marshal_string_result(returnValue);
+
+	il2cpp_codegen_marshal_free(returnValue);
+	returnValue = NULL;
+
+	return _returnValue_unmarshaled;
+}
+// Method Definition Index: 31330
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_AurReelPlay_mE105B8EB44B829C0C59412D48C44DDC53C732DDD (int32_t ___0_id, int32_t ___1_way, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13055,7 +13300,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_AurReelPlay_mE105B8EB44
 	reinterpret_cast<PInvokeFunc>(AurReelPlay)(___0_id, ___1_way);
 
 }
-// Method Definition Index: 31330
+// Method Definition Index: 31331
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_AurReelClose_mD150774B9D1F5CDF3324CE42DE4B1926B18C8401 (int32_t ___0_id, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -13064,7 +13309,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_AurReelClose_mD150774B9
 	reinterpret_cast<PInvokeFunc>(AurReelClose)(___0_id);
 
 }
-// Method Definition Index: 31331
+// Method Definition Index: 31332
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* VideoLayerSource_Fit_m2777417FFBFDFDE5135E624AAA63C4B12C0E3B5B (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* ___0_t, int32_t ___1_w, int32_t ___2_h, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13076,7 +13321,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:455>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:471>
 		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_0 = __this->___scrubBytes;
 		if (!L_0)
 		{
@@ -13096,7 +13341,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11
 
 IL_0017:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:455>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:471>
 		int32_t L_4 = ___1_w;
 		int32_t L_5 = ___2_h;
 		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_6 = (ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031*)(ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031*)SZArrayNew(ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031_il2cpp_TypeInfo_var, (uint32_t)((int32_t)il2cpp_codegen_multiply(((int32_t)il2cpp_codegen_multiply(L_4, L_5)), 4)));
@@ -13106,7 +13351,7 @@ IL_0017:
 
 IL_0027:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:456>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:472>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_7 = ___0_t;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_8;
@@ -13139,14 +13384,14 @@ IL_0027:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:456>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:472>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_15 = ___0_t;
 		return L_15;
 	}
 
 IL_0044:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:457>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:473>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_16 = ___0_t;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_17;
@@ -13157,7 +13402,7 @@ IL_0044:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:457>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:473>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_18 = ___0_t;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_18, NULL);
@@ -13165,7 +13410,7 @@ IL_0044:
 
 IL_0053:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:458>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:474>
 		int32_t L_19 = ___1_w;
 		int32_t L_20 = ___2_h;
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_21 = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)il2cpp_codegen_object_new(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
@@ -13179,7 +13424,7 @@ IL_0053:
 		return L_23;
 	}
 }
-// Method Definition Index: 31332
+// Method Definition Index: 31333
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_ShowReel_m512CA59C10C30A278FF1C1A7838565C36D63F52F (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, int64_t ___0_f, int32_t ___1_within, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13193,7 +13438,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_ShowReel_m512CA59C10C30
 	int32_t V_1 = 0;
 	int32_t V_2 = 0;
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:464>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:480>
 		int32_t L_0 = __this->___reelId;
 		int64_t L_1 = ___0_f;
 		int32_t L_2 = ___1_within;
@@ -13201,7 +13446,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_ShowReel_m512CA59C10C30
 		int32_t L_3;
 		L_3 = VideoLayerSource_AurReelFind_mD055E6841BA8FCB0D83B62EA0EF4A846AF3E4A56(L_0, ((int32_t)L_1), L_2, NULL);
 		V_0 = L_3;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:464>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:480>
 		int32_t L_4 = V_0;
 		if ((((int32_t)L_4) >= ((int32_t)0)))
 		{
@@ -13209,13 +13454,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_ShowReel_m512CA59C10C30
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:464>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:480>
 		return (bool)0;
 	}
 
 IL_0015:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:465>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:481>
 		bool L_5 = __this->___scrubSeen;
 		if (!L_5)
 		{
@@ -13245,23 +13490,23 @@ IL_0015:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:465>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:481>
 		return (bool)0;
 	}
 
 IL_0041:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:466>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:482>
 		int32_t L_13 = __this->___reelId;
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
 		int32_t L_14;
 		L_14 = VideoLayerSource_AurReelSize_mA5C9F6B7D52D8536C620FE846C187050BF321837(L_13, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:466>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:482>
 		int32_t L_15 = L_14;
 		V_1 = ((int32_t)(L_15>>((int32_t)16)));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:466>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:482>
 		V_2 = ((int32_t)(L_15&((int32_t)65535)));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:466>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:482>
 		int32_t L_16 = V_1;
 		if ((((int32_t)L_16) < ((int32_t)1)))
 		{
@@ -13278,13 +13523,13 @@ IL_0041:
 
 IL_0060:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:466>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:482>
 		return (bool)0;
 	}
 
 IL_0062:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:467>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:483>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_18 = __this->___reelTex;
 		int32_t L_19 = V_1;
 		int32_t L_20 = V_2;
@@ -13292,7 +13537,7 @@ IL_0062:
 		L_21 = VideoLayerSource_Fit_m2777417FFBFDFDE5135E624AAA63C4B12C0E3B5B(__this, L_18, L_19, L_20, NULL);
 		__this->___reelTex = L_21;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___reelTex), (void*)L_21);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:472>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:488>
 		int32_t L_22 = __this->___reelId;
 		int32_t L_23 = V_0;
 		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_24 = __this->___scrubBytes;
@@ -13307,35 +13552,35 @@ IL_0062:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:472>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:488>
 		return (bool)0;
 	}
 
 IL_0094:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:473>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:489>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_27 = __this->___reelTex;
 		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_28 = __this->___scrubBytes;
 		NullCheck(L_27);
 		Texture2D_LoadRawTextureData_mB8D1DEB5FF8715A871D8043D48C9054FCFF4ED1B(L_27, L_28, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:473>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:489>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_29 = __this->___reelTex;
 		NullCheck(L_29);
 		Texture2D_Apply_m36EE27E6F1BF7FB8C70A1D749DC4EE249810AA3A(L_29, (bool)0, (bool)0, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:475>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:491>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_30 = __this->___reelTex;
 		__this->___scrubPic = L_30;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___scrubPic), (void*)L_30);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:475>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:491>
 		__this->___scrubSeen = (bool)1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:475>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:491>
 		int32_t L_31 = V_0;
 		__this->___scrubFrame = ((int64_t)L_31);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:475>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:491>
 		return (bool)1;
 	}
 }
-// Method Definition Index: 31333
+// Method Definition Index: 31334
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_ShowStill_m3C37E8347C7690FEC881C34A430E4871DB428D17 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, int64_t ___0_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13348,13 +13593,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_ShowStill_m3C37E8347C76
 	int32_t V_1 = 0;
 	int32_t V_2 = 0;
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:479>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:495>
 		int32_t L_0 = __this->___scrubId;
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
 		int32_t L_1;
 		L_1 = VideoLayerSource_AurStillDone_m3C0A58AC5650443527F9790444A6312C8173A67E(L_0, NULL);
 		V_0 = L_1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:480>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:496>
 		int32_t L_2 = V_0;
 		if ((((int32_t)L_2) >= ((int32_t)0)))
 		{
@@ -13362,7 +13607,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_ShowStill_m3C37E8347C76
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:480>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:496>
 		int32_t L_3 = V_0;
 		int32_t L_4 = __this->___scrubGot;
 		if ((((int32_t)((-L_3))) <= ((int32_t)L_4)))
@@ -13371,23 +13616,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_ShowStill_m3C37E8347C76
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:480>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:496>
 		int32_t L_5 = V_0;
 		__this->___scrubGot = ((-L_5));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:480>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:496>
 		int32_t L_6 = __this->___scrubFails;
 		__this->___scrubFails = ((int32_t)il2cpp_codegen_add(L_6, 1));
 	}
 
 IL_0030:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:480>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:496>
 		return (bool)0;
 	}
 
 IL_0032:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:481>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:497>
 		int32_t L_7 = V_0;
 		int32_t L_8 = __this->___scrubGot;
 		if ((((int32_t)L_7) > ((int32_t)L_8)))
@@ -13396,16 +13641,16 @@ IL_0032:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:481>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:497>
 		return (bool)0;
 	}
 
 IL_003d:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:482>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:498>
 		int32_t L_9 = V_0;
 		__this->___scrubGot = L_9;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:483>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:499>
 		int32_t L_10 = V_0;
 		int32_t L_11 = __this->___scrubNo;
 		if ((!(((uint32_t)L_10) == ((uint32_t)L_11))))
@@ -13424,23 +13669,23 @@ IL_003d:
 
 IL_0056:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:483>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:499>
 		return (bool)0;
 	}
 
 IL_0058:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:484>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:500>
 		int32_t L_14 = __this->___scrubId;
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
 		int32_t L_15;
 		L_15 = VideoLayerSource_AurStillSize_mA32108AD57214D8BFC8B315A7023E63538B012D6(L_14, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:484>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:500>
 		int32_t L_16 = L_15;
 		V_1 = ((int32_t)(L_16>>((int32_t)16)));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:484>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:500>
 		V_2 = ((int32_t)(L_16&((int32_t)65535)));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:484>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:500>
 		int32_t L_17 = V_1;
 		if ((((int32_t)L_17) < ((int32_t)1)))
 		{
@@ -13457,13 +13702,13 @@ IL_0058:
 
 IL_0077:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:484>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:500>
 		return (bool)0;
 	}
 
 IL_0079:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:485>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:501>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_19 = __this->___scrubTex;
 		int32_t L_20 = V_1;
 		int32_t L_21 = V_2;
@@ -13471,7 +13716,7 @@ IL_0079:
 		L_22 = VideoLayerSource_Fit_m2777417FFBFDFDE5135E624AAA63C4B12C0E3B5B(__this, L_19, L_20, L_21, NULL);
 		__this->___scrubTex = L_22;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___scrubTex), (void*)L_22);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:490>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:506>
 		int32_t L_23 = __this->___scrubId;
 		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_24 = __this->___scrubBytes;
 		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_25 = __this->___scrubBytes;
@@ -13485,37 +13730,37 @@ IL_0079:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:490>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:506>
 		return (bool)0;
 	}
 
 IL_00ab:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:491>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:507>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_27 = __this->___scrubTex;
 		ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031* L_28 = __this->___scrubBytes;
 		NullCheck(L_27);
 		Texture2D_LoadRawTextureData_mB8D1DEB5FF8715A871D8043D48C9054FCFF4ED1B(L_27, L_28, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:491>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:507>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_29 = __this->___scrubTex;
 		NullCheck(L_29);
 		Texture2D_Apply_m36EE27E6F1BF7FB8C70A1D749DC4EE249810AA3A(L_29, (bool)0, (bool)0, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:493>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:509>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_30 = __this->___scrubTex;
 		__this->___scrubPic = L_30;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___scrubPic), (void*)L_30);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:493>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:509>
 		__this->___scrubSeen = (bool)1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:493>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:509>
 		int64_t L_31 = ___0_f;
 		__this->___scrubFrame = L_31;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:493>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:509>
 		__this->___scrubFails = 0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:493>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:509>
 		return (bool)1;
 	}
 }
-// Method Definition Index: 31334
+// Method Definition Index: 31335
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_Scrub_mBC4765DD755D104E54418F73EF43FEC35E51AA5E (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, double ___0_src, bool ___1_onScreen, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13532,7 +13777,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_Scrub_mBC4765DD755D104E
 	bool V_4 = false;
 	int32_t V_5 = 0;
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:499>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:515>
 		bool L_0 = __this->___prepared;
 		if (L_0)
 		{
@@ -13540,18 +13785,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_Scrub_mBC4765DD755D104E
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:499>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:515>
 		return (bool)0;
 	}
 
 IL_000a:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:500>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:516>
 		double L_1 = ___0_src;
 		int64_t L_2;
 		L_2 = VideoLayerSource_FrameForTime_mEE4FB4BB8FFD866C093A5167EFEE8E7C1BA6CA63(__this, L_1, NULL);
 		V_0 = L_2;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:502>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:518>
 		bool L_3 = ___1_onScreen;
 		if (L_3)
 		{
@@ -13559,21 +13804,21 @@ IL_000a:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:502>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:518>
 		VideoLayerSource_CloseScrub_m399EB8A5AD988F3207CB596379F129B4AF4A3D98(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:502>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:518>
 		return (bool)0;
 	}
 
 IL_001d:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:503>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:519>
 		float L_4;
 		L_4 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		V_1 = L_4;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:504>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:520>
 		__this->___scrubClosing = (bool)0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:505>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:521>
 		int64_t L_5 = V_0;
 		int64_t L_6 = __this->___scrubAt;
 		if ((((int64_t)L_5) == ((int64_t)L_6)))
@@ -13582,21 +13827,21 @@ IL_001d:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:505>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:521>
 		int64_t L_7 = V_0;
 		__this->___scrubAt = L_7;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:505>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:521>
 		float L_8 = V_1;
 		__this->___scrubMoved = L_8;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:505>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:521>
 		__this->___calmFrame = ((int64_t)(-1));
 	}
 
 IL_0049:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:506>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:522>
 		__this->___followOn = (bool)0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:507>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:523>
 		int32_t L_9 = __this->___reelId;
 		if (L_9)
 		{
@@ -13604,23 +13849,23 @@ IL_0049:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:507>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:523>
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
 		int32_t L_10 = ((VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_StaticFields*)il2cpp_codegen_static_fields_for(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var))->___scrubIds;
 		int32_t L_11 = L_10;
 		((VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_StaticFields*)il2cpp_codegen_static_fields_for(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var))->___scrubIds = ((int32_t)il2cpp_codegen_add(L_11, 1));
 		__this->___reelId = L_11;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:507>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:523>
 		__this->___reelWant = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:507>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:523>
 		__this->___reelWay = 0;
 	}
 
 IL_007a:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:508>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:524>
 		VideoLayerSource_Roll_m063947044CFE8FAA0B1C62A8307C5B09585FB0EC(__this, 0, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:509>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:525>
 		int64_t L_12 = __this->___reelWant;
 		int64_t L_13 = V_0;
 		if ((((int64_t)L_12) == ((int64_t)L_13)))
@@ -13629,10 +13874,10 @@ IL_007a:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:509>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:525>
 		int64_t L_14 = V_0;
 		__this->___reelWant = L_14;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:509>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:525>
 		int32_t L_15 = __this->___reelId;
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_16 = __this->___vp;
 		NullCheck(L_16);
@@ -13654,16 +13899,16 @@ IL_007a:
 
 IL_00ca:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:510>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:526>
 		int64_t L_23 = V_0;
 		bool L_24;
 		L_24 = VideoLayerSource_ShowReel_m512CA59C10C30A278FF1C1A7838565C36D63F52F(__this, L_23, 8, NULL);
 		V_2 = L_24;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:511>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:527>
 		float L_25 = V_1;
 		float L_26 = __this->___scrubMoved;
 		V_3 = (bool)((((float)((float)il2cpp_codegen_subtract(L_25, L_26))) > ((float)(0.150000006f)))? 1 : 0);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:512>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:528>
 		int32_t L_27 = __this->___scrubFails;
 		if ((((int32_t)L_27) >= ((int32_t)4)))
 		{
@@ -13671,7 +13916,7 @@ IL_00ca:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:514>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:530>
 		int32_t L_28 = __this->___scrubId;
 		if (L_28)
 		{
@@ -13679,25 +13924,25 @@ IL_00ca:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:514>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:530>
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
 		int32_t L_29 = ((VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_StaticFields*)il2cpp_codegen_static_fields_for(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var))->___scrubIds;
 		int32_t L_30 = L_29;
 		((VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_StaticFields*)il2cpp_codegen_static_fields_for(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var))->___scrubIds = ((int32_t)il2cpp_codegen_add(L_30, 1));
 		__this->___scrubId = L_30;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:514>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:530>
 		int32_t L_31 = 0;
 		V_5 = L_31;
 		__this->___scrubGot = L_31;
 		int32_t L_32 = V_5;
 		__this->___scrubNo = L_32;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:514>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:530>
 		__this->___scrubAsked = ((int64_t)(-1));
 	}
 
 IL_0124:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:515>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:531>
 		int32_t L_33 = __this->___scrubId;
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
 		int32_t L_34;
@@ -13706,7 +13951,7 @@ IL_0124:
 		L_35 = Mathf_Abs_mD945EDDEA0D62D21BFDBAB7B1C0F18DFF1CEC905_inline(L_34, NULL);
 		int32_t L_36 = __this->___scrubNo;
 		V_4 = (bool)((((int32_t)L_35) == ((int32_t)L_36))? 1 : 0);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:516>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:532>
 		int64_t L_37 = __this->___scrubAsked;
 		int64_t L_38 = V_0;
 		if ((((int64_t)L_37) == ((int64_t)L_38)))
@@ -13739,10 +13984,10 @@ IL_0124:
 
 IL_0157:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:518>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:534>
 		int64_t L_43 = V_0;
 		__this->___scrubAsked = L_43;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:519>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:535>
 		int32_t L_44 = __this->___scrubId;
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_45 = __this->___vp;
 		NullCheck(L_45);
@@ -13770,7 +14015,7 @@ IL_0157:
 
 IL_01b6:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:521>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:537>
 		int64_t L_56 = V_0;
 		bool L_57;
 		L_57 = VideoLayerSource_ShowStill_m3C37E8347C7690FEC881C34A430E4871DB428D17(__this, L_56, NULL);
@@ -13780,20 +14025,20 @@ IL_01b6:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:521>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:537>
 		V_2 = (bool)1;
 		goto IL_01c5;
 	}
 
 IL_01c3:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:523>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:539>
 		V_3 = (bool)1;
 	}
 
 IL_01c5:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:524>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:540>
 		bool L_58 = V_3;
 		if (!L_58)
 		{
@@ -13801,19 +14046,19 @@ IL_01c5:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:524>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:540>
 		int64_t L_59 = V_0;
 		VideoLayerSource_CalmSeek_m1C665B458254AFC5A3DD75D0209D2D99ABBB4891(__this, L_59, NULL);
 	}
 
 IL_01cf:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:525>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:541>
 		bool L_60 = V_2;
 		return L_60;
 	}
 }
-// Method Definition Index: 31335
+// Method Definition Index: 31336
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_CalmSeek_m1C665B458254AFC5A3DD75D0209D2D99ABBB4891 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, int64_t ___0_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13824,11 +14069,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_CalmSeek_m1C665B458254A
 	}
 	float V_0 = 0.0f;
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:533>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:549>
 		float L_0;
 		L_0 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		V_0 = L_0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:534>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:550>
 		bool L_1 = __this->___seekBusy;
 		if (!L_1)
 		{
@@ -13844,13 +14089,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_CalmSeek_m1C665B458254A
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:534>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:550>
 		__this->___seekBusy = (bool)0;
 	}
 
 IL_0024:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:535>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:551>
 		bool L_4 = __this->___seekBusy;
 		if (L_4)
 		{
@@ -13890,34 +14135,34 @@ IL_0024:
 
 IL_005a:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:535>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:551>
 		return;
 	}
 
 IL_005b:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:536>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:552>
 		int64_t L_13 = ___0_f;
 		__this->___calmFrame = L_13;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:536>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:552>
 		__this->___seekBusy = (bool)1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:536>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:552>
 		float L_14 = V_0;
 		__this->___seekAt = L_14;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:536>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:552>
 		int64_t L_15 = ___0_f;
 		VideoLayerSource_Seek_m084CDA83FA37054A8A8A5F2AE9477C6389F845F5(__this, L_15, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:537>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:553>
 		return;
 	}
 }
-// Method Definition Index: 31336
+// Method Definition Index: 31337
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_LeaveScrub_m321A3ADB7D77F2CAB0D281B56BCDE8027112EA28 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:541>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:557>
 		__this->___calmFrame = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:542>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:558>
 		bool L_0 = __this->___scrubSeen;
 		if (!L_0)
 		{
@@ -13932,9 +14177,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_LeaveScrub_m321A3ADB7D7
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:542>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:558>
 		__this->___scrubClosing = (bool)1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:542>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:558>
 		float L_2;
 		L_2 = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 		__this->___scrubLeftAt = L_2;
@@ -13942,15 +14187,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_LeaveScrub_m321A3ADB7D7
 
 IL_002a:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:543>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:559>
 		return;
 	}
 }
-// Method Definition Index: 31337
+// Method Definition Index: 31338
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_Update_mAFBB9064B1ECAD7633BF960918F7903717335B78 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:544>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:560>
 		bool L_0 = __this->___scrubClosing;
 		if (!L_0)
 		{
@@ -13967,17 +14212,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_Update_mAFBB9064B1ECAD7
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:544>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:560>
 		VideoLayerSource_EndScrub_mBB27C9753409BBCE6B3292BCC583D359FBDEA8F5(__this, NULL);
 	}
 
 IL_0021:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:544>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:560>
 		return;
 	}
 }
-// Method Definition Index: 31338
+// Method Definition Index: 31339
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_CloseScrub_m399EB8A5AD988F3207CB596379F129B4AF4A3D98 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -13987,9 +14232,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_CloseScrub_m399EB8A5AD9
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:547>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:563>
 		VideoLayerSource_EndScrub_mBB27C9753409BBCE6B3292BCC583D359FBDEA8F5(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:549>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:565>
 		int32_t L_0 = __this->___reelId;
 		if (!L_0)
 		{
@@ -13997,24 +14242,24 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_CloseScrub_m399EB8A5AD9
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:549>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:565>
 		int32_t L_1 = __this->___reelId;
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
 		VideoLayerSource_AurReelClose_mD150774B9D1F5CDF3324CE42DE4B1926B18C8401(L_1, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:549>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:565>
 		__this->___reelId = 0;
 	}
 
 IL_0020:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:550>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:566>
 		__this->___scrubBytes = (ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___scrubBytes), (void*)(ByteU5BU5D_tA6237BF417AE52AD70CFB4EF24A7A82613DF9031*)NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:552>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:568>
 		return;
 	}
 }
-// Method Definition Index: 31339
+// Method Definition Index: 31340
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_EndScrub_mBB27C9753409BBCE6B3292BCC583D359FBDEA8F5 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14026,18 +14271,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_EndScrub_mBB27C9753409B
 	}
 	bool V_0 = false;
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:555>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:571>
 		int32_t L_0 = 0;
 		V_0 = (bool)L_0;
 		__this->___scrubClosing = (bool)L_0;
 		bool L_1 = V_0;
 		__this->___scrubSeen = L_1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:555>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:571>
 		__this->___scrubPic = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___scrubPic), (void*)(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:555>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:571>
 		__this->___scrubFrame = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:556>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:572>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_2 = __this->___scrubTex;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -14048,18 +14293,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_EndScrub_mBB27C9753409B
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:556>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:572>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_4 = __this->___scrubTex;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_4, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:556>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:572>
 		__this->___scrubTex = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___scrubTex), (void*)(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)NULL);
 	}
 
 IL_003f:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:557>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:573>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_5 = __this->___reelTex;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_6;
@@ -14070,20 +14315,20 @@ IL_003f:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:557>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:573>
 		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* L_7 = __this->___reelTex;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(L_7, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:557>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:573>
 		__this->___reelTex = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)NULL;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___reelTex), (void*)(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)NULL);
 	}
 
 IL_005f:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:559>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:575>
 		__this->___scrubAt = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:559>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:575>
 		int32_t L_8 = __this->___scrubId;
 		if (!L_8)
 		{
@@ -14091,30 +14336,30 @@ IL_005f:
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:559>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:575>
 		int32_t L_9 = __this->___scrubId;
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
 		VideoLayerSource_AurStillClose_m85A252EE163C86A72E998DB76AA76A7EB0A3DF69(L_9, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:559>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:575>
 		__this->___scrubId = 0;
 	}
 
 IL_0081:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:561>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:577>
 		return;
 	}
 }
-// Method Definition Index: 31340
+// Method Definition Index: 31341
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float VideoLayerSource_get_PlaybackSpeed_mEBCD4ABA4A55242121EA612C7B208347E0113BB1 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:568>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:584>
 		float L_0 = __this->___speed;
 		return L_0;
 	}
 }
-// Method Definition Index: 31341
+// Method Definition Index: 31342
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_PlaybackSpeed_m9D575CF385E45BDA55EFB7B58CABF3B584E95E3B (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14124,12 +14369,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_PlaybackSpeed_m9D57
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:569>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:585>
 		float L_0 = ___0_value;
 		float L_1;
 		L_1 = Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline(L_0, (0.0500000007f), (10.0f), NULL);
 		__this->___speed = L_1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:569>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:585>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_2 = __this->___vp;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_3;
@@ -14151,7 +14396,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_PlaybackSpeed_m9D57
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:569>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:585>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_7 = __this->___vp;
 		float L_8 = __this->___speed;
 		NullCheck(L_7);
@@ -14160,27 +14405,27 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_PlaybackSpeed_m9D57
 
 IL_0048:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:569>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:585>
 		return;
 	}
 }
-// Method Definition Index: 31342
+// Method Definition Index: 31343
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool VideoLayerSource_get_Muted_mBD45F0AC1C2576FA59E1F8B53D6DBA8A52115C3F (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:575>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:591>
 		bool L_0 = __this->___muted;
 		return L_0;
 	}
 }
-// Method Definition Index: 31343
+// Method Definition Index: 31344
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_Muted_m0907F03CA5EA4D1F1C0431D7051092D1A3627C40 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:576>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:592>
 		bool L_0 = ___0_value;
 		__this->___muted = L_0;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:576>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:592>
 		bool L_1 = __this->___prepared;
 		if (!L_1)
 		{
@@ -14198,7 +14443,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_Muted_m0907F03CA5EA
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:576>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:592>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_4 = __this->___vp;
 		bool L_5 = ___0_value;
 		NullCheck(L_4);
@@ -14207,29 +14452,29 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_Muted_m0907F03CA5EA
 
 IL_002a:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:576>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:592>
 		return;
 	}
 }
-// Method Definition Index: 31344
+// Method Definition Index: 31345
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float VideoLayerSource_get_Volume_m41FE97E7EF9A18106F4F50205A6D51AB2BE43203 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:580>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:596>
 		float L_0 = __this->___volume;
 		return L_0;
 	}
 }
-// Method Definition Index: 31345
+// Method Definition Index: 31346
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_Volume_m8902BA00AF480D79BE0184BCEE04F891585C3F4E (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, float ___0_value, const RuntimeMethod* method) 
 {
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:581>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:597>
 		float L_0 = ___0_value;
 		float L_1;
 		L_1 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(L_0, NULL);
 		__this->___volume = L_1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:581>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:597>
 		bool L_2 = __this->___prepared;
 		if (!L_2)
 		{
@@ -14247,7 +14492,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_Volume_m8902BA00AF4
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:581>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:597>
 		VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* L_5 = __this->___vp;
 		float L_6 = __this->___volume;
 		NullCheck(L_5);
@@ -14256,11 +14501,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_set_Volume_m8902BA00AF4
 
 IL_0034:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:581>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:597>
 		return;
 	}
 }
-// Method Definition Index: 31346
+// Method Definition Index: 31347
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_OnDestroy_mDE8C943324854EA39413C0A29D6C85E296D99514 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14270,11 +14515,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_OnDestroy_mDE8C94332485
 		s_Il2CppMethodInitialized = true;
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:584>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:600>
 		VideoLayerSource_EndWebExport_mCEBA2099F5F7C6759DB8B745CD7AA30DD517B5BB(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:584>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:600>
 		VideoLayerSource_CloseScrub_m399EB8A5AD988F3207CB596379F129B4AF4A3D98(__this, NULL);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:584>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:600>
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_0 = __this->___rt;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		bool L_1;
@@ -14285,7 +14530,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_OnDestroy_mDE8C94332485
 		}
 	}
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:584>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:600>
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_2 = __this->___rt;
 		NullCheck(L_2);
 		RenderTexture_Release_mE7399D6187A0E38945D2913D0FFB41247143AB1E(L_2, NULL);
@@ -14293,11 +14538,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_OnDestroy_mDE8C94332485
 
 IL_0025:
 	{
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:584>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:600>
 		return;
 	}
 }
-// Method Definition Index: 31347
+// Method Definition Index: 31348
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource__ctor_m73FD4FF5A9871FC6FB3578FBDE2C15C028C458B7 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14336,25 +14581,25 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource__ctor_m73FD4FF5A9871FC6
 		__this->___followRate = (-1.0f);
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:286>
 		__this->___reelAt = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:414>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:428>
 		__this->___calmFrame = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:415>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:429>
 		__this->___scrubFrame = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:444>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:460>
 		__this->___scrubAsked = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:444>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:460>
 		__this->___scrubAt = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:444>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:460>
 		__this->___reelWant = ((int64_t)(-1));
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:565>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:581>
 		__this->___speed = (1.0f);
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:572>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:588>
 		__this->___volume = (1.0f);
 		MonoBehaviour__ctor_m592DB0105CA0BC97AA1C5F4AD27B12D68A3B7C1E(__this, NULL);
 		return;
 	}
 }
-// Method Definition Index: 31348
+// Method Definition Index: 31349
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource__cctor_m17C50E66E07542FDB2FC9C1AB8889F0E2CEF771A (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14366,12 +14611,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource__cctor_m17C50E66E07542F
 	{
 		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:40>
 		((VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_StaticFields*)il2cpp_codegen_static_fields_for(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var))->___vxNext = 1;
-		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:444>
+		//<source_info:Assets/Scripts/Core/VideoLayerSource.cs:460>
 		((VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_StaticFields*)il2cpp_codegen_static_fields_for(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var))->___scrubIds = 1;
 		return;
 	}
 }
-// Method Definition Index: 31349
+// Method Definition Index: 31350
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_U3CAwakeU3Eb__47_0_m50926E54B31A3B0BCA3BFACF21DDC1C417B8E83B (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, VideoPlayer_t48EA4A8117B822BC59590150DED9AD46C62F65D3* ___0__, const RuntimeMethod* method) 
 {
 	{
@@ -14388,7 +14633,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_U3CAwakeU3Eb__47_0_m509
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 31350
+// Method Definition Index: 31351
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser_Start_m9A81A1249C9FA323CE56F8F00EB28745E757CE63 (EffectBrowser_t439FB3308A97CAF25161AFB3176C485A2BA6C338* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14513,7 +14758,7 @@ IL_0099:
 		return;
 	}
 }
-// Method Definition Index: 31351
+// Method Definition Index: 31352
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser_Rebuild_mAB4FC5C2820E36E4079391B8C7043ABE8A43A42D (EffectBrowser_t439FB3308A97CAF25161AFB3176C485A2BA6C338* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14572,7 +14817,7 @@ IL_000e:
 		return;
 	}
 }
-// Method Definition Index: 31352
+// Method Definition Index: 31353
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser_Next_mA539E77066929BE232E28FDF47D3C71B77742FA5 (EffectBrowser_t439FB3308A97CAF25161AFB3176C485A2BA6C338* __this, const RuntimeMethod* method) 
 {
 	{
@@ -14585,7 +14830,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser_Next_mA539E77066929BE232E2
 		return;
 	}
 }
-// Method Definition Index: 31353
+// Method Definition Index: 31354
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser_Prev_mA104AAAAFFC5867E0C2D50A4D7BAB5B4F33BDAD2 (EffectBrowser_t439FB3308A97CAF25161AFB3176C485A2BA6C338* __this, const RuntimeMethod* method) 
 {
 	{
@@ -14598,7 +14843,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser_Prev_mA104AAAAFFC5867E0C2D
 		return;
 	}
 }
-// Method Definition Index: 31354
+// Method Definition Index: 31355
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser_Update_mE9A688F64EA997BB767834D6CB191CBEFDFC9C6F (EffectBrowser_t439FB3308A97CAF25161AFB3176C485A2BA6C338* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14687,7 +14932,7 @@ IL_0062:
 		return;
 	}
 }
-// Method Definition Index: 31355
+// Method Definition Index: 31356
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser_OnGUI_m1CDB0ADB8367816435892F84F704E9FB8993EB14 (EffectBrowser_t439FB3308A97CAF25161AFB3176C485A2BA6C338* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14858,7 +15103,7 @@ IL_0114:
 		return;
 	}
 }
-// Method Definition Index: 31356
+// Method Definition Index: 31357
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser__ctor_m43D078586B722834F2DE26744B48B7EAEF9F2499 (EffectBrowser_t439FB3308A97CAF25161AFB3176C485A2BA6C338* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14886,7 +15131,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectBrowser__ctor_m43D078586B722834F2D
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-// Method Definition Index: 31357
+// Method Definition Index: 31358
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_Start_m3CC446D03BBB093CA027C7677BFE0F3164137C64 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -14982,7 +15227,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_Start_m3CC446D03BBB093CA027
 		return;
 	}
 }
-// Method Definition Index: 31358
+// Method Definition Index: 31359
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* EffectEditor_get_Src_m1887D1C22D44BD22F58BCF00CE25126BB1507322 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15031,7 +15276,7 @@ IL_0028:
 		return L_7;
 	}
 }
-// Method Definition Index: 31359
+// Method Definition Index: 31360
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_EnsureOutput_m21DA07CCF764F5627EE8B39437854E0DB1B46132 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* ___0_src, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15165,7 +15410,7 @@ IL_009b:
 		return;
 	}
 }
-// Method Definition Index: 31360
+// Method Definition Index: 31361
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_Update_m6C8C737DF7AD53DDFC3787384E97C36BEA3A2801 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15229,7 +15474,7 @@ IL_004d:
 		return;
 	}
 }
-// Method Definition Index: 31361
+// Method Definition Index: 31362
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddLayer_mB17FECB12594A284C7330B9B97A10897F54EFEFD (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15328,7 +15573,7 @@ IL_0074:
 		return;
 	}
 }
-// Method Definition Index: 31362
+// Method Definition Index: 31363
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddAdjustment_mCF42F0DD6F0D70E95A025FF8DB8EB61F2F979C8C (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15381,7 +15626,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddAdjustment_mCF42F0DD6F0D
 		return;
 	}
 }
-// Method Definition Index: 31363
+// Method Definition Index: 31364
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddSolid_m62ABA4684D4CC956A36029FAD0B42B76F3CA2A6D (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15437,7 +15682,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddSolid_m62ABA4684D4CC956A
 		return;
 	}
 }
-// Method Definition Index: 31364
+// Method Definition Index: 31365
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddText_mF125A1280717B38148D2B4FDEEFB0A9687D852F8 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15526,7 +15771,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddText_mF125A1280717B38148
 		return;
 	}
 }
-// Method Definition Index: 31365
+// Method Definition Index: 31366
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_PrecomposeSelected_m732D42BC726E99B4EC001335F9CD8BCB69EF4C55 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15633,7 +15878,7 @@ IL_0033:
 		return;
 	}
 }
-// Method Definition Index: 31366
+// Method Definition Index: 31367
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_EnterPrecomp_mC34B64FD6DE269028D01A1D37377B961E69F87B4 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15674,7 +15919,7 @@ IL_002c:
 		return;
 	}
 }
-// Method Definition Index: 31367
+// Method Definition Index: 31368
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_ExitPrecomp_m249CD779D732D80351E8FD4DC61DB29BCE724E55 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15713,7 +15958,7 @@ IL_0026:
 		return;
 	}
 }
-// Method Definition Index: 31368
+// Method Definition Index: 31369
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddNull_m512F6FD9A2F59E945D8E4C1E136979C6EC7368F5 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15766,7 +16011,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddNull_m512F6FD9A2F59E945D
 		return;
 	}
 }
-// Method Definition Index: 31369
+// Method Definition Index: 31370
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool EffectEditor_WouldCycle_m66C77BE4125C9B81379C3CD0E1A6129F39F26058 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_child, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___1_candidateParent, const RuntimeMethod* method) 
 {
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* V_0 = NULL;
@@ -15829,7 +16074,7 @@ IL_001f:
 		return (bool)0;
 	}
 }
-// Method Definition Index: 31370
+// Method Definition Index: 31371
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_CycleParent_m397DBF6BE8891107BF57D701E384982DBD0A6E31 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_layer, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -15970,7 +16215,7 @@ IL_0056:
 		return;
 	}
 }
-// Method Definition Index: 31371
+// Method Definition Index: 31372
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddShape_m9616BE7DFD5496F7F2569B1E285F7AFAAE67C1EC (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16059,7 +16304,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_AddShape_m9616BE7DFD5496F7F
 		return;
 	}
 }
-// Method Definition Index: 31372
+// Method Definition Index: 31373
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_SaveFrame_mC6F454AB28409013E31F3892819EA6BAD2937349 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16173,7 +16418,7 @@ IL_000f:
 		return;
 	}
 }
-// Method Definition Index: 31373
+// Method Definition Index: 31374
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_StartExport_m28AE11A5E74E1C5D80C8DA6915141CE1DF3AC77F (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16218,7 +16463,7 @@ IL_0017:
 		return;
 	}
 }
-// Method Definition Index: 31374
+// Method Definition Index: 31375
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* EffectEditor_ExportRoutine_mD2E5820BA5A8C3861826B218FBF0A2D4D60B7984 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16238,7 +16483,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* EffectEditor_ExportRoutine_mD2
 		return L_1;
 	}
 }
-// Method Definition Index: 31375
+// Method Definition Index: 31376
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_SaveFrameTo_mF12723FD0F9F795949DAF71D8D70EFFCA2A78B91 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, String_t* ___0_dir, int32_t ___1_idx, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16313,7 +16558,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_SaveFrameTo_mF12723FD0F9F79
 		return;
 	}
 }
-// Method Definition Index: 31376
+// Method Definition Index: 31377
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_Dot_m70EE2E75F36FD26602B90886F1160DA65F60D1AF (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, float ___0_x, float ___1_y, float ___2_s, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___3_col, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16348,7 +16593,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_Dot_m70EE2E75F36FD26602B908
 		return;
 	}
 }
-// Method Definition Index: 31377
+// Method Definition Index: 31378
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_DrawGraphPanel_mC825B88B444FAAF1B8CC894D07439C6C12996E15 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -16862,7 +17107,7 @@ IL_03b1:
 		return;
 	}
 }
-// Method Definition Index: 31378
+// Method Definition Index: 31379
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_DrawParam_mFB7C014C5A5D6CFF4E215DEC5422F544F7F8A434 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* ___0_p, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17115,7 +17360,7 @@ IL_0145:
 		return;
 	}
 }
-// Method Definition Index: 31379
+// Method Definition Index: 31380
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor_OnGUI_m43535D0FFED49A6BED346C0E99311125D685A80D (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20197,7 +20442,7 @@ IL_16c7:
 		return;
 	}
 }
-// Method Definition Index: 31380
+// Method Definition Index: 31381
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor__ctor_mD60A1CCEEB3A0204FA4E8A84380D9EABFDA735F5 (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20244,7 +20489,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EffectEditor__ctor_mD60A1CCEEB3A0204FA4E
 		return;
 	}
 }
-// Method Definition Index: 31381
+// Method Definition Index: 31382
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* EffectEditor_U3CStartU3Eb__25_0_mDF9A70BED9804C95ED3593572F8D2C569A0517FF (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20254,7 +20499,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4
 		return L_0;
 	}
 }
-// Method Definition Index: 31382
+// Method Definition Index: 31383
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* EffectEditor_U3CAddLayerU3Eb__30_0_m9CAB8F128C841B676176D486319775FD9B48022E (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20264,7 +20509,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4
 		return L_0;
 	}
 }
-// Method Definition Index: 31383
+// Method Definition Index: 31384
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* EffectEditor_U3COnGUIU3Eb__48_0_mDB7D335CB955FF75A994A7A65A244617E1A6449D (EffectEditor_t95793B2A01879A5BA01B2DC179409FD6832CFC3B* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20277,7 +20522,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-// Method Definition Index: 33694
+// Method Definition Index: 33695
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector4__ctor_m96B2CD8B862B271F513AF0BDC2EABD58E4DBC813_inline (Vector4_t58B63D32F48C0DBF50DE2C60794C4676C80EDBE3* __this, float ___0_x, float ___1_y, float ___2_z, float ___3_w, const RuntimeMethod* method) 
 {
 	{
@@ -20297,7 +20542,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector4__ctor_m96B2CD8B862B2
 		return;
 	}
 }
-// Method Definition Index: 32593
+// Method Definition Index: 32594
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Rect_get_center_mAA9A2E1F058B2C9F58E13CC4822F789F42975E5C_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -20315,7 +20560,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_4;
 	}
 }
-// Method Definition Index: 32599
+// Method Definition Index: 32600
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_width_m620D67551372073C9C32C4C4624C2A5713F7F9A9_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20324,7 +20569,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_width_m620D6755137
 		return L_0;
 	}
 }
-// Method Definition Index: 32601
+// Method Definition Index: 32602
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_height_mE1AA6C6C725CCD2D317BD2157396D3CF7D47C9D8_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20333,7 +20578,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_height_mE1AA6C6C72
 		return L_0;
 	}
 }
-// Method Definition Index: 33581
+// Method Definition Index: 33582
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline (float ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -20372,7 +20617,7 @@ IL_000c:
 		return L_4;
 	}
 }
-// Method Definition Index: 33601
+// Method Definition Index: 33602
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline (float ___0_value, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -20426,7 +20671,7 @@ IL_002d:
 		return L_5;
 	}
 }
-// Method Definition Index: 33622
+// Method Definition Index: 33623
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7* __this, float ___0_x, float ___1_y, const RuntimeMethod* method) 
 {
 	{
@@ -20440,7 +20685,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector2__ctor_m9525B79969AFF
 		return;
 	}
 }
-// Method Definition Index: 33584
+// Method Definition Index: 33585
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline (float ___0_a, float ___1_b, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -20479,7 +20724,7 @@ IL_000c:
 		return L_4;
 	}
 }
-// Method Definition Index: 33641
+// Method Definition Index: 33642
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Addition_m8136742CE6EE33BA4EB81C5F584678455917D2AE_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -20501,7 +20746,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_8;
 	}
 }
-// Method Definition Index: 33642
+// Method Definition Index: 33643
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Subtraction_m44475FCDAD2DA2F98D78A6625EC2DCDFE8803837_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_b, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -20523,7 +20768,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_8;
 	}
 }
-// Method Definition Index: 33646
+// Method Definition Index: 33647
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_op_Multiply_m2D984B613020089BF5165BA4CA10988E2DC771FE_inline (Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_a, float ___1_d, const RuntimeMethod* method) 
 {
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 V_0;
@@ -20543,7 +20788,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_6;
 	}
 }
-// Method Definition Index: 32582
+// Method Definition Index: 32583
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, float ___0_x, float ___1_y, float ___2_width, float ___3_height, const RuntimeMethod* method) 
 {
 	{
@@ -20563,7 +20808,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Rect__ctor_m18C3033D135097BE
 		return;
 	}
 }
-// Method Definition Index: 33495
+// Method Definition Index: 33496
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector3__ctor_m5F87930F9B0828E5652E2D9D01ED907C01122C86_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, float ___0_x, float ___1_y, const RuntimeMethod* method) 
 {
 	{
@@ -20579,7 +20824,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector3__ctor_m5F87930F9B082
 		return;
 	}
 }
-// Method Definition Index: 33653
+// Method Definition Index: 33654
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_get_zero_m32506C40EC2EE7D5D4410BF40D3EE683A3D5F32C_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20594,7 +20839,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 33658
+// Method Definition Index: 33659
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_get_right_m99043ED6B3D5AEA5033313FE3DA9571F39D1B280_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20609,7 +20854,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 33654
+// Method Definition Index: 33655
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_get_one_m9097EB8DC23C26118A591AF16702796C3EF51DFB_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20624,7 +20869,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 33655
+// Method Definition Index: 33656
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 Vector2_get_up_m41067879408BB378593EF7406AF2525F176F0ABF_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20639,7 +20884,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		return L_0;
 	}
 }
-// Method Definition Index: 33422
+// Method Definition Index: 33423
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_get_white_m068F5AF879B0FCA584E3693F762EA41BB65532C6_inline (const RuntimeMethod* method) 
 {
 	{
@@ -20650,7 +20895,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_0;
 	}
 }
-// Method Definition Index: 33494
+// Method Definition Index: 33495
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector3__ctor_m376936E6B999EF1ECBE57D990A386303E2283DE0_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2* __this, float ___0_x, float ___1_y, float ___2_z, const RuntimeMethod* method) 
 {
 	{
@@ -20667,7 +20912,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Vector3__ctor_m376936E6B999E
 		return;
 	}
 }
-// Method Definition Index: 33389
+// Method Definition Index: 33390
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* __this, float ___0_r, float ___1_g, float ___2_b, float ___3_a, const RuntimeMethod* method) 
 {
 	{
@@ -20696,7 +20941,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t String_get_Length_m42625D
 		return L_0;
 	}
 }
-// Method Definition Index: 33586
+// Method Definition Index: 33587
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Max_m7FA442918DE37E3A00106D1F2E789D65829792B8_inline (int32_t ___0_a, int32_t ___1_b, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -20735,7 +20980,7 @@ IL_000c:
 		return L_4;
 	}
 }
-// Method Definition Index: 32586
+// Method Definition Index: 32587
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D Rect_MinMaxRect_m540D2DD8C255D276AD4AE06D9CCA2A667EFA39E5_inline (float ___0_xmin, float ___1_ymin, float ___2_xmax, float ___3_ymax, const RuntimeMethod* method) 
 {
 	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D V_0;
@@ -20757,7 +21002,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8
 		return L_6;
 	}
 }
-// Method Definition Index: 32605
+// Method Definition Index: 32606
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_xMin_mE89C40702926D016A633399E20DB9501E251630D_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20766,7 +21011,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_xMin_mE89C40702926
 		return L_0;
 	}
 }
-// Method Definition Index: 32607
+// Method Definition Index: 32608
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_yMin_mB19848FB25DE61EDF958F7A22CFDD86DE103062F_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20775,7 +21020,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_yMin_mB19848FB25DE
 		return L_0;
 	}
 }
-// Method Definition Index: 32609
+// Method Definition Index: 32610
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_xMax_m2339C7D2FCDA98A9B007F815F6E2059BA6BE425F_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20785,7 +21030,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_xMax_m2339C7D2FCDA
 		return ((float)il2cpp_codegen_add(L_0, L_1));
 	}
 }
-// Method Definition Index: 32611
+// Method Definition Index: 32612
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_yMax_mBC37BEE1CD632AADD8B9EAF9FE3BA143F79CAF8E_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -20795,7 +21040,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_yMax_mBC37BEE1CD63
 		return ((float)il2cpp_codegen_add(L_0, L_1));
 	}
 }
-// Method Definition Index: 33602
+// Method Definition Index: 33603
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
@@ -20818,7 +21063,7 @@ IL_0010:
 		return L_5;
 	}
 }
-// Method Definition Index: 33552
+// Method Definition Index: 33553
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 Quaternion_Euler_m9262AB29E3E9CE94EF71051F38A28E82AEC73F90_inline (float ___0_x, float ___1_y, float ___2_z, const RuntimeMethod* method) 
 {
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
@@ -20837,7 +21082,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Quaternion_tDA59F214EF07D7700B26E
 		return L_3;
 	}
 }
-// Method Definition Index: 33516
+// Method Definition Index: 33517
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_get_one_mC9B289F1E15C42C597180C9FE6FB492495B51D02_inline (const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20852,7 +21097,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 		return L_0;
 	}
 }
-// Method Definition Index: 33526
+// Method Definition Index: 33527
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline (Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 ___0_a, float ___1_d, const RuntimeMethod* method) 
 {
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 V_0;
@@ -20876,7 +21121,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D
 		return L_9;
 	}
 }
-// Method Definition Index: 33599
+// Method Definition Index: 33600
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Clamp_mEB9AEA827D27D20FCC787F7375156AF46BB12BBF_inline (float ___0_value, float ___1_min, float ___2_max, const RuntimeMethod* method) 
 {
 	bool V_0 = false;
@@ -20953,7 +21198,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR double VideoLayerSource_get_Lengt
 		return L_0;
 	}
 }
-// Method Definition Index: 33597
+// Method Definition Index: 33598
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_RoundToInt_m60F8B66CF27F1FA75AA219342BD184B75771EB4B_inline (float ___0_f, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -20980,7 +21225,7 @@ IL_000c:
 		return L_2;
 	}
 }
-// Method Definition Index: 38656
+// Method Definition Index: 38657
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_FileName_m5D2654AE8AFFAD35C3C5441385ACF49316165A1C_inline (ProcessStartInfo_t03E06D8098D3DC01CDACE23EE2D308BDA8E41D3C* __this, String_t* ___0_value, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -20991,7 +21236,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_FileNam
 		return;
 	}
 }
-// Method Definition Index: 38639
+// Method Definition Index: 38640
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_Arguments_mB0FD15AAE263A0BE623B23A0FCB2E8091B73335E_inline (ProcessStartInfo_t03E06D8098D3DC01CDACE23EE2D308BDA8E41D3C* __this, String_t* ___0_value, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21002,7 +21247,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_Argumen
 		return;
 	}
 }
-// Method Definition Index: 38650
+// Method Definition Index: 38651
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_UseShellExecute_mB0BA9715560DC389FF2D3B3506E1A149808753CE_inline (ProcessStartInfo_t03E06D8098D3DC01CDACE23EE2D308BDA8E41D3C* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21012,7 +21257,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_UseShel
 		return;
 	}
 }
-// Method Definition Index: 38640
+// Method Definition Index: 38641
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_CreateNoWindow_mDA0868FB830E7D0F299D1E0C6C9FB97EE233537E_inline (ProcessStartInfo_t03E06D8098D3DC01CDACE23EE2D308BDA8E41D3C* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21022,7 +21267,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_CreateN
 		return;
 	}
 }
-// Method Definition Index: 38644
+// Method Definition Index: 38645
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_RedirectStandardOutput_m7A82B37FC5572A8D24816504B452A70C191B4DF3_inline (ProcessStartInfo_t03E06D8098D3DC01CDACE23EE2D308BDA8E41D3C* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21032,7 +21277,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_Redirec
 		return;
 	}
 }
-// Method Definition Index: 38646
+// Method Definition Index: 38647
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_RedirectStandardError_m12767166B563337AB52287A480DB1A7583A64568_inline (ProcessStartInfo_t03E06D8098D3DC01CDACE23EE2D308BDA8E41D3C* __this, bool ___0_value, const RuntimeMethod* method) 
 {
 	//<source_info:<no-source>:1>
@@ -21042,7 +21287,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void ProcessStartInfo_set_Redirec
 		return;
 	}
 }
-// Method Definition Index: 33580
+// Method Definition Index: 33581
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Abs_mD945EDDEA0D62D21BFDBAB7B1C0F18DFF1CEC905_inline (int32_t ___0_value, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21096,7 +21341,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR double VideoLayerSource_get_Frame
 		return L_0;
 	}
 }
-// Method Definition Index: 33583
+// Method Definition Index: 33584
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Min_m888083F74FF5655778F0403BB5E9608BEFDEA8CB_inline (int32_t ___0_a, int32_t ___1_b, const RuntimeMethod* method) 
 {
 	int32_t V_0 = 0;
@@ -21201,7 +21446,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int64_t VideoLayerSource_get_Fram
 		return L_0;
 	}
 }
-// Method Definition Index: 33390
+// Method Definition Index: 33391
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_mCD6889CDE39F18704CD6EA8E2EFBFA48BA3E13B0_inline (Color_tD001788D726C3A7F1379BEED0260B9591F440C1F* __this, float ___0_r, float ___1_g, float ___2_b, const RuntimeMethod* method) 
 {
 	{
@@ -21220,7 +21465,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Color__ctor_mCD6889CDE39F187
 		return;
 	}
 }
-// Method Definition Index: 32587
+// Method Definition Index: 32588
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_x_mB267B718E0D067F2BAE31BA477647FBF964916EB_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21229,7 +21474,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_x_mB267B718E0D067F
 		return L_0;
 	}
 }
-// Method Definition Index: 33417
+// Method Definition Index: 33418
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_get_cyan_m182A29E7475C0A98ACC03E1CF5252BAB83F0BA31_inline (const RuntimeMethod* method) 
 {
 	{
@@ -21240,7 +21485,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_0;
 	}
 }
-// Method Definition Index: 32589
+// Method Definition Index: 32590
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_y_mC733E8D49F3CE21B2A3D40A1B72D687F22C97F49_inline (Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* __this, const RuntimeMethod* method) 
 {
 	{
@@ -21249,7 +21494,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Rect_get_y_mC733E8D49F3CE21
 		return L_0;
 	}
 }
-// Method Definition Index: 33423
+// Method Definition Index: 33424
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED0260B9591F440C1F Color_get_yellow_m66637FA14383E8D74F24AE256B577CE1D55D469F_inline (const RuntimeMethod* method) 
 {
 	{
@@ -21260,7 +21505,7 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Color_tD001788D726C3A7F1379BEED02
 		return L_0;
 	}
 }
-// Method Definition Index: 33600
+// Method Definition Index: 33601
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR int32_t Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline (int32_t ___0_value, int32_t ___1_min, int32_t ___2_max, const RuntimeMethod* method) 
 {
 	bool V_0 = false;

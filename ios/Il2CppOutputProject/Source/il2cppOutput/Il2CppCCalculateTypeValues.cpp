@@ -47473,6 +47473,7 @@ struct VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7  : public Mono
 	bool ___followOn;
 	int32_t ___reelWay;
 	float ___stuckLog;
+	float ___reelDry;
 	bool ___followPlaced;
 	bool ___reelBad;
 	float ___reelStuck;
