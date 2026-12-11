@@ -16955,7 +16955,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VisualElement_Insert_m95ACF6FC7BCF788C95
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float AurFXController_get_ZoomValue_m8A9C546A07E5BCA688AD5D4018A607145CEA8C04 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 VisualElementExtensions_WorldToLocal_m9AB4674D3198B2C87E9D53DB56077BA769059EF9 (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___0_ele, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___1_p, const RuntimeMethod* method) ;
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Sign_m42EE1F0BC041AF14F89DED7F762BE996E2C50D8A_inline (float ___0_f, const RuntimeMethod* method) ;
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_LerpUnclamped_mF35042F9D25A221BDD4B3FD6251224610AFC1F35_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) ;
 inline void Action_1_Invoke_m3C60C84018CAD36C0EC956A14935394A7DD116C6_inline (Action_1_t17E52B12DC24FA6C9DD52F87043C85BEA889BB81* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_obj, const RuntimeMethod* method)
 {
 	((  void (*) (Action_1_t17E52B12DC24FA6C9DD52F87043C85BEA889BB81*, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7, const RuntimeMethod*))Action_1_Invoke_m3C60C84018CAD36C0EC956A14935394A7DD116C6_gshared_inline)(__this, ___0_obj, method);
@@ -18824,6 +18824,7 @@ inline bool List_1_Contains_mE48460FDF59547167AC15431D404E2377C0D8C50 (List_1_t2
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* AurFXController_QTarget_mFBE2791817A1362FBA8DC89E18A64B3245DD150B (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass979_1__ctor_m47D7A1390ADBF55D0724EABBB2BAE40A783FCC74 (U3CU3Ec__DisplayClass979_1_tE25300E977B494EB8669363D57132D9C18C85593* __this, const RuntimeMethod* method) ;
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass983_0__ctor_mA697A61F06819F422E913FEB67EFF80BE8AF704B (U3CU3Ec__DisplayClass983_0_t560ED4F43C525D86ABAE12FA29369C57BEC3623C* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass983_1__ctor_m9DC92A9418947E8FB5291793987DB9349C63BF56 (U3CU3Ec__DisplayClass983_1_t12F36D8AA90A37D9003B703F8A48F6F5ED126F27* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* AurFXController_QGrid_mCB4C660545F26F032A839584B76B149E5E9E8E63 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___0_parent, const RuntimeMethod* method) ;
@@ -50576,7 +50577,7 @@ IL_0089:
 		//<source_info:Assets/Scripts/AurFXController.cs:2312>
 		float L_18 = V_0;
 		float L_19;
-		L_19 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline((30.0f), ((float)il2cpp_codegen_multiply(L_18, (0.119999997f))), NULL);
+		L_19 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline((56.0f), ((float)il2cpp_codegen_multiply(L_18, (0.180000007f))), NULL);
 		V_1 = L_19;
 		//<source_info:Assets/Scripts/AurFXController.cs:2312>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_20 = __this->___tracksWrap;
@@ -50667,7 +50668,7 @@ IL_010f:
 	{
 		float L_38 = V_3;
 		float L_39;
-		L_39 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline((1.0f), L_38, NULL);
+		L_39 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline((1.5f), L_38, NULL);
 		G_B23_0 = ((-L_39));
 		goto IL_0129;
 	}
@@ -50676,7 +50677,7 @@ IL_011d:
 	{
 		float L_40 = V_4;
 		float L_41;
-		L_41 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline((1.0f), L_40, NULL);
+		L_41 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline((1.5f), L_40, NULL);
 		G_B23_0 = L_41;
 	}
 
@@ -50735,9 +50736,10 @@ IL_0159:
 		float L_52;
 		L_52 = Mathf_Sign_m42EE1F0BC041AF14F89DED7F762BE996E2C50D8A_inline(L_51, NULL);
 		float L_53 = V_5;
-		float L_54 = V_5;
+		float L_54;
+		L_54 = fabsf(L_53);
 		float L_55;
-		L_55 = Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline((0.150000006f), (0.899999976f), ((float)il2cpp_codegen_multiply(L_53, L_54)), NULL);
+		L_55 = Mathf_LerpUnclamped_mF35042F9D25A221BDD4B3FD6251224610AFC1F35_inline((0.5f), (2.4000001f), L_54, NULL);
 		float L_56;
 		L_56 = AurFXController_get_VSpan_mC512B8D3C303ECB2A4B6ED71FA4B58BC113244B8(__this, NULL);
 		float L_57 = V_7;
@@ -50759,7 +50761,7 @@ IL_0159:
 		L_65 = fabsf(((float)il2cpp_codegen_subtract(L_63, L_64)));
 		if ((!(((float)L_65) < ((float)(9.99999975E-06f)))))
 		{
-			goto IL_01d1;
+			goto IL_01d3;
 		}
 	}
 	{
@@ -50767,7 +50769,7 @@ IL_0159:
 		return;
 	}
 
-IL_01d1:
+IL_01d3:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:2323>
 		float L_66 = V_9;
@@ -145399,27 +145401,25 @@ IL_0018:
 		return L_1;
 	}
 }
-// Method Definition Index: 33821
-IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) 
+// Method Definition Index: 33822
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_LerpUnclamped_mF35042F9D25A221BDD4B3FD6251224610AFC1F35_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
 	{
-		//<source_info:/Users/bokken/build/output/unity/unity/Runtime/Export/Math/Mathf.cs:332>
+		//<source_info:/Users/bokken/build/output/unity/unity/Runtime/Export/Math/Mathf.cs:341>
 		float L_0 = ___0_a;
 		float L_1 = ___1_b;
 		float L_2 = ___0_a;
 		float L_3 = ___2_t;
-		float L_4;
-		L_4 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(L_3, NULL);
-		V_0 = ((float)il2cpp_codegen_add(L_0, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract(L_1, L_2)), L_4))));
-		goto IL_0010;
+		V_0 = ((float)il2cpp_codegen_add(L_0, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract(L_1, L_2)), L_3))));
+		goto IL_000b;
 	}
 
-IL_0010:
+IL_000b:
 	{
-		//<source_info:/Users/bokken/build/output/unity/unity/Runtime/Export/Math/Mathf.cs:333>
-		float L_5 = V_0;
-		return L_5;
+		//<source_info:/Users/bokken/build/output/unity/unity/Runtime/Export/Math/Mathf.cs:342>
+		float L_4 = V_0;
+		return L_4;
 	}
 }
 // Method Definition Index: 33873
@@ -145820,6 +145820,29 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2D
 		//<source_info:/Users/bokken/build/output/unity/unity/Runtime/Export/Math/Vector2.cs:659>
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_0 = ((Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7_StaticFields*)il2cpp_codegen_static_fields_for(Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7_il2cpp_TypeInfo_var))->___oneVector;
 		return L_0;
+	}
+}
+// Method Definition Index: 33821
+IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Lerp_m47EF2FFB7647BD0A1FDC26DC03E28B19812139B5_inline (float ___0_a, float ___1_b, float ___2_t, const RuntimeMethod* method) 
+{
+	float V_0 = 0.0f;
+	{
+		//<source_info:/Users/bokken/build/output/unity/unity/Runtime/Export/Math/Mathf.cs:332>
+		float L_0 = ___0_a;
+		float L_1 = ___1_b;
+		float L_2 = ___0_a;
+		float L_3 = ___2_t;
+		float L_4;
+		L_4 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(L_3, NULL);
+		V_0 = ((float)il2cpp_codegen_add(L_0, ((float)il2cpp_codegen_multiply(((float)il2cpp_codegen_subtract(L_1, L_2)), L_4))));
+		goto IL_0010;
+	}
+
+IL_0010:
+	{
+		//<source_info:/Users/bokken/build/output/unity/unity/Runtime/Export/Math/Mathf.cs:333>
+		float L_5 = V_0;
+		return L_5;
 	}
 }
 // Method Definition Index: 33627
