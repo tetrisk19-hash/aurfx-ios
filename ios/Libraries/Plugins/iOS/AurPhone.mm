@@ -202,7 +202,7 @@ static int gReelCount = 0;
     dispatch_queue_t q;
     NSMutableDictionary<NSNumber*, NSData*>* have; NSMutableIndexSet* none;   // none = frames the file doesn't have
     AVMutableComposition* comp; AVMutableVideoComposition* vc;
-    AVURLAsset* src; AVAssetTrack* track; int turn; BOOL plain; int got; NSString* trouble;   // plain = the simple reader, for files the first one can't manage
+    AVURLAsset* src; AVAssetTrack* track; int turn; BOOL plain; int got, filled, fillFails; BOOL filling; double dryAt; AVAssetImageGenerator* gen; NSString* trouble;   // plain = the simple reader, for files the first one can't manage
 }
 - (instancetype)initWithUrl:(NSURL*)u fps:(double)f side:(int)sd
 {
@@ -219,6 +219,13 @@ static int gReelCount = 0;
     {
         if (frame != center) dir = frame > center ? 1 : -1;
         center = frame; total = frames;
+        // the reader brings nothing: fetch the frames ahead with the same tool that shows a paused clip
+        BOOL lean = got == 0 && filled > 0, need = lean ? [self ahead:16] >= 0 : [self missing:center];
+        if (!need) dryAt = 0; else if (dryAt == 0) dryAt = CFAbsoluteTimeGetCurrent();
+        if (need && !filling && fillFails < 3 && self.w > 0 && (lean || CFAbsoluteTimeGetCurrent() - dryAt > 0.5))
+        {
+            filling = YES; dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{ [self fill]; });
+        }
         if (busy || broken) return;
         busy = YES;
     }
@@ -237,8 +244,70 @@ static int gReelCount = 0;
     return -1;
 }
 - (NSData*)frame:(int)f { @synchronized (self) { return have[@(f)]; } }
-- (NSString*)info { @synchronized (self) { return [NSString stringWithFormat:@"got %d have %d none %d busy %d broken %d plain %d fails %d rolling %d center %d err %@", got, (int)have.count, (int)none.count, busy, broken, plain, fails, self.rolling, center, trouble ?: @"-"]; } }
+- (NSString*)info { @synchronized (self) { return [NSString stringWithFormat:@"got %d filled %d have %d none %d busy %d broken %d plain %d fails %d rolling %d center %d err %@", got, filled, (int)have.count, (int)none.count, busy, broken, plain, fails, self.rolling, center, trouble ?: @"-"]; } }
 - (BOOL)missing:(int)f { return !have[@(f)] && !(f >= 0 && [none containsIndex:f]); }
+- (int)ahead:(int)n   // the first frame that's missing from the playhead on, -1 = none
+{
+    int way = self.rolling < 0 ? -1 : 1;
+    for (int d = 0; d < n; d++) { int f = center + way * d; if (f < 0 || f >= total) break; if ([self missing:f]) return f; }
+    return -1;
+}
+- (void)fill
+{
+    if (!gen)
+    {
+        gen = [AVAssetImageGenerator assetImageGeneratorWithAsset:[AVURLAsset URLAssetWithURL:url options:@{ AVURLAssetPreferPreciseDurationAndTimingKey: @YES }]];
+        gen.appliesPreferredTrackTransform = YES; gen.maximumSize = CGSizeMake(side, side);
+        gen.requestedTimeToleranceBefore = kCMTimeZero; gen.requestedTimeToleranceAfter = kCMTimeZero;
+    }
+    while (true)
+    {
+        @autoreleasepool
+        {
+            NSMutableArray<NSValue*>* times = [NSMutableArray new];
+            @synchronized (self)
+            {
+                int f = self.closed || fillFails >= 3 || (got > 0 && ![self missing:center]) ? -1 : [self ahead:MIN(40, [self room] / 2)];
+                if (f < 0) { filling = NO; return; }
+                if (self.rolling < 0) f = MAX(0, f - 9);
+                for (int i = f; i < f + 10 && i < total; i++) if ([self missing:i]) [times addObject:[NSValue valueWithCMTime:CMTimeMakeWithSeconds((i + 0.3) / fps, 600000)]];
+            }
+            dispatch_semaphore_t sem = dispatch_semaphore_create(0); __block int left = (int)times.count, good = 0; __block BOOL cut = NO;
+            AVAssetImageGenerator* g = gen;
+            [g generateCGImagesAsynchronouslyForTimes:times completionHandler:^(CMTime asked, CGImageRef img, CMTime at, AVAssetImageGeneratorResult r, NSError* e)
+            {
+                int f = (int)lround(CMTimeGetSeconds(asked) * self->fps - 0.3); BOOL end, gone;
+                NSData* d = r == AVAssetImageGeneratorSucceeded && img ? [self drawn:img] : nil;
+                if (d) [self put:d as:f];
+                @synchronized (self)
+                {
+                    if (d) { self->got--; self->filled++; good++; }
+                    else if (r == AVAssetImageGeneratorFailed) [self->none addIndex:f];
+                    gone = !cut && r != AVAssetImageGeneratorCancelled && (self.closed || abs(f - self->center) > 60);
+                    if (gone) cut = YES;
+                    end = --left == 0;
+                }
+                if (end) dispatch_semaphore_signal(sem); else if (gone) [g cancelAllCGImageGeneration];
+            }];
+            BOOL late = dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5 * NSEC_PER_SEC))) != 0;
+            if (late) [g cancelAllCGImageGeneration];
+            @synchronized (self) { if (good > 0) fillFails = 0; else if (late || !cut) fillFails++; }
+        }
+    }
+}
+- (NSData*)drawn:(CGImageRef)img   // raw BGRA, bottom row first, colours untouched
+{
+    int ow = self.w, oh = self.h; NSMutableData* d = [NSMutableData dataWithLength:(NSUInteger)ow * oh * 4];
+    const CGBitmapInfo fmt = (CGBitmapInfo)kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little;
+    CGColorSpaceRef own = CGImageGetColorSpace(img), srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    CGContextRef c = own && CGColorSpaceGetModel(own) == kCGColorSpaceModelRGB ? CGBitmapContextCreate(d.mutableBytes, ow, oh, 8, ow * 4, own, fmt) : NULL;
+    if (!c) c = CGBitmapContextCreate(d.mutableBytes, ow, oh, 8, ow * 4, srgb, fmt);
+    CGColorSpaceRelease(srgb);
+    if (!c) return nil;
+    CGContextTranslateCTM(c, 0, oh); CGContextScaleCTM(c, 1, -1);
+    CGContextDrawImage(c, CGRectMake(0, 0, ow, oh), img); CGContextRelease(c);
+    return d;
+}
 - (int)room
 {
     long one = (long)self.w * self.h * 4; int open = MAX(1, gReelCount);
@@ -797,6 +866,20 @@ extern "C"
     {
         static UIImpactFeedbackGenerator* g = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleLight];
         [g impactOccurred]; [g prepare];
+    }
+
+    // the phone's share sheet for one file: AirDrop, Messages, Save to Files...
+    void AurPhoneShare(const char* go, const char* path)
+    {
+        NSURL* u = [NSURL fileURLWithPath:Str(path)];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            UIViewController* top = TopController(); if (!top) return;
+            UIActivityViewController* vc = [[UIActivityViewController alloc] initWithActivityItems:@[ u ] applicationActivities:nil];
+            vc.popoverPresentationController.sourceView = top.view;   // an iPad needs to know where it points
+            vc.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(top.view.bounds), CGRectGetMidY(top.view.bounds), 1, 1);
+            vc.popoverPresentationController.permittedArrowDirections = (UIPopoverArrowDirection)0;
+            [top presentViewController:vc animated:YES completion:nil];
+        });
     }
 
     // photos: 1 = the Photos picker, 0 = Files

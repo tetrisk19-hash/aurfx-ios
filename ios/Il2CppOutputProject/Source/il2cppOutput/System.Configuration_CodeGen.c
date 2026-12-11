@@ -62,7 +62,7 @@ static const int32_t s_InvokerIndices[17] =
 	6898,
 	8705,
 	1391,
-	12672,
+	12675,
 };
 IL2CPP_EXTERN_C const Il2CppCodeGenModule g_System_Configuration_CodeGenModule;
 const Il2CppCodeGenModule g_System_Configuration_CodeGenModule = 

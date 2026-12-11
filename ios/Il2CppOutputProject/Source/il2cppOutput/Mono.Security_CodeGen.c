@@ -63,12 +63,12 @@ static const int32_t s_InvokerIndices[19] =
 	504,
 	5899,
 	8567,
-	12029,
-	11920,
-	12034,
-	12016,
-	12029,
-	12034,
+	12032,
+	11923,
+	12037,
+	12019,
+	12032,
+	12037,
 };
 IL2CPP_EXTERN_C const Il2CppCodeGenModule g_Mono_Security_CodeGenModule;
 const Il2CppCodeGenModule g_Mono_Security_CodeGenModule = 
