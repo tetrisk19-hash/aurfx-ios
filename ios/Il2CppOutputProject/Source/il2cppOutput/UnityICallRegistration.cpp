@@ -530,6 +530,10 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_AudioSource_get_isPlaying_Injected();
 		Register_UnityEngine_AudioSource_get_isPlaying_Injected();
 
+		//System.Single UnityEngine.AudioSource::GetPitch_Injected(System.IntPtr)
+		void Register_UnityEngine_AudioSource_GetPitch_Injected();
+		Register_UnityEngine_AudioSource_GetPitch_Injected();
+
 		//System.Single UnityEngine.AudioSource::get_time_Injected(System.IntPtr)
 		void Register_UnityEngine_AudioSource_get_time_Injected();
 		Register_UnityEngine_AudioSource_get_time_Injected();
@@ -541,6 +545,10 @@ void RegisterAllStrippedInternalCalls()
 		//System.Void UnityEngine.AudioSource::PlayHelper_Injected(System.IntPtr,System.UInt64)
 		void Register_UnityEngine_AudioSource_PlayHelper_Injected();
 		Register_UnityEngine_AudioSource_PlayHelper_Injected();
+
+		//System.Void UnityEngine.AudioSource::SetPitch_Injected(System.IntPtr,System.Single)
+		void Register_UnityEngine_AudioSource_SetPitch_Injected();
+		Register_UnityEngine_AudioSource_SetPitch_Injected();
 
 		//System.Void UnityEngine.AudioSource::Stop_Injected(System.IntPtr,System.Boolean)
 		void Register_UnityEngine_AudioSource_Stop_Injected();
