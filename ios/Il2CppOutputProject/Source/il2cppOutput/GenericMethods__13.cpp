@@ -5305,6 +5305,8 @@ struct AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6  : public MonoB
 	bool ___panOn;
 	bool ___panGo;
 	int32_t ___panId;
+	float ___panHoldUntil;
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___panHold;
 	float ___panSeq;
 	float ___panVS0;
 	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___panStart;
