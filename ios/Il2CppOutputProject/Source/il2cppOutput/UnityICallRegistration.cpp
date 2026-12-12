@@ -514,6 +514,14 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_AudioSettings_StopAudioOutput();
 		Register_UnityEngine_AudioSettings_StopAudioOutput();
 
+		//System.Int32 UnityEngine.AudioSettings::GetSampleRate()
+		void Register_UnityEngine_AudioSettings_GetSampleRate();
+		Register_UnityEngine_AudioSettings_GetSampleRate();
+
+		//System.Void UnityEngine.AudioSettings::GetDSPBufferSize(System.Int32&,System.Int32&)
+		void Register_UnityEngine_AudioSettings_GetDSPBufferSize();
+		Register_UnityEngine_AudioSettings_GetDSPBufferSize();
+
 	//End Registrations for type : UnityEngine.AudioSettings
 
 	//Start Registrations for type : UnityEngine.AudioSource
@@ -521,6 +529,10 @@ void RegisterAllStrippedInternalCalls()
 		//System.Boolean UnityEngine.AudioSource::get_isPlaying_Injected(System.IntPtr)
 		void Register_UnityEngine_AudioSource_get_isPlaying_Injected();
 		Register_UnityEngine_AudioSource_get_isPlaying_Injected();
+
+		//System.Single UnityEngine.AudioSource::get_time_Injected(System.IntPtr)
+		void Register_UnityEngine_AudioSource_get_time_Injected();
+		Register_UnityEngine_AudioSource_get_time_Injected();
 
 		//System.Void UnityEngine.AudioSource::Pause_Injected(System.IntPtr)
 		void Register_UnityEngine_AudioSource_Pause_Injected();
