@@ -7645,6 +7645,7 @@ struct U3CU3Ec__DisplayClass383_0_tE0F6611B51D633741242DB912819AE19AE162CF6  : p
 {
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* ___U3CU3E4__this;
 	bool ___zon;
+	bool ___phone;
 	float ___zoff;
 };
 struct U3CU3Ec__DisplayClass383_1_t43D2CD0F8DB6F81C7A593D25A4414AF00301A3CC  : public RuntimeObject

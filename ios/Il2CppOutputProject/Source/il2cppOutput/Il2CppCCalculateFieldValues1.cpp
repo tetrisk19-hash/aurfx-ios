@@ -3011,6 +3011,7 @@ struct U3CU3Ec__DisplayClass383_0_tE0F6611B51D633741242DB912819AE19AE162CF6  : p
 {
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* ___U3CU3E4__this;
 	bool ___zon;
+	bool ___phone;
 	float ___zoff;
 };
 struct U3CU3Ec__DisplayClass383_1_t43D2CD0F8DB6F81C7A593D25A4414AF00301A3CC  : public RuntimeObject
@@ -32135,9 +32136,9 @@ IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable3880[2] =
 IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable3881[2] = 
 {
 	static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass33_1_t8899305287CE7697E3FA0BE927296A5C828B9539, ___s)),static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass33_1_t8899305287CE7697E3FA0BE927296A5C828B9539, ___CSU24U3CU3E8__locals1)),};
-IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable3882[3] = 
+IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable3882[4] = 
 {
-	static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass383_0_tE0F6611B51D633741242DB912819AE19AE162CF6, ___U3CU3E4__this)),static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass383_0_tE0F6611B51D633741242DB912819AE19AE162CF6, ___zon)),static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass383_0_tE0F6611B51D633741242DB912819AE19AE162CF6, ___zoff)),};
+	static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass383_0_tE0F6611B51D633741242DB912819AE19AE162CF6, ___U3CU3E4__this)),static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass383_0_tE0F6611B51D633741242DB912819AE19AE162CF6, ___zon)),static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass383_0_tE0F6611B51D633741242DB912819AE19AE162CF6, ___phone)),static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass383_0_tE0F6611B51D633741242DB912819AE19AE162CF6, ___zoff)),};
 IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable3883[2] = 
 {
 	static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass383_1_t43D2CD0F8DB6F81C7A593D25A4414AF00301A3CC, ___dir)),static_cast<int32_t>(offsetof(U3CU3Ec__DisplayClass383_1_t43D2CD0F8DB6F81C7A593D25A4414AF00301A3CC, ___CSU24U3CU3E8__locals1)),};
