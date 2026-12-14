@@ -31426,6 +31426,8 @@ static String_t* AurShortName(String_t* s, int32_t maxChars)
 static float s_aurFitSeen = -1.0f;
 static void AurAutoFitComp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this)
 {
+	static bool s_init;
+	if (!s_init) { il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var); s_init = true; }
 	float changed = __this->___lastChangeT;
 	if (changed == s_aurFitSeen) return;
 	if (Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL) - changed < 0.4f) return;   // still editing
@@ -31440,7 +31442,7 @@ static void AurAutoFitComp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7
 	int32_t n = layers->____size;
 	for (int32_t i = 0; i < n; i++)
 	{
-		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (layers->____items)->GetAt(static_cast<il2cpp_array_size_t>(i));
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
 		if (l == NULL || !(l->___outPoint < 100000000.0f)) continue;
 		bool media = l->___videoSource || l->___precomp != NULL || l->___audio != NULL
 			|| (l->___imageUrl != NULL && l->___imageUrl->____stringLength > 0);
