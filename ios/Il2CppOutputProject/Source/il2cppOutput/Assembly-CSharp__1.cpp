@@ -83783,7 +83783,7 @@ IL_0027:
 		float L_13 = L_12->___outPoint;
 		float L_14 = V_0;
 		float L_15;
-		L_15 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_13, L_14, NULL);
+		L_15 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_14, Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(L_13, __this->___timeline->___duration, NULL), NULL); // AurFX: reach the precomp's end (capped by the comp), so turning remap off/on never shrinks the layer
 		float L_16;
 		L_16 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(((float)il2cpp_codegen_add(L_8, ((float)((1.0f)/L_11)))), ((float)il2cpp_codegen_subtract(L_15, ((float)((1.0f)/L_11)))), NULL); // AurFX: end key on the last frame, like AE
 		V_5 = L_16;

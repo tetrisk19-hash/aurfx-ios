@@ -1010,7 +1010,7 @@ extern "C" void AurTwixLog(int mode, long long a, long long b, long long shown, 
         NSString* p = [dir stringByAppendingPathComponent:@"AurFX_twixtor_log.txt"];
         f = fopen(p.fileSystemRepresentation, "a");
         if (!f) return;
-        fprintf(f, "=== AurFX build twixfix-5, app started %s\n", [[NSDate date].description UTF8String]);
+        fprintf(f, "=== AurFX build twixfix-6, app started %s\n", [[NSDate date].description UTF8String]);
         fprintf(f, "mode a b shown blend slot0 slot1 useA useB\n");
     }
     if (++n > 40000) return;
