@@ -37,3 +37,19 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
   `rife.Grab(tex[a], fA); rife.Grab(tex[b], fB); rife.Between(fA, fB, blend, fMid); Graphics.Blit(fMid, dst); return;`
 - If `AiRife.Create` returns null (device can't run it), keep the flow shader.
 - The editor preview keeps the flow shader (faster).
+
+## 7. Comp panel title / comp header: shorten long names
+- In `BuildPanel` (panel title from the layer name) cut names longer than 18 characters to
+  17 + "…"; in the comp info header (`CompPathName(...)`) cut at 26 characters the same way.
+  This keeps long layer names from pushing the panel's X button off to the side.
+
+## 8. Comp auto-fits its clips (called at the start of `AutoSaveTick`)
+- 0.4 s after the last edit (`lastChangeT` changed), when not playing, not exporting, and at
+  the root comp (`compStack.Count == 0`): take the largest `outPoint` (< 1e8) of the media
+  layers (videoSource, precomp, audio, or a non-empty imageUrl). If it differs from the comp
+  duration by more than half a frame, call `SetDuration(thatValue)`. Run once per `lastChangeT`.
+
+## 9. AurFXPanels.cs `Gate` (~line 968): export preview scrub bar
+- The direction check `|dx| > |dy| * 1.2` gave diagonal drags to the page scroll. Skip that
+  check when `gateCtrl.parent == seeBar` (the export preview scrub track), so a drag that starts
+  there always scrubs.

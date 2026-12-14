@@ -103326,7 +103326,9 @@ IL_0076:
 		float L_20 = L_19.___y;
 		float L_21;
 		L_21 = fabsf(L_20);
-		if ((!(((float)L_18) > ((float)((float)il2cpp_codegen_multiply(L_21, (1.20000005f)))))))
+		// AurFX fix: the export preview scrub bar keeps the drag in any direction
+		bool aurSee = (__this->___seeBar != NULL && __this->___gateCtrl != NULL && VisualElement_get_parent_m80978E6D0A928AB4885EE4CD0E2295C72AA73000(__this->___gateCtrl, NULL) == __this->___seeBar);
+		if (!aurSee && (!(((float)L_18) > ((float)((float)il2cpp_codegen_multiply(L_21, (1.20000005f)))))))
 		{
 			goto IL_00af;
 		}
