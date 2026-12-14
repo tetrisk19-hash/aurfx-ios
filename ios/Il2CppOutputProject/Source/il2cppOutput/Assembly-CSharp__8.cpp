@@ -4898,6 +4898,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Layer_get_RemapEnd_mF4F16D3C4EDAD9160C7
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral26BD57F2A666A93B2C0473A26844E8F05967357F);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
 	Enumerator_t606052F763C072B78AA516D834C5420B804852A8 V_0;
@@ -4987,7 +4988,11 @@ IL_000e_1:
 				Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* L_17 = V_2;
 				NullCheck(L_17);
 				float L_18 = L_17->___time;
-				G_B7_0 = ((float)il2cpp_codegen_subtract(L_18, (9.99999975E-05f)));
+				// AurFX: keep showing the last key's frame for one comp frame, like AE (was: end at the key)
+				il2cpp_codegen_runtime_class_init_inline(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var);
+				float aurFps = ((CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_StaticFields*)il2cpp_codegen_static_fields_for(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var))->___Fps;
+				if (!(aurFps >= 1.0f)) aurFps = 30.0f;
+				G_B7_0 = ((float)il2cpp_codegen_subtract(((float)il2cpp_codegen_add(L_18, ((float)((1.0f)/aurFps)))), (9.99999975E-05f)));
 				goto IL_006b_1;
 			}
 
@@ -5359,7 +5364,9 @@ IL_0085:
 	{
 		//<source_info:Assets/Scripts/Core/Layer.cs:169>
 		bool L_25 = ___1_whole;
-		if (L_25)
+		// AurFX: like AE, give the nested comp the exact remapped time; rounding it to whole frames
+		// made slow parts of a remap repeat frames and kept Twixtor from blending.
+		if (false && L_25)
 		{
 			goto IL_008c;
 		}
