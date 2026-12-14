@@ -77,3 +77,15 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
      "jugg shake in" graph on the first two keys, "jugg shake" on the last two.
      Random Seed, Frequency 3-4, X/Y 250-350 px and Z 50-100 px (divided by the comp width, the app's unit).
 - The old `ApplyHit` version was removed: no button calls `ApplyHit`.
+
+## 12. Lag fixes for the RIFE Twixtor preview, and the S_Shake seed
+- Paused preview: the editor redraws every 0.1-0.5 s, and each redraw ran full-size RIFE again for every
+  Twixtor layer. `AurTwixRifeCached` (Assembly-CSharp__11.cpp) keeps each layer's last RIFE frame (up to 6
+  layers) and reuses it while the frame ids (`TwixtorEffect.id`) and position match. A new paused frame within
+  0.3 s of the last one (scrubbing) uses the small model, and the next redraw shows the full-size frame.
+- Playback: the slowdown check measured the time between calls, which is ~0 between layers drawn in the same
+  frame, so it never stepped down. It now measures once per `Time.frameCount`, steps down after 0.6 s below
+  20 fps, and starts at 0.34 scale.
+- S_Shake `RandComp`: `seed * 17.31 * 131.7` with seeds in the thousands loses float precision and the shake
+  goes flat/wrong; the seed is wrapped with `fmodf(seed, 1000)`. Auto Jugg picks seeds 0.000-1.000 like
+  Sapphire in AE.

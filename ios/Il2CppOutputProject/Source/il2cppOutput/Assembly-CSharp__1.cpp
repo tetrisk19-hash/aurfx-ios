@@ -70699,7 +70699,7 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 	if (sh != NULL)
 	{
 		float w = (float)(c->___timeline->___compW > 0 ? c->___timeline->___compW : 1080);
-		AurJSet(sh, "Seed", floorf(AurJRand(0.0f, 99999.0f)));
+		AurJSet(sh, "Seed", floorf(AurJRand(0.0f, 1000.999f)) / 1000.0f);   // AE-style seed 0.000-1.000
 		AurJSet(sh, "Frequency", AurJRand(3.0f, 4.0f));
 		AurJSet(sh, "X", AurJRand(250.0f, 350.0f) / w);   // AE pixels -> the app's frame-width units (0.28 = ~300 px at 1080)
 		AurJSet(sh, "Y", AurJRand(250.0f, 350.0f) / w);
