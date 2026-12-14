@@ -995,3 +995,23 @@ extern "C"
         }];
     }
 }
+
+// ---------------------------------------------------------------- AurTwixLog: what Twixtor does on each export frame
+// Written to Documents/AurFX_twixtor_log.txt (Files > On My iPhone > AurFX). Kept under ~2 MB.
+#include <stdio.h>
+extern "C" void AurTwixLog(int mode, long long a, long long b, long long shown, float blend, long long id0, long long id1, int v0, int v1)
+{
+    static FILE* f = NULL;
+    static long n = 0;
+    if (!f)
+    {
+        NSString* dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
+        NSString* p = [dir stringByAppendingPathComponent:@"AurFX_twixtor_log.txt"];
+        f = fopen(p.fileSystemRepresentation, "w");
+        if (!f) return;
+        fprintf(f, "mode a b shown blend slot0 slot1 useA useB\n");
+    }
+    if (++n > 40000) return;
+    fprintf(f, "%d %lld %lld %lld %.3f %lld %lld %d %d\n", mode, a, b, shown, blend, id0, id1, v0, v1);
+    fflush(f);
+}

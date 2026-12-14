@@ -83785,7 +83785,7 @@ IL_0027:
 		float L_15;
 		L_15 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_13, L_14, NULL);
 		float L_16;
-		L_16 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(((float)il2cpp_codegen_add(L_8, ((float)((1.0f)/L_11)))), L_15, NULL);
+		L_16 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(((float)il2cpp_codegen_add(L_8, ((float)((1.0f)/L_11)))), ((float)il2cpp_codegen_subtract(L_15, ((float)((1.0f)/L_11)))), NULL); // AurFX: end key on the last frame, like AE
 		V_5 = L_16;
 		//<source_info:Assets/Scripts/AurFXLegacy.cs:210>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_17 = ___0_l;
@@ -83949,7 +83949,7 @@ IL_0138:
 		float L_67;
 		L_67 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), L_66, NULL);
 		float L_68;
-		L_68 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(L_62, ((float)il2cpp_codegen_add(L_64, ((float)((1.0f)/L_67)))), NULL);
+		L_68 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline(((float)il2cpp_codegen_subtract(L_62, ((float)((1.0f)/L_67)))), ((float)il2cpp_codegen_add(L_64, ((float)((1.0f)/L_67)))), NULL); // AurFX: end key on the last frame, like AE
 		V_3 = L_68;
 		//<source_info:Assets/Scripts/AurFXLegacy.cs:222>
 		float L_69 = V_2;

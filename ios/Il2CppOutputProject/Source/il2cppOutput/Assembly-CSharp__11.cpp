@@ -109,6 +109,7 @@ struct TurbulentNoiseEffect_t4C5794A209A6488F1A4FD6CDB41463A437B9E158;
 struct TwirlEffect_tB5FC05C09DEDD9ABC3C276A065CF27128C517AD9;
 struct TwitchEffect_t5E5F19631657159A11F27EB830DE8FF3432BB896;
 struct TwixtorEffect_t892D493684C85CC71B8FA7BFC0D59E43969285C3;
+extern "C" void AurTwixLog(int, long long, long long, long long, float, long long, long long, int, int);
 struct UnsharpMaskEffect_t7D08E2748B34272A584B8397907DD10D40392BF2;
 struct VHSEffect_tA61853F13B30420EF5A199D7DAB9A6544259D8F8;
 struct VenetianBlindsEffect_t117CBF3DC7454A7CE9BEDB7C0D2DDE9926A6880E;
@@ -12071,6 +12072,13 @@ IL_02b1:
 
 IL_02b9:
 	{
+		if (__this->___ctxMode == 2)
+		{
+			Int64U5BU5D_tAEDFCBDB5414E2A140A6F34C0538BF97FCF67A1D* aurIds = __this->___id;
+			int64_t aurI0 = (aurIds != NULL && aurIds->max_length > 0) ? (aurIds)->GetAt(0) : -9;
+			int64_t aurI1 = (aurIds != NULL && aurIds->max_length > 1) ? (aurIds)->GetAt(1) : -9;
+			AurTwixLog(__this->___ctxMode, __this->___ctxA, __this->___ctxB, __this->___ctxShown, V_2, aurI0, aurI1, V_0, V_1);
+		}
 		//<source_info:Assets/Scripts/Effects/TwixtorEffect.cs:159>
 		int32_t L_126 = V_0;
 		if ((((int32_t)L_126) < ((int32_t)0)))
