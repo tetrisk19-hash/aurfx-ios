@@ -130695,7 +130695,18 @@ IL_000e_1:
 				VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* L_11 = V_2;
 				TwixtorEffect_t892D493684C85CC71B8FA7BFC0D59E43969285C3* L_12 = V_3;
 				bool L_13;
-				L_13 = AurFXController_TwixPair_mD90C43448CF7F75A5BFAEF1954055E8434F96064(__this, L_10, L_11, L_12, (&V_4), (&V_5), (&V_6), (&V_7), (&V_8), NULL);
+				// AurFX: check the exact pair Twixtor was just given (ctxA/ctxB), not a recomputed one:
+				// after a nested render the comp clock can differ, which made this say "done" too early.
+				if (L_12->___ctxMode == 2)
+				{
+					V_4 = L_12->___ctxA;
+					V_5 = L_12->___ctxB;
+					L_13 = true;
+				}
+				else
+				{
+					L_13 = AurFXController_TwixPair_mD90C43448CF7F75A5BFAEF1954055E8434F96064(__this, L_10, L_11, L_12, (&V_4), (&V_5), (&V_6), (&V_7), (&V_8), NULL);
+				}
 				if (!L_13)
 				{
 					goto IL_0071_1;
