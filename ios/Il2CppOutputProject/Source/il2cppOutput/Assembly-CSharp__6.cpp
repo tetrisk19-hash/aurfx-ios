@@ -13612,6 +13612,16 @@ IL_058a:
 
 IL_05c2:
 	{
+		// AurFX: settle the comp clock and time remap for this frame before Twixtor picks its two source frames
+		{
+			Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* aurTl = V_1->___timeline;
+			il2cpp_codegen_runtime_class_init_inline(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var);
+			((CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_StaticFields*)il2cpp_codegen_static_fields_for(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var))->___Time = aurTl->___time;
+			((CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_StaticFields*)il2cpp_codegen_static_fields_for(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var))->___Fps = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), aurTl->___fps, NULL);
+			Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* aurRoot = AurFXController_get_RootComp_m804DE4661787D929F916688FFC57443BF913BB74(V_1, NULL);
+			NullCheck(aurRoot);
+			Composition_Evaluate_m9019ADEF747F99B807253BA74485A53BA0A154F2(aurRoot, aurTl->___time, NULL);
+		}
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:94>
 		List_1_tD8F688B4500A40B4CCFB1F98B63CFDDBA5060D55* L_194 = __this->___U3CpendingU3E5__9;
 		NullCheck(L_194);
@@ -14153,7 +14163,7 @@ IL_08d6:
 	{
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:92>
 		int32_t L_295 = __this->___U3CpassU3E5__12;
-		if ((((int32_t)L_295) < ((int32_t)3)))
+		if ((((int32_t)L_295) < ((int32_t)24))) // AurFX: keep going until Twixtor has both frames (was 3)
 		{
 			goto IL_05c2;
 		}
