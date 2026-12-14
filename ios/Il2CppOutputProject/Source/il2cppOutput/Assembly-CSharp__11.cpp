@@ -1711,35 +1711,79 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AiRife_Between_m7504B61693C9698001E06FD9
 extern "C" void* il2cpp_gchandle_new(Il2CppObject* obj, bool pinned);
 extern "C" int g_aurTwixExport;
 int g_aurTwixExport = 0;   // set by FeedTwixtor: 1 while an export feeds Twixtor, 0 for the editor preview
-static AiRife_t3E9ABAECCDFA6F369C7471AE9D72612F67011A5B* g_aurRife = NULL;
-static RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* g_aurRifeA = NULL;
-static RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* g_aurRifeB = NULL;
-static RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* g_aurRifeMid = NULL;
-static int g_aurRifeW = 0, g_aurRifeH = 0, g_aurRifeBad = 0;
-// Returns true when it wrote the RIFE in-between of a and b at t into dst.
-static bool AurTwixRife(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* b, float t, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* dst, int w, int h)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AiRife_Dispose_m8DE943D15B9EC98DABB2D47D7E751F3282735C62 (AiRife_t3E9ABAECCDFA6F369C7471AE9D72612F67011A5B* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderTexture__ctor_m53215A8EDDE262932758186108347685F6A512C4 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, int32_t ___0_width, int32_t ___1_height, int32_t ___2_depth, int32_t ___3_format, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool RenderTexture_Create_mA6E4D3CCC84AC3F68E85AA0D6609E1692C672AD2 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderTexture_Release_mE7399D6187A0E38945D2913D0FFB41247143AB1E (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510 (const RuntimeMethod* method) ;
+// AurFX: RIFE in-between frames for Twixtor. Two cached models: full size (export and the paused
+// preview) and a smaller one for preview playback, so the editor looks like the export.
+struct AurRifeSlot { AiRife_t3E9ABAECCDFA6F369C7471AE9D72612F67011A5B* r; RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a; RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* b; RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* mid; RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* sa; RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* sb; int w, h, bad; };
+static AurRifeSlot g_aurRifeFull = {};
+static AurRifeSlot g_aurRifeLive = {};
+static float g_aurLiveScale = 0.5f;   // preview playback size; steps down (then off) if the phone can't keep up
+static float g_aurLiveLastT = -1.0f, g_aurLiveSlow = 0.0f;
+static RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* AurRifeRT(int w, int h)
 {
-	if (g_aurRifeBad || a == NULL || b == NULL || dst == NULL || w < 16 || h < 16) return false;
-	if (g_aurRife == NULL || g_aurRifeW != w || g_aurRifeH != h)
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27_il2cpp_TypeInfo_var);
+	RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* t = (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27*)il2cpp_codegen_object_new(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27_il2cpp_TypeInfo_var);
+	RenderTexture__ctor_m53215A8EDDE262932758186108347685F6A512C4(t, w, h, 0, 0, NULL);
+	RenderTexture_Create_mA6E4D3CCC84AC3F68E85AA0D6609E1692C672AD2(t, NULL);
+	il2cpp_gchandle_new((Il2CppObject*)t, false);
+	return t;
+}
+// Writes the RIFE in-between of a and b at t into dst, working at w x h. scaled: a and b are first
+// shrunk to w x h. Returns false (dst untouched) when RIFE can't run, so the flow shader is used.
+static bool AurRifeRun(AurRifeSlot& s, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* b, float t, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* dst, int w, int h, bool scaled)
+{
+	if (s.bad || a == NULL || b == NULL || dst == NULL || w < 16 || h < 16) return false;
+	if (s.r == NULL || s.w != w || s.h != h)
 	{
-		// Old objects (if any) stay rooted; sizes rarely change within a session.
-		g_aurRife = AiRife_Create_m6A72B94F695C7F0AC7294FD930D46F163CEE707F(w, h, NULL);
-		if (g_aurRife == NULL) { g_aurRifeBad = 1; return false; }   // device can't run it: keep the flow shader
-		g_aurRifeA = AiRife_Frame_mC968A9B9517AAF6495B336F1FAB8EDFA8211D6A9(g_aurRife, NULL);
-		g_aurRifeB = AiRife_Frame_mC968A9B9517AAF6495B336F1FAB8EDFA8211D6A9(g_aurRife, NULL);
-		g_aurRifeMid = AiRife_Frame_mC968A9B9517AAF6495B336F1FAB8EDFA8211D6A9(g_aurRife, NULL);
-		if (g_aurRifeA == NULL || g_aurRifeB == NULL || g_aurRifeMid == NULL) { g_aurRife = NULL; g_aurRifeBad = 1; return false; }
-		il2cpp_gchandle_new((Il2CppObject*)g_aurRife, false);
-		il2cpp_gchandle_new((Il2CppObject*)g_aurRifeA, false);
-		il2cpp_gchandle_new((Il2CppObject*)g_aurRifeB, false);
-		il2cpp_gchandle_new((Il2CppObject*)g_aurRifeMid, false);
-		g_aurRifeW = w; g_aurRifeH = h;
+		if (s.r != NULL) { AiRife_Dispose_m8DE943D15B9EC98DABB2D47D7E751F3282735C62(s.r, NULL); s.r = NULL; }
+		if (s.sa != NULL) { RenderTexture_Release_mE7399D6187A0E38945D2913D0FFB41247143AB1E(s.sa, NULL); s.sa = NULL; }
+		if (s.sb != NULL) { RenderTexture_Release_mE7399D6187A0E38945D2913D0FFB41247143AB1E(s.sb, NULL); s.sb = NULL; }
+		AiRife_t3E9ABAECCDFA6F369C7471AE9D72612F67011A5B* r = AiRife_Create_m6A72B94F695C7F0AC7294FD930D46F163CEE707F(w, h, NULL);
+		if (r == NULL) { s.bad = 1; return false; }   // device can't run it: keep the flow shader
+		s.a = AiRife_Frame_mC968A9B9517AAF6495B336F1FAB8EDFA8211D6A9(r, NULL);
+		s.b = AiRife_Frame_mC968A9B9517AAF6495B336F1FAB8EDFA8211D6A9(r, NULL);
+		s.mid = AiRife_Frame_mC968A9B9517AAF6495B336F1FAB8EDFA8211D6A9(r, NULL);
+		if (s.a == NULL || s.b == NULL || s.mid == NULL) { s.bad = 1; return false; }
+		il2cpp_gchandle_new((Il2CppObject*)r, false);
+		il2cpp_gchandle_new((Il2CppObject*)s.a, false);
+		il2cpp_gchandle_new((Il2CppObject*)s.b, false);
+		il2cpp_gchandle_new((Il2CppObject*)s.mid, false);
+		s.r = r; s.w = w; s.h = h;
 	}
-	AiRife_Grab_mAAB7E0DE6B97DB79F474744C6621EC5CB2D28338(g_aurRife, (Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)a, g_aurRifeA, NULL);
-	AiRife_Grab_mAAB7E0DE6B97DB79F474744C6621EC5CB2D28338(g_aurRife, (Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)b, g_aurRifeB, NULL);
-	AiRife_Between_m7504B61693C9698001E06FD9AAFC61D26B81583B(g_aurRife, g_aurRifeA, g_aurRifeB, t, g_aurRifeMid, NULL);
-	Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504((Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)g_aurRifeMid, dst, NULL);
+	if (scaled)
+	{
+		if (s.sa == NULL) s.sa = AurRifeRT(w, h);
+		if (s.sb == NULL) s.sb = AurRifeRT(w, h);
+		Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504((Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)a, s.sa, NULL);
+		Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504((Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)b, s.sb, NULL);
+		a = s.sa; b = s.sb;
+	}
+	AiRife_Grab_mAAB7E0DE6B97DB79F474744C6621EC5CB2D28338(s.r, (Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)a, s.a, NULL);
+	AiRife_Grab_mAAB7E0DE6B97DB79F474744C6621EC5CB2D28338(s.r, (Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)b, s.b, NULL);
+	AiRife_Between_m7504B61693C9698001E06FD9AAFC61D26B81583B(s.r, s.a, s.b, t, s.mid, NULL);
+	Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504((Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)s.mid, dst, NULL);
 	return true;
+}
+// mode: the Twixtor ctxMode (1 = preview playing, 2 = exact frame pair: export or paused preview)
+static bool AurTwixRife(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* b, float t, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* dst, int w, int h, int mode)
+{
+	if (g_aurTwixExport || mode == 2) return AurRifeRun(g_aurRifeFull, a, b, t, dst, w, h, false);
+	// preview playback: watch the frame rate, use a smaller model when it drops
+	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	float dt = g_aurLiveLastT < 0 ? 0 : now - g_aurLiveLastT;
+	g_aurLiveLastT = now;
+	if (dt > 0.0f && dt < 0.5f)
+	{
+		if (dt > 1.0f / 14.0f) g_aurLiveSlow += dt; else { g_aurLiveSlow -= dt * 0.5f; if (g_aurLiveSlow < 0) g_aurLiveSlow = 0; }
+		if (g_aurLiveSlow > 1.5f) { g_aurLiveSlow = 0; g_aurLiveScale = g_aurLiveScale > 0.45f ? 0.34f : (g_aurLiveScale > 0.3f ? 0.25f : 0.0f); }
+	}
+	if (g_aurLiveScale <= 0.0f) return false;
+	int sw = (int)(w * g_aurLiveScale), sh = (int)(h * g_aurLiveScale);
+	return AurRifeRun(g_aurRifeLive, a, b, t, dst, sw, sh, true);
 }
 IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR float Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline (float ___0_a, float ___1_b, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderTexture_ReleaseTemporary_mEEF2C1990196FF06FDD0DC190928AD3A023EBDD2 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_temp, const RuntimeMethod* method) ;
@@ -12194,12 +12238,13 @@ IL_02e3:
 	{
 		// AurFX: during export, build the in-between frame with the RIFE AI interpolator (like Laminar/SpeedX);
 		// the editor preview keeps the faster flow shader. Falls back to it if the device can't run RIFE.
-		if (g_aurTwixExport && __this->___ctxMode == 2 && V_2 > 0.001f && V_2 < 0.999f)
+		// (also used by the editor preview now: full size when paused, smaller while playing)
+		if ((__this->___ctxMode == 2 || __this->___ctxMode == 1) && V_0 >= 0 && V_1 >= 0 && V_0 != V_1 && V_2 > 0.001f && V_2 < 0.999f)
 		{
 			RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* aurA = (__this->___tex)->GetAt(static_cast<il2cpp_array_size_t>(V_0));
 			RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* aurB = (__this->___tex)->GetAt(static_cast<il2cpp_array_size_t>(V_1));
 			il2cpp_codegen_runtime_class_init_inline(Graphics_t99CD970FFEA58171C70F54DF0C06D315BD452F2C_il2cpp_TypeInfo_var);
-			if (aurA != NULL && AurTwixRife(aurA, aurB, V_2, ___1_dst, VirtualFuncInvoker0< int32_t >::Invoke(4, aurA), VirtualFuncInvoker0< int32_t >::Invoke(6, aurA)))
+			if (aurA != NULL && AurTwixRife(aurA, aurB, V_2, ___1_dst, VirtualFuncInvoker0< int32_t >::Invoke(4, aurA), VirtualFuncInvoker0< int32_t >::Invoke(6, aurA), __this->___ctxMode))
 			{
 				return;
 			}

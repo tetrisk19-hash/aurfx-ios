@@ -36,7 +36,7 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
   `rife ??= AiRife.Create(w, h)` (keep it and three `rife.Frame()` textures cached per size),
   `rife.Grab(tex[a], fA); rife.Grab(tex[b], fB); rife.Between(fA, fB, blend, fMid); Graphics.Blit(fMid, dst); return;`
 - If `AiRife.Create` returns null (device can't run it), keep the flow shader.
-- The editor preview keeps the flow shader (faster).
+- The editor preview uses RIFE too (fix 10 below).
 
 ## 7. Comp panel title / comp header: shorten long names
 - In `BuildPanel` (panel title from the layer name) cut names longer than 18 characters to
@@ -53,3 +53,11 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
 - The direction check `|dx| > |dy| * 1.2` gave diagonal drags to the page scroll. Skip that
   check when `gateCtrl.parent == seeBar` (the export preview scrub track), so a drag that starts
   there always scrubs.
+
+## 10. TwixtorEffect.cs `Render`: RIFE in the editor preview too
+- Use RIFE whenever both frames exist (`V_0 >= 0`, `V_1 >= 0`, different) and 0 < blend < 1, for
+  ctxMode 2 (export or paused preview) and ctxMode 1 (preview playing). Same frames/blend as the flow shader.
+- Keep two cached models: full size (export + paused preview) and a small one for playback.
+  Playback: Blit both frames to small RTs (start at 0.5x size), RIFE there, Blit the result to dst.
+  Track the time between calls; if it stays above 1/14 s for ~1.5 s, step down 0.5x -> 0.34x -> 0.25x ->
+  off (flow shader). Dispose the old AiRife when its size changes.
