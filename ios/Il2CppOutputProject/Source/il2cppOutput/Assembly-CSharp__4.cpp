@@ -17801,8 +17801,75 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass605_3_U3CFlowEditor
 	}
 }
 // Method Definition Index: 30254
+// AurFX Auto Jugg: tapping the "jugg shake" graph preset opens a menu (selected clip / all clips /
+// just the graph). Each option is a copy of the card's closure whose name is a marker ("\x01J1", "\x01JA",
+// "\x01JG"); b__27 (normally Delete) sees the marker and runs the option. AurJuggRun is in Assembly-CSharp__1.cpp.
+void AurJuggRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int mode);
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass605_3_U3CFlowEditorGroupU3Eb__24_mF065E69DD7DD9EA24B7D80D58E15A4F8B690EA2F (U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799* __this, const RuntimeMethod* method) ;
+static bool g_aurJuggBypass = false;
+static bool AurJuggIs(String_t* s, const char* t)
+{
+	if (s == NULL) return false;
+	int n = (int)strlen(t);
+	if (s->____stringLength != n) return false;
+	const Il2CppChar* ch = &s->____firstChar;
+	for (int i = 0; i < n; i++) if (ch[i] != (Il2CppChar)(unsigned char)t[i]) return false;
+	return true;
+}
+static void AurJuggOpt(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799* src, AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* marker, const char* label)
+{
+	U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799* o = (U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799_il2cpp_TypeInfo_var);
+	U3CU3Ec__DisplayClass605_3__ctor_m31582A5390B06C65A6ADBCD7E83753969AE8A6FF(o, NULL);
+	o->___curve = src->___curve;
+	Il2CppCodeGenWriteBarrier((void**)(&o->___curve), (void*)o->___curve);
+	o->___CSU24U3CU3E8__locals2 = src->___CSU24U3CU3E8__locals2;
+	Il2CppCodeGenWriteBarrier((void**)(&o->___CSU24U3CU3E8__locals2), (void*)o->___CSU24U3CU3E8__locals2);
+	o->___ff = src->___ff;
+	o->___ff.___Item1 = il2cpp_codegen_string_new_wrapper(marker);
+	Il2CppCodeGenWriteBarrier((void**)(&o->___ff.___Item1), (void*)o->___ff.___Item1);
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* act = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+	Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(act, o, (intptr_t)((void*)U3CU3Ec__DisplayClass605_3_U3CFlowEditorGroupU3Eb__27_m02702923C5C8D42B023A60059BB3111FF93E4A41_RuntimeMethod_var), NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper(label), il2cpp_codegen_string_new_wrapper(""), act, (bool)0, (bool)0, (bool)0, NULL);
+}
+// true when the tap was handled here (the menu was shown)
+static bool AurJuggTap(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799* __this)
+{
+	if (g_aurJuggBypass || __this->___CSU24U3CU3E8__locals2 == NULL) return false;
+	if (!AurJuggIs(__this->___ff.___Item1, "jugg shake")) return false;
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass605_3_U3CFlowEditorGroupU3Eb__27_m02702923C5C8D42B023A60059BB3111FF93E4A41_RuntimeMethod_var);
+	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c = __this->___CSU24U3CU3E8__locals2->___U3CU3E4__this;
+	if (c == NULL) return false;
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, il2cpp_codegen_string_new_wrapper("Jugg Shake"), (bool)0, il2cpp_codegen_string_new_wrapper(""), NULL);
+	AurJuggOpt(__this, c, "\x01J1", "Auto Jugg: selected clip");
+	AurJuggOpt(__this, c, "\x01JA", "Auto Jugg: all clips");
+	AurJuggOpt(__this, c, "\x01JG", "Just apply the graph");
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Cancel"), il2cpp_codegen_string_new_wrapper(""), (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)NULL, (bool)0, (bool)0, (bool)0, NULL);
+	return true;
+}
+// true when this closure was one of the menu options (and it was run)
+static bool AurJuggPick(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799* __this)
+{
+	String_t* m = __this->___ff.___Item1;
+	if (m == NULL || m->____stringLength != 3 || (&m->____firstChar)[0] != 1) return false;
+	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c = __this->___CSU24U3CU3E8__locals2 != NULL ? __this->___CSU24U3CU3E8__locals2->___U3CU3E4__this : NULL;
+	if (c == NULL) return true;
+	if (AurJuggIs(m, "\x01J1")) AurJuggRun(c, 1);
+	else if (AurJuggIs(m, "\x01JA")) AurJuggRun(c, 2);
+	else if (AurJuggIs(m, "\x01JG"))
+	{
+		__this->___ff.___Item1 = il2cpp_codegen_string_new_wrapper("jugg shake");
+		Il2CppCodeGenWriteBarrier((void**)(&__this->___ff.___Item1), (void*)__this->___ff.___Item1);
+		g_aurJuggBypass = true;
+		U3CU3Ec__DisplayClass605_3_U3CFlowEditorGroupU3Eb__24_mF065E69DD7DD9EA24B7D80D58E15A4F8B690EA2F(__this, NULL);
+		g_aurJuggBypass = false;
+	}
+	return true;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass605_3_U3CFlowEditorGroupU3Eb__24_mF065E69DD7DD9EA24B7D80D58E15A4F8B690EA2F (U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799* __this, const RuntimeMethod* method) 
 {
+	if (AurJuggTap(__this)) return;
 	{
 		//<source_info:Assets/Scripts/AurFXKeys.cs:548>
 		U3CU3Ec__DisplayClass605_0_tF7A9F17C09822A5544B75786302E9C1361FB01E7* L_0 = __this->___CSU24U3CU3E8__locals2;
@@ -17941,6 +18008,7 @@ IL_0064:
 // Method Definition Index: 30256
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass605_3_U3CFlowEditorGroupU3Eb__27_m02702923C5C8D42B023A60059BB3111FF93E4A41 (U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799* __this, const RuntimeMethod* method) 
 {
+	if (AurJuggPick(__this)) return;
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{

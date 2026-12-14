@@ -70590,57 +70590,171 @@ IL_015e:
 	}
 }
 // Method Definition Index: 28955
-// AurFX Auto Jugg (runs from the "Jugg Shake" hit when a video/precomp layer is selected):
-// time remap keys at every beat marker inside the layer (every 0.5 s when there are none), each
-// stretch eased with the "jugg shake" speed graph (0.09, 0.80, 0.30, 0.93), so the clip bursts
-// forward on each beat and slows into the next one while staying in sync overall.
-// Returns the beat times to put the shake on, or NULL when it couldn't set up the remap.
-static List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* AurAutoJugg(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+#include <time.h>
+#include <stdio.h>
+// ---------------------------------------------------------------- AurFX Auto Jugg
+// Run from the "jugg shake" graph preset card (menu: selected clip / all clips / just the graph).
+// Per clip, the user's After Effects workflow:
+//  1. raw video clip: Twixtor (Frame Number mode, keyed from the first to the last frame, input 20 fps,
+//     Contrast/Edge Enhance, Motion Weighted Blend, Inverse w/ Smart Blend), then precompose it.
+//     Already a precomp: inner video clips without Twixtor get the same Twixtor.
+//  2. time remap on the precomp (start + end keys, end on the last frame) with the "warp" graph.
+//  3. adjustment layer with S_Shake: Amplitude 0 three frames before the clip, 1-2 at its start,
+//     0 two frames before its end (at half the clip when it's longer than 1 s); "jugg shake in"
+//     graph on the first two keys, "jugg shake" on the last two. Random seed, X/Y 250-350 px,
+//     Z 50-100 px, frequency 3-4.
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_PrecomposeSelected_mC03B9181058CFE786713A65B5F6FB8E66123D6AB (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) ;
+static float AurJRand(float a, float b)
 {
-	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p = AurFXController_RemapP_mBE202FBFABA81401478343F1BD140DC291D7C6E7(__this, l, NULL);
-	if (p == NULL) { AurFXController_EnableTimeRemap_m2C8E951E9CFDB60F07526D7BC6B49E87F83EB221(__this, l, NULL); p = AurFXController_RemapP_mBE202FBFABA81401478343F1BD140DC291D7C6E7(__this, l, NULL); }
-	if (p == NULL || p->___keys == NULL) return NULL;
-	List_1_t9E8DE54E10F8E2AFBFB3AE1D388DD9E2AD461BB3* keys = p->___keys;
-	int n = List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_inline(keys, List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_RuntimeMethod_var);
-	if (n < 2) return NULL;
-	float t0 = List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B(keys, 0, List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B_RuntimeMethod_var)->___time;
-	float t1 = List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B(keys, n - 1, List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B_RuntimeMethod_var)->___time;
-	if (t1 - t0 < 0.3f) return NULL;
-	const int MAXP = 400;
-	float pts[MAXP]; int np = 0;
-	pts[np++] = t0;
-	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* mk = __this->___timeline->___markers;
-	int nm = mk != NULL ? List_1_get_Count_m545762F67009314D9C63DD209B42FFF950569B05_inline(mk, List_1_get_Count_m545762F67009314D9C63DD209B42FFF950569B05_RuntimeMethod_var) : 0;
-	for (int i = 0; i < nm && np < MAXP - 1; i++)
+	static uint32_t st = 0;
+	if (st == 0) st = (uint32_t)time(NULL) * 2654435761u + 12345u;
+	st ^= st << 13; st ^= st >> 17; st ^= st << 5;
+	return a + (b - a) * (float)((st >> 8) / 16777216.0);
+}
+static String_t* AurJS(const char* t) { return il2cpp_codegen_string_new_wrapper(t); }
+static EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* AurJParam(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* fx, const char* name)
+{
+	if (fx == NULL || fx->___parameters == NULL) return NULL;
+	String_t* n = AurJS(name);
+	int c = List_1_get_Count_m5F57A9098B1A209CB097A2D389B079297F5A4919_inline(fx->___parameters, List_1_get_Count_m5F57A9098B1A209CB097A2D389B079297F5A4919_RuntimeMethod_var);
+	for (int i = 0; i < c; i++)
 	{
-		float m = List_1_get_Item_mFE556F47C4CD09EAC6C898EF39D4A8EC112CFC50(mk, i, List_1_get_Item_mFE556F47C4CD09EAC6C898EF39D4A8EC112CFC50_RuntimeMethod_var);
-		if (m > t0 + 0.08f && m < t1 - 0.08f) pts[np++] = m;
+		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p = List_1_get_Item_m29079FAC1DD441AB75E4F4EAD67993B3B5564D6D(fx->___parameters, i, List_1_get_Item_m29079FAC1DD441AB75E4F4EAD67993B3B5564D6D_RuntimeMethod_var);
+		if (p != NULL && String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(p->___name, n, NULL)) return p;
 	}
-	if (np == 1)   // no beat markers on this clip: a burst every half second
-		for (float t = t0 + 0.5f; t < t1 - 0.2f && np < MAXP - 1; t += 0.5f) pts[np++] = AurFXController_SnapFrame_mF23D0D98823864762EAEBE3DFF7BE523547490ED(__this, t, NULL);
-	for (int i = 1; i < np; i++) { float v = pts[i]; int j = i - 1; while (j >= 0 && pts[j] > v) { pts[j + 1] = pts[j]; j--; } pts[j + 1] = v; }
-	int w = 1; for (int i = 1; i < np; i++) if (pts[i] - pts[w - 1] > 0.06f) pts[w++] = pts[i];   // drop near-duplicates
-	np = w;
-	pts[np++] = t1;
-	float vals[MAXP];
-	for (int i = 0; i < np; i++) vals[i] = EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(p, pts[i], NULL);   // keeps the clip's overall timing
-	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(__this, NULL);
-	List_1_Clear_m9C3D4E9CCF3EB88C2BB662C75ADB896CD1E44313_inline(keys, List_1_Clear_m9C3D4E9CCF3EB88C2BB662C75ADB896CD1E44313_RuntimeMethod_var);
-	for (int i = 0; i < np; i++) EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(p, pts[i], vals[i], NULL);
-	int nk = List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_inline(keys, List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_RuntimeMethod_var);
-	for (int i = 0; i + 1 < nk; i++)
+	return NULL;
+}
+static void AurJSet(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* fx, const char* name, float v) { AurFXController_SetFxParam_mE3E8338FB8F3514CA17C2FC2F3ED2278153D5C7F(fx, AurJS(name), v, NULL); }
+// graph preset (x1, y1, x2, y2) on the stretch between keys i and i+1, the way FlowApply does it
+static void AurJEase(EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p, int i, float x1, float y1, float x2, float y2)
+{
+	if (p == NULL || p->___keys == NULL) return;
+	int n = List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_inline(p->___keys, List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_RuntimeMethod_var);
+	if (i < 0 || i + 1 >= n) return;
+	Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* a = List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B(p->___keys, i, List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B_RuntimeMethod_var);
+	Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* b = List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B(p->___keys, i + 1, List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B_RuntimeMethod_var);
+	a->___interp = 2; a->___custom = (bool)1; a->___outX = x1; a->___outY = y1;
+	b->___inX = 1.0f - x2; b->___inY = 1.0f - y2;
+}
+static int AurJKeys(EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p) { return (p == NULL || p->___keys == NULL) ? 0 : List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_inline(p->___keys, List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_RuntimeMethod_var); }
+static void AurJTwixtor(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* v, float fps)
+{
+	Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* fx = AurFXController_EnsureFx_mAE77BD5D60EFFB91825F7832C6AAAA88B34777DC(c, v, AurJS("Twixtor (Flow Smoothing)"), NULL);
+	if (fx == NULL) return;
+	fx->___enabled = (bool)1;
+	AurJSet(fx, "Time Remap Mode", 1.0f);          // Frame Number
+	AurJSet(fx, "In FPS is Out FPS", 0.0f);
+	AurJSet(fx, "Input Frame Rate", 20.0f);
+	AurJSet(fx, "Image Prep", 1.0f);               // Contrast/Edge Enhance
+	AurJSet(fx, "Frame Interp", 2.0f);             // Motion Weighted Blend
+	AurJSet(fx, "Warping", 1.0f);                  // Inverse w/ Smart Blend
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* fn = AurJParam(fx, "Frame Num");
+	if (fn == NULL) return;
+	AurJSet(fx, "Frame Num", 0.0f);                // clears old keys
+	float f = 1.0f / fps, last = v->___outPoint - f;
+	if (last <= v->___inPoint) last = v->___outPoint;
+	EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(fn, v->___inPoint, 0.0f, NULL);
+	EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(fn, last, (last - v->___inPoint) * 20.0f, NULL);   // the clip's last frame (20 fps frames)
+}
+static bool AurJMedia(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l) { return l != NULL && (l->___videoSource || l->___precomp != NULL); }
+static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	float fps = c->___timeline->___fps; if (fps < 1.0f) fps = 1.0f;
+	float f = 1.0f / fps;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	if (l->___videoSource && l->___precomp == NULL)
 	{
-		Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* a = List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B(keys, i, List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B_RuntimeMethod_var);
-		Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* b = List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B(keys, i + 1, List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B_RuntimeMethod_var);
-		a->___interp = 2; a->___custom = (bool)1; a->___outX = 0.09f; a->___outY = 0.80f;   // same as the "jugg shake" graph preset
-		b->___inX = 1.0f - 0.30f; b->___inY = 1.0f - 0.93f;
+		AurJTwixtor(c, l, fps);
+		int idx = List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(layers, l, List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var);
+		if (idx < 0) return;
+		c->___sel = idx;
+		AurFXController_PrecomposeSelected_mC03B9181058CFE786713A65B5F6FB8E66123D6AB(c, NULL);
+		l = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, idx, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
+		if (l == NULL || l->___precomp == NULL) return;
 	}
-	__this->___inspectorDirty = (bool)1; __this->___timelineDirty = (bool)1;
-	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(__this, NULL);
-	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* at = (List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918*)il2cpp_codegen_object_new(List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918_il2cpp_TypeInfo_var);
-	List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802(at, List_1__ctor_mC29D3D824786832A31096310B3B3016B8B42B802_RuntimeMethod_var);
-	for (int i = 0; i + 1 < np; i++) List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(at, pts[i], List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
-	return at;
+	else if (l->___precomp != NULL && l->___precomp->___layers != NULL)
+	{
+		List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* in = l->___precomp->___layers;
+		int n = List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(in, List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var);
+		for (int i = 0; i < n; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* v = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(in, i, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
+			if (v != NULL && v->___videoSource && v->___precomp == NULL && AurFXController_FindFx_mD74E7E4A0597B9F340F09CAA6B8E90A7355F11FE(c, v, AurJS("Twixtor (Flow Smoothing)"), NULL) == NULL)
+				AurJTwixtor(c, v, fps);
+		}
+	}
+	// time remap with the "warp" graph
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* rp = AurFXController_RemapP_mBE202FBFABA81401478343F1BD140DC291D7C6E7(c, l, NULL);
+	if (rp == NULL) { AurFXController_EnableTimeRemap_m2C8E951E9CFDB60F07526D7BC6B49E87F83EB221(c, l, NULL); rp = AurFXController_RemapP_mBE202FBFABA81401478343F1BD140DC291D7C6E7(c, l, NULL); }
+	for (int i = 0; i + 1 < AurJKeys(rp); i++) AurJEase(rp, i, 0.09f, 0.80f, 0.15f, 0.95f);
+	// the shake
+	float in = l->___inPoint, out = l->___outPoint, dur = out - in;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* adj = (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*)il2cpp_codegen_object_new(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55_il2cpp_TypeInfo_var);
+	Layer__ctor_mF552C887E7F3ABEE94A276D2F2E6B50D93D20422(adj, AurJS("Jugg Shake"), NULL);
+	Layer_MakeAdjustment_mEF2641530410CBE3DFD13872D8211F90EBB6F487(adj, NULL);
+	float t0 = in - 3.0f * f;
+	adj->___inPoint = t0 > 0.0f ? t0 : 0.0f;
+	adj->___outPoint = out;
+	Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* sh = AurFXController_EnsureFx_mAE77BD5D60EFFB91825F7832C6AAAA88B34777DC(c, adj, AurJS("S_Shake"), NULL);
+	if (sh != NULL)
+	{
+		float w = (float)(c->___timeline->___compW > 0 ? c->___timeline->___compW : 1080);
+		AurJSet(sh, "Seed", floorf(AurJRand(0.0f, 99999.0f)));
+		AurJSet(sh, "Frequency", AurJRand(3.0f, 4.0f));
+		AurJSet(sh, "X", AurJRand(250.0f, 350.0f) / w);   // AE pixels -> the app's frame-width units (0.28 = ~300 px at 1080)
+		AurJSet(sh, "Y", AurJRand(250.0f, 350.0f) / w);
+		AurJSet(sh, "Z", AurJRand(50.0f, 100.0f) / w);
+		AurJSet(sh, "Amplitude", 0.0f);
+		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* amp = AurJParam(sh, "Amplitude");
+		if (amp != NULL)
+		{
+			float t2 = dur > 1.0f ? in + dur * 0.5f : out - 2.0f * f;
+			if (t2 <= in + f) t2 = in + f;
+			bool lead = t0 >= 0.0f;
+			if (lead) EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, t0, 0.0f, NULL);
+			EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, in, AurJRand(1.0f, 2.0f), NULL);
+			EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, t2, 0.0f, NULL);
+			if (lead) { AurJEase(amp, 0, 0.77f, 0.02f, 0.96f, 0.48f); AurJEase(amp, 1, 0.09f, 0.80f, 0.30f, 0.93f); }   // jugg shake in, jugg shake
+			else AurJEase(amp, 0, 0.09f, 0.80f, 0.30f, 0.93f);
+		}
+	}
+	List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_inline(layers, adj, List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
+}
+// mode 1: the selected clip, 2: every clip in the comp
+void AurJuggRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int mode)
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Layer_t210FA1FF31C224DF301265492971AB3B2D439F55_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Count_m5F57A9098B1A209CB097A2D389B079297F5A4919_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_m29079FAC1DD441AB75E4F4EAD67993B3B5564D6D_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_m2E9E858144B7D186AEA6F7FF9F9ABE8F53AE958B_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
+	if (c == NULL || c->___comp == NULL || c->___timeline == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	int n = List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(layers, List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var);
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* todo[512]; int nt = 0;
+	if (mode == 1)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* s = n > 0 ? AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL) : NULL;
+		if (AurJMedia(s)) todo[nt++] = s;
+	}
+	else
+		for (int i = 0; i < n && nt < 512; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* s = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
+			if (AurJMedia(s)) todo[nt++] = s;
+		}
+	if (nt == 0) { AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(mode == 1 ? "Select a clip first" : "No clips in this comp"), NULL); return; }
+	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+	for (int i = 0; i < nt; i++) AurJuggOne(c, todo[i]);
+	c->___inspectorDirty = (bool)1; c->___timelineDirty = (bool)1;
+	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+	char msg[64]; snprintf(msg, sizeof msg, nt == 1 ? "Auto Jugg done" : "Auto Jugg done on %d clips", nt);
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(msg), NULL);
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ApplyHit_m59B2B8FE55BFED43CF45ABDAE5AA486EC2EBC89D (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, QHit_tD43D43147EAD71BBB9C9E666C0BCEEB692F2A1F2* ___0_h, const RuntimeMethod* method) 
 {
@@ -70688,43 +70802,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ApplyHit_m59B2B8FE55BFED
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralE280D065A824A791F8305234D3E093FC9A5A90C7);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralEE4071591830DDD8E02E792DDBAB6D27617BA850);
 		s_Il2CppMethodInitialized = true;
-	}
-	// AurFX: the "Jugg Shake" hit does an Auto Jugg on the selected clip first (see AurAutoJugg)
-	{
-		static int s_aurJuggBusy = 0;
-		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralEFA3D8E8E00C2E346D900699408162539B1BE8FB);
-		if (!s_aurJuggBusy && ___0_h != NULL && String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(___0_h->___name, _stringLiteralEFA3D8E8E00C2E346D900699408162539B1BE8FB, NULL)
-			&& __this->___comp != NULL && List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(__this->___comp->___layers, List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var) > 0)
-		{
-			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* aurL = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(__this, NULL);
-			if (aurL != NULL && (aurL->___videoSource || aurL->___precomp != NULL))
-			{
-				s_aurJuggBusy = 1;
-				List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* aurOldMk = __this->___timeline->___markers;
-				bool aurOldBeats = __this->___onBeats;
-				try
-				{
-					List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* aurAt = AurAutoJugg(__this, aurL);
-					if (aurAt != NULL) { __this->___timeline->___markers = aurAt; Il2CppCodeGenWriteBarrier((void**)(&__this->___timeline->___markers), (void*)aurAt); __this->___onBeats = (bool)1; }
-					AurFXController_ApplyHit_m59B2B8FE55BFED43CF45ABDAE5AA486EC2EBC89D(__this, ___0_h, NULL);
-					__this->___timeline->___markers = aurOldMk; __this->___onBeats = aurOldBeats;
-					s_aurJuggBusy = 0;
-					if (aurAt != NULL)
-					{
-						char aurMsg[96];
-						snprintf(aurMsg, sizeof aurMsg, "Auto Jugg: %d speed bursts + shakes (undo twice to remove)", List_1_get_Count_m545762F67009314D9C63DD209B42FFF950569B05_inline(aurAt, List_1_get_Count_m545762F67009314D9C63DD209B42FFF950569B05_RuntimeMethod_var));
-						AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(__this, il2cpp_codegen_string_new_wrapper(aurMsg), NULL);
-					}
-				}
-				catch (...)
-				{
-					__this->___timeline->___markers = aurOldMk; __this->___onBeats = aurOldBeats;
-					s_aurJuggBusy = 0;
-					throw;
-				}
-				return;
-			}
-		}
 	}
 	U3CU3Ec__DisplayClass548_0_t885E6C3B256645C0AAEEE996BDC1F6D45D38AB45* V_0 = NULL;
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* V_1 = NULL;

@@ -62,13 +62,18 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
   Track the time between calls; if it stays above 1/14 s for ~1.5 s, step down 0.5x -> 0.34x -> 0.25x ->
   off (flow shader). Dispose the old AiRife when its size changes.
 
-## 11. AurFXHits.cs `ApplyHit`: Auto Jugg behind the "Jugg Shake" hit
-- When the hit is "Jugg Shake" and the selected layer is a video or precomp: (one undo step)
-  1. Turn on time remap if it's off (`EnableTimeRemap`), take the remap param (`RemapP`).
-  2. Points = first key time, every timeline beat marker strictly inside the first/last key
-     (none: every 0.5 s, frame-snapped), last key time. Values = `ValueAt` of the current remap there.
-  3. Replace the keys with those points; for each segment set `a.interp = 2, a.custom = true,
-     a.outX = 0.09, a.outY = 0.80, b.inX = 1 - 0.30, b.inY = 1 - 0.93` (the "jugg shake" FLOW preset).
-  4. Run the normal hit with `onBeats = true` and `timeline.markers` swapped for the segment starts
-     (restore both afterwards), so a shake lands on every burst. Toast "Auto Jugg: N speed bursts + shakes".
-- Layer not video/precomp: the hit works as before.
+## 11. AurFXKeys.cs flow editor: Auto Jugg behind the "jugg shake" graph preset
+- Tapping the built-in "jugg shake" preset card (`DisplayClass605_3.b__24`, Assembly-CSharp__4.cpp) opens a
+  menu: "Auto Jugg: selected clip", "Auto Jugg: all clips", "Just apply the graph" (the old tap), Cancel.
+  Each option is a copy of the card's closure with a marker name, run through `b__27` (normally Delete).
+- `AurJuggRun` (Assembly-CSharp__1.cpp, before `ApplyHit`), per video/precomp clip:
+  1. Raw video clip: Twixtor (Frame Number mode; Frame Num keyed 0 at the clip's in point and the last
+     frame at out - 1 frame; Input Frame Rate 20 with In FPS is Out FPS off; Contrast/Edge Enhance;
+     Motion Weighted Blend; Inverse w/ Smart Blend), then `PrecomposeSelected`.
+     Already a precomp: inner video clips without Twixtor get the same Twixtor.
+  2. Time remap on (start + end keys, end on the last frame), "warp" graph on every segment.
+  3. Adjustment layer "Jugg Shake" from 3 frames before the clip to its end, with S_Shake:
+     Amplitude 0 (in - 3 frames), 1-2 (in), 0 (out - 2 frames, or in + half the clip when it's longer than 1 s);
+     "jugg shake in" graph on the first two keys, "jugg shake" on the last two.
+     Random Seed, Frequency 3-4, X/Y 250-350 px and Z 50-100 px (divided by the comp width, the app's unit).
+- The old `ApplyHit` version was removed: no button calls `ApplyHit`.
