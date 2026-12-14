@@ -61,3 +61,14 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
   Playback: Blit both frames to small RTs (start at 0.5x size), RIFE there, Blit the result to dst.
   Track the time between calls; if it stays above 1/14 s for ~1.5 s, step down 0.5x -> 0.34x -> 0.25x ->
   off (flow shader). Dispose the old AiRife when its size changes.
+
+## 11. AurFXHits.cs `ApplyHit`: Auto Jugg behind the "Jugg Shake" hit
+- When the hit is "Jugg Shake" and the selected layer is a video or precomp: (one undo step)
+  1. Turn on time remap if it's off (`EnableTimeRemap`), take the remap param (`RemapP`).
+  2. Points = first key time, every timeline beat marker strictly inside the first/last key
+     (none: every 0.5 s, frame-snapped), last key time. Values = `ValueAt` of the current remap there.
+  3. Replace the keys with those points; for each segment set `a.interp = 2, a.custom = true,
+     a.outX = 0.09, a.outY = 0.80, b.inX = 1 - 0.30, b.inY = 1 - 0.93` (the "jugg shake" FLOW preset).
+  4. Run the normal hit with `onBeats = true` and `timeline.markers` swapped for the segment starts
+     (restore both afterwards), so a shake lands on every burst. Toast "Auto Jugg: N speed bursts + shakes".
+- Layer not video/precomp: the hit works as before.
