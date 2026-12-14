@@ -18695,6 +18695,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_CompPresetGroup_m839FDC4
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass740_0_U3CPanelCompU3Eg__ResU7C4_mDC39C15861B2B2ADBD57B7A70A40137067A5DB9E (U3CU3Ec__DisplayClass740_0_t11E9BF0CDEDEA1BF57B0C856D277C208662AE43C* __this, String_t* ___0_n, float ___1_s, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass742_0__ctor_mE062F09D3EC2AE6AC81A9C6E5FA7625FFA580ECC (U3CU3Ec__DisplayClass742_0_t7814F86F7030C226C4865E7E13A6EA542D9153B6* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_SetDuration_m4C4400D330838FEFBA5A2BE03DEAB896816BDE9B (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, float ___0_v, const RuntimeMethod* method) ;
+static String_t* AurShortName(String_t* s, int32_t maxChars);   // AurFX
 inline void List_1_set_Item_m681E7962D3F86A6C6B1326EC4C167D3AF1DF2EB1 (List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* __this, int32_t ___0_index, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___1_value, const RuntimeMethod* method)
 {
 	((  void (*) (List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D*, int32_t, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*, const RuntimeMethod*))List_1_set_Item_m3C58DBC69A321AF2826595584FF3E9F43C07EA56_gshared)(__this, ___0_index, ___1_value, method);
@@ -31102,7 +31103,7 @@ IL_0019:
 IL_006f:
 	{
 		String_t* L_15;
-		L_15 = AurFXController_CompPathName_m11C52132EDC60C8236A483B544CEB040B4B72CCE(__this, NULL);
+		L_15 = AurShortName(AurFXController_CompPathName_m11C52132EDC60C8236A483B544CEB040B4B72CCE(__this, NULL), 26);   // AurFX
 		String_t* L_16;
 		L_16 = String_Concat_m8855A6DE10F84DA7F4EC113CADDB59873A25573B(_stringLiteral6C47AB7B1787BE946402422617D8B7B4799DA702, L_15, _stringLiteral8DE36377D2A060BB7934C1E8E59EAA04F38ED0CA, NULL);
 		G_B6_0 = L_16;
@@ -31414,6 +31415,43 @@ IL_00ba:
 	}
 }
 // Method Definition Index: 28742
+// AurFX: shorten a long name with "..." so it can't push buttons (like the panel's X) off to the side.
+static String_t* AurShortName(String_t* s, int32_t maxChars)
+{
+	if (s == NULL || s->____stringLength <= maxChars || maxChars < 4) return s;
+	String_t* head = String_Substring_mB1D94F47935D22E130FF2C01DBB6A4135FBB76CE(s, 0, maxChars - 1, NULL);
+	return String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(head, il2cpp_codegen_string_new_wrapper("\xE2\x80\xA6"), NULL);
+}
+// AurFX: after edits settle, fit the main comp's length to its clips (longer or shorter).
+static float s_aurFitSeen = -1.0f;
+static void AurAutoFitComp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this)
+{
+	float changed = __this->___lastChangeT;
+	if (changed == s_aurFitSeen) return;
+	if (Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL) - changed < 0.4f) return;   // still editing
+	s_aurFitSeen = changed;
+	Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* tl = __this->___timeline;
+	Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* comp = __this->___comp;
+	if (tl == NULL || comp == NULL || tl->___playing || __this->___exporting) return;
+	if (__this->___compStack != NULL && __this->___compStack->____size > 0) return;   // only the main comp
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = comp->___layers;
+	if (layers == NULL) return;
+	float endMedia = 0.0f;
+	int32_t n = layers->____size;
+	for (int32_t i = 0; i < n; i++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (layers->____items)->GetAt(static_cast<il2cpp_array_size_t>(i));
+		if (l == NULL || !(l->___outPoint < 100000000.0f)) continue;
+		bool media = l->___videoSource || l->___precomp != NULL || l->___audio != NULL
+			|| (l->___imageUrl != NULL && l->___imageUrl->____stringLength > 0);
+		if (media && l->___outPoint > endMedia) endMedia = l->___outPoint;
+	}
+	if (endMedia <= 0.05f) return;   // no clips: leave the comp alone
+	float fps = tl->___fps >= 1.0f ? tl->___fps : 30.0f;
+	if (fabsf(endMedia - tl->___duration) < 0.5f / fps) return;
+	AurFXController_SetDuration_m4C4400D330838FEFBA5A2BE03DEAB896816BDE9B(__this, endMedia, NULL);
+	s_aurFitSeen = __this->___lastChangeT;   // SetDuration marks the project changed; don't loop
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
 	{
@@ -31431,6 +31469,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_MarkDirty_m5184F505A6E0C
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AutoSaveTick_m580E9C9CF374204096166B4184922538596DE658 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
 	float V_0 = 0.0f;
+	AurAutoFitComp(__this);   // AurFX
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:867>
 		bool L_0 = __this->___autoSave;
@@ -91264,7 +91303,7 @@ IL_0098:
 		String_t* L_25 = V_1;
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_26 = V_0;
 		NullCheck(L_26);
-		String_t* L_27 = L_26->___name;
+		String_t* L_27 = AurShortName(L_26->___name, 18);   // AurFX: keep the panel's X in place
 		String_t* L_28;
 		L_28 = String_Concat_m8855A6DE10F84DA7F4EC113CADDB59873A25573B(L_25, _stringLiteral8F07D4DA5B9DA5126B48C1EBA9653B2F34D90681, L_27, NULL);
 		G_B12_0 = L_28;
