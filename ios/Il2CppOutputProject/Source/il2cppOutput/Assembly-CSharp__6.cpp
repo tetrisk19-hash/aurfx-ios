@@ -340,6 +340,7 @@ struct TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293;
 struct Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71;
 struct TouchScreenKeyboard_tE87B78A3DAED69816B44C99270A734682E093E7A;
 struct TwixtorEffect_t892D493684C85CC71B8FA7BFC0D59E43969285C3;
+extern "C" void AurTwixMark(int, int);
 struct Type_t;
 struct UITKTextHandle_t1FF3B4EC2367C05F42D61C660D6FE30DF91C06CE;
 struct UnityWebRequest_t6233B8E22992FC2364A831C1ACB033EF3260C39F;
@@ -13614,6 +13615,7 @@ IL_05c2:
 	{
 		// AurFX: settle the comp clock and time remap for this frame before Twixtor picks its two source frames
 		{
+			AurTwixMark(__this->___U3CfU3E5__11, __this->___U3CpassU3E5__12);
 			Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* aurTl = V_1->___timeline;
 			il2cpp_codegen_runtime_class_init_inline(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var);
 			((CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_StaticFields*)il2cpp_codegen_static_fields_for(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var))->___Time = aurTl->___time;

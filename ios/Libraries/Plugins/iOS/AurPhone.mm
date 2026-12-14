@@ -999,6 +999,7 @@ extern "C"
 // ---------------------------------------------------------------- AurTwixLog: what Twixtor does on each export frame
 // Written to Documents/AurFX_twixtor_log.txt (Files > On My iPhone > AurFX). Kept under ~2 MB.
 #include <stdio.h>
+
 extern "C" void AurTwixLog(int mode, long long a, long long b, long long shown, float blend, long long id0, long long id1, int v0, int v1)
 {
     static FILE* f = NULL;
@@ -1007,11 +1008,17 @@ extern "C" void AurTwixLog(int mode, long long a, long long b, long long shown, 
     {
         NSString* dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
         NSString* p = [dir stringByAppendingPathComponent:@"AurFX_twixtor_log.txt"];
-        f = fopen(p.fileSystemRepresentation, "w");
+        f = fopen(p.fileSystemRepresentation, "a");
         if (!f) return;
+        fprintf(f, "=== AurFX build twixfix-4, app started %s\n", [[NSDate date].description UTF8String]);
         fprintf(f, "mode a b shown blend slot0 slot1 useA useB\n");
     }
     if (++n > 40000) return;
     fprintf(f, "%d %lld %lld %lld %.3f %lld %lld %d %d\n", mode, a, b, shown, blend, id0, id1, v0, v1);
     fflush(f);
+}
+
+extern "C" void AurTwixMark(int frame, int pass)
+{
+    AurTwixLog(-1, frame, pass, 0, 0, 0, 0, 0, 0);   // a line starting with -1 = export frame / pass marker
 }
