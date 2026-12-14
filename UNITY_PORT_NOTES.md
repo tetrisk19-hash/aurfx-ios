@@ -29,3 +29,11 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
 ## Diagnostics
 `AurTwixLog` / `AurTwixMark` in `AurPhone.mm` are now no-ops. The calls in the generated code
 (TwixtorEffect.Render, export loop) go away by themselves when Unity regenerates it.
+
+## 6. TwixtorEffect.cs `Render`, two-frame blend (~line 160) + AurFXTwix.cs `FeedTwixtor`
+- During export only (`FeedTwixtor(export: true)`), when both frames are present and
+  0 < blend < 1: build the in-between frame with the RIFE model instead of the flow shader:
+  `rife ??= AiRife.Create(w, h)` (keep it and three `rife.Frame()` textures cached per size),
+  `rife.Grab(tex[a], fA); rife.Grab(tex[b], fB); rife.Between(fA, fB, blend, fMid); Graphics.Blit(fMid, dst); return;`
+- If `AiRife.Create` returns null (device can't run it), keep the flow shader.
+- The editor preview keeps the flow shader (faster).
