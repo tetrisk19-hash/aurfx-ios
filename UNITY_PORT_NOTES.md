@@ -160,3 +160,17 @@ Overall Amplitude start key is 2–3 instead of 1–2.
 - Logo: `Resources/AurFX/logo` (RGBA32, 2304x1080, 4x5 frames, in `resources.assets.resS` at offset 0)
   redrawn as a white Inter Bold "AurFX" that fades/settles in while a thin line draws under it. Home shows
   the last frame and no longer loops the animation; the opening cover is #121212.
+
+## 20. AuraFX rename, new logo, export frame fight
+
+- **Name**: the app shows as AuraFX (Info.plist display name, permission texts, in-app messages,
+  IPA name). The bundle ID `com.aurfx.app`, the `.aurfx` project extension and the `AurFX/`
+  resource paths stay, so installs update in place and old projects open.
+- **Logo**: `Resources/AurFX/logo` is now 2304x2160 RGBA32, a 4 x 10 grid of 576x216 frames
+  (40 frames). The header in `resources.assets` (path_id 91) was patched in place (height, image
+  size, stream size); the pixels are at offset 0 of `resources.assets.resS`, bottom row first.
+  `OpeningLogo` plays them at 40 fps, moves up from 1.05 s and lands at 1.9 s; the home logo
+  shows frame 39. The mark is the Varela Round "A" with a blue crossbar; the icon matches.
+- **Export**: while exporting, `Update` skips its per-video preview sync. It asked the same
+  clips for other frames (Twixtor stills, scrub, seek) so the export's frame was rarely ready
+  and each frame waited out the 300-frame guard (about 10 s a frame).

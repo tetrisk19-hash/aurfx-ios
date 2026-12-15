@@ -28434,7 +28434,7 @@ IL_0031:
 		//<source_info:Assets/Scripts/AurFXController.cs:566>
 		U3CU3Ec__DisplayClass198_0_t45357646FA3C18F4363F8AA28D821850394FAA17* L_23 = V_0;
 		NullCheck(L_23);
-		U3CU3Ec__DisplayClass198_0_U3CBuildLogoU3Eg__ShowU7C0_m9234E9FC46A0E96851D875F1732917A9DF2819CC(L_23, 19, NULL);   // AurFX: the finished logo
+		U3CU3Ec__DisplayClass198_0_U3CBuildLogoU3Eg__ShowU7C0_m9234E9FC46A0E96851D875F1732917A9DF2819CC(L_23, 39, NULL);   // AurFX: the finished logo
 		//<source_info:Assets/Scripts/AurFXController.cs:570>
 		//<source_info:Assets/Scripts/AurFXController.cs:571>
 		//<source_info:Assets/Scripts/AurFXController.cs:572>
@@ -28625,7 +28625,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpeningLogo_m605833535DA
 		Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3* L_43 = L_42;
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_44;
 		memset((&L_44), 0, sizeof(L_44));
-		Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&L_44), (0.0f), (0.800000012f), (0.25f), (0.200000003f), NULL);
+		Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&L_44), (0.0f), (0.899999976f), (0.25f), (0.100000001f), NULL);   // AurFX: first of 4 x 10 frames
 		NullCheck(L_43);
 		Image_set_uv_m66C6D168D4F94F459052BBA90B7F21661CDFD6D6(L_43, L_44, NULL);
 		NullCheck(L_37);

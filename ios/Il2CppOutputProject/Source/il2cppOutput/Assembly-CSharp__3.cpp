@@ -12763,7 +12763,7 @@ IL_000a:
 		int32_t L_5 = ___0_f;
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_6;
 		memset((&L_6), 0, sizeof(L_6));
-		Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&L_6), ((float)il2cpp_codegen_multiply(((float)((int32_t)(L_4%4))), (0.25f))), ((float)il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_add(((int32_t)(L_5/4)), 1))), (0.200000003f))))), (0.25f), (0.200000003f), NULL);
+		Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&L_6), ((float)il2cpp_codegen_multiply(((float)((int32_t)(L_4%4))), (0.25f))), ((float)il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_add(((int32_t)(L_5/4)), 1))), (0.100000001f))))), (0.25f), (0.100000001f), NULL);   // AurFX: logo sheet is 4 x 10 frames
 		NullCheck(L_3);
 		Image_set_uv_m66C6D168D4F94F459052BBA90B7F21661CDFD6D6(L_3, L_6, NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:565>
@@ -12777,7 +12777,7 @@ IL_000a:
 // Method Definition Index: 29793
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass198_0_U3CBuildLogoU3Eb__1_mFDFEFE8357C717382D4269BAA357A0DEEC25B375 (U3CU3Ec__DisplayClass198_0_t45357646FA3C18F4363F8AA28D821850394FAA17* __this, const RuntimeMethod* method) 
 {
-	U3CU3Ec__DisplayClass198_0_U3CBuildLogoU3Eg__ShowU7C0_m9234E9FC46A0E96851D875F1732917A9DF2819CC(__this, 19, NULL); return;   // AurFX: still logo on home (no looping animation)
+	U3CU3Ec__DisplayClass198_0_U3CBuildLogoU3Eg__ShowU7C0_m9234E9FC46A0E96851D875F1732917A9DF2819CC(__this, 39, NULL); return;   // AurFX: still logo on home (no looping animation)
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -12992,7 +12992,7 @@ IL_0041:
 		//<source_info:Assets/Scripts/AurFXController.cs:609>
 		float L_12 = ((float)il2cpp_codegen_subtract(L_10, L_11));
 		int32_t L_13;
-		L_13 = Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline(il2cpp_codegen_cast_double_to_int<int32_t>(((float)il2cpp_codegen_multiply(L_12, (22.0f)))), 0, ((int32_t)19), NULL);
+		L_13 = Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline(il2cpp_codegen_cast_double_to_int<int32_t>(((float)il2cpp_codegen_multiply(L_12, (40.0f)))), 0, ((int32_t)39), NULL);   // AurFX: 40 frames at 40 fps
 		V_3 = L_13;
 		//<source_info:Assets/Scripts/AurFXController.cs:610>
 		Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3* L_14 = __this->___img;
@@ -13000,7 +13000,7 @@ IL_0041:
 		int32_t L_16 = V_3;
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_17;
 		memset((&L_17), 0, sizeof(L_17));
-		Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&L_17), ((float)il2cpp_codegen_multiply(((float)((int32_t)(L_15%4))), (0.25f))), ((float)il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_add(((int32_t)(L_16/4)), 1))), (0.200000003f))))), (0.25f), (0.200000003f), NULL);
+		Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&L_17), ((float)il2cpp_codegen_multiply(((float)((int32_t)(L_15%4))), (0.25f))), ((float)il2cpp_codegen_subtract((1.0f), ((float)il2cpp_codegen_multiply(((float)((int32_t)il2cpp_codegen_add(((int32_t)(L_16/4)), 1))), (0.100000001f))))), (0.25f), (0.100000001f), NULL);   // AurFX: logo sheet is 4 x 10 frames
 		NullCheck(L_14);
 		Image_set_uv_m66C6D168D4F94F459052BBA90B7F21661CDFD6D6(L_14, L_17, NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:610>
@@ -13010,7 +13010,7 @@ IL_0041:
 		//<source_info:Assets/Scripts/AurFXController.cs:611>
 		float L_19 = L_12;
 		float L_20;
-		L_20 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)(((float)il2cpp_codegen_subtract(L_19, (0.899999976f)))/(0.800000012f))), NULL);
+		L_20 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)(((float)il2cpp_codegen_subtract(L_19, (1.04999995f)))/(0.800000012f))), NULL);   // AurFX: move up after the 1 s swipe
 		V_4 = L_20;
 		//<source_info:Assets/Scripts/AurFXController.cs:611>
 		float L_21 = V_4;
@@ -13112,13 +13112,13 @@ IL_0041:
 		L_67 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)il2cpp_codegen_multiply(L_66, (1.39999998f))), NULL);
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_68;
 		memset((&L_68), 0, sizeof(L_68));
-		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_68), (0.0588235296f), (0.0784313753f), (0.113725491f), ((float)il2cpp_codegen_subtract((1.0f), L_67)), NULL);
+		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_68), (0.0705882385f), (0.0705882385f), (0.0705882385f),   /* AurFX: same gray as the cover (was navy) */ ((float)il2cpp_codegen_subtract((1.0f), L_67)), NULL);
 		StyleColor_tFC32BA34A15742AC48D6AACF8A137A6F71F04910 L_69;
 		L_69 = StyleColor_op_Implicit_m3FA77647D59BDC823B5810F5ED299E90C9C044D1(L_68, NULL);
 		NullCheck(L_65);
 		InterfaceActionInvoker1< StyleColor_tFC32BA34A15742AC48D6AACF8A137A6F71F04910 >::Invoke(9, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, L_65, L_69);
 		//<source_info:Assets/Scripts/AurFXController.cs:615>
-		if ((!(((float)L_19) > ((float)(1.75f)))))
+		if ((!(((float)L_19) > ((float)(1.89999998f)))))
 		{
 			goto IL_023b;
 		}
