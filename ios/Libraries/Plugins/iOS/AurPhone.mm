@@ -14,6 +14,10 @@ extern "C" void UnitySendMessage(const char* obj, const char* method, const char
 // ---------------------------------------------------------------- the fingers on the screen, straight from iOS
 // Read before anything else (Unity, its lists, a gesture) gets to see or cancel the touch, so a drag lasts until the finger lifts.
 #import <objc/runtime.h>
+#include <stdarg.h>
+#include <stdio.h>
+// export log (Documents/AuraFX_export_log.txt): written only while an export runs
+extern "C" void AurExpLog(const char* fmt, ...);
 extern "C" UIView* UnityGetGLView();
 static NSMutableArray<UITouch*>* gFingers; static int gPress = 0, gCut = 0, gSwap = 0;
 static void AurSeeTouches(UIWindow* w, UIEvent* e)
@@ -100,6 +104,7 @@ static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // expo
 @property (atomic) int done, w, h;
 @property (atomic) BOOL closed;
 @property (atomic, strong) NSData* px;
+@property (atomic) int ident;
 - (instancetype)initWithUrl:(NSURL*)u side:(int)side;
 - (void)ask:(double)t no:(int)no;
 @end
@@ -111,7 +116,7 @@ static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // expo
     NSURL* url; int side; double lastAsk; BOOL seqBroken;
     AVURLAsset* sAsset; AVMutableComposition* sComp; AVMutableVideoComposition* sVc; double sStart, sFps; int sw, sh;
     AVAssetReader* sRd; AVAssetReaderVideoCompositionOutput* sOut;
-    NSData* curD; double curT; NSData* nextD; double nextT; BOOL sEnd;
+    NSData* curD; double curT; NSData* nextD; double nextT; BOOL sEnd; double gotT;
     NSData* oldD[2]; double oldT[2], oldN[2];
 }
 - (instancetype)initWithUrl:(NSURL*)u side:(int)side
@@ -140,6 +145,7 @@ static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // expo
             for (int i = 0; i < 2 && !hit; i++) if (oldD[i] && t >= oldT[i] - 1e-4 && t < oldN[i] - 1e-4) hit = oldD[i];
             if (!hit && curD && nextD && t >= curT - 1e-4 && t < nextT - 1e-4) hit = curD;
         }
+        if (hit) AurExpLog("H %d t=%.4f no=%d\n", self.ident, t, no);
         if (hit) { lastAsk = t; self.px = hit; self.w = sw; self.h = sh; self.done = no; gStillSeq++; return; }
         busy = YES;
     }
@@ -166,16 +172,19 @@ static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // expo
             if (!seqBroken && (onward || [self seqHas:t]))
             {
                 int qw = 0, qh = 0; NSData* d = [self seqAt:t w:&qw h:&qh];
+                AurExpLog("S %d t=%.4f got=%.4f ok=%d onward=%d\n", self.ident, t, gotT, d != nil, onward);
                 if (d) { [self store:d w:qw h:qh no:no]; gStillSeq++; gStillBusy += CFAbsoluteTimeGetCurrent() - t0; continue; }
             }
             CMTime at = CMTimeMakeWithSeconds(t, 60000);
             gen.requestedTimeToleranceBefore = kCMTimeZero; gen.requestedTimeToleranceAfter = kCMTimeZero;
-            CGImageRef img = [gen copyCGImageAtTime:at actualTime:NULL error:NULL];
+            CMTime act = kCMTimeInvalid;
+            CGImageRef img = [gen copyCGImageAtTime:at actualTime:&act error:NULL];
             if (!img)   // past the last frame: take the nearest one
             {
                 gen.requestedTimeToleranceBefore = CMTimeMakeWithSeconds(0.5, 600);
-                img = [gen copyCGImageAtTime:at actualTime:NULL error:NULL];
+                img = [gen copyCGImageAtTime:at actualTime:&act error:NULL];
             }
+            AurExpLog("G %d t=%.4f got=%.4f ok=%d broken=%d\n", self.ident, t, CMTIME_IS_VALID(act) ? CMTimeGetSeconds(act) : -1.0, img != NULL, seqBroken);
             [self keep:img no:no];
             if (img) CGImageRelease(img);
             gStillGen++; gStillBusy += CFAbsoluteTimeGetCurrent() - t0;
@@ -267,7 +276,7 @@ static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // expo
 - (NSData*)seqAt:(double)t w:(int*)ow h:(int*)oh
 {
     *ow = sw; *oh = sh;
-    for (int i = 0; i < 2; i++) if (oldD[i] && t >= oldT[i] - 1e-4 && t < oldN[i] - 1e-4) return oldD[i];
+    for (int i = 0; i < 2; i++) if (oldD[i] && t >= oldT[i] - 1e-4 && t < oldN[i] - 1e-4) { gotT = oldT[i]; return oldD[i]; }
     if (!sRd || (curD && t < curT - 1e-4) || (!curD && nextD && t < nextT - 1e-4) || (curD && t - curT > 1.5))
         if (![self seqStart:t]) return nil;
     while (true)
@@ -278,6 +287,7 @@ static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // expo
         if (self.closed) return nil;
     }
     *ow = sw; *oh = sh;
+    gotT = curD ? curT : nextT;
     return curD ?: nextD;   // nothing before t in the file: its first picture
 }
 // raw BGRA, bottom row first (the way Unity stores pictures), colours untouched
@@ -1077,7 +1087,8 @@ extern "C"
     {
         if (!gStills) gStills = [NSMutableDictionary new];
         AurStill* s = gStills[@(ident)];
-        if (!s) { s = [[AurStill alloc] initWithUrl:FileUrl(Str(url)) side:longSide]; gStills[@(ident)] = s; }
+        if (!s) { s = [[AurStill alloc] initWithUrl:FileUrl(Str(url)) side:longSide]; s.ident = ident; gStills[@(ident)] = s;
+                  AurExpLog("O %d side=%d %s\n", ident, longSide, [[FileUrl(Str(url)) lastPathComponent] UTF8String]); }
         [s ask:t no:no];
     }
     double AurStillStat(int k) { return k == 0 ? gStillBusy : k == 1 ? gStillSeq : gStillGen; }
@@ -1126,9 +1137,12 @@ extern "C"
 }
 
 // ---------------------------------------------------------------- AurTwixLog / AurTwixMark
-// Twixtor export diagnostics. Turned off: kept as no-ops so the calls in the generated code still link.
-extern "C" void AurTwixLog(int, long long, long long, long long, float, long long, long long, int, int) {}
-extern "C" void AurTwixMark(int, int) {}
+// Twixtor export diagnostics, into the export log
+extern "C" void AurTwixLog(int mode, long long a, long long b, long long shown, float blend, long long id0, long long id1, int v0, int v1)
+{
+    AurExpLog("T mode=%d a=%lld b=%lld shown=%lld blend=%.3f slots=%lld,%lld use=%d,%d\n", mode, a, b, shown, blend, id0, id1, v0, v1);
+}
+extern "C" void AurTwixMark(int frame, int pass) { AurExpLog("M frame=%d pass=%d\n", frame, pass); }
 
 // ---------------------------------------------------------------- export paused notification
 // iOS suspends the app (and its GPU work) in the background, so an export can't keep going there.
@@ -1165,6 +1179,26 @@ static void AurExpObserve()
     }];
 }
 // called every frame: on = exporting, prog = 0..1
+// The export log: Files > On My iPhone > AuraFX > AuraFX_export_log.txt, started fresh by each export,
+// at most ~8 MB. It lists, per exported frame, which source frame each video asked for and got.
+static FILE* gExpLogF = NULL; static long gExpLogN = 0;
+static void AurExpLogOpen()
+{
+    if (gExpLogF) { fclose(gExpLogF); gExpLogF = NULL; }
+    NSString* dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
+    gExpLogF = fopen([[dir stringByAppendingPathComponent:@"AuraFX_export_log.txt"] fileSystemRepresentation], "w");
+    gExpLogN = 0;
+    if (gExpLogF) fprintf(gExpLogF, "AuraFX export log, %s\n", [[NSDate date].description UTF8String]);
+}
+extern "C" void AurExpLog(const char* fmt, ...)
+{
+    if (!gExpOn || !gExpLogF || gExpLogN > 120000) return;
+    @synchronized ([NSFileManager class])
+    {
+        va_list ap; va_start(ap, fmt); vfprintf(gExpLogF, fmt, ap); va_end(ap);
+        if (++gExpLogN % 50 == 0) fflush(gExpLogF);
+    }
+}
 extern "C" void AurExportState(int on, float prog)
 {
     if (on && !gExpOn)
@@ -1177,5 +1211,7 @@ extern "C" void AurExportState(int on, float prog)
                 completionHandler:^(BOOL granted, NSError* e) {}];
         }
     }
+    if (on && !gExpOn) AurExpLogOpen();
+    if (!on && gExpOn && gExpLogF) fflush(gExpLogF);
     gExpOn = on; gExpProg = prog;
 }

@@ -341,6 +341,7 @@ struct Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71;
 struct TouchScreenKeyboard_tE87B78A3DAED69816B44C99270A734682E093E7A;
 struct TwixtorEffect_t892D493684C85CC71B8FA7BFC0D59E43969285C3;
 extern "C" void AurTwixMark(int, int);
+extern "C" void AurExpLog(const char* fmt, ...);
 struct Type_t;
 struct UITKTextHandle_t1FF3B4EC2367C05F42D61C660D6FE30DF91C06CE;
 struct UnityWebRequest_t6233B8E22992FC2364A831C1ACB033EF3260C39F;
@@ -13736,6 +13737,7 @@ IL_0667_1:
 				NullCheck(L_219);
 				int64_t L_225;
 				L_225 = AurFXController_ExportFrame_mBB94B528A6CEAFE9E7D1E3CE92DDF0C7F9C4C579(L_219, L_220, L_221, L_224, NULL);
+				if (L_218 != NULL) AurExpLog("E id=%d in=%.3f out=%.3f off=%.3f frame=%lld acc=%.4f\n", L_218->___scrubId, (double)L_220->___inPoint, (double)L_220->___outPoint, (double)L_220->___sourceOffset, L_225, L_224);   // AurFX: export log
 				AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_226 = V_1;
 				Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_227;
 				L_227 = KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_inline((&V_13), KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_RuntimeMethod_var);
@@ -14151,6 +14153,22 @@ IL_0849:
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:107>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_286 = V_1;
 		NullCheck(L_286);
+		{   // AurFX: export log: what each video asked for and what it shows now
+			List_1_tD8F688B4500A40B4CCFB1F98B63CFDDBA5060D55* aurP = __this->___U3CpendingU3E5__9;
+			int aurN = aurP != NULL ? aurP->____size : 0;
+			AurExpLog("P frame=%d pass=%d time=%.4f videos=%d\n", __this->___U3CfU3E5__11, __this->___U3CpassU3E5__12, (double)L_285, aurN);
+			if (aurN > 0 && aurP->____items != NULL)
+			{
+				TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293** aurTr = (TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293**)il2cpp_array_addr_with_size((RuntimeArray*)aurP->____items, sizeof(void*), 0);
+				for (int aurI = 0; aurI < aurN; aurI++)
+				{
+					VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* aurV = aurTr[aurI] != NULL ? aurTr[aurI]->___video : NULL;
+					if (aurV == NULL) continue;
+					AurExpLog("V id=%d want=%lld got=%lld asked=%lld exact=%d ready=%d fails=%d seen=%d prep=%d fps=%.3f\n", aurV->___scrubId, aurV->___exportTarget, aurV->___stillGot, aurV->___scrubAsked,
+						(int)aurV->___exact, (int)aurV->___exportShown, aurV->___scrubFails, (int)aurV->___scrubSeen, (int)aurV->___prepared, aurV->___U3CFrameRateU3Ek__BackingField);
+				}
+			}
+		}
 		AurFXController_FeedTwixtor_mC866FC213D934BF381271FBAEF8C66C5FA9E3502(L_286, (bool)1, NULL);
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:107>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_287 = V_1;
