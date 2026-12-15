@@ -107,6 +107,7 @@ static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // expo
 @property (atomic) int ident;
 - (instancetype)initWithUrl:(NSURL*)u side:(int)side;
 - (void)ask:(double)t no:(int)no;
+- (void)wake;
 @end
 @implementation AurStill
 {
@@ -130,6 +131,17 @@ static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // expo
         q = dispatch_queue_create("aurfx.still", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INITIATED, 0));
     }
     return self;
+}
+// back on screen: iOS may have stopped the decoder in the background, so the in-order reader starts over
+- (void)wake
+{
+    dispatch_async(q, ^{
+        @synchronized (self)
+        {
+            if (self->sRd) { [self->sRd cancelReading]; self->sRd = nil; self->sOut = nil; }
+            self->curD = self->nextD = nil; self->curT = self->nextT = -1; self->sEnd = NO; self->seqBroken = NO;
+        }
+    });
 }
 - (void)ask:(double)t no:(int)no
 {
@@ -1085,7 +1097,12 @@ extern "C"
     // ---- the frame under the playhead (VideoLayerSource.Scrub)
     void AurStillAsk(int ident, const char* url, double t, int longSide, int no)
     {
-        if (!gStills) gStills = [NSMutableDictionary new];
+        if (!gStills)
+        {
+            gStills = [NSMutableDictionary new];
+            [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:[NSOperationQueue mainQueue]
+                usingBlock:^(NSNotification* n) { for (AurStill* s in gStills.allValues) [s wake]; }];
+        }
         AurStill* s = gStills[@(ident)];
         if (!s) { s = [[AurStill alloc] initWithUrl:FileUrl(Str(url)) side:longSide]; s.ident = ident; gStills[@(ident)] = s;
                   AurExpLog("O %d side=%d %s\n", ident, longSide, [[FileUrl(Str(url)) lastPathComponent] UTF8String]); }
@@ -1162,7 +1179,7 @@ static void AurExpObserve()
         c.title = @"Export paused";
         int pct = (int)lroundf(fmaxf(0.0f, fminf(1.0f, gExpProg)) * 100.0f);
         c.body = pct > 0 && pct < 100
-            ? [NSString stringWithFormat:@"Your export is at %d%%. Open AuraFX to finish it.", pct]
+            ? [NSString stringWithFormat:@"Your export is paused at %d%%. Open AuraFX to keep going.", pct]
             : @"Open AuraFX to finish your export.";
         c.sound = [UNNotificationSound defaultSound];
         UNNotificationRequest* r = [UNNotificationRequest requestWithIdentifier:kAurExpNote content:c

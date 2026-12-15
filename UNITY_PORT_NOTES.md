@@ -205,3 +205,15 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   the mouse path: jump to the finger, capture the pointer, stop propagation. The page never sees it.
 - **Longer opening**: the 40-frame logo swipe plays at 30 fps (1.33 s), the full logo holds until
   2.3 s, moves up to the home spot over 1 s and lands at 3.35 s (was 40 fps, move at 1.05 s, land 1.9 s).
+
+## 21. Export survives leaving or closing the app
+
+- `AurVideoExporter.mm` (now ARC) writes the video in parts under Application Support/AuraFXExport.
+  The open part is finished on WillResignActive / DidEnterBackground (inside a background task) and
+  every 240 frames; the next frame opens a new part. Finished parts are listed in `resume.json`
+  (key = project name, a hash of Documents/**/<name>.json, size, fps, codec, bitrate; total output frames).
+- `AurExpResumeFrom(totalOutFrames)` (called where the export loop sets f = 0) returns the output
+  frames already written by an unfinished export of the same, unchanged project; the loop starts at
+  the matching comp frame (`f`, `done`, `sent`, readout). srcAcc now starts from the frame's own time.
+- `AurExpStop(0)` closes the last part and joins the parts (AVMutableComposition, passthrough export);
+  a cancel deletes the parts. Frame readers (`AurStill wake`) restart after the app comes back.

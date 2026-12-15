@@ -342,6 +342,7 @@ struct TouchScreenKeyboard_tE87B78A3DAED69816B44C99270A734682E093E7A;
 struct TwixtorEffect_t892D493684C85CC71B8FA7BFC0D59E43969285C3;
 extern "C" void AurTwixMark(int, int);
 extern "C" void AurExpLog(const char* fmt, ...);
+extern "C" int AurExpResumeFrom(int totalFrames);
 struct Type_t;
 struct UITKTextHandle_t1FF3B4EC2367C05F42D61C660D6FE30DF91C06CE;
 struct UnityWebRequest_t6233B8E22992FC2364A831C1ACB033EF3260C39F;
@@ -13590,6 +13591,25 @@ IL_056a:
 		AurFXController_ForgetEffects_m3B59E05DB7157AB5FC7D07401EE8CAB8DC603FB5(L_186, NULL);
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:88>
 		__this->___U3CfU3E5__11 = 0;
+		{
+			// AurFX: an export of this project that stopped when the app was closed carries on where its
+			// finished parts end (the encoder counts output frames; f counts comp frames)
+			int aurFps = __this->___U3CfpsU3E5__2 > 0 ? __this->___U3CfpsU3E5__2 : 1;
+			int aurOut = __this->___U3CoutFpsU3E5__7 > 0 ? __this->___U3CoutFpsU3E5__7 : aurFps;
+			int aurTotalOut = (int)(((int64_t)__this->___U3CtotalU3E5__5 * aurOut) / aurFps);
+			int aurDone = AurExpResumeFrom(aurTotalOut);
+			if (aurDone > 0)
+			{
+				int aurF = (int)(((int64_t)aurDone * aurFps) / aurOut);
+				if (aurF > 0 && aurF < __this->___U3CtotalU3E5__5)
+				{
+					__this->___U3CfU3E5__11 = aurF;
+					__this->___U3CdoneU3E5__10 = aurF;
+					__this->___U3CU3E8__1->___sent = aurDone;
+					g_aurExpFrames = aurF;
+				}
+			}
+		}
 		goto IL_0ca1;
 	}
 
@@ -13701,7 +13721,7 @@ IL_05df_1:
 				//<source_info:Assets/Scripts/AurFXiOSExport.cs:98>
 				Dictionary_2_t2B60B06D7E8E9C3C7F4851FED0DC8203C5F8D032* L_206 = __this->___U3CsrcAccU3E5__8;
 				TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293* L_207 = V_14;
-				float L_208 = __this->___U3Ct0U3E5__3;
+				float L_208 = V_1->___timeline->___time;   // AurFX: start from this frame's time (same as t0 on frame 0; right when an export resumes)
 				Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_209;
 				L_209 = KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_inline((&V_13), KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_RuntimeMethod_var);
 				NullCheck(L_209);
