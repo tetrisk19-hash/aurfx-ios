@@ -1714,7 +1714,24 @@ int g_aurTwixExport = 0;   // set by FeedTwixtor: 1 while an export feeds Twixto
 extern "C" int g_aurTwixPreviewBusy;
 int g_aurTwixPreviewBusy = 0;   // set by FeedTwixtor: 1 while the editor preview redraws during an export (skip RIFE, the export needs the GPU)
 extern "C" int g_aurExpRifeN; extern "C" float g_aurExpRifeT;
-int g_aurExpRifeN = 0; float g_aurExpRifeT = 0.0f;   // export timing readout: AI in-betweens made and the time spent asking for them
+int g_aurExpRifeN = 0; float g_aurExpRifeT = 0.0f;
+// AurFX: Twixtor effects drawn in the current export pass. TwixMore only waits for these: hidden
+// layers and clips outside their in/out never draw, never get their frames, and kept every
+// exported frame looping through all 24 passes.
+extern "C" int g_aurTwixPassId; int g_aurTwixPassId = 0;
+static void* g_aurDrawnFx[32]; static int g_aurDrawnN = 0, g_aurDrawnPass = -1;
+static void AurTwixDrawn(void* fx)
+{
+	if (g_aurDrawnPass != g_aurTwixPassId) { g_aurDrawnPass = g_aurTwixPassId; g_aurDrawnN = 0; }
+	for (int i = 0; i < g_aurDrawnN; i++) if (g_aurDrawnFx[i] == fx) return;
+	if (g_aurDrawnN < 32) g_aurDrawnFx[g_aurDrawnN++] = fx;
+}
+extern "C" bool AurTwixWasDrawn(void* fx)
+{
+	if (g_aurDrawnPass != g_aurTwixPassId) return false;
+	for (int i = 0; i < g_aurDrawnN; i++) if (g_aurDrawnFx[i] == fx) return true;
+	return false;
+}   // export timing readout: AI in-betweens made and the time spent asking for them
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AiRife_Dispose_m8DE943D15B9EC98DABB2D47D7E751F3282735C62 (AiRife_t3E9ABAECCDFA6F369C7471AE9D72612F67011A5B* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderTexture__ctor_m53215A8EDDE262932758186108347685F6A512C4 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, int32_t ___0_width, int32_t ___1_height, int32_t ___2_depth, int32_t ___3_format, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool RenderTexture_Create_mA6E4D3CCC84AC3F68E85AA0D6609E1692C672AD2 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, const RuntimeMethod* method) ;
@@ -11662,6 +11679,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TwixtorEffect_Forget_mD75059D611783FE18F
 // Method Definition Index: 32012
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TwixtorEffect_Render_m66223BF144D98FAED02B3C87773F3D025B7F686E (TwixtorEffect_t892D493684C85CC71B8FA7BFC0D59E43969285C3* __this, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_src, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_dst, const RuntimeMethod* method) 
 {
+	AurTwixDrawn(__this);   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{

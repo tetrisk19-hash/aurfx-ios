@@ -178,3 +178,8 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   (`SeekForExport(..., oneByOne: true)`). Plain layers used the VideoPlayer, which seeked for each
   exported frame. Hidden video layers are skipped (they drew nothing but were still waited for).
   A live readout toast shows seconds per frame, AI time, video wait and stuck frames every 3 s.
+- **Export passes**: each frame repeats up to 24 passes while `TwixMore` says a Twixtor layer still
+  lacks its two frames. It checked every Twixtor layer in the project, including hidden ones and
+  clips outside their in/out, which never draw and never get frames, so every frame ran all 24.
+  `TwixtorEffect.Render` now records the effects drawn in the current pass (`AurTwixDrawn`,
+  pass id bumped at each pass start) and `TwixMore` only waits for those.

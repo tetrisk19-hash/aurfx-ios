@@ -70871,7 +70871,7 @@ static void AurLToast(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*
 extern "C" double AurStillStat(int k);
 extern "C" void AurStillStatReset();
 extern "C" int g_aurExpRifeN; extern "C" float g_aurExpRifeT;
-extern "C" int g_aurExpFrames; extern "C" int g_aurExpStuck; extern "C" float g_aurExpWaitT;
+extern "C" int g_aurExpFrames; extern "C" int g_aurExpStuck; extern "C" float g_aurExpWaitT; extern "C" int g_aurExpPasses;
 void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
 	static bool s_on = false; static float s_t0 = 0.0f, s_last = 0.0f;
@@ -70880,15 +70880,15 @@ void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c
 	if (c->___exporting && !s_on)
 	{
 		s_on = true; s_t0 = s_last = now; g_aurExpRifeN = 0; g_aurExpRifeT = 0.0f; AurStillStatReset();
-		g_aurExpFrames = 0; g_aurExpStuck = 0; g_aurExpWaitT = 0.0f;
+		g_aurExpFrames = 0; g_aurExpStuck = 0; g_aurExpWaitT = 0.0f; g_aurExpPasses = 0;
 	}
-	else if (c->___exporting && now - s_last > 3.0f && g_aurExpFrames > 1)
+	else if (c->___exporting && now - s_last > 3.0f && g_aurExpFrames > 0)
 	{
 		// live readout every 3 s, so a slow export can be read (and cancelled) without waiting for the end
-		s_last = now; int n = g_aurExpFrames - 1;   // the current frame is still in progress
+		s_last = now; int n = g_aurExpFrames;   // frames finished
 		char buf[150];
-		snprintf(buf, sizeof buf, "Frame %d: %.1fs a frame. AI %.1fs (%d), waiting for video %.1fs, stuck %d",
-			g_aurExpFrames, (now - s_t0) / n, g_aurExpRifeT / n, g_aurExpRifeN, g_aurExpWaitT / n, g_aurExpStuck);
+		snprintf(buf, sizeof buf, "Frame %d: %.1fs a frame, %.1f passes. AI %.1fs, waiting for video %.1fs, stuck %d",
+			g_aurExpFrames, (now - s_t0) / n, (float)g_aurExpPasses / n, g_aurExpRifeT / n, g_aurExpWaitT / n, g_aurExpStuck);
 		AurLToast(c, buf, NULL);
 	}
 	else if (!c->___exporting && s_on)
@@ -131071,6 +131071,7 @@ IL_0066:
 	}
 }
 // Method Definition Index: 29272
+extern "C" bool AurTwixWasDrawn(void* fx);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AurFXController_TwixMore_mED3E7E09AB1532F516DCDE13489A4FE225CB7422 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -131152,7 +131153,7 @@ IL_000e_1:
 			}
 			{
 				TwixtorEffect_t892D493684C85CC71B8FA7BFC0D59E43969285C3* L_9 = V_3;
-				if (!L_9)
+				if (!L_9 || !AurTwixWasDrawn(L_9))   // AurFX: only Twixtor layers drawn in this pass
 				{
 					goto IL_0071_1;
 				}

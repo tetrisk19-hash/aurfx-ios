@@ -4512,8 +4512,8 @@ inline void Dictionary_2__ctor_mAB903B9854B8D57174EF3B78C79B37946E350DAD (Dictio
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void PointTracker__ctor_m4681FCAC98D62DC6BE152ED6556049D71EF2F851 (PointTracker_tB5FD19FAFCC29A69919D27B8841E562D4F28EF01* __this, int32_t ___0_w, int32_t ___1_h, int32_t ___2_r, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510 (const RuntimeMethod* method) ;
-extern "C" int g_aurExpFrames; extern "C" int g_aurExpStuck; extern "C" float g_aurExpWaitT;
-int g_aurExpFrames = 0; int g_aurExpStuck = 0; float g_aurExpWaitT = 0.0f;   // AurFX: export readout (frames, frames whose video never got ready, time spent waiting)
+extern "C" int g_aurExpFrames; extern "C" int g_aurExpStuck; extern "C" float g_aurExpWaitT; extern "C" int g_aurExpPasses; extern "C" int g_aurTwixPassId;
+int g_aurExpFrames = 0; int g_aurExpStuck = 0; float g_aurExpWaitT = 0.0f; int g_aurExpPasses = 0;   // AurFX: export readout (frames, frames whose video never got ready, time spent waiting)
 static float s_aurExpWait0 = 0.0f;
 inline bool Dictionary_2_ContainsKey_m11D4562EE075FE61E0D6DD94AEC2176D8A75C55A (Dictionary_2_t2B60B06D7E8E9C3C7F4851FED0DC8203C5F8D032* __this, TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293* ___0_key, const RuntimeMethod* method)
 {
@@ -13619,6 +13619,7 @@ IL_05c2:
 		// AurFX: settle the comp clock and time remap for this frame before Twixtor picks its two source frames
 		{
 			AurTwixMark(__this->___U3CfU3E5__11, __this->___U3CpassU3E5__12);
+			g_aurTwixPassId++;   // AurFX: new pass: Twixtor layers drawn from here on are the ones TwixMore waits for
 			Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* aurTl = V_1->___timeline;
 			il2cpp_codegen_runtime_class_init_inline(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var);
 			((CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_StaticFields*)il2cpp_codegen_static_fields_for(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var))->___Time = aurTl->___time;
@@ -13806,7 +13807,7 @@ IL_06da:
 	{
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:101>
 		__this->___U3CguardU3E5__13 = 0;
-		g_aurExpFrames++; s_aurExpWait0 = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);   // AurFX: readout
+		g_aurExpPasses++; s_aurExpWait0 = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);   // AurFX: readout
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:101>
 		__this->___U3CreadyU3E5__14 = (bool)0;
 		goto IL_0754;
@@ -14182,6 +14183,7 @@ IL_08d6:
 
 IL_08e2:
 	{
+		g_aurExpFrames++;   // AurFX: readout counts finished frames
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:110>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_296 = V_1;
 		NullCheck(L_296);
