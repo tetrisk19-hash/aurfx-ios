@@ -70874,32 +70874,15 @@ extern "C" int g_aurExpRifeN; extern "C" float g_aurExpRifeT;
 extern "C" int g_aurExpFrames; extern "C" int g_aurExpStuck; extern "C" float g_aurExpWaitT; extern "C" int g_aurExpPasses;
 void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
-	static bool s_on = false; static float s_t0 = 0.0f, s_last = 0.0f;
+	// resets the export counters when an export starts (the timing popups were removed)
+	static bool s_on = false;
 	if (c == NULL) return;
-	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
 	if (c->___exporting && !s_on)
 	{
-		s_on = true; s_t0 = s_last = now; g_aurExpRifeN = 0; g_aurExpRifeT = 0.0f; AurStillStatReset();
+		s_on = true; g_aurExpRifeN = 0; g_aurExpRifeT = 0.0f; AurStillStatReset();
 		g_aurExpFrames = 0; g_aurExpStuck = 0; g_aurExpWaitT = 0.0f; g_aurExpPasses = 0;
 	}
-	else if (c->___exporting && now - s_last > 3.0f && g_aurExpFrames > 0)
-	{
-		// live readout every 3 s, so a slow export can be read (and cancelled) without waiting for the end
-		s_last = now; int n = g_aurExpFrames;   // frames finished
-		char buf[150];
-		snprintf(buf, sizeof buf, "Frame %d: %.1fs a frame, %.1f passes. AI %.1fs, waiting for video %.1fs, stuck %d",
-			g_aurExpFrames, (now - s_t0) / n, (float)g_aurExpPasses / n, g_aurExpRifeT / n, g_aurExpWaitT / n, g_aurExpStuck);
-		AurLToast(c, buf, NULL);
-	}
-	else if (!c->___exporting && s_on)
-	{
-		s_on = false;
-		int n = g_aurExpFrames > 0 ? g_aurExpFrames : 1;
-		char buf[150];
-		snprintf(buf, sizeof buf, "Export: %d frames in %.0fs (%.1fs each). AI %.0fs, waiting for video %.0fs, stuck %d",
-			g_aurExpFrames, now - s_t0, (now - s_t0) / n, g_aurExpRifeT, g_aurExpWaitT, g_aurExpStuck);
-		AurLToast(c, buf, NULL);
-	}
+	else if (!c->___exporting && s_on) s_on = false;
 }
 static bool AurLCopy(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
 {
@@ -100417,7 +100400,7 @@ IL_0019_1:
 				Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_4 = V_2;
 				NullCheck(L_4);
 				float L_5 = L_4->___outPoint;
-				if ((!(((float)L_5) < ((float)(100000000.0f)))))
+				if ((!(((float)L_5) < ((float)(100000000.0f)))) || !L_4->___visible)   // AurFX: hidden layers do not set the comp length
 				{
 					goto IL_003b_1;
 				}

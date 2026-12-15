@@ -13935,7 +13935,16 @@ IL_077a:
 		NullCheck(L_245);
 		int32_t L_246;
 		L_246 = List_1_get_Count_m7D239833736EBE56E9DE753645B80EEAE86CBCC6_inline(L_245, List_1_get_Count_m7D239833736EBE56E9DE753645B80EEAE86CBCC6_RuntimeMethod_var);
-		if ((((int32_t)L_246) <= ((int32_t)0)))
+		// AurFX: the two settle frames are for the video player's texture. Videos read with the in-order
+		// reader upload their frame right away, so when every pending video is on it, go straight on.
+		bool aurSettle = false;
+		if (L_246 > 0 && L_245->____items != NULL)
+		{
+			TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293** aurTr = (TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293**)il2cpp_array_addr_with_size((RuntimeArray*)L_245->____items, sizeof(void*), 0);
+			for (int aurI = 0; aurI < L_246; aurI++)
+				if (aurTr[aurI] == NULL || aurTr[aurI]->___video == NULL || !aurTr[aurI]->___video->___exact) { aurSettle = true; break; }
+		}
+		if ((((int32_t)L_246) <= ((int32_t)0)) || !aurSettle)
 		{
 			goto IL_07b6;
 		}
