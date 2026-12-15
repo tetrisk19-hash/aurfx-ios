@@ -4635,7 +4635,7 @@ IL_00c8:
 
 IL_011a:
 	{
-		int32_t L_34 = V_1;
+		int32_t L_34 = V_1 < 2560 ? V_1 : 2560;   // AurFX: exact (export) frames up to 2560 px; 4K sources were copied at full size every frame
 		G_B15_0 = L_34;
 		G_B15_1 = G_B14_0;
 		G_B15_2 = G_B14_1;

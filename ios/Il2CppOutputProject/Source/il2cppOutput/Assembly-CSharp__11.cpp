@@ -1713,6 +1713,8 @@ extern "C" int g_aurTwixExport;
 int g_aurTwixExport = 0;   // set by FeedTwixtor: 1 while an export feeds Twixtor, 0 for the editor preview
 extern "C" int g_aurTwixPreviewBusy;
 int g_aurTwixPreviewBusy = 0;   // set by FeedTwixtor: 1 while the editor preview redraws during an export (skip RIFE, the export needs the GPU)
+extern "C" int g_aurExpRifeN; extern "C" float g_aurExpRifeT;
+int g_aurExpRifeN = 0; float g_aurExpRifeT = 0.0f;   // export timing readout: AI in-betweens made and the time spent asking for them
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AiRife_Dispose_m8DE943D15B9EC98DABB2D47D7E751F3282735C62 (AiRife_t3E9ABAECCDFA6F369C7471AE9D72612F67011A5B* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderTexture__ctor_m53215A8EDDE262932758186108347685F6A512C4 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, int32_t ___0_width, int32_t ___1_height, int32_t ___2_depth, int32_t ___3_format, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool RenderTexture_Create_mA6E4D3CCC84AC3F68E85AA0D6609E1692C672AD2 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, const RuntimeMethod* method) ;
@@ -1791,7 +1793,18 @@ static bool AurRifeGo(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a
 static bool AurTwixRife(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* b, float t, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* dst, int w, int h, int mode)
 {
 	if (!g_aurTwixExport && g_aurTwixPreviewBusy) return false;
-	if (g_aurTwixExport || mode == 2) return AurRifeGo(a, b, t, dst, w, h, false);
+	if (g_aurTwixExport || mode == 2)
+	{
+		// AurFX: RIFE cost grows with pixels; at 4K one in-between took seconds. 1920 on the long side is
+		// sharper than the comp it ends up in, and the result is scaled back up into dst.
+		int lng = w > h ? w : h;
+		float st = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+		bool ok;
+		if (lng > 1920) { float k = 1920.0f / lng; ok = AurRifeGo(a, b, t, dst, (int)(w * k), (int)(h * k), true); }
+		else ok = AurRifeGo(a, b, t, dst, w, h, false);
+		if (g_aurTwixExport) { g_aurExpRifeN++; g_aurExpRifeT += Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL) - st; }
+		return ok;
+	}
 	// preview playback: watch the frame rate, use a smaller model when it drops
 	// measure once per rendered frame (several Twixtor layers call this in the same frame)
 	static int s_lastFrame = -1;

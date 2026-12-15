@@ -45200,8 +45200,10 @@ IL_000f:
 	}
 }
 // Method Definition Index: 28816
+void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Update_m099FB334118B06C55A00B06C0A98DEC54CF5CBB2 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
+	AurExportWatch(__this);   // AurFX
 	AurPinTick();   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -70861,6 +70863,28 @@ static void AurLToast(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*
 	if (name != NULL) for (int i = 0; i < name->____stringLength && n < 150; i++) { Il2CppChar ch = (&name->____firstChar)[i]; buf[n++] = ch < 128 ? (char)ch : '?'; }
 	buf[n] = 0;
 	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(buf), NULL);
+}
+// export timing readout: shown when an export ends, so a slow export says where its time went
+extern "C" double AurStillStat(int k);
+extern "C" void AurStillStatReset();
+extern "C" int g_aurExpRifeN; extern "C" float g_aurExpRifeT;
+void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	static bool s_on = false; static float s_t0 = 0.0f; static int s_frames = 0;
+	if (c == NULL) return;
+	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	if (c->___exporting && !s_on)
+	{
+		s_on = true; s_t0 = now; s_frames = 0; g_aurExpRifeN = 0; g_aurExpRifeT = 0.0f; AurStillStatReset();
+	}
+	else if (!c->___exporting && s_on)
+	{
+		s_on = false;
+		char buf[150];
+		snprintf(buf, sizeof buf, "Export took %.0fs. Video reading %.0fs (%d in order, %d jumps). AI frames %d, %.0fs",
+			now - s_t0, AurStillStat(0), (int)AurStillStat(1), (int)AurStillStat(2), g_aurExpRifeN, g_aurExpRifeT);
+		AurLToast(c, buf, NULL);
+	}
 }
 static bool AurLCopy(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
 {

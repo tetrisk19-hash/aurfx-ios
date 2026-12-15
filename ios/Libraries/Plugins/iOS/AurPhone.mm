@@ -94,6 +94,7 @@ static UIViewController* TopController()
 }
 
 // ---------------------------------------------------------------- one exact frame of a clip, newest request first
+static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // export timing readout
 @interface AurStill : NSObject
 @property (atomic) int done, w, h;
 @property (atomic) BOOL closed;
@@ -148,13 +149,14 @@ static UIViewController* TopController()
                 t = want; no = wantNo;
             }
             last = no;
+            CFAbsoluteTime t0 = CFAbsoluteTimeGetCurrent();
             // frame after frame (export, playback through a remap): read on through the file
             BOOL onward = t >= lastAsk - 1e-4 && t - lastAsk < 1.5;
             lastAsk = t;
             if (!seqBroken && (onward || [self seqHas:t]))
             {
                 int qw = 0, qh = 0; NSData* d = [self seqAt:t w:&qw h:&qh];
-                if (d) { [self store:d w:qw h:qh no:no]; continue; }
+                if (d) { [self store:d w:qw h:qh no:no]; gStillSeq++; gStillBusy += CFAbsoluteTimeGetCurrent() - t0; continue; }
             }
             CMTime at = CMTimeMakeWithSeconds(t, 60000);
             gen.requestedTimeToleranceBefore = kCMTimeZero; gen.requestedTimeToleranceAfter = kCMTimeZero;
@@ -166,6 +168,7 @@ static UIViewController* TopController()
             }
             [self keep:img no:no];
             if (img) CGImageRelease(img);
+            gStillGen++; gStillBusy += CFAbsoluteTimeGetCurrent() - t0;
         }
     }
 }
@@ -1067,6 +1070,8 @@ extern "C"
         if (!s) { s = [[AurStill alloc] initWithUrl:FileUrl(Str(url)) side:longSide]; gStills[@(ident)] = s; }
         [s ask:t no:no];
     }
+    double AurStillStat(int k) { return k == 0 ? gStillBusy : k == 1 ? gStillSeq : gStillGen; }
+    void AurStillStatReset() { gStillBusy = 0; gStillSeq = gStillGen = 0; }
     int AurStillDone(int ident) { AurStill* s = gStills[@(ident)]; if (!s) return 0; @synchronized (s) { return s.done; } }
     int AurStillSize(int ident) { AurStill* s = gStills[@(ident)]; if (!s) return 0; @synchronized (s) { return (s.w << 16) | s.h; } }
     int AurStillCopy(int ident, unsigned char* dst, int len)
