@@ -1,32 +1,33 @@
 name: Build iPhone app
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/**"]
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: build
+  group: build-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   ipa:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Unpack
         run: |
-          xz -d ios/Libraries/libiPhone-lib.a.xz
+          if [ -f ios/Libraries/libiPhone-lib.a.xz ]; then
+            xz -d -f ios/Libraries/libiPhone-lib.a.xz
+          fi
           find ios -name "*.sh" -exec chmod +x {} +
-          chmod +x ios/usymtool ios/usymtoolarm64
+          chmod +x ios/usymtool ios/usymtoolarm64 2>/dev/null || true
           chmod -R +x ios/Il2CppOutputProject/IL2CPP/build
           xcodebuild -version
-      # finished work from the last build: only what changed is compiled again
       - uses: actions/cache/restore@v4
         with:
           path: dd
-          key: dd-xcode-${{ github.sha }}
-          restore-keys: dd-xcode-
+          key: dd-xcode-${{ runner.arch }}-${{ github.sha }}
+          restore-keys: dd-xcode-${{ runner.arch }}-
       - name: Give every file a date that only moves when its contents do
         run: |
           defaults write com.apple.dt.XCBuild IgnoreFileSystemDeviceInodeChanges -bool YES
@@ -39,7 +40,7 @@ jobs:
               for f in (path, path[:-3] if path.endswith(".xz") else path):
                   if os.path.isfile(f): os.utime(f, (when, when))
           EOF
-          rm -rf dd/Build/Products/Release-iphoneos/*.app
+          rm -rf dd/Build/Products/Release-iphoneos
       - name: Build
         run: |
           set -o pipefail
@@ -52,10 +53,10 @@ jobs:
         continue-on-error: true
         with:
           path: dd
-          key: dd-xcode-${{ github.sha }}
+          key: dd-xcode-${{ runner.arch }}-${{ github.sha }}
       - name: Package
         run: |
-          mkdir Payload
+          mkdir -p Payload
           cp -R dd/Build/Products/Release-iphoneos/*.app Payload/
           ls -la Payload Payload/*.app
           zip -qry AuraFX.ipa Payload
@@ -78,10 +79,10 @@ jobs:
         env:
           RESULT: ${{ job.status }}
         run: |
-          mkdir status && cd status
+          mkdir -p status && cd status
           { echo "$RESULT"; echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; ls -la ../AuraFX.ipa; xcodebuild -version; } > result.txt 2>&1 || true
           grep -nE "error:|fatal error|Undefined symbol|ld: |BUILD|AurPhone.mm|AurVideoExporter.mm" ../build.log 2>/dev/null | cut -c1-600 | tail -200 > errors.txt || true
           tail -150 ../build.log 2>/dev/null | cut -c1-1500 > tail.txt || true
           git init -q -b build-status && git add -A
-          git -c user.name=AurFX -c user.email=aurfx@users.noreply.github.com commit -qm "$RESULT"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" build-status
+          git -c user.name=AurFX -c user.email=aurfx@https://github.com commit -qm "$RESULT"
+          git push -qf "https://x-access-token:${{ github.token }}@https://github.com" build-status
