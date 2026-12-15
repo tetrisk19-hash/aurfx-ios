@@ -70701,6 +70701,7 @@ static void AurJTwixtor(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 	EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(fn, last, (last - v->___inPoint) * 20.0f, NULL);   // the clip's last frame (20 fps frames)
 }
 static bool AurJMedia(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l) { return l != NULL && (l->___videoSource || l->___precomp != NULL); }
+static bool g_aurJuggHigh = false;   // "high freq" Auto Jugg: Frequency around 8 instead of 3-4
 static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
 {
 	float fps = c->___timeline->___fps; if (fps < 1.0f) fps = 1.0f;
@@ -70781,7 +70782,7 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 	{
 		float w = (float)(c->___timeline->___compW > 0 ? c->___timeline->___compW : 1080);
 		AurJSet(sh, "Seed", floorf(AurJRand(0.0f, 1000.999f)) / 1000.0f);   // AE-style seed 0.000-1.000
-		AurJSet(sh, "Frequency", AurJRand(3.0f, 4.0f));
+		AurJSet(sh, "Frequency", g_aurJuggHigh ? AurJRand(7.5f, 8.5f) : AurJRand(3.0f, 4.0f));
 		AurJSet(sh, "X", AurJRand(250.0f, 350.0f) / w);   // AE pixels -> the app's frame-width units (0.28 = ~300 px at 1080)
 		AurJSet(sh, "Y", AurJRand(250.0f, 350.0f) / w);
 		AurJSet(sh, "Z", AurJRand(50.0f, 100.0f) / w);
@@ -70805,6 +70806,7 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 // mode 1: the selected clip, 2: every clip in the comp
 void AurJuggRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int mode)
 {
+	g_aurJuggHigh = mode >= 3; if (mode >= 3) mode -= 2;   // 3/4: high freq, selected/all
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Layer_t210FA1FF31C224DF301265492971AB3B2D439F55_il2cpp_TypeInfo_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Count_m5F57A9098B1A209CB097A2D389B079297F5A4919_RuntimeMethod_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_m29079FAC1DD441AB75E4F4EAD67993B3B5564D6D_RuntimeMethod_var);

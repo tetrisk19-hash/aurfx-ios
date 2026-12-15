@@ -17844,6 +17844,8 @@ static bool AurJuggTap(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B2
 	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, il2cpp_codegen_string_new_wrapper("Jugg Shake"), (bool)0, il2cpp_codegen_string_new_wrapper(""), NULL);
 	AurJuggOpt(__this, c, "\x01J1", "Auto Jugg: selected clip");
 	AurJuggOpt(__this, c, "\x01JA", "Auto Jugg: all clips");
+	AurJuggOpt(__this, c, "\x01JH", "Auto Jugg high freq: selected clip");
+	AurJuggOpt(__this, c, "\x01JI", "Auto Jugg high freq: all clips");
 	AurJuggOpt(__this, c, "\x01JG", "Just apply the graph");
 	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Cancel"), il2cpp_codegen_string_new_wrapper(""), (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)NULL, (bool)0, (bool)0, (bool)0, NULL);
 	return true;
@@ -17883,6 +17885,8 @@ static bool AurJuggPick(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B
 	if ((&m->____firstChar)[1] == (Il2CppChar)'L') { AurLayerCmd(c, (int)(&m->____firstChar)[2], (int)__this->___ff.___Item2); return true; }
 	if (AurJuggIs(m, "\x01J1")) AurJuggRun(c, 1);
 	else if (AurJuggIs(m, "\x01JA")) AurJuggRun(c, 2);
+	else if (AurJuggIs(m, "\x01JH")) AurJuggRun(c, 3);
+	else if (AurJuggIs(m, "\x01JI")) AurJuggRun(c, 4);
 	else if (AurJuggIs(m, "\x01JG"))
 	{
 		__this->___ff.___Item1 = il2cpp_codegen_string_new_wrapper("jugg shake");
