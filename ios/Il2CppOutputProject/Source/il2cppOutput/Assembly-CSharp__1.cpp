@@ -70871,21 +70871,33 @@ static void AurLToast(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*
 extern "C" double AurStillStat(int k);
 extern "C" void AurStillStatReset();
 extern "C" int g_aurExpRifeN; extern "C" float g_aurExpRifeT;
+extern "C" int g_aurExpFrames; extern "C" int g_aurExpStuck; extern "C" float g_aurExpWaitT;
 void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
-	static bool s_on = false; static float s_t0 = 0.0f; static int s_frames = 0;
+	static bool s_on = false; static float s_t0 = 0.0f, s_last = 0.0f;
 	if (c == NULL) return;
 	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
 	if (c->___exporting && !s_on)
 	{
-		s_on = true; s_t0 = now; s_frames = 0; g_aurExpRifeN = 0; g_aurExpRifeT = 0.0f; AurStillStatReset();
+		s_on = true; s_t0 = s_last = now; g_aurExpRifeN = 0; g_aurExpRifeT = 0.0f; AurStillStatReset();
+		g_aurExpFrames = 0; g_aurExpStuck = 0; g_aurExpWaitT = 0.0f;
+	}
+	else if (c->___exporting && now - s_last > 3.0f && g_aurExpFrames > 1)
+	{
+		// live readout every 3 s, so a slow export can be read (and cancelled) without waiting for the end
+		s_last = now; int n = g_aurExpFrames - 1;   // the current frame is still in progress
+		char buf[150];
+		snprintf(buf, sizeof buf, "Frame %d: %.1fs a frame. AI %.1fs (%d), waiting for video %.1fs, stuck %d",
+			g_aurExpFrames, (now - s_t0) / n, g_aurExpRifeT / n, g_aurExpRifeN, g_aurExpWaitT / n, g_aurExpStuck);
+		AurLToast(c, buf, NULL);
 	}
 	else if (!c->___exporting && s_on)
 	{
 		s_on = false;
+		int n = g_aurExpFrames > 0 ? g_aurExpFrames : 1;
 		char buf[150];
-		snprintf(buf, sizeof buf, "Export took %.0fs. Video reading %.0fs (%d in order, %d jumps). AI frames %d, %.0fs",
-			now - s_t0, AurStillStat(0), (int)AurStillStat(1), (int)AurStillStat(2), g_aurExpRifeN, g_aurExpRifeT);
+		snprintf(buf, sizeof buf, "Export: %d frames in %.0fs (%.1fs each). AI %.0fs, waiting for video %.0fs, stuck %d",
+			g_aurExpFrames, now - s_t0, (now - s_t0) / n, g_aurExpRifeT, g_aurExpWaitT, g_aurExpStuck);
 		AurLToast(c, buf, NULL);
 	}
 }
