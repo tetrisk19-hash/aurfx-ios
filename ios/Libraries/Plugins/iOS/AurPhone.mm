@@ -104,6 +104,13 @@ static UIViewController* TopController()
 @implementation AurStill
 {
     AVAssetImageGenerator* gen; dispatch_queue_t q; double want; int wantNo; BOOL busy;
+    // sequential reader: an export asks for frame after frame, and the image generator decodes from the
+    // file's last full picture for every one of them (seconds per frame on long or 4K clips)
+    NSURL* url; int side; double lastAsk; BOOL seqBroken;
+    AVURLAsset* sAsset; AVMutableComposition* sComp; AVMutableVideoComposition* sVc; double sStart, sFps; int sw, sh;
+    AVAssetReader* sRd; AVAssetReaderVideoCompositionOutput* sOut;
+    NSData* curD; double curT; NSData* nextD; double nextT; BOOL sEnd;
+    NSData* oldD[2]; double oldT[2], oldN[2];
 }
 - (instancetype)initWithUrl:(NSURL*)u side:(int)side
 {
@@ -112,6 +119,7 @@ static UIViewController* TopController()
         gen = [AVAssetImageGenerator assetImageGeneratorWithAsset:[AVURLAsset URLAssetWithURL:u options:@{ AVURLAssetPreferPreciseDurationAndTimingKey: @YES }]];
         gen.appliesPreferredTrackTransform = YES;
         gen.maximumSize = CGSizeMake(side, side);
+        url = u; self->side = side; lastAsk = -100; for (int i = 0; i < 2; i++) oldT[i] = oldN[i] = -1;
         q = dispatch_queue_create("aurfx.still", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INITIATED, 0));
     }
     return self;
@@ -140,6 +148,14 @@ static UIViewController* TopController()
                 t = want; no = wantNo;
             }
             last = no;
+            // frame after frame (export, playback through a remap): read on through the file
+            BOOL onward = t >= lastAsk - 1e-4 && t - lastAsk < 1.5;
+            lastAsk = t;
+            if (!seqBroken && (onward || [self seqHas:t]))
+            {
+                int qw = 0, qh = 0; NSData* d = [self seqAt:t w:&qw h:&qh];
+                if (d) { [self store:d w:qw h:qh no:no]; continue; }
+            }
             CMTime at = CMTimeMakeWithSeconds(t, 60000);
             gen.requestedTimeToleranceBefore = kCMTimeZero; gen.requestedTimeToleranceAfter = kCMTimeZero;
             CGImageRef img = [gen copyCGImageAtTime:at actualTime:NULL error:NULL];
@@ -152,6 +168,104 @@ static UIViewController* TopController()
             if (img) CGImageRelease(img);
         }
     }
+}
+- (void)store:(NSData*)d w:(int)w h:(int)h no:(int)no
+{
+    @synchronized (self) { self.px = d; self.w = w; self.h = h; self.done = no; }
+}
+- (BOOL)seqOpen
+{
+    sAsset = [AVURLAsset URLAssetWithURL:url options:@{ AVURLAssetPreferPreciseDurationAndTimingKey: @YES }];
+    AVAssetTrack* t = [sAsset tracksWithMediaType:AVMediaTypeVideo].firstObject; if (!t) return NO;
+    CGRect r = CGRectApplyAffineTransform(CGRectMake(0, 0, t.naturalSize.width, t.naturalSize.height), t.preferredTransform);
+    if (r.size.width < 2 || r.size.height < 2) return NO;
+    double k = MIN(1.0, side / MAX(r.size.width, r.size.height));
+    sw = MAX(2, ((int)lround(r.size.width * k)) & ~1); sh = MAX(2, ((int)lround(r.size.height * k)) & ~1);
+    sFps = t.nominalFrameRate > 1 ? t.nominalFrameRate : 30; sStart = CMTimeGetSeconds(t.timeRange.start);
+    sComp = [AVMutableComposition composition];
+    AVMutableCompositionTrack* ct = [sComp addMutableTrackWithMediaType:AVMediaTypeVideo preferredTrackID:kCMPersistentTrackID_Invalid];
+    if (![ct insertTimeRange:t.timeRange ofTrack:t atTime:kCMTimeZero error:NULL]) return NO;
+    AVMutableVideoCompositionLayerInstruction* li = [AVMutableVideoCompositionLayerInstruction videoCompositionLayerInstructionWithAssetTrack:ct];
+    CGAffineTransform m = CGAffineTransformConcat(t.preferredTransform, CGAffineTransformMakeTranslation(-r.origin.x, -r.origin.y));
+    m = CGAffineTransformConcat(m, CGAffineTransformMakeScale(sw / r.size.width, sh / r.size.height));
+    [li setTransform:m atTime:kCMTimeZero];
+    AVMutableVideoCompositionInstruction* ins = [AVMutableVideoCompositionInstruction videoCompositionInstruction];
+    ins.timeRange = CMTimeRangeMake(kCMTimeZero, sComp.duration); ins.layerInstructions = @[ li ];
+    sVc = [AVMutableVideoComposition videoComposition];
+    sVc.renderSize = CGSizeMake(sw, sh); sVc.frameDuration = CMTimeMake(1000, (int32_t)lround(sFps * 1000)); sVc.instructions = @[ ins ];
+    sVc.colorPrimaries = AVVideoColorPrimaries_ITU_R_709_2; sVc.colorTransferFunction = AVVideoTransferFunction_ITU_R_709_2; sVc.colorYCbCrMatrix = AVVideoYCbCrMatrix_ITU_R_709_2;
+    return YES;
+}
+// a reader from a little before t to the end of the clip
+- (BOOL)seqStart:(double)t
+{
+    if (sRd) { [sRd cancelReading]; sRd = nil; sOut = nil; }
+    curD = nextD = nil; curT = nextT = -1; sEnd = NO;
+    if (!sComp && ![self seqOpen]) { seqBroken = YES; return NO; }
+    NSError* why = nil;
+    sRd = [AVAssetReader assetReaderWithAsset:sComp error:&why];
+    sOut = [AVAssetReaderVideoCompositionOutput assetReaderVideoCompositionOutputWithVideoTracks:[sComp tracksWithMediaType:AVMediaTypeVideo]
+        videoSettings:@{ (id)kCVPixelBufferPixelFormatTypeKey: @(kCVPixelFormatType_32BGRA) }];
+    sOut.videoComposition = sVc; sOut.alwaysCopiesSampleData = NO;
+    if (!sRd || ![sRd canAddOutput:sOut]) { sRd = nil; seqBroken = YES; return NO; }
+    [sRd addOutput:sOut];
+    double from = MAX(0.0, t - sStart - 2.0 / sFps);
+    CMTime f = CMTimeMakeWithSeconds(from, 600000);
+    if (CMTIME_COMPARE_INLINE(f, <, sComp.duration)) sRd.timeRange = CMTimeRangeMake(f, CMTimeSubtract(sComp.duration, f));
+    if (![sRd startReading]) { sRd = nil; seqBroken = YES; return NO; }
+    return YES;
+}
+// the next picture from the reader into nextD / nextT; NO at the end of the clip
+- (BOOL)seqRead
+{
+    if (!sRd || sEnd) return NO;
+    CMSampleBufferRef sb = [sOut copyNextSampleBuffer];
+    if (!sb) { sEnd = YES; if (sRd.status == AVAssetReaderStatusFailed) seqBroken = YES; return NO; }
+    double at = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sb)) + sStart;
+    CVImageBufferRef pb = CMSampleBufferGetImageBuffer(sb); NSMutableData* d = nil;
+    if (pb && CVPixelBufferLockBaseAddress(pb, kCVPixelBufferLock_ReadOnly) == kCVReturnSuccess)
+    {
+        int iw = (int)CVPixelBufferGetWidth(pb), ih = (int)CVPixelBufferGetHeight(pb); size_t row = CVPixelBufferGetBytesPerRow(pb);
+        const uint8_t* src = (const uint8_t*)CVPixelBufferGetBaseAddress(pb);
+        if (src && iw == sw && ih == sh)
+        {
+            d = [NSMutableData dataWithLength:(NSUInteger)iw * ih * 4]; uint8_t* dst = (uint8_t*)d.mutableBytes;
+            for (int y = 0; y < ih; y++) memcpy(dst + (size_t)(ih - 1 - y) * iw * 4, src + y * row, (size_t)iw * 4);   // bottom row first
+        }
+        CVPixelBufferUnlockBaseAddress(pb, kCVPixelBufferLock_ReadOnly);
+    }
+    CFRelease(sb);
+    if (!d) { seqBroken = YES; return NO; }
+    nextD = d; nextT = at;
+    return YES;
+}
+- (void)seqRemember
+{
+    if (!curD) return;
+    for (int i = 1; i > 0; i--) { oldD[i] = oldD[i - 1]; oldT[i] = oldT[i - 1]; oldN[i] = oldN[i - 1]; }
+    oldD[0] = curD; oldT[0] = curT; oldN[0] = nextT >= 0 ? nextT : 1e9;
+}
+- (BOOL)seqHas:(double)t
+{
+    for (int i = 0; i < 2; i++) if (oldD[i] && t >= oldT[i] - 1e-4 && t < oldN[i] - 1e-4) return YES;
+    return curD && t >= curT - 1e-4 && (nextT < 0 || t < nextT - 1e-4);
+}
+// the picture on screen at t: the last one that starts at or before t
+- (NSData*)seqAt:(double)t w:(int*)ow h:(int*)oh
+{
+    *ow = sw; *oh = sh;
+    for (int i = 0; i < 2; i++) if (oldD[i] && t >= oldT[i] - 1e-4 && t < oldN[i] - 1e-4) return oldD[i];
+    if (!sRd || (curD && t < curT - 1e-4) || (!curD && nextD && t < nextT - 1e-4) || (curD && t - curT > 1.5))
+        if (![self seqStart:t]) return nil;
+    while (true)
+    {
+        if (!nextD && ![self seqRead]) break;            // end of clip: the last picture stays up
+        if (nextT > t + 1e-4) break;                     // that one is still to come
+        [self seqRemember]; curD = nextD; curT = nextT; nextD = nil; nextT = -1;
+        if (self.closed) return nil;
+    }
+    *ow = sw; *oh = sh;
+    return curD ?: nextD;   // nothing before t in the file: its first picture
 }
 // raw BGRA, bottom row first (the way Unity stores pictures), colours untouched
 - (void)keep:(CGImageRef)img no:(int)no

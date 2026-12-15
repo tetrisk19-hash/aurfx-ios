@@ -12777,6 +12777,7 @@ IL_000a:
 // Method Definition Index: 29793
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass198_0_U3CBuildLogoU3Eb__1_mFDFEFE8357C717382D4269BAA357A0DEEC25B375 (U3CU3Ec__DisplayClass198_0_t45357646FA3C18F4363F8AA28D821850394FAA17* __this, const RuntimeMethod* method) 
 {
+	U3CU3Ec__DisplayClass198_0_U3CBuildLogoU3Eg__ShowU7C0_m9234E9FC46A0E96851D875F1732917A9DF2819CC(__this, 19, NULL); return;   // AurFX: still logo on home (no looping animation)
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{

@@ -28434,7 +28434,7 @@ IL_0031:
 		//<source_info:Assets/Scripts/AurFXController.cs:566>
 		U3CU3Ec__DisplayClass198_0_t45357646FA3C18F4363F8AA28D821850394FAA17* L_23 = V_0;
 		NullCheck(L_23);
-		U3CU3Ec__DisplayClass198_0_U3CBuildLogoU3Eg__ShowU7C0_m9234E9FC46A0E96851D875F1732917A9DF2819CC(L_23, 0, NULL);
+		U3CU3Ec__DisplayClass198_0_U3CBuildLogoU3Eg__ShowU7C0_m9234E9FC46A0E96851D875F1732917A9DF2819CC(L_23, 19, NULL);   // AurFX: the finished logo
 		//<source_info:Assets/Scripts/AurFXController.cs:570>
 		//<source_info:Assets/Scripts/AurFXController.cs:571>
 		//<source_info:Assets/Scripts/AurFXController.cs:572>
@@ -28601,7 +28601,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpeningLogo_m605833535DA
 		L_33 = VisualElement_get_style_mDCFF8D835BE0AFE412905E108F48B32A83734224(L_32, NULL);
 		Color32_t73C5004937BF5BB8AD55323D51AAA40A898EF48B L_34;
 		memset((&L_34), 0, sizeof(L_34));
-		Color32__ctor_mC9C6B443F0C7CA3F8B174158B2AF6F05E18EAC4E_inline((&L_34), (uint8_t)((int32_t)15), (uint8_t)((int32_t)20), (uint8_t)((int32_t)29), (uint8_t)((int32_t)255), NULL);
+		Color32__ctor_mC9C6B443F0C7CA3F8B174158B2AF6F05E18EAC4E_inline((&L_34), (uint8_t)((int32_t)18), (uint8_t)((int32_t)18), (uint8_t)((int32_t)18), (uint8_t)((int32_t)255), NULL);
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_35;
 		L_35 = Color32_op_Implicit_m47CBB138122B400E0B1F4BFD7C30A6C2C00FCA3E_inline(L_34, NULL);
 		StyleColor_tFC32BA34A15742AC48D6AACF8A137A6F71F04910 L_36;

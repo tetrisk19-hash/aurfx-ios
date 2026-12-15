@@ -148,3 +148,15 @@ preview). The export's own Twixtor frames still use full-size RIFE.
 The jugg shake card's sheet adds "Auto Jugg high freq: selected clip / all clips" (markers `\x01JH`,
 `\x01JI` → `AurJuggRun` modes 3/4). Same as Auto Jugg but S_Shake Frequency is random 7.5–8.5 and the
 Overall Amplitude start key is 2–3 instead of 1–2.
+
+## 19. Export reads big videos in order; clean startup logo
+
+- `AurStill` (AurPhone.mm) gave every exact frame request to `AVAssetImageGenerator` with zero tolerance:
+  each one decodes from the previous keyframe at full size (~10 s per export frame on big clips). Now
+  requests that move forward (export, remap playback) go through one `AVAssetReader` on a video
+  composition (rotation + size like `AurReel`) that reads on through the file, keeping the current, next
+  and two previous pictures. Backward jumps / far jumps restart the reader; random scrubs still use the
+  generator; any reader failure falls back to the generator for good.
+- Logo: `Resources/AurFX/logo` (RGBA32, 2304x1080, 4x5 frames, in `resources.assets.resS` at offset 0)
+  redrawn as a white Inter Bold "AurFX" that fades/settles in while a thin line draws under it. Home shows
+  the last frame and no longer loops the animation; the opening cover is #121212.
