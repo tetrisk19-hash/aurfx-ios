@@ -102,3 +102,10 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
   `AurFXController.Fmt` shows a 3rd decimal for values under 1 when needed.
 - Auto Jugg on a clip that already has its "Jugg Shake" adjustment layer (same in/out) re-randomizes that layer
   instead of adding another; Twixtor/precomp/time remap were already skipped when present.
+
+## 14. Fill snap leaving top/bottom bars
+- `PictureRect` took the clip's shape from its current texture and fell back to the full frame when there was
+  none (frame not decoded at that moment, often the clip inside a precomp), so Fill snapped to scale ~1 and left
+  bars. It now remembers each layer's last known texture size (128 layers) and uses that.
+- `FillRect` on a precomp uses the inner clip's rect; it now also multiplies by the inner clip's own scale, so
+  Fill on a jugg precomp of an already-filled clip doesn't zoom twice.

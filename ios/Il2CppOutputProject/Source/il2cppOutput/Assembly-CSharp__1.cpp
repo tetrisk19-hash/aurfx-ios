@@ -133483,6 +133483,33 @@ IL_001a:
 		Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* L_7;
 		L_7 = Layer_get_Source_m7C4BA01639DB66F0A3F92DE489EAF733F976DC15(L_6, NULL);
 		V_0 = L_7;
+		{
+			// AurFX: remember each clip's picture size. When its frame isn't decoded right now (often the clip
+			// inside a precomp), the rect used to fall back to the full frame, so Fill snapped too small and
+			// left bars. Use the last known size instead.
+			static struct { void* l; int w, h; } s_aurPic[128];
+			static int s_aurPicNext = 0;
+			int aw = 0, ah = 0;
+			Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* at = V_0;
+			if (at != NULL && Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(at, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL))
+			{ aw = VirtualFuncInvoker0< int32_t >::Invoke(4, at); ah = VirtualFuncInvoker0< int32_t >::Invoke(6, at); }
+			int slot = -1;
+			for (int q = 0; q < 128; q++) if (s_aurPic[q].l == (void*)___0_l) { slot = q; break; }
+			if (aw > 1 && ah > 1)
+			{
+				if (slot < 0) { slot = s_aurPicNext; s_aurPicNext = (s_aurPicNext + 1) % 128; s_aurPic[slot].l = (void*)___0_l; }
+				s_aurPic[slot].w = aw; s_aurPic[slot].h = ah;
+			}
+			else if (slot >= 0) { aw = s_aurPic[slot].w; ah = s_aurPic[slot].h; }
+			if (___0_l->___fit == 1 && ___0_l->___precomp == NULL && aw > 1 && ah > 1)
+			{
+				float r = ((float)aw / (float)ah) / ((float)__this->___compW / fmaxf(1.0f, (float)__this->___compH));
+				float rw = r < 1.0f ? r : 1.0f, rh = r > 1.0f ? 1.0f / r : 1.0f;
+				Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D rr;
+				Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&rr), 0.5f - rw * 0.5f, 0.5f - rh * 0.5f, rw, rh, NULL);
+				return rr;
+			}
+		}
 		//<source_info:Assets/Scripts/AurFXViewer.cs:197>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_8 = ___0_l;
 		NullCheck(L_8);
@@ -133962,6 +133989,18 @@ IL_00e4:
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_48 = V_0;
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_49;
 		L_49 = AurFXController_PictureRect_m19550C8B236A7086365B463B4AAE9BA46F2A4783(__this, L_48, NULL);
+		// AurFX: the clip inside the precomp may already be scaled (e.g. filled before Auto Jugg precomposed
+		// it); count that, so Fill on the precomp doesn't zoom twice
+		if (L_48->___scale != NULL && __this->___timeline != NULL)
+		{
+			float sc = fabsf(EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(L_48->___scale, __this->___timeline->___time, NULL));
+			if (sc > 0.01f && fabsf(sc - 1.0f) > 0.001f)
+			{
+				float cx = L_49.___m_XMin + L_49.___m_Width * 0.5f, cy = L_49.___m_YMin + L_49.___m_Height * 0.5f;
+				float nw = L_49.___m_Width * sc, nh = L_49.___m_Height * sc;
+				Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline((&L_49), cx - nw * 0.5f, cy - nh * 0.5f, nw, nh, NULL);
+			}
+		}
 		return L_49;
 	}
 
