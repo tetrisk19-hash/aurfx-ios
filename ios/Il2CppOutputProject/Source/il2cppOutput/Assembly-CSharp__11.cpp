@@ -1711,6 +1711,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AiRife_Between_m7504B61693C9698001E06FD9
 extern "C" void* il2cpp_gchandle_new(Il2CppObject* obj, bool pinned);
 extern "C" int g_aurTwixExport;
 int g_aurTwixExport = 0;   // set by FeedTwixtor: 1 while an export feeds Twixtor, 0 for the editor preview
+extern "C" int g_aurTwixPreviewBusy;
+int g_aurTwixPreviewBusy = 0;   // set by FeedTwixtor: 1 while the editor preview redraws during an export (skip RIFE, the export needs the GPU)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AiRife_Dispose_m8DE943D15B9EC98DABB2D47D7E751F3282735C62 (AiRife_t3E9ABAECCDFA6F369C7471AE9D72612F67011A5B* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderTexture__ctor_m53215A8EDDE262932758186108347685F6A512C4 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, int32_t ___0_width, int32_t ___1_height, int32_t ___2_depth, int32_t ___3_format, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool RenderTexture_Create_mA6E4D3CCC84AC3F68E85AA0D6609E1692C672AD2 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, const RuntimeMethod* method) ;
@@ -1788,6 +1790,7 @@ static bool AurRifeGo(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a
 // mode: the Twixtor ctxMode (1 = preview playing, 2 = exact frame pair: export or paused preview)
 static bool AurTwixRife(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* b, float t, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* dst, int w, int h, int mode)
 {
+	if (!g_aurTwixExport && g_aurTwixPreviewBusy) return false;
 	if (g_aurTwixExport || mode == 2) return AurRifeGo(a, b, t, dst, w, h, false);
 	// preview playback: watch the frame rate, use a smaller model when it drops
 	// measure once per rendered frame (several Twixtor layers call this in the same frame)
@@ -1817,6 +1820,7 @@ static AurRifeCache g_aurRifeCache[6] = {};
 static int g_aurRifeCacheNext = 0;
 static bool AurTwixRifeCached(void* fx, int64_t ida, int64_t idb, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* b, float t, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* dst, int w, int h, int mode)
 {
+	if (!g_aurTwixExport && g_aurTwixPreviewBusy) return false;
 	if (g_aurTwixExport || mode != 2) return AurTwixRife(a, b, t, dst, w, h, mode);
 	AurRifeCache* e = NULL;
 	for (int i = 0; i < 6; i++) if (g_aurRifeCache[i].fx == fx) { e = &g_aurRifeCache[i]; break; }

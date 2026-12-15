@@ -17121,6 +17121,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_SyncTo_mC85F6A91BDB72554FF29F
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_Evaluate_m9019ADEF747F99B807253BA74485A53BA0A154F2 (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, float ___0_t, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_FeedTwixtor_mC866FC213D934BF381271FBAEF8C66C5FA9E3502 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, bool ___0_export, const RuntimeMethod* method) ;
 extern "C" int g_aurTwixExport;
+extern "C" int g_aurTwixPreviewBusy;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_EnsureOutput_m0BF412A72E12EE9AA55C1B11039410E28CC825F3 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_Render_m304E819DDE6DB589DF9A6A06A125D86819A8C17D (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_output, bool ___1_straight, const RuntimeMethod* method) ;
 inline Enumerator_t95EAB5E83554BB84C0FE61ED83B8539E49B028A5 List_1_GetEnumerator_m6BBC55509B162B3430E2668C38D90C65C570263F (List_1_t2571356AC153E197879733B790FB272C357DCCAF* __this, const RuntimeMethod* method)
@@ -129822,6 +129823,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_FeedTwixtor_mC866FC213D9
 		s_Il2CppMethodInitialized = true;
 	}
 	g_aurTwixExport = ___0_export ? 1 : 0;   // AurFX: lets Twixtor use RIFE only for export
+	g_aurTwixPreviewBusy = (!___0_export && __this->___exporting) ? 1 : 0;   // AurFX: editor redraw while an export runs: no RIFE there
 	RuntimeObject* V_0 = NULL;
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* V_1 = NULL;
 	Enumerator_t45E2C1BA5A546EE0173ECF07FA9FAE785AC94435 V_2;

@@ -134,3 +134,11 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
 - Real cause of the missing end key: precomp layers have outPoint 1e9 ("runs forever"), so the end key
   landed at ~53,000,000 s. Auto Jugg now takes the clip end from the precomp's inner clips (capped by
   the comp's duration) and re-uses/fixes shake layers left open-ended by the old bug.
+
+## 17. Slow export
+
+Exports yield every frame and move `timeline.time`, so `Update` redrew the editor preview at each
+export frame; since the preview uses RIFE for Twixtor, every export frame ran RIFE twice (the preview
+copy missing the cache each time). `FeedTwixtor` now sets `g_aurTwixPreviewBusy` for editor redraws
+while `exporting`, and `AurTwixRife`/`AurTwixRifeCached` skip RIFE then (flow shader for the hidden
+preview). The export's own Twixtor frames still use full-size RIFE.
