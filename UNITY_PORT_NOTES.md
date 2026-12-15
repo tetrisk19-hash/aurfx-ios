@@ -120,3 +120,14 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
   inserted above the layer the menu was opened on; one undo step. Times are kept as copied; parenting is dropped.
 - Un-precompose: the precomp layer is replaced by its inner layers in order, shifted by
   `InnerTime(in) - in` with `ShiftLayer`; the precomp layer's own effects/time remap/transform are dropped.
+
+## 16. Auto Jugg end key + export scrub bar scroll
+
+- Auto Jugg shake end key is now counted in whole frames from the clip start: 0 at 2 frames before
+  the end (clips over 2 s: about half the clip). It is at least 1 frame after the start, so it can never
+  merge with the start key on short clips. The shake layer is stretched to hold the end key, a missing
+  end key is re-added, and "jugg shake" always goes on the last two keys.
+- Export preview scrub bar: while a finger is on it (and ~2 s after lifting) the enclosing ScrollView's
+  offset is pinned every frame (AurPinStart/Tick/End in `Assembly-CSharp__1.cpp`, hooked from GateBegin,
+  Update and the drag router), so a diagonal drag no longer scrolls the page. The Gate check now walks
+  ancestors to find the bar.

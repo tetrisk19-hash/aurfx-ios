@@ -31424,6 +31424,44 @@ static String_t* AurShortName(String_t* s, int32_t maxChars)
 }
 // AurFX: after edits settle, fit the main comp's length to its clips (longer or shorter).
 static float s_aurFitSeen = -1.0f;
+// AurFX: while a finger is on the export preview scrub bar the page stays put
+extern "C" void* il2cpp_gchandle_new(Il2CppObject* obj, bool pinned);
+extern "C" void il2cpp_gchandle_free(void* gchandle);
+static ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* g_aurPinSV = NULL; static void* g_aurPinH = NULL;
+static Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 g_aurPinOff; static bool g_aurPinHeld = false; static float g_aurPinUntil = 0.0f;
+static bool AurInSee(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* v)
+{
+	if (c == NULL || c->___seeBar == NULL) return false;
+	for (int i = 0; v != NULL && i < 8; i++, v = VisualElement_get_parent_m80978E6D0A928AB4885EE4CD0E2295C72AA73000(v, NULL))
+		if (v == c->___seeBar) return true;
+	return false;
+}
+static void AurPinDrop() { if (g_aurPinH) il2cpp_gchandle_free(g_aurPinH); g_aurPinH = NULL; g_aurPinSV = NULL; g_aurPinHeld = false; }
+static void AurPinStart(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* v)
+{
+	AurPinDrop();   // any new touch ends the old pin
+	if (!AurInSee(c, v)) return;
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&VisualElement_GetFirstAncestorOfType_TisScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9_mE0ADD583A8530B35987719E9B3D877E5733DA35E_RuntimeMethod_var);
+	ScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9* sv = VisualElement_GetFirstAncestorOfType_TisScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9_mE0ADD583A8530B35987719E9B3D877E5733DA35E(v, VisualElement_GetFirstAncestorOfType_TisScrollView_t7CE209084E084FAA0E8DF3CD8E3B8BB9EB27E8D9_mE0ADD583A8530B35987719E9B3D877E5733DA35E_RuntimeMethod_var);
+	if (sv == NULL) return;
+	g_aurPinSV = sv; g_aurPinH = il2cpp_gchandle_new((Il2CppObject*)sv, false);
+	g_aurPinOff = ScrollView_get_scrollOffset_m487978FA69DE7783183FA219CA9642AEB93EC511(sv, NULL);
+	g_aurPinHeld = true;
+}
+static void AurPinTick()
+{
+	if (g_aurPinSV == NULL) return;
+	if (!g_aurPinHeld && Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL) > g_aurPinUntil) { AurPinDrop(); return; }
+	Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 o = ScrollView_get_scrollOffset_m487978FA69DE7783183FA219CA9642AEB93EC511(g_aurPinSV, NULL);
+	if (o.___x != g_aurPinOff.___x || o.___y != g_aurPinOff.___y) ScrollView_set_scrollOffset_m220AFAC09FA2E3784CBB76EB53D6AD71C056A1D5(g_aurPinSV, g_aurPinOff, NULL);
+}
+static void AurPinEnd()
+{
+	if (g_aurPinSV == NULL || !g_aurPinHeld) return;
+	AurPinTick();
+	g_aurPinHeld = false;
+	g_aurPinUntil = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL) + 2.0f;   // soak up the scroll's fling after lift-off
+}
 static void AurAutoFitComp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this)
 {
 	static bool s_init;
@@ -45163,6 +45201,7 @@ IL_000f:
 // Method Definition Index: 28816
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Update_m099FB334118B06C55A00B06C0A98DEC54CF5CBB2 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
+	AurPinTick();   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -70695,6 +70734,13 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 	float in = l->___inPoint, out = l->___outPoint, dur = out - in;
 	float t0 = in - 3.0f * f;
 	float adjIn = t0 > 0.0f ? t0 : 0.0f;
+	// end key: 0 at 2 frames before the clip's end; long clips (over 2 s) at about half the clip.
+	// Counted in whole frames from the clip start so it never lands on (and merges with) the start key.
+	int nf = (int)roundf(dur / f);
+	int ke = dur > 2.0f ? (int)roundf(nf * 0.5f) : nf - 2;
+	if (ke < 1) ke = 1;   // very short clips: one frame after the start
+	float t2 = in + ke * f;
+	float adjOut = out > t2 + f ? out : t2 + f;   // keep the end key inside the shake layer
 	// this clip already has its jugg shake (Auto Jugg run before): re-randomize that one, don't stack another
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* adj = NULL;
 	String_t* jname = AurJS("Jugg Shake");
@@ -70703,7 +70749,7 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 	{
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* o = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
 		if (o != NULL && o != l && String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(o->___name, jname, NULL)
-			&& fabsf(o->___inPoint - adjIn) < 0.5f * f && fabsf(o->___outPoint - out) < 0.5f * f) adj = o;
+			&& fabsf(o->___inPoint - adjIn) < 0.5f * f && fabsf(o->___outPoint - adjOut) < 0.5f * f) adj = o;
 	}
 	bool fresh = adj == NULL;
 	if (fresh)
@@ -70713,7 +70759,7 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 		Layer_MakeAdjustment_mEF2641530410CBE3DFD13872D8211F90EBB6F487(adj, NULL);
 	}
 	adj->___inPoint = adjIn;
-	adj->___outPoint = out;
+	adj->___outPoint = adjOut;
 	Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* sh = AurFXController_EnsureFx_mAE77BD5D60EFFB91825F7832C6AAAA88B34777DC(c, adj, AurJS("S_Shake"), NULL);
 	if (sh != NULL)
 	{
@@ -70727,14 +70773,15 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* amp = AurJParam(sh, "Amplitude");
 		if (amp != NULL)
 		{
-			float t2 = dur > 1.0f ? in + dur * 0.5f : out - 2.0f * f;
-			if (t2 <= in + f) t2 = in + f;
 			bool lead = t0 >= 0.0f;
 			if (lead) EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, t0, 0.0f, NULL);
 			EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, in, AurJRand(1.0f, 2.0f), NULL);
 			EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, t2, 0.0f, NULL);
+			if (AurJKeys(amp) < (lead ? 3 : 2)) EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, in + (ke + 1) * f, 0.0f, NULL);   // never leave it without its end key
 			if (lead) { AurJEase(amp, 0, 0.77f, 0.02f, 0.96f, 0.48f); AurJEase(amp, 1, 0.09f, 0.80f, 0.30f, 0.93f); }   // jugg shake in, jugg shake
 			else AurJEase(amp, 0, 0.09f, 0.80f, 0.30f, 0.93f);
+			int na = AurJKeys(amp);
+			if (na >= 2) AurJEase(amp, na - 2, 0.09f, 0.80f, 0.30f, 0.93f);   // jugg shake always on the last two
 		}
 	}
 	if (fresh) List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_inline(layers, adj, List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
@@ -103443,6 +103490,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_RouteDrop_m7866C2629E7E8
 // Method Definition Index: 29111
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_GateBegin_m84DD2D6174B2F10EE32C2C86DE7A774D52B4E151 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___0_v, int32_t ___1_id, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___2_at, String_t* ___3_type, const RuntimeMethod* method) 
 {
+	AurPinStart(__this, ___0_v);   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -103644,7 +103692,7 @@ IL_0076:
 		float L_21;
 		L_21 = fabsf(L_20);
 		// AurFX fix: the export preview scrub bar keeps the drag in any direction
-		bool aurSee = (__this->___seeBar != NULL && __this->___gateCtrl != NULL && VisualElement_get_parent_m80978E6D0A928AB4885EE4CD0E2295C72AA73000(__this->___gateCtrl, NULL) == __this->___seeBar);
+		bool aurSee = AurInSee(__this, __this->___gateCtrl);
 		if (!aurSee && (!(((float)L_18) > ((float)((float)il2cpp_codegen_multiply(L_21, (1.20000005f)))))))
 		{
 			goto IL_00af;
@@ -146212,6 +146260,7 @@ IL_0279:
 // Method Definition Index: 29400
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindDragRoutingU3Eb__815_1_m4D248F30AE13905EE560682D4ADFD341490379BA (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerMoveEvent_t2C1E2E20A07034638F48C3EB94B8520549D770C3* ___0_e, const RuntimeMethod* method) 
 {
+	AurPinTick();   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -146512,6 +146561,7 @@ IL_011b:
 // Method Definition Index: 29401
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindDragRoutingU3Eb__815_2_m3FE41F995C49B05E7BBA8736875D52A117B56705 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerUpEvent_tCE779E8B94675B6A2758B82F6A84771CB26913D9* ___0_e, const RuntimeMethod* method) 
 {
+	AurPinEnd();   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -146670,6 +146720,7 @@ IL_009f:
 // Method Definition Index: 29402
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindDragRoutingU3Eb__815_3_m485F0AA1403D3BFC36B879769AA704A542DD9DCD (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerCancelEvent_t566D42065C3B376AD49A44A406AFE929A6CFEE51* ___0_e, const RuntimeMethod* method) 
 {
+	AurPinEnd();   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
