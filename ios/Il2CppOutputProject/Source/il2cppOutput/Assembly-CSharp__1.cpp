@@ -35035,6 +35035,7 @@ IL_0195:
 	}
 }
 // Method Definition Index: 28773
+static void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int idx);   // AurFX, defined further down
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpenLayerMenu_m60D60F0C159E26B48C7C539B197E6AC1FE1DB6C4 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, int32_t ___0_idx, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -35500,6 +35501,7 @@ IL_01d7:
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_74 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_74, L_73, (intptr_t)((void*)U3CU3Ec__DisplayClass261_0_U3COpenLayerMenuU3Eb__2_mA5219D64F7CE8967D84158B6210BB1DEF9A908E1_RuntimeMethod_var), NULL);
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, _stringLiteral083CE663F0EC95D74B0FD263119C03B03641DBA4, _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709, L_74, (bool)0, (bool)0, (bool)0, NULL);
+		AurLayerMenuItems(__this, ___0_idx);   // AurFX
 		//<source_info:Assets/Scripts/AurFXController.cs:1258>
 		U3CU3Ec__DisplayClass261_0_tF9FD7BE72EA762B0ED5DD2E3467418BF28900119* L_75 = V_0;
 		NullCheck(L_75);
@@ -70776,6 +70778,134 @@ void AurJuggRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, in
 	s_juggDone = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
 	char msg[64]; snprintf(msg, sizeof msg, nt == 1 ? "Auto Jugg done" : "Auto Jugg done on %d clips", nt);
 	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(msg), NULL);
+}
+// ---------------------------------------------------------------- AurFX layer clipboard + un-precompose
+// Copy / Cut keep the layer as a small project snapshot (its precomps included), so it can be pasted into
+// any comp: the main timeline, a precomp, or another project. Un-precompose puts a precomp's layers back.
+Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* AurMenuAction(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* marker, int idx);   // Assembly-CSharp__4.cpp
+static String_t* g_aurClip = NULL;
+extern "C" void* il2cpp_gchandle_new(Il2CppObject* obj, bool pinned);
+extern "C" void il2cpp_gchandle_free(void* gchandle);
+static void* g_aurClipH = NULL;
+static char g_aurClipName[64] = "";
+static int AurLCount(List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* l) { return List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(l, List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var); }
+static Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* AurLAt(List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* l, int i) { return List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(l, i, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var); }
+static void AurLToast(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* a, String_t* name)
+{
+	char buf[160]; int n = snprintf(buf, sizeof buf, "%s", a);
+	if (name != NULL) for (int i = 0; i < name->____stringLength && n < 150; i++) { Il2CppChar ch = (&name->____firstChar)[i]; buf[n++] = ch < 128 ? (char)ch : '?'; }
+	buf[n] = 0;
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(buf), NULL);
+}
+static bool AurLCopy(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* tmp = (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A*)il2cpp_codegen_object_new(Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
+	Composition__ctor_m56D2450F6AF8DCC0FD20352BC97E8E8C355D4127(tmp, NULL);
+	List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_inline(tmp->___layers, l, List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
+	String_t* json = ProjectIO_Snapshot_m639BD15A8AB76FFCD034B32F2DD4263683821D81(tmp, c->___timeline, NULL);
+	List_1_Clear_m094A9AC5460FA8AC77D117E7DB6E2A7BA4D5E2E1_inline(tmp->___layers, List_1_Clear_m094A9AC5460FA8AC77D117E7DB6E2A7BA4D5E2E1_RuntimeMethod_var);
+	if (json == NULL) return false;
+	if (g_aurClipH) il2cpp_gchandle_free(g_aurClipH);
+	g_aurClip = json; g_aurClipH = il2cpp_gchandle_new((Il2CppObject*)json, false);
+	return true;
+}
+void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx)
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Func_1_tED595B1F53147754E2D4C32830724898BCDBB8BD_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AurFXController_U3CRestoreU3Eb__287_0_mDB01590A6FBADF709C6B0E091A36C9103EBED126_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Clear_m094A9AC5460FA8AC77D117E7DB6E2A7BA4D5E2E1_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569_RuntimeMethod_var);
+	if (c == NULL || c->___comp == NULL || c->___timeline == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	int n = AurLCount(layers);
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (idx >= 0 && idx < n) ? AurLAt(layers, idx) : NULL;
+	if (op == 'C' || op == 'X')
+	{
+		if (l == NULL || !AurLCopy(c, l)) { AurLToast(c, "Couldn't copy the layer", NULL); return; }
+		if (op == 'X')
+		{
+			c->___sel = idx;
+			AurFXController_DeleteSelected_m2700D32610E929AF6EF0977FBE686CB56EBA6714(c, NULL);
+			il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var);
+			// still there: the delete was refused (locked layer etc.), it was only copied
+			if (List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(c->___comp->___layers, l, List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var) < 0) AurLToast(c, "Cut ", l->___name);
+		}
+		else AurLToast(c, "Copied ", l->___name);
+		return;
+	}
+	if (op == 'P')
+	{
+		if (g_aurClip == NULL) { AurLToast(c, "Nothing copied yet", NULL); return; }
+		// load into a scratch timeline so the comp's length, fps, size and markers stay as they are
+		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* tl = (Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71*)il2cpp_codegen_object_new(Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71_il2cpp_TypeInfo_var);
+		Timeline__ctor_mBC2C9B0303AD8AB86B4F4C133C8CA211327D1EA7(tl, NULL);
+		Func_1_tED595B1F53147754E2D4C32830724898BCDBB8BD* prov = (Func_1_tED595B1F53147754E2D4C32830724898BCDBB8BD*)il2cpp_codegen_object_new(Func_1_tED595B1F53147754E2D4C32830724898BCDBB8BD_il2cpp_TypeInfo_var);
+		Func_1__ctor_mD23ACB8CE7D323867F05AECB9E43C228F97D692B(prov, c, (intptr_t)((void*)AurFXController_U3CRestoreU3Eb__287_0_mDB01590A6FBADF709C6B0E091A36C9103EBED126_RuntimeMethod_var), NULL);
+		Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* got = ProjectIO_FromSnapshot_m29E0573A07781447529E66FD7B5350AFC77F1407(g_aurClip, prov, (TextureU5BU5D_t0C3F884241E8243E791A31B920CAA89212888E46*)NULL, tl, NULL);
+		if (got == NULL || got->___layers == NULL || AurLCount(got->___layers) == 0) { AurLToast(c, "Couldn't paste", NULL); return; }
+		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+		int pos = (idx >= 0 && idx < n) ? idx + 1 : n;
+		int k = AurLCount(got->___layers);
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* first = NULL;
+		for (int i = 0; i < k; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* nl = AurLAt(got->___layers, i);
+			if (first == NULL) first = nl;
+			List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF(layers, pos + i, nl, List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
+		}
+		c->___sel = pos + k - 1;
+		AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+		AurLToast(c, "Pasted ", first != NULL ? first->___name : NULL);
+		return;
+	}
+	if (op == 'U')
+	{
+		if (l == NULL || l->___precomp == NULL || l->___precomp->___layers == NULL) { AurLToast(c, "Not a precomp", NULL); return; }
+		List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* inner = l->___precomp->___layers;
+		int k = AurLCount(inner);
+		if (k == 0) { AurLToast(c, "The precomp is empty", NULL); return; }
+		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+		bool remap = AurFXController_RemapP_mBE202FBFABA81401478343F1BD140DC291D7C6E7(c, l, NULL) != NULL;
+		// inner time at the precomp's start vs outer time: shift the layers so they play at the same moments
+		float delta = Layer_InnerTime_mF9C7CF0D980C6D3AF6FB56BEF0836EE59354883D(l, l->___inPoint, (bool)0, NULL) - l->___inPoint;
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* moved[256]; int m = 0;
+		for (int i = 0; i < k && m < 256; i++) moved[m++] = AurLAt(inner, i);
+		List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569(layers, idx, List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569_RuntimeMethod_var);
+		for (int i = 0; i < m; i++)
+		{
+			if (fabsf(delta) > 0.0001f) AurFXController_ShiftLayer_mF3564B4ACA1FCB4EF77AD13015759F75C6A777B4(c, moved[i], -delta, NULL);
+			List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF(layers, idx + i, moved[i], List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
+		}
+		List_1_Clear_m094A9AC5460FA8AC77D117E7DB6E2A7BA4D5E2E1_inline(inner, List_1_Clear_m094A9AC5460FA8AC77D117E7DB6E2A7BA4D5E2E1_RuntimeMethod_var);
+		c->___sel = idx + m - 1;
+		AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+		char msg[96];
+		snprintf(msg, sizeof msg, remap ? "Un-precomposed %d layer%s (the precomp's time remap and effects were removed)" : "Un-precomposed %d layer%s", m, m == 1 ? "" : "s");
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(msg), NULL);
+		return;
+	}
+}
+// rows added to the layer menus, after Duplicate
+static void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int idx)
+{
+	if (c == NULL || c->___comp == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (idx >= 0 && idx < AurLCount(layers)) ? AurLAt(layers, idx) : NULL;
+	String_t* none = il2cpp_codegen_string_new_wrapper("");
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Copy Layer"), none, AurMenuAction(c, "\x01LC", idx), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Cut Layer"), none, AurMenuAction(c, "\x01LX", idx), (bool)0, (bool)0, (bool)0, NULL);
+	if (g_aurClip != NULL)
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Paste Layer"), il2cpp_codegen_string_new_wrapper("above this one"), AurMenuAction(c, "\x01LP", idx), (bool)0, (bool)0, (bool)0, NULL);
+	if (l != NULL && l->___precomp != NULL)
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Un-precompose"), il2cpp_codegen_string_new_wrapper("puts its layers back here"), AurMenuAction(c, "\x01LU", idx), (bool)0, (bool)0, (bool)0, NULL);
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ApplyHit_m59B2B8FE55BFED43CF45ABDAE5AA486EC2EBC89D (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, QHit_tD43D43147EAD71BBB9C9E666C0BCEEB692F2A1F2* ___0_h, const RuntimeMethod* method) 
 {
@@ -122952,6 +123082,7 @@ IL_00c2:
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_35 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_35, L_34, (intptr_t)((void*)U3CU3Ec__DisplayClass1008_0_U3CQuickLayerMenuU3Eb__2_m03EF06CA9AD5905315901E8DC7BC7BEF50F9EB39_RuntimeMethod_var), NULL);
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, _stringLiteral083CE663F0EC95D74B0FD263119C03B03641DBA4, _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709, L_35, (bool)0, (bool)0, (bool)0, NULL);
+		AurLayerMenuItems(__this, ___0_idx);   // AurFX
 		//<source_info:Assets/Scripts/AurFXQuick.cs:464>
 		U3CU3Ec__DisplayClass1008_0_t59DF48FB01F466F475A16F6547653DDBCB7C0CA6* L_36 = V_0;
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_37 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);

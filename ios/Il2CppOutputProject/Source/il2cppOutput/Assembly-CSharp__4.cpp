@@ -17848,6 +17848,31 @@ static bool AurJuggTap(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B2
 	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Cancel"), il2cpp_codegen_string_new_wrapper(""), (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)NULL, (bool)0, (bool)0, (bool)0, NULL);
 	return true;
 }
+// AurFX layer menu (Copy / Cut / Paste / Un-precompose): an Action on a stand-alone copy of this closure
+// with marker "\x01L<op>" and the layer index in ff.Item2; AurJuggPick runs it via AurLayerCmd (Assembly-CSharp__1.cpp).
+IL2CPP_EXTERN_C RuntimeClass* U3CU3Ec__DisplayClass605_0_tF7A9F17C09822A5544B75786302E9C1361FB01E7_il2cpp_TypeInfo_var;
+void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx);
+Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* AurMenuAction(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* marker, int idx)
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass605_0_tF7A9F17C09822A5544B75786302E9C1361FB01E7_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass605_3_U3CFlowEditorGroupU3Eb__27_m02702923C5C8D42B023A60059BB3111FF93E4A41_RuntimeMethod_var);
+	U3CU3Ec__DisplayClass605_0_tF7A9F17C09822A5544B75786302E9C1361FB01E7* o0 = (U3CU3Ec__DisplayClass605_0_tF7A9F17C09822A5544B75786302E9C1361FB01E7*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass605_0_tF7A9F17C09822A5544B75786302E9C1361FB01E7_il2cpp_TypeInfo_var);
+	U3CU3Ec__DisplayClass605_0__ctor_m2C7EE29D6B4A8FE6A46D026EF1975BBDBC364241(o0, NULL);
+	o0->___U3CU3E4__this = c;
+	Il2CppCodeGenWriteBarrier((void**)(&o0->___U3CU3E4__this), (void*)c);
+	U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799* o = (U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799_il2cpp_TypeInfo_var);
+	U3CU3Ec__DisplayClass605_3__ctor_m31582A5390B06C65A6ADBCD7E83753969AE8A6FF(o, NULL);
+	o->___CSU24U3CU3E8__locals2 = o0;
+	Il2CppCodeGenWriteBarrier((void**)(&o->___CSU24U3CU3E8__locals2), (void*)o0);
+	o->___ff.___Item1 = il2cpp_codegen_string_new_wrapper(marker);
+	Il2CppCodeGenWriteBarrier((void**)(&o->___ff.___Item1), (void*)o->___ff.___Item1);
+	o->___ff.___Item2 = (float)idx;
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* act = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+	Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(act, o, (intptr_t)((void*)U3CU3Ec__DisplayClass605_3_U3CFlowEditorGroupU3Eb__27_m02702923C5C8D42B023A60059BB3111FF93E4A41_RuntimeMethod_var), NULL);
+	return act;
+}
 // true when this closure was one of the menu options (and it was run)
 static bool AurJuggPick(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B279FD2850799* __this)
 {
@@ -17855,6 +17880,7 @@ static bool AurJuggPick(U3CU3Ec__DisplayClass605_3_tF62D8480853CE1A4675ED7A5A26B
 	if (m == NULL || m->____stringLength != 3 || (&m->____firstChar)[0] != 1) return false;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c = __this->___CSU24U3CU3E8__locals2 != NULL ? __this->___CSU24U3CU3E8__locals2->___U3CU3E4__this : NULL;
 	if (c == NULL) return true;
+	if ((&m->____firstChar)[1] == (Il2CppChar)'L') { AurLayerCmd(c, (int)(&m->____firstChar)[2], (int)__this->___ff.___Item2); return true; }
 	if (AurJuggIs(m, "\x01J1")) AurJuggRun(c, 1);
 	else if (AurJuggIs(m, "\x01JA")) AurJuggRun(c, 2);
 	else if (AurJuggIs(m, "\x01JG"))

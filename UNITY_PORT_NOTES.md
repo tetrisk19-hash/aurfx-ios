@@ -109,3 +109,14 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
   bars. It now remembers each layer's last known texture size (128 layers) and uses that.
 - `FillRect` on a precomp uses the inner clip's rect; it now also multiplies by the inner clip's own scale, so
   Fill on a jugg precomp of an already-filled clip doesn't zoom twice.
+
+## 15. Layer menu: Copy / Cut / Paste Layer, Un-precompose
+- Added after "Duplicate" in `OpenLayerMenu` and `QuickLayerMenu` (`AurLayerMenuItems`, Assembly-CSharp__1.cpp).
+  Each row's Action is a stand-alone `DisplayClass605_3` with marker "\x01L<op>" and the layer index in ff.Item2
+  (`AurMenuAction`, Assembly-CSharp__4.cpp); `b__27` -> `AurJuggPick` -> `AurLayerCmd`.
+- Copy: `ProjectIO.Snapshot` of a temporary comp holding just that layer (nested precomps come along), kept in a
+  rooted string, so it pastes into any comp or project. Cut = Copy + `DeleteSelected`.
+- Paste: `ProjectIO.FromSnapshot` into a scratch Timeline (the comp's length/fps/size/markers stay), layers
+  inserted above the layer the menu was opened on; one undo step. Times are kept as copied; parenting is dropped.
+- Un-precompose: the precomp layer is replaced by its inner layers in order, shifted by
+  `InnerTime(in) - in` with `ShiftLayer`; the precomp layer's own effects/time remap/transform are dropped.
