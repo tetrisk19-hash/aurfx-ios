@@ -70792,7 +70792,7 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 		{
 			bool lead = t0 >= 0.0f;
 			if (lead) EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, t0, 0.0f, NULL);
-			EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, in, AurJRand(1.0f, 2.0f), NULL);
+			EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, in, g_aurJuggHigh ? AurJRand(2.0f, 3.0f) : AurJRand(1.0f, 2.0f), NULL);   // high freq: bigger hit
 			EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, t2, 0.0f, NULL);
 			if (AurJKeys(amp) < (lead ? 3 : 2)) EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(amp, in + (ke + 1) * f, 0.0f, NULL);   // never leave it without its end key
 			if (lead) { AurJEase(amp, 0, 0.77f, 0.02f, 0.96f, 0.48f); AurJEase(amp, 1, 0.09f, 0.80f, 0.30f, 0.93f); }   // jugg shake in, jugg shake

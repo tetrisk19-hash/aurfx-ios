@@ -146,4 +146,5 @@ preview). The export's own Twixtor frames still use full-size RIFE.
 ## 18. Auto Jugg high freq
 
 The jugg shake card's sheet adds "Auto Jugg high freq: selected clip / all clips" (markers `\x01JH`,
-`\x01JI` → `AurJuggRun` modes 3/4). Same as Auto Jugg but S_Shake Frequency is random 7.5–8.5.
+`\x01JI` → `AurJuggRun` modes 3/4). Same as Auto Jugg but S_Shake Frequency is random 7.5–8.5 and the
+Overall Amplitude start key is 2–3 instead of 1–2.
