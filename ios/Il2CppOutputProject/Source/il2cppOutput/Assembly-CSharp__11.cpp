@@ -6226,7 +6226,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SShakeEffect__ctor_m3E066B6A105F895FD644
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___moBlurLen), (void*)L_22);
 		//<source_info:Assets/Scripts/Effects/ShakeEffects.cs:40>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_23;
-		L_23 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteralFD14F6B50F55DEE7CCA9BC116D0C4F6214E463B7, (0.0f), (0.0f), (100000.0f), NULL);
+		L_23 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteralFD14F6B50F55DEE7CCA9BC116D0C4F6214E463B7, (0.123000003f), (0.0f), (1.0f), NULL);   // AurFX: AE-style seed 0-1, default 0.123
 		NullCheck(L_23);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_24;
 		L_24 = EffectParam_Slider_m17D83A3A0F3BCB258403063E69EBC2B67AE2052F(L_23, (0.0f), (100.0f), NULL);
@@ -6515,7 +6515,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float SShakeEffect_RandComp_m831031B59519A5CE
 		//<source_info:Assets/Scripts/Effects/ShakeEffects.cs:96>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___seed;
 		NullCheck(L_0);
-		float L_1 = fmodf(L_0->___value, 1000.0f);   // AurFX: huge seeds lost float precision and flattened the shake
+		// AurFX: Seed works like Sapphire in AE (0-1, 3 decimals). The shake uses seed x 1000, so an old
+		// project's seed N (0-100000 scale) shows as N/1000 and keeps exactly the same shake.
+		if (L_0->___value > 1.0f && (L_0->___keys == NULL || L_0->___keys->____size == 0))
+		{
+			float aurNew = floorf(fmodf(L_0->___value, 1000.0f) + 0.5f) / 1000.0f;
+			L_0->___value = aurNew; L_0->___staticValue = aurNew;
+		}
+		float L_1 = L_0->___value > 1.0f ? fmodf(L_0->___value, 1000.0f) : L_0->___value * 1000.0f;
 		float L_2 = ___2_salt;
 		(&V_0)->___sd = ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_1, (17.3099995f))), L_2));
 		//<source_info:Assets/Scripts/Effects/ShakeEffects.cs:97>

@@ -95,3 +95,10 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
 - Scrub detection fixed: it now only counts a *different* frame requested within 0.3 s; before, the redraw
   every 0.12 s counted as scrubbing forever, so the paused preview never got the full-size frame.
 - `AurJuggRun` ignores repeat taps within 1 s of the last run (taps queued while the app was busy).
+
+## 13. S_Shake Seed like AE, Auto Jugg re-run
+- S_Shake Seed: 0-1, default 0.123 (Sapphire style). The shake math uses seed x 1000; a seed above 1 (old
+  0-100000 projects) is read as before and, unless keyframed, rewritten once to N/1000 so the shake is unchanged.
+  `AurFXController.Fmt` shows a 3rd decimal for values under 1 when needed.
+- Auto Jugg on a clip that already has its "Jugg Shake" adjustment layer (same in/out) re-randomizes that layer
+  instead of adding another; Twixtor/precomp/time remap were already skipped when present.

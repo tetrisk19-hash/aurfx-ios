@@ -56234,6 +56234,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* AurFXController_Fmt_m37A861864E0D91
 	}
 	{
 		String_t* L_4;
+		// AurFX: values under 1 get a 3rd decimal (S_Shake Seed 0.123 like AE)
+		if (fabsf(___0_v) < 1.0f && fabsf(___0_v * 100.0f - floorf(___0_v * 100.0f + 0.5f)) > 0.001f) return Single_ToString_m3F2C4433B6ADFA5ED8E3F14ED19CD23014E5179D((&___0_v), il2cpp_codegen_string_new_wrapper("0.###"), NULL);
 		L_4 = Single_ToString_m3F2C4433B6ADFA5ED8E3F14ED19CD23014E5179D((&___0_v), _stringLiteral5FC53BD3D516B161E7B256500726EB8B00A2D1C2, NULL);
 		return L_4;
 	}
@@ -70689,11 +70691,26 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 	for (int i = 0; i + 1 < AurJKeys(rp); i++) AurJEase(rp, i, 0.09f, 0.80f, 0.15f, 0.95f);
 	// the shake
 	float in = l->___inPoint, out = l->___outPoint, dur = out - in;
-	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* adj = (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*)il2cpp_codegen_object_new(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55_il2cpp_TypeInfo_var);
-	Layer__ctor_mF552C887E7F3ABEE94A276D2F2E6B50D93D20422(adj, AurJS("Jugg Shake"), NULL);
-	Layer_MakeAdjustment_mEF2641530410CBE3DFD13872D8211F90EBB6F487(adj, NULL);
 	float t0 = in - 3.0f * f;
-	adj->___inPoint = t0 > 0.0f ? t0 : 0.0f;
+	float adjIn = t0 > 0.0f ? t0 : 0.0f;
+	// this clip already has its jugg shake (Auto Jugg run before): re-randomize that one, don't stack another
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* adj = NULL;
+	String_t* jname = AurJS("Jugg Shake");
+	int nl = List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(layers, List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var);
+	for (int i = 0; i < nl && adj == NULL; i++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* o = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
+		if (o != NULL && o != l && String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(o->___name, jname, NULL)
+			&& fabsf(o->___inPoint - adjIn) < 0.5f * f && fabsf(o->___outPoint - out) < 0.5f * f) adj = o;
+	}
+	bool fresh = adj == NULL;
+	if (fresh)
+	{
+		adj = (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*)il2cpp_codegen_object_new(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55_il2cpp_TypeInfo_var);
+		Layer__ctor_mF552C887E7F3ABEE94A276D2F2E6B50D93D20422(adj, jname, NULL);
+		Layer_MakeAdjustment_mEF2641530410CBE3DFD13872D8211F90EBB6F487(adj, NULL);
+	}
+	adj->___inPoint = adjIn;
 	adj->___outPoint = out;
 	Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* sh = AurFXController_EnsureFx_mAE77BD5D60EFFB91825F7832C6AAAA88B34777DC(c, adj, AurJS("S_Shake"), NULL);
 	if (sh != NULL)
@@ -70718,7 +70735,7 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 			else AurJEase(amp, 0, 0.09f, 0.80f, 0.30f, 0.93f);
 		}
 	}
-	List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_inline(layers, adj, List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
+	if (fresh) List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_inline(layers, adj, List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
 }
 // mode 1: the selected clip, 2: every clip in the comp
 void AurJuggRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int mode)
