@@ -192,3 +192,10 @@ Overall Amplitude start key is 2–3 instead of 1–2.
 - **Same-picture frames skip RIFE**: before the AI in-between, `AurSameFrames` shrinks both
   Twixtor frames to 128x72 and compares them; if no channel differs by more than 2 (black,
   frozen or duplicate frames) frame a is copied straight through and RIFE is not run.
+- **Export log**: while an export runs, `Documents/AuraFX_export_log.txt` (Files app) lists per frame
+  what each video asked for (`E`/`V` lines), what the frame reader returned (`S`/`G`/`H`) and the
+  Twixtor pairs (`T`). It is rewritten by each export.
+- **Stale export frames**: four failed stills while editing (`scrubFails >= 4`) moved a video to the
+  video player for good, and in an export that player kept showing one stale frame (clip 1 stuck on
+  frame 462; earlier, clip 2 showing another part of its file). The export now resets `scrubFails`
+  for every video when it starts, so all of them use the frame reader.

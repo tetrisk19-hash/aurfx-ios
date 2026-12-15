@@ -13524,6 +13524,10 @@ IL_04c2_1:
 				VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* L_184 = L_183->___video;
 				NullCheck(L_184);
 				VideoLayerSource_PrimeForExport_m696F1FC247792F7C31C69F1AE196FDA2AB75ACD4(L_184, NULL);
+				// AurFX: four failed stills while editing switch a video to the video player for good, and in an
+				// export that player showed stale frames (a clip stuck on one picture, or another part of the
+				// file). Each export starts every video on the frame reader again.
+				L_184->___scrubFails = 0;
 			}
 
 IL_0513_1:
