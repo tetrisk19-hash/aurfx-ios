@@ -4651,6 +4651,8 @@ IL_011b:
 		int32_t L_37 = V_0;
 		il2cpp_codegen_runtime_class_init_inline(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7_il2cpp_TypeInfo_var);
 		VideoLayerSource_AurStillAsk_mCB32C9CF4E70F6667A3F7993C3E8DCAC6E22C101(G_B15_3, G_B15_2, G_B15_1, G_B15_0, L_37, NULL);
+		// AurFX: a picture the reader already had is answered at once: show it now, not next frame
+		if (VideoLayerSource_ShowStill_m3C37E8347C7690FEC881C34A430E4871DB428D17(__this, __this->___scrubAsked, NULL)) __this->___stillGot = __this->___scrubAsked;
 	}
 
 IL_0131:

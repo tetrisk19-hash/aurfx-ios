@@ -70872,6 +70872,7 @@ extern "C" double AurStillStat(int k);
 extern "C" void AurStillStatReset();
 extern "C" int g_aurExpRifeN; extern "C" float g_aurExpRifeT;
 extern "C" int g_aurExpFrames; extern "C" int g_aurExpStuck; extern "C" float g_aurExpWaitT; extern "C" int g_aurExpPasses;
+extern "C" void AurExportState(int on, float prog);
 void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
 	// resets the export counters when an export starts (the timing popups were removed)
@@ -70883,6 +70884,9 @@ void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c
 		g_aurExpFrames = 0; g_aurExpStuck = 0; g_aurExpWaitT = 0.0f; g_aurExpPasses = 0;
 	}
 	else if (!c->___exporting && s_on) s_on = false;
+	// tell the native side, so leaving the app mid-export posts an "Export paused" notification
+	float total = c->___timeline != NULL ? c->___timeline->___duration * fmaxf(1.0f, c->___timeline->___fps) : 0.0f;
+	AurExportState(c->___exporting ? 1 : 0, total > 0.0f ? (float)g_aurExpFrames / total : 0.0f);
 }
 static bool AurLCopy(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
 {

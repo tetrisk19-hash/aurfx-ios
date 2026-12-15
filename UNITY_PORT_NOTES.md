@@ -183,3 +183,9 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   clips outside their in/out, which never draw and never get frames, so every frame ran all 24.
   `TwixtorEffect.Render` now records the effects drawn in the current pass (`AurTwixDrawn`,
   pass id bumped at each pass start) and `TwixMore` only waits for those.
+- **Export paused notification**: `AurExportState(on, progress)` (AurPhone.mm) is called every
+  frame from `AurExportWatch`. Leaving the app during an export posts a local notification
+  ("Export paused … at N%"); it is removed when the app comes back. Permission is asked at the
+  first export. `UserNotifications.framework` was added to the Xcode project next to Speech.
+- **Instant cached frames**: `AurStill ask:` answers at once when the picture is already decoded
+  (the last few frames), and `Still` shows it in the same call, saving a frame of waiting per pass.

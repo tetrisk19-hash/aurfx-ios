@@ -7,6 +7,7 @@
 #import <PhotosUI/PhotosUI.h>
 #import <Speech/Speech.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
+#import <UserNotifications/UserNotifications.h>
 
 extern "C" void UnitySendMessage(const char* obj, const char* method, const char* msg);
 
@@ -131,6 +132,15 @@ static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // expo
     {
         want = t; wantNo = no;
         if (busy) return;
+        // already decoded (the reader keeps the last few pictures): answer now, so the export
+        // doesn't wait a frame for the background queue
+        NSData* hit = nil;
+        if (!seqBroken)
+        {
+            for (int i = 0; i < 2 && !hit; i++) if (oldD[i] && t >= oldT[i] - 1e-4 && t < oldN[i] - 1e-4) hit = oldD[i];
+            if (!hit && curD && nextD && t >= curT - 1e-4 && t < nextT - 1e-4) hit = curD;
+        }
+        if (hit) { lastAsk = t; self.px = hit; self.w = sw; self.h = sh; self.done = no; gStillSeq++; return; }
         busy = YES;
     }
     dispatch_async(q, ^{ [self work]; });
@@ -1119,3 +1129,53 @@ extern "C"
 // Twixtor export diagnostics. Turned off: kept as no-ops so the calls in the generated code still link.
 extern "C" void AurTwixLog(int, long long, long long, long long, float, long long, long long, int, int) {}
 extern "C" void AurTwixMark(int, int) {}
+
+// ---------------------------------------------------------------- export paused notification
+// iOS suspends the app (and its GPU work) in the background, so an export can't keep going there.
+// When the app is left during an export, post a notification that brings the person back; the
+// export continues where it stopped. The notification is cleared when the app comes back.
+static int gExpOn = 0; static float gExpProg = 0.0f; static BOOL gExpAsked = NO, gExpObs = NO;
+static NSString* const kAurExpNote = @"aurfx.export.paused";
+static void AurExpObserve()
+{
+    if (gExpObs) return;
+    gExpObs = YES;
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification* n) {
+        if (!gExpOn) return;
+        __block UIBackgroundTaskIdentifier bg = [[UIApplication sharedApplication] beginBackgroundTaskWithExpirationHandler:^{
+            [[UIApplication sharedApplication] endBackgroundTask:bg]; bg = UIBackgroundTaskInvalid; }];
+        UNMutableNotificationContent* c = [UNMutableNotificationContent new];
+        c.title = @"Export paused";
+        int pct = (int)lroundf(fmaxf(0.0f, fminf(1.0f, gExpProg)) * 100.0f);
+        c.body = pct > 0 && pct < 100
+            ? [NSString stringWithFormat:@"Your export is at %d%%. Open AuraFX to finish it.", pct]
+            : @"Open AuraFX to finish your export.";
+        c.sound = [UNNotificationSound defaultSound];
+        UNNotificationRequest* r = [UNNotificationRequest requestWithIdentifier:kAurExpNote content:c
+            trigger:[UNTimeIntervalNotificationTrigger triggerWithTimeInterval:1 repeats:NO]];
+        [[UNUserNotificationCenter currentNotificationCenter] addNotificationRequest:r withCompletionHandler:^(NSError* e) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                if (bg != UIBackgroundTaskInvalid) { [[UIApplication sharedApplication] endBackgroundTask:bg]; bg = UIBackgroundTaskInvalid; } });
+        }];
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:UIApplicationWillEnterForegroundNotification object:nil queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification* n) {
+        UNUserNotificationCenter* nc = [UNUserNotificationCenter currentNotificationCenter];
+        [nc removePendingNotificationRequestsWithIdentifiers:@[ kAurExpNote ]];
+        [nc removeDeliveredNotificationsWithIdentifiers:@[ kAurExpNote ]];
+    }];
+}
+// called every frame: on = exporting, prog = 0..1
+extern "C" void AurExportState(int on, float prog)
+{
+    if (on && !gExpOn)
+    {
+        AurExpObserve();
+        if (!gExpAsked)
+        {
+            gExpAsked = YES;
+            [[UNUserNotificationCenter currentNotificationCenter] requestAuthorizationWithOptions:(UNAuthorizationOptionAlert | UNAuthorizationOptionSound)
+                completionHandler:^(BOOL granted, NSError* e) {}];
+        }
+    }
+    gExpOn = on; gExpProg = prog;
+}
