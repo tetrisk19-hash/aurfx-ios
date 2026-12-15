@@ -58,13 +58,13 @@ jobs:
           mkdir Payload
           cp -R dd/Build/Products/Release-iphoneos/*.app Payload/
           ls -la Payload Payload/*.app
-          zip -qry AurFX.ipa Payload
-          ls -la AurFX.ipa
+          zip -qry AuraFX.ipa Payload
+          ls -la AuraFX.ipa
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: AurFX
-          path: AurFX.ipa
+          name: AuraFX
+          path: AuraFX.ipa
           retention-days: 14
           compression-level: 0
       - uses: actions/upload-artifact@v4
@@ -79,7 +79,7 @@ jobs:
           RESULT: ${{ job.status }}
         run: |
           mkdir status && cd status
-          { echo "$RESULT"; echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; ls -la ../AurFX.ipa; xcodebuild -version; } > result.txt 2>&1 || true
+          { echo "$RESULT"; echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; ls -la ../AuraFX.ipa; xcodebuild -version; } > result.txt 2>&1 || true
           grep -nE "error:|fatal error|Undefined symbol|ld: |BUILD|AurPhone.mm|AurVideoExporter.mm" ../build.log 2>/dev/null | cut -c1-600 | tail -200 > errors.txt || true
           tail -150 ../build.log 2>/dev/null | cut -c1-1500 > tail.txt || true
           git init -q -b build-status && git add -A

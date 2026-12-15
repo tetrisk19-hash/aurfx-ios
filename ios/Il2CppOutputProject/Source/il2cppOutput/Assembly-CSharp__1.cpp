@@ -29956,7 +29956,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpenProjectActions_m821E
 		U3CU3Ec__DisplayClass212_0_t73F2F55CA1673D2238E657224191BE428282AB70* L_12 = V_0;
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_13 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_13, L_12, (intptr_t)((void*)U3CU3Ec__DisplayClass212_0_U3COpenProjectActionsU3Eb__3_m254EED425F0E59204415F319D21D7D619799C382_RuntimeMethod_var), NULL);
-		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, _stringLiteral947185D612C242843A84DC00466333342112C82B, _stringLiteral91BFBEF78D8F16143BD4283804E753A972D22B27, L_13, (bool)0, (bool)0, (bool)0, NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, _stringLiteral947185D612C242843A84DC00466333342112C82B, il2cpp_codegen_string_new_wrapper("share it with its clips so others can open it in AuraFX") /* AurFX: app renamed AuraFX */, L_13, (bool)0, (bool)0, (bool)0, NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:734>
 		//<source_info:Assets/Scripts/AurFXController.cs:735>
 		//<source_info:Assets/Scripts/AurFXController.cs:736>
@@ -73174,7 +73174,7 @@ IL_0205:
 IL_021f:
 	{
 		//<source_info:Assets/Scripts/AurFXImport.cs:47>
-		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(__this, _stringLiteralD968EA0AB06D8A12EF17CAE49058F2D994ABFD95, NULL);
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(__this, il2cpp_codegen_string_new_wrapper("That isn't an AuraFX project (they end in .aurfx)") /* AurFX: app renamed AuraFX */, NULL);
 		//<source_info:Assets/Scripts/AurFXImport.cs:47>
 		U3CU3Ec__DisplayClass557_0_t2AAF1002D62E31310E254BB089A61A07C259F19E* L_92 = V_0;
 		NullCheck(L_92);
@@ -86860,7 +86860,7 @@ IL_005d:
 		//<source_info:Assets/Scripts/AurFXMenu.cs:74>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_5 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_5, __this, (intptr_t)((void*)AurFXController_U3COpenEditorMenuU3Eb__674_1_m0112B6E4C077780371C1CFE91E3E75A405192C5A_RuntimeMethod_var), NULL);
-		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, _stringLiteral80846D68F2AD75BE3322552E76BEA117318C480A, _stringLiteral91BFBEF78D8F16143BD4283804E753A972D22B27, L_5, (bool)0, (bool)0, (bool)0, NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, _stringLiteral80846D68F2AD75BE3322552E76BEA117318C480A, il2cpp_codegen_string_new_wrapper("share it with its clips so others can open it in AuraFX") /* AurFX: app renamed AuraFX */, L_5, (bool)0, (bool)0, (bool)0, NULL);
 		//<source_info:Assets/Scripts/AurFXMenu.cs:75>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_6 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_6, __this, (intptr_t)((void*)AurFXController_LeaveEditor_mDEC7282DCE7CFB7C6251F280FB5A8C02EBEFC131_RuntimeMethod_var), NULL);

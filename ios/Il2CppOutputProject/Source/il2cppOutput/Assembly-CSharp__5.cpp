@@ -20974,7 +20974,7 @@ IL_01fe:
 
 IL_0265:
 	{
-		G_B25_0 = _stringLiteral83B4291C52DF7AECE304D9FA93DFA18288361584;
+		G_B25_0 = il2cpp_codegen_string_new_wrapper(". The video is in the Files app under AuraFX") /* AurFX: app renamed AuraFX */;
 		G_B25_1 = G_B24_0;
 		G_B25_2 = G_B24_1;
 		G_B25_3 = G_B24_2;
@@ -20996,7 +20996,7 @@ IL_026a:
 
 IL_0271:
 	{
-		G_B28_0 = _stringLiteralF582CE2C057F9D3598E239550C4EF73BAD70BDD0;
+		G_B28_0 = il2cpp_codegen_string_new_wrapper("AuraFX isn't allowed to add to Photos. Turn it on in Settings, Privacy, Photos. The video is in the Files app under AuraFX") /* AurFX: app renamed AuraFX */;
 		G_B28_1 = G_B26_0;
 		G_B28_2 = G_B26_1;
 		G_B28_3 = G_B26_2;

@@ -11,7 +11,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>AurFX</string>
+    <string>AuraFX</string>
     <key>CFBundleExecutable</key>
     <string>${EXECUTABLE_NAME}</string>
     <key>CFBundleIdentifier</key>
@@ -85,11 +85,11 @@
     <key>Unity_LoadingActivityIndicatorStyle</key>
     <integer>-1</integer>
       <key>NSPhotoLibraryAddUsageDescription</key>
-    <string>AurFX saves your finished videos to Photos.</string>
+    <string>AuraFX saves your finished videos to Photos.</string>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>AurFX uses your PC for the AI features.</string>
+    <string>AuraFX uses your PC for the AI features.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
-    <string>AurFX listens to your clips to write captions and line up lyrics.</string>
+    <string>AuraFX listens to your clips to write captions and line up lyrics.</string>
     <key>UIFileSharingEnabled</key>
     <true/>
     <key>LSSupportsOpeningDocumentsInPlace</key>

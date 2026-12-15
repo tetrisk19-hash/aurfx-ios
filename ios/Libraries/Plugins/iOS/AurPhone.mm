@@ -852,7 +852,7 @@ static NSString* HearAll(NSURL* src, NSURL* tmp, double start, double dur, NSStr
     dispatch_semaphore_t sem = dispatch_semaphore_create(0);
     [SFSpeechRecognizer requestAuthorization:^(SFSpeechRecognizerAuthorizationStatus s) { st = s; dispatch_semaphore_signal(sem); }];
     dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER);
-    if (st != SFSpeechRecognizerAuthorizationStatusAuthorized) return @"AurFX isn't allowed to use speech recognition. Turn it on in Settings, AurFX";
+    if (st != SFSpeechRecognizerAuthorizationStatusAuthorized) return @"AuraFX isn't allowed to use speech recognition. Turn it on in Settings, AuraFX";
     SFSpeechRecognizer* rec = [[SFSpeechRecognizer alloc] initWithLocale:[NSLocale localeWithLocaleIdentifier:lang]];
     if (!rec) return @"this iPhone doesn't know that language";
     rec.queue = [NSOperationQueue new];
