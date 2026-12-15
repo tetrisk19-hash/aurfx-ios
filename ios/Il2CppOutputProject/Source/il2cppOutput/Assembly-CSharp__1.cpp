@@ -108463,6 +108463,36 @@ IL_00a4:
 		return;
 	}
 }
+// AuraFX: built-in preset value fixes, applied as an AE preset is put on a layer.
+static bool AurStrIs(String_t* s, const char* a)
+{
+	if (s == NULL) return false;
+	int n = s->____stringLength; const Il2CppChar* c = &s->____firstChar;
+	int i = 0; for (; a[i]; i++) { if (i >= n || c[i] != (Il2CppChar)(unsigned char)a[i]) return false; }
+	return i == n;
+}
+static bool AurStrStarts(String_t* s, const char* a)
+{
+	if (s == NULL) return false;
+	int n = s->____stringLength; const Il2CppChar* c = &s->____firstChar;
+	for (int i = 0; a[i]; i++) { if (i >= n || c[i] != (Il2CppChar)(unsigned char)a[i]) return false; }
+	return true;
+}
+static float AurAeFix(AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* pr, String_t* fx, String_t* key, float v)
+{
+	// The bundled presets store Directional Blur's Direction a quarter turn off: every x shake / x slide /
+	// "x directional blur" says 0 and every y one says 90, while the effect (like AE) blurs vertically at 0.
+	// Turn it back so x presets blur sideways and y presets up and down. The two Cyxfilms blur presets were
+	// stored the AE way already (x blur -90, y blur 0), so they are left alone.
+	if (AurStrIs(fx, "Directional Blur") && AurStrIs(key, "Direction"))
+	{
+		String_t* nm = pr != NULL ? pr->___name : NULL;
+		if (AurStrStarts(nm, "Cyxfilms x blur") || AurStrStarts(nm, "Cyxfilms y blur")) return v;
+		v += 90.0f;
+		if (v > 180.0f) v -= 360.0f;
+	}
+	return v;
+}
 // Method Definition Index: 29153
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ApplyAeNow_m7D74E70D901DAAF6D5243907FEA112EBEC2CC9B0 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* ___1_pr, Dictionary_2_tA348003A3C1CEFB3096E9D2A0BC7F1AC8EC4F710* ___2_d, bool ___3_replace, float ___4_t0, float ___5_stretch, const RuntimeMethod* method) 
 {
@@ -108836,6 +108866,7 @@ IL_017a_2:
 						il2cpp_codegen_runtime_class_init_inline(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6_il2cpp_TypeInfo_var);
 						float L_68;
 						L_68 = AurFXController_JF_m1BFAEDB3EE0B8EE93F5F04CB933CD5F4103B8F8C(L_67, NULL);
+						L_68 = AurAeFix(___1_pr, V_5->___fxName, L_62->___name, L_68);
 						U3CU3Ec__DisplayClass861_3_t24986C9189D9626D464ED676D3D6C7A756A452B7* L_69 = V_11;
 						NullCheck(L_69);
 						EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_70 = L_69->___p;

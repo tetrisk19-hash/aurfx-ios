@@ -217,3 +217,15 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   the matching comp frame (`f`, `done`, `sent`, readout). srcAcc now starts from the frame's own time.
 - `AurExpStop(0)` closes the last part and joins the parts (AVMutableComposition, passthrough export);
   a cancel deletes the parts. Frame readers (`AurStill wake`) restart after the app comes back.
+
+## 22. Preset audit: Directional Blur direction
+- Audit of all 1002 built-in presets against the effects: every preset key maps to a parameter (S_Shake axis
+  names and "Color N R/G/B" are built by helpers; kit effects take their names in KitEffect's cctor lambdas).
+  Angle conventions checked: Drop Shadow (via LayerStyles.Behind, 135 = down-right) and Linear Wipe match AE.
+- Directional Blur was the one that was wrong: the bundled presets store Direction a quarter turn off (x shakes,
+  x slides and "x directional blur" say 0, y ones say 90) while the shader, like AE, blurs vertically at 0.
+  `AurAeFix` (Assembly-CSharp__1.cpp, called from ApplyAeNow on each plain value) adds 90 to it, except for the
+  two Cyxfilms x/y blur presets that were already stored the AE way. Layers that got a preset before this keep
+  their old value; re-apply the preset to fix them.
+- Known approximations left as they are: S_TextureFlux/Spots/Cells/ChromaSpiral are simple kit stand-ins
+  (8 presets) and ignore their colour/frequency/seed values.
