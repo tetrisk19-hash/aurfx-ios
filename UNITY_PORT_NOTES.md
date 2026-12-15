@@ -229,3 +229,10 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   their old value; re-apply the preset to fix them.
 - Known approximations left as they are: S_TextureFlux/Spots/Cells/ChromaSpiral are simple kit stand-ins
   (8 presets) and ignore their colour/frequency/seed values.
+
+## 23. Lighter idle preview
+- `EnsureOutput`: when not exporting, the preview target is capped at the screen's pixel size
+  (min(Screen.w/compW, Screen.h/compH), only when below 1). Effects scale with the target size, so the look
+  is unchanged; export still renders full size.
+- `Update`: the idle re-render that picks up late video/RIFE frames (every 0.12 s with retimed layers, 0.5 s
+  otherwise) backs off to every 2 s once nothing has changed for 3 s.

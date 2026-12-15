@@ -47206,7 +47206,7 @@ IL_09ac:
 	{
 		float L_361 = V_3;
 		float L_362 = __this->___lastRenderT;
-		if ((((float)((float)il2cpp_codegen_subtract(L_361, L_362))) > ((float)(0.119999997f))))
+		if ((((float)((float)il2cpp_codegen_subtract(L_361, L_362))) > ((L_361 - __this->___lastActiveT) > 3.0f ? 2.0f : 0.119999997f)))
 		{
 			goto IL_09f3;
 		}
@@ -47216,7 +47216,7 @@ IL_09e1:
 	{
 		float L_363 = V_3;
 		float L_364 = __this->___lastRenderT;
-		if ((!(((float)((float)il2cpp_codegen_subtract(L_363, L_364))) > ((float)(0.5f)))))
+		if ((!(((float)((float)il2cpp_codegen_subtract(L_363, L_364))) > ((L_363 - __this->___lastActiveT) > 3.0f ? 2.0f : 0.5f))))
 		{
 			goto IL_0ac1;
 		}
@@ -47956,6 +47956,15 @@ IL_0032:
 IL_0037:
 	{
 		V_0 = G_B7_0;
+		// AuraFX: the preview never needs more pixels than the screen has; a bigger comp is drawn at
+		// screen size (effects scale with the target size, so the look is the same) - export is untouched.
+		if (!__this->___exporting && __this->___compW > 0 && __this->___compH > 0)
+		{
+			float aurSw = (float)Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
+			float aurSh = (float)Screen_get_height_m01A3102DE71EE1FBEA51D09D6B0261CF864FE8F9(NULL);
+			float aurCap = fminf(aurSw / (float)__this->___compW, aurSh / (float)__this->___compH);
+			if (aurCap > 0.25f && aurCap < 1.0f) V_0 = fminf(V_0, aurCap);
+		}
 		//<source_info:Assets/Scripts/AurFXController.cs:1952>
 		int32_t L_5 = __this->___compW;
 		float L_6 = V_0;
