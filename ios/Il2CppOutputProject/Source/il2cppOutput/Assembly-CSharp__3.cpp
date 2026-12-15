@@ -12999,7 +12999,7 @@ IL_0041:
 		//<source_info:Assets/Scripts/AurFXController.cs:609>
 		float L_12 = ((float)il2cpp_codegen_subtract(L_10, L_11));
 		int32_t L_13;
-		L_13 = Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline(il2cpp_codegen_cast_double_to_int<int32_t>(((float)il2cpp_codegen_multiply(L_12, (40.0f)))), 0, ((int32_t)39), NULL);   // AurFX: 40 frames at 40 fps
+		L_13 = Mathf_Clamp_m4DC36EEFDBE5F07C16249DA568023C5ECCFF0E7B_inline(il2cpp_codegen_cast_double_to_int<int32_t>(((float)il2cpp_codegen_multiply(L_12, (30.0f)))), 0, ((int32_t)39), NULL);   // AurFX: 40 frames at 30 fps (1.33 s swipe)
 		V_3 = L_13;
 		//<source_info:Assets/Scripts/AurFXController.cs:610>
 		Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3* L_14 = __this->___img;
@@ -13017,7 +13017,7 @@ IL_0041:
 		//<source_info:Assets/Scripts/AurFXController.cs:611>
 		float L_19 = L_12;
 		float L_20;
-		L_20 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)(((float)il2cpp_codegen_subtract(L_19, (1.04999995f)))/(0.800000012f))), NULL);   // AurFX: move up after the 1 s swipe
+		L_20 = Mathf_Clamp01_mA7E048DBDA832D399A581BE4D6DED9FA44CE0F14_inline(((float)(((float)il2cpp_codegen_subtract(L_19, (2.29999995f)))/(1.0f))), NULL);   // AurFX: hold the logo ~1 s after the swipe, then move up over 1 s
 		V_4 = L_20;
 		//<source_info:Assets/Scripts/AurFXController.cs:611>
 		float L_21 = V_4;
@@ -13125,7 +13125,7 @@ IL_0041:
 		NullCheck(L_65);
 		InterfaceActionInvoker1< StyleColor_tFC32BA34A15742AC48D6AACF8A137A6F71F04910 >::Invoke(9, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, L_65, L_69);
 		//<source_info:Assets/Scripts/AurFXController.cs:615>
-		if ((!(((float)L_19) > ((float)(1.89999998f)))))
+		if ((!(((float)L_19) > ((float)(3.3499999f)))))
 		{
 			goto IL_023b;
 		}

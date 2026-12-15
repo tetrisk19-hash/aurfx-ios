@@ -203,3 +203,5 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   set `on` (after a level enough move), so the page's ScrollView scrolled first. For the export
   preview bar (`AurSeeOwns`, the controller kept in `g_aurSeeCtrl` by `BuildSee`) a touch now takes
   the mouse path: jump to the finger, capture the pointer, stop propagation. The page never sees it.
+- **Longer opening**: the 40-frame logo swipe plays at 30 fps (1.33 s), the full logo holds until
+  2.3 s, moves up to the home spot over 1 s and lands at 3.35 s (was 40 fps, move at 1.05 s, land 1.9 s).
