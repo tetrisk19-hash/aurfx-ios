@@ -45863,7 +45863,10 @@ IL_028a_1:
 				il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 				bool L_80;
 				L_80 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_78, L_79, NULL);
-				if (L_80)
+				// AurFX: while exporting, the export drives every video itself. The editor's preview sync
+				// (Twixtor stills, scrub, seek, speed) asked the same clips for other frames, so the export's
+				// frame was never ready and each frame waited out the 300-frame (~10 s) guard.
+				if (L_80 || __this->___exporting)
 				{
 					goto IL_0381_1;
 				}
