@@ -131,3 +131,6 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
   offset is pinned every frame (AurPinStart/Tick/End in `Assembly-CSharp__1.cpp`, hooked from GateBegin,
   Update and the drag router), so a diagonal drag no longer scrolls the page. The Gate check now walks
   ancestors to find the bar.
+- Real cause of the missing end key: precomp layers have outPoint 1e9 ("runs forever"), so the end key
+  landed at ~53,000,000 s. Auto Jugg now takes the clip end from the precomp's inner clips (capped by
+  the comp's duration) and re-uses/fixes shake layers left open-ended by the old bug.

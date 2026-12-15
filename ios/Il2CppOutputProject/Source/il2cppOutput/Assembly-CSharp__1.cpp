@@ -70731,7 +70731,22 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 	if (rp == NULL) { AurFXController_EnableTimeRemap_m2C8E951E9CFDB60F07526D7BC6B49E87F83EB221(c, l, NULL); rp = AurFXController_RemapP_mBE202FBFABA81401478343F1BD140DC291D7C6E7(c, l, NULL); }
 	for (int i = 0; i + 1 < AurJKeys(rp); i++) AurJEase(rp, i, 0.09f, 0.80f, 0.15f, 0.95f);
 	// the shake
-	float in = l->___inPoint, out = l->___outPoint, dur = out - in;
+	float in = l->___inPoint, out = l->___outPoint;
+	// a precomp layer runs "forever" (outPoint 1e9): the clip really ends where its inner clips end
+	if (l->___precomp != NULL && l->___precomp->___layers != NULL)
+	{
+		float innerEnd = 0.0f;
+		int ni = List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(l->___precomp->___layers, List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var);
+		for (int i = 0; i < ni; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* v = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(l->___precomp->___layers, i, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
+			if (v != NULL && v->___outPoint < 100000.0f && v->___outPoint > innerEnd) innerEnd = v->___outPoint;
+		}
+		if (innerEnd > 0.0f && in + innerEnd < out) out = in + innerEnd;
+	}
+	float tlDur = c->___timeline != NULL ? c->___timeline->___duration : 0.0f;
+	if (out > 100000.0f && tlDur > in) out = tlDur;   // still open-ended: stop at the comp's end
+	float dur = out - in;
 	float t0 = in - 3.0f * f;
 	float adjIn = t0 > 0.0f ? t0 : 0.0f;
 	// end key: 0 at 2 frames before the clip's end; long clips (over 2 s) at about half the clip.
@@ -70749,7 +70764,7 @@ static void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 	{
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* o = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
 		if (o != NULL && o != l && String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(o->___name, jname, NULL)
-			&& fabsf(o->___inPoint - adjIn) < 0.5f * f && fabsf(o->___outPoint - adjOut) < 0.5f * f) adj = o;
+			&& fabsf(o->___inPoint - adjIn) < 0.5f * f && (fabsf(o->___outPoint - adjOut) < 0.5f * f || o->___outPoint > 100000.0f)) adj = o;   // also fixes shakes left open-ended by the old bug
 	}
 	bool fresh = adj == NULL;
 	if (fresh)
