@@ -174,3 +174,7 @@ Overall Amplitude start key is 2–3 instead of 1–2.
 - **Export**: while exporting, `Update` skips its per-video preview sync. It asked the same
   clips for other frames (Twixtor stills, scrub, seek) so the export's frame was rarely ready
   and each frame waited out the 300-frame guard (about 10 s a frame).
+- **Export, plain video layers**: every video layer now gets its frames from the in-order reader
+  (`SeekForExport(..., oneByOne: true)`). Plain layers used the VideoPlayer, which seeked for each
+  exported frame. Hidden video layers are skipped (they drew nothing but were still waited for).
+  A live readout toast shows seconds per frame, AI time, video wait and stuck frames every 3 s.

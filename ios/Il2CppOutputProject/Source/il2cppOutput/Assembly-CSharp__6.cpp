@@ -13673,7 +13673,8 @@ IL_05df_1:
 				il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 				bool L_202;
 				L_202 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_201, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
-				if (L_202)
+				// AurFX: a hidden video layer draws nothing, so the export doesn't wait for its frames
+				if (L_202 || !KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_inline((&V_13), KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_RuntimeMethod_var)->___visible)
 				{
 					goto IL_06be_1;
 				}
@@ -13771,7 +13772,9 @@ IL_06ab_1:
 IL_06ac_1:
 			{
 				NullCheck(G_B61_2);
-				VideoLayerSource_SeekForExport_m2548143142683A5B87DF2BDAFEED910722040566(G_B61_2, G_B61_1, (bool)G_B61_0, NULL);
+				// AurFX: every video takes its frames from the in-order reader. Plain layers used the video player,
+				// which seeked (decoding from the last keyframe) for every exported frame.
+				VideoLayerSource_SeekForExport_m2548143142683A5B87DF2BDAFEED910722040566(G_B61_2, G_B61_1, (bool)1, NULL);
 				//<source_info:Assets/Scripts/AurFXiOSExport.cs:99>
 				List_1_tD8F688B4500A40B4CCFB1F98B63CFDDBA5060D55* L_231 = __this->___U3CpendingU3E5__9;
 				TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293* L_232 = V_14;
