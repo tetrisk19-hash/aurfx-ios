@@ -189,3 +189,6 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   first export. `UserNotifications.framework` was added to the Xcode project next to Speech.
 - **Instant cached frames**: `AurStill ask:` answers at once when the picture is already decoded
   (the last few frames), and `Still` shows it in the same call, saving a frame of waiting per pass.
+- **Same-picture frames skip RIFE**: before the AI in-between, `AurSameFrames` shrinks both
+  Twixtor frames to 128x72 and compares them; if no channel differs by more than 2 (black,
+  frozen or duplicate frames) frame a is copied straight through and RIFE is not run.

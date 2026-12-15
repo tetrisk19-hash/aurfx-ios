@@ -1758,6 +1758,48 @@ static RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* AurRifeRT(int w,
 	il2cpp_gchandle_new((Il2CppObject*)t, false);
 	return t;
 }
+// AurFX: two source frames that are the same picture (black, a freeze, a duplicated frame) need no
+// AI in-between: RIFE would only give the same picture back. Compare small copies of both
+// (128x72, any channel off by more than 2 counts as different) and skip the network when equal.
+struct Color32U5BU5D_t38116C3E91765C4C5726CE12C77FAD7F9F737259;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Texture2D__ctor_m3BA82E87442B7F69E118477069AE11101B9DF796 (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* __this, int32_t ___0_width, int32_t ___1_height, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Texture2D_ReadPixels_m6B45DF7C051BF599C72ED09691F21A6C769EEBD9 (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* __this, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___0_source, int32_t ___1_destX, int32_t ___2_destY, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Color32U5BU5D_t38116C3E91765C4C5726CE12C77FAD7F9F737259* Texture2D_GetPixels32_m48230192E7543765C1A517F251D1D9BFCFB58C3D (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* RenderTexture_get_active_mA4434B3E79DEF2C01CAE0A53061598B16443C9E7 (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RenderTexture_set_active_m5EE8E2327EF9B306C1425014CC34C41A8384E7AB (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_value, const RuntimeMethod* method) ;
+static RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* g_aurCmpA = NULL;
+static RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* g_aurCmpB = NULL;
+static Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* g_aurCmpT = NULL;
+static bool AurSameFrames(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* b)
+{
+	const int W = 128, H = 72;
+	if (a == NULL || b == NULL) return false;
+	if (a == b) return true;
+	if (g_aurCmpT == NULL)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
+		g_aurCmpA = AurRifeRT(W, H); g_aurCmpB = AurRifeRT(W, H);
+		Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* t = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)il2cpp_codegen_object_new(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
+		Texture2D__ctor_m3BA82E87442B7F69E118477069AE11101B9DF796(t, W, H * 2, NULL);
+		il2cpp_gchandle_new((Il2CppObject*)t, false);
+		g_aurCmpT = t;
+	}
+	Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504((Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)a, g_aurCmpA, NULL);
+	Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504((Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)b, g_aurCmpB, NULL);
+	RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* prev = RenderTexture_get_active_mA4434B3E79DEF2C01CAE0A53061598B16443C9E7(NULL);
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D r; r.___m_XMin = 0; r.___m_YMin = 0; r.___m_Width = (float)W; r.___m_Height = (float)H;
+	RenderTexture_set_active_m5EE8E2327EF9B306C1425014CC34C41A8384E7AB(g_aurCmpA, NULL);
+	Texture2D_ReadPixels_m6B45DF7C051BF599C72ED09691F21A6C769EEBD9(g_aurCmpT, r, 0, 0, NULL);
+	RenderTexture_set_active_m5EE8E2327EF9B306C1425014CC34C41A8384E7AB(g_aurCmpB, NULL);
+	Texture2D_ReadPixels_m6B45DF7C051BF599C72ED09691F21A6C769EEBD9(g_aurCmpT, r, 0, H, NULL);
+	RenderTexture_set_active_m5EE8E2327EF9B306C1425014CC34C41A8384E7AB(prev, NULL);
+	RuntimeArray* px = (RuntimeArray*)Texture2D_GetPixels32_m48230192E7543765C1A517F251D1D9BFCFB58C3D(g_aurCmpT, NULL);
+	if (px == NULL || (int)px->max_length < W * H * 2) return false;
+	const uint8_t* p = (const uint8_t*)il2cpp_array_addr_with_size(px, 4, 0);
+	const uint8_t* q = p + W * H * 4;
+	for (int i = 0; i < W * H * 4; i++) { int d = (int)p[i] - (int)q[i]; if (d > 2 || d < -2) return false; }
+	return true;
+}
 // Writes the RIFE in-between of a and b at t into dst, working at w x h. scaled: a and b are first
 // shrunk to w x h. Returns false (dst untouched) when RIFE can't run, so the flow shader is used.
 static bool AurRifeRun(AurRifeSlot& s, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* a, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* b, float t, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* dst, int w, int h, bool scaled)
@@ -1814,6 +1856,7 @@ static bool AurTwixRife(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27*
 	{
 		// AurFX: RIFE cost grows with pixels; at 4K one in-between took seconds. 1920 on the long side is
 		// sharper than the comp it ends up in, and the result is scaled back up into dst.
+		if (AurSameFrames(a, b)) { Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504((Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)a, dst, NULL); return true; }   // AurFX: same picture, no AI needed
 		int lng = w > h ? w : h;
 		float st = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
 		bool ok;
