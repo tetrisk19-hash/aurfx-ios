@@ -70733,6 +70733,9 @@ void AurJuggRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, in
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
 	if (c == NULL || c->___comp == NULL || c->___timeline == NULL) return;
+	// taps queued up while the app was busy: run once, ignore the repeats
+	static float s_juggDone = -10.0f;
+	if (Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL) - s_juggDone < 1.0f) return;
 	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
 	int n = List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(layers, List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var);
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* todo[512]; int nt = 0;
@@ -70753,6 +70756,7 @@ void AurJuggRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, in
 	c->___inspectorDirty = (bool)1; c->___timelineDirty = (bool)1;
 	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
 	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+	s_juggDone = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
 	char msg[64]; snprintf(msg, sizeof msg, nt == 1 ? "Auto Jugg done" : "Auto Jugg done on %d clips", nt);
 	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(msg), NULL);
 }

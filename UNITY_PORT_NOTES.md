@@ -89,3 +89,9 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
 - S_Shake `RandComp`: `seed * 17.31 * 131.7` with seeds in the thousands loses float precision and the shake
   goes flat/wrong; the seed is wrapped with `fmodf(seed, 1000)`. Auto Jugg picks seeds 0.000-1.000 like
   Sapphire in AE.
+- Model pool (`AurRifeGo`, 3 models kept by size, least recently used replaced): with one full-size and one
+  small model, clips of different sizes (and scrub vs playback scale) rebuilt the model on almost every frame
+  (reloads the weights, reallocates every buffer): very slow export, freezes, and likely the crashes.
+- Scrub detection fixed: it now only counts a *different* frame requested within 0.3 s; before, the redraw
+  every 0.12 s counted as scrubbing forever, so the paused preview never got the full-size frame.
+- `AurJuggRun` ignores repeat taps within 1 s of the last run (taps queued while the app was busy).
