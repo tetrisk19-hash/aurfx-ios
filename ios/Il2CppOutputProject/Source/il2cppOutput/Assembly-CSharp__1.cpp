@@ -31437,6 +31437,9 @@ static bool AurInSee(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* 
 		if (v == c->___seeBar) return true;
 	return false;
 }
+// the export preview scrub bar takes a touch at once (no wait for the drag router), so the page never scrolls
+static AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* g_aurSeeCtrl = NULL;
+extern "C" bool AurSeeOwns(void* v) { return g_aurSeeCtrl != NULL && AurInSee(g_aurSeeCtrl, (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)v); }
 static void AurPinDrop() { if (g_aurPinH) il2cpp_gchandle_free(g_aurPinH); g_aurPinH = NULL; g_aurPinSV = NULL; g_aurPinHeld = false; }
 static void AurPinStart(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* v)
 {
@@ -110270,6 +110273,7 @@ IL_0010:
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_74 = (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)il2cpp_codegen_object_new(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115_il2cpp_TypeInfo_var);
 		VisualElement__ctor_m4C59A7BA0CE74223A61F07C39A60071DD0207E2D(L_74, NULL);
 		__this->___seeBar = L_74;
+		g_aurSeeCtrl = __this;   // AurFX
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___seeBar), (void*)L_74);
 		//<source_info:Assets/Scripts/AurFXPreview.cs:104>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_75 = __this->___seeBar;

@@ -199,3 +199,7 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   video player for good, and in an export that player kept showing one stale frame (clip 1 stuck on
   frame 462; earlier, clip 2 showing another part of its file). The export now resets `scrubFails`
   for every video when it starts, so all of them use the frame reader.
+- **Export scrub bar, touch**: `BindDragSlider`'s PointerDown ignored a touch until the drag router
+  set `on` (after a level enough move), so the page's ScrollView scrolled first. For the export
+  preview bar (`AurSeeOwns`, the controller kept in `g_aurSeeCtrl` by `BuildSee`) a touch now takes
+  the mouse path: jump to the finger, capture the pointer, stop propagation. The page never sees it.

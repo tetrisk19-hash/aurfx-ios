@@ -446,6 +446,7 @@ struct U3CU3Ec__DisplayClass182_0_tF5D6996A0DAB69DF8F0E5C5F8D9F7365FBE08B1C;
 struct U3CU3Ec__DisplayClass184_0_t56C612C71B9ACBDD299D02EF64E369445BBE5788;
 struct U3CU3Ec__DisplayClass184_1_t1B068604368FB920F7BDFFA684F40DC741D80857;
 struct U3CU3Ec__DisplayClass186_0_t8363433044CC31DFE00951B7DBA82512473F5714;
+extern "C" bool AurSeeOwns(void* v);
 struct U3CU3Ec__DisplayClass188_0_t35CD59A3B08C4515E4B7DA12956EF51E864028F2;
 struct U3CU3Ec__DisplayClass198_0_t45357646FA3C18F4363F8AA28D821850394FAA17;
 struct U3CU3Ec__DisplayClass199_0_tBE484CD3D16BE59BB7879A0F0F56CA657D4358A7;
@@ -12480,6 +12481,12 @@ IL_0040:
 		if (L_16)
 		{
 			goto IL_0073;
+		}
+		// AurFX: the export preview scrub bar takes the touch right away, like a mouse press, so the page
+		// scroll never gets the drag (it scrolled until the drag router saw a level enough move)
+		if (AurSeeOwns(__this->___s))
+		{
+			goto IL_005b;
 		}
 	}
 	{
