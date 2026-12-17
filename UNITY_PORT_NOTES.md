@@ -243,3 +243,24 @@ Overall Amplitude start key is 2–3 instead of 1–2.
 - **Twitch** (`TwitchEffect_Render`, `__11`): the time is stepped (8–30 Hz from Speed) and slide is ×3, so it jumps in discrete random hits instead of a soft wobble.
 - **Fisheye** (`SFisheyeEffect_Render`, `__11`): a pre-scaled blit plus the inverse amount. The center now magnifies and the corners stay fixed; negative values pinch.
 - **BCC Ripple Dissolve** (`KitEffect_Render`, mode 13, `__10`): Height ×0.3, so the ripples stay smooth instead of folding into noise.
+
+## 25. Stability and preset ranges
+- `EffectParam_ValueAt` (`__7`): a NaN, infinite or larger-than-1e30 value (from a key or an expression) falls back to the static value, so a bad value can't turn the frame black.
+- Constructor ranges were widened where presets went past them: 4-Color Gradient points ±20, S_Shake Seed up to 10, Optics Compensation FOV ±2, Deep Glow Threshold 0–1000, CC Lens Size 1–1000, Motion Tile Center ±20, Transform Skew Axis ±36000, Fractal Noise Scale min 1.
+- `SShakeEffect_RandComp`: old-seed migration now only applies at seed ≥ 10.
+
+## 26. UI and timeline
+- Startup swipe (`__3` OpeningLogo): starts 0.75 s after launch at 22 fps, so the app fade-in no longer covers half of it.
+- Playhead follow (`UpdatePlayhead`, `__1`): while playing, the timeline scrolls so the playhead stays centered.
+- Composition Settings (`PanelComp`): size buttons 1920×1080, 1080×1920, 1440×1080, 1080×1080, 1080×1350, 3840×2160 and Swap W↔H. They use DisplayClass1003_0.b__6 with `ar = -(w*4096+h)`.
+- Scale W / Scale H (`Layer` ctor `__8`, `Composition_Inverse` `__7`, `BuildTwirlRows`): separate width/height scale on top of Scale, like AE.
+- Fill snap (`AurNoBars` in `__1`): samples the clip at 96×96 and trims black bars before filling.
+- Export preview bar: `GateBegin` and BindDragSlider lock page scrolling as soon as the finger lands on it (`AurSeeLock`), like the other sliders.
+
+## 27. Split Scenes
+- `AurPhone.mm` `AurScenesStart` / `AurScenesPoll`: reads a 48×27 frame grid on a background thread and marks a hard cut where the colour histogram and pixel difference jump well above the recent average.
+- `__1` `AurSceneBegin` / `AurSceneTick` (from `TimelinePanTick`): splits the selected clip at each cut via `DuplicateAt`. The button is "Split Scenes" in the layer panel; Undo takes it back.
+
+## 28. Text effects
+- `AurTextFx` (`__1`): keyframes the layer at the playhead. Aggressive: Stretch In, Slam, Flicker, Shake Hit, Squash Pop, Drop In, Stretch Out, Glitch Jump. Soft: Soft Rise, Soft Zoom, Swing In, Blur Fade, Breathe, Fade Out, Float, Pulse Beat. Buttons use DisplayClass1003_0.b__6 with `ar = -(k+1)/1000`.
+- "Next word here" (k = 50): a "Word Reveal" text animator (opacity 0) whose Range Start steps one word forward, with hold keys, each time it is tapped.
