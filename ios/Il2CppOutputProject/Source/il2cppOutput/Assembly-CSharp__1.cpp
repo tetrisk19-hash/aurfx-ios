@@ -55143,6 +55143,27 @@ IL_003e:
 		}
 	}
 	{
+		// AuraFX: while playing, keep the playhead centered and scroll the timeline under it
+		{
+			float aurSpan = AurFXController_get_VSpan_mC512B8D3C303ECB2A4B6ED71FA4B58BC113244B8(__this, NULL);
+			float aurDur = AurFXController_get_VDur_m8B09DAAD9D82FD41F4D42FCA43B4B436241F1E4A(__this, NULL);
+			if (aurSpan > 0.0f && aurDur > aurSpan && !__this->___phDrag)
+			{
+				float aurNow = __this->___timeline->___time;
+				float aurS = aurNow - aurSpan * 0.5f;
+				if (aurS < 0.0f) aurS = 0.0f;
+				if (aurS > aurDur - aurSpan) aurS = aurDur - aurSpan;
+				if (fabsf(aurS - __this->___viewStart) > aurSpan * 0.003f)
+				{
+					__this->___viewStart = aurS;
+					AurFXController_BuildRuler_mCC9B850E9E65A15E50473AF153122FDF9335BBBA(__this, NULL);
+					AurFXController_RelayoutSpans_m76DE52D195C92C24E4FD68C5D5D76B12CC45325D(__this, NULL);
+					static float s_aurDirtyAt = -1.0e9f;
+					if (fabsf(aurS - s_aurDirtyAt) > aurSpan * 0.25f) { s_aurDirtyAt = aurS; __this->___timelineDirty = (bool)1; }
+				}
+				goto IL_00a9;
+			}
+		}
 		Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* L_12 = __this->___timeline;
 		NullCheck(L_12);
 		float L_13 = L_12->___time;
