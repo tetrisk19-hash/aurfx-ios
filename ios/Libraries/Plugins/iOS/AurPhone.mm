@@ -1733,6 +1733,40 @@ static void AurYTDone(int32_t kind, const char* textC)
     });
 }
 
+// first http(s) link in some text (TikTok's "Copy link" can come with words around it)
+static NSURL* LinkIn(NSString* s)
+{
+    if (s.length == 0) return nil;
+    NSDataDetector* dd = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
+    for (NSTextCheckingResult* m in [dd matchesInString:s options:0 range:NSMakeRange(0, s.length)])
+        if ([m.URL.scheme isEqualToString:@"https"] || [m.URL.scheme isEqualToString:@"http"]) return m.URL;
+    return nil;
+}
+static void AurLinkStart(NSString* go, NSString* dir, NSURL* link);
+// iOS only hands over what another app copied if paste is allowed (the "Allow Paste" prompt, or
+// Settings > AuraFX > Paste from Other Apps). When it isn't, the clipboard reads as empty - so ask for the
+// link in a box instead: pasting into it yourself never needs that permission.
+static void AurLinkAsk(NSString* go, NSString* dir)
+{
+    UIViewController* top = TopController();
+    if (!top) { Send(go, @"OnPhonePick", @"Copy a video link first (in the app: Share \u203A Copy link), then tap From a link… again"); return; }
+    UIAlertController* a = [UIAlertController alertControllerWithTitle:@"Video link"
+        message:@"Tap the box, then Paste (in TikTok, YouTube, Instagram: Share \u203A Copy link)" preferredStyle:UIAlertControllerStyleAlert];
+    [a addTextFieldWithConfigurationHandler:^(UITextField* f) {
+        f.placeholder = @"https://…"; f.keyboardType = UIKeyboardTypeURL;
+        f.autocorrectionType = UITextAutocorrectionTypeNo; f.autocapitalizationType = UITextAutocapitalizationTypeNone;
+        f.clearButtonMode = UITextFieldViewModeWhileEditing;
+    }];
+    [a addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    __weak UIAlertController* wa = a;
+    [a addAction:[UIAlertAction actionWithTitle:@"Get video" style:UIAlertActionStyleDefault handler:^(UIAlertAction* x) {
+        NSURL* l = LinkIn(wa.textFields.firstObject.text);
+        if (!l) { Send(go, @"OnPhonePick", @"That doesn't look like a link - copy it again (Share \u203A Copy link)"); return; }
+        AurLinkStart(go, dir, l);
+    }]];
+    a.preferredAction = a.actions.lastObject;
+    [top presentViewController:a animated:YES completion:nil];
+}
 extern "C" void AurPhoneLink(const char* goC, const char* dirC)
 {
     NSString* go = Str(goC); NSString* dir = Str(dirC);
@@ -1740,15 +1774,17 @@ extern "C" void AurPhoneLink(const char* goC, const char* dirC)
         if (gLinkBusy) { Send(go, @"OnPhonePick", @"Still getting the last link…"); return; }
         UIPasteboard* pb = [UIPasteboard generalPasteboard];
         NSURL* link = pb.hasURLs ? pb.URL : nil;
-        if (!link && pb.hasStrings)
-        {
-            NSString* s = pb.string ?: @"";
-            NSDataDetector* dd = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
-            NSTextCheckingResult* m = [dd firstMatchInString:s options:0 range:NSMakeRange(0, s.length)];
-            link = m.URL;
-        }
-        if (!link || !([link.scheme isEqualToString:@"https"] || [link.scheme isEqualToString:@"http"]))
-        { Send(go, @"OnPhonePick", @"Copy a video link first (in the app: Share \u203A Copy link), then tap From a link… again"); return; }
+        if (link && !([link.scheme isEqualToString:@"https"] || [link.scheme isEqualToString:@"http"])) link = nil;
+        if (!link && pb.hasStrings) link = LinkIn(pb.string);
+        if (!link) { AurLinkAsk(go, dir); return; }
+        AurLinkStart(go, dir, link);
+    });
+}
+// main thread
+static void AurLinkStart(NSString* go, NSString* dir, NSURL* link)
+{
+    {
+        if (gLinkBusy) { Send(go, @"OnPhonePick", @"Still getting the last link…"); return; }
         NSString* h = link.host.lowercaseString ?: @"";
         if ([h hasSuffix:@"youtube.com"] || [h isEqualToString:@"youtu.be"])
         {
@@ -1805,5 +1841,5 @@ extern "C" void AurPhoneLink(const char* goC, const char* dirC)
             name = [[name stringByReplacingOccurrencesOfString:@"www." withString:@""] stringByAppendingString:@" video"];
             SendJson(go, @"OnWebFilePicked", @{ @"url": [@"file://" stringByAppendingString:dst.path], @"name": [name stringByAppendingPathExtension:dst.pathExtension] ?: name, @"type": @"video/", @"size": @0 });
         } });
-    });
+    }
 }
