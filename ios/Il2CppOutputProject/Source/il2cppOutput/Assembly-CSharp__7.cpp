@@ -10262,6 +10262,111 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack__cctor_m0EA175C9DBE1B0AB6EA
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
+
+// ---- AuraFX: edit the words of a caption line (double-tap a text clip > Edit text)
+#include <string>
+#include <vector>
+static std::string AurCapU8(const Il2CppChar* u, int32_t len)
+{
+	std::string o;
+	for (int32_t i = 0; i < len; i++)
+	{
+		uint32_t ch = u[i];
+		if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
+		if (ch < 0x80) o += (char)ch;
+		else if (ch < 0x800) { o += (char)(0xC0 | (ch >> 6)); o += (char)(0x80 | (ch & 0x3F)); }
+		else if (ch < 0x10000) { o += (char)(0xE0 | (ch >> 12)); o += (char)(0x80 | ((ch >> 6) & 0x3F)); o += (char)(0x80 | (ch & 0x3F)); }
+		else { o += (char)(0xF0 | (ch >> 18)); o += (char)(0x80 | ((ch >> 12) & 0x3F)); o += (char)(0x80 | ((ch >> 6) & 0x3F)); o += (char)(0x80 | (ch & 0x3F)); }
+	}
+	return o;
+}
+static CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* AurCapAt(List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* W, int32_t i)
+{
+	return *(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B**)il2cpp_array_addr_with_size((RuntimeArray*)W->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)i);
+}
+// the line's words joined with spaces
+extern "C" String_t* AurCapJoin(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c)
+{
+	std::string o;
+	if (c && c->___words)
+		for (int32_t i = 0; i < c->___words->____size; i++)
+		{
+			CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* w = AurCapAt(c->___words, i);
+			if (!w || !w->___w) continue;
+			if (!o.empty()) o += ' ';
+			o += AurCapU8(&w->___w->____firstChar, w->___w->____stringLength);
+		}
+	return il2cpp_codegen_string_new_wrapper(o.c_str());
+}
+// New words for the line. Same number of words: each keeps its timing. Otherwise the new words share the
+// line's time span, longer words getting more of it.
+extern "C" void AurCapSetText(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, String_t* v)
+{
+	if (!ts || !v) return;
+	CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c = ts->___caps;
+	if (!c || !c->___words) return;
+	List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* W = c->___words;
+	const Il2CppChar* u = &v->____firstChar; int32_t len = v->____stringLength;
+	std::vector<std::string> tok;
+	for (int32_t i = 0; i < len; )
+	{
+		while (i < len && (u[i] == ' ' || u[i] == '\n' || u[i] == '\t' || u[i] == '\r')) i++;
+		int32_t a = i;
+		while (i < len && !(u[i] == ' ' || u[i] == '\n' || u[i] == '\t' || u[i] == '\r')) i++;
+		if (i > a) tok.push_back(AurCapU8(u + a, i - a));
+	}
+	if (tok.empty()) return;
+	int32_t n = W->____size;
+	if ((int32_t)tok.size() == n)
+	{
+		for (int32_t i = 0; i < n; i++)
+		{
+			CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* w = AurCapAt(W, i);
+			if (!w) continue;
+			w->___w = il2cpp_codegen_string_new_wrapper(tok[i].c_str());
+			Il2CppCodeGenWriteBarrier((void**)(&w->___w), (void*)w->___w);
+		}
+	}
+	else
+	{
+		float a0 = 0.0f, b1 = 0.0f;
+		if (n > 0)
+		{
+			CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* f = AurCapAt(W, 0);
+			CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* l = AurCapAt(W, n - 1);
+			if (f) a0 = f->___a;
+			if (l) b1 = l->___b;
+		}
+		if (b1 <= a0 + 0.05f) b1 = a0 + 0.35f * (float)tok.size();
+		float total = 0.0f;
+		for (auto& t : tok) total += (float)t.size() + 2.0f;
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_mC4960C36F59A2737093ED08E5B7BF840837F06D6_RuntimeMethod_var);
+		// empty the list (reference items: clear the slots so nothing old stays alive)
+		for (int32_t i = 0; i < n; i++)
+		{
+			void** slot = (void**)il2cpp_array_addr_with_size((RuntimeArray*)W->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)i);
+			*slot = NULL;
+		}
+		W->____size = 0;
+		W->____version++;
+		float cum = 0.0f;
+		for (auto& t : tok)
+		{
+			float w0 = cum / total; cum += (float)t.size() + 2.0f; float w1 = cum / total;
+			CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* cw = (CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B*)il2cpp_codegen_object_new(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B_il2cpp_TypeInfo_var);
+			CapWord__ctor_m7535B43A1D713F46482315D0B737EBA8C5C55AC4(cw, NULL);
+			cw->___a = a0 + (b1 - a0) * w0;
+			cw->___b = a0 + (b1 - a0) * w1;
+			cw->___w = il2cpp_codegen_string_new_wrapper(t.c_str());
+			Il2CppCodeGenWriteBarrier((void**)(&cw->___w), (void*)cw->___w);
+			List_1_Add_mC4960C36F59A2737093ED08E5B7BF840837F06D6_inline(W, cw, List_1_Add_mC4960C36F59A2737093ED08E5B7BF840837F06D6_RuntimeMethod_var);
+		}
+	}
+	c->___version++;
+	ts->___text = v;
+	Il2CppCodeGenWriteBarrier((void**)(&ts->___text), (void*)v);
+}
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Winvalid-offsetof"

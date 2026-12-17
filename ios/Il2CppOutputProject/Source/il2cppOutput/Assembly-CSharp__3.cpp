@@ -6388,8 +6388,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass1005_0__ctor_m3BA66
 	}
 }
 // Method Definition Index: 29592
+extern "C" void AurCapSetText(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, String_t* v);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass1005_0_U3CQPanelTextU3Eb__0_m8B17F4DC7EBD3454CCD8AF8869CFCC7C40D208D5 (U3CU3Ec__DisplayClass1005_0_tF7728A24F2E7EFB42406241233973E827AD425C7* __this, String_t* ___0_v, const RuntimeMethod* method) 
 {
+	if (__this->___ts != NULL && __this->___ts->___caps != NULL)   // AuraFX: a caption line: its words are the text
+	{
+		AurCapSetText(__this->___ts, ___0_v);
+		if (__this->___U3CU3E4__this) AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(__this->___U3CU3E4__this, NULL);
+		return;
+	}
 	{
 		//<source_info:Assets/Scripts/AurFXQuick.cs:414>
 		TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* L_0 = __this->___ts;

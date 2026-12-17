@@ -101670,8 +101670,36 @@ IL_0077:
 	}
 }
 // Method Definition Index: 29095
+extern "C" String_t* AurCapJoin(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c);
+// AuraFX: double-tap a text clip (or its row) in the timeline: open the Text panel and an Edit text box.
+static bool AurTextEditTap(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t idx)
+{
+	if (c == NULL || c->___comp == NULL || c->___comp->___layers == NULL) return false;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* L = c->___comp->___layers;
+	if (idx < 0 || idx >= List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(L, AUR_RMV(List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var))) return false;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(L, idx, AUR_RMV(List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var));
+	if (l == NULL || l->___precomp != NULL) return false;
+	TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts = l->___text;
+	il2cpp_codegen_runtime_class_init_inline(AUR_RMV(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var));
+	if (!Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(ts, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL)) return false;
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralBFCC6EE94F1B7AA05A04750903E25F93A7188AE0);
+	c->___panel = _stringLiteralBFCC6EE94F1B7AA05A04750903E25F93A7188AE0;
+	Il2CppCodeGenWriteBarrier((void**)(&c->___panel), (void*)c->___panel);
+	AurFXController_SetInspector_mB32A04777AA628503AB9E3120938D92DF9E97435(c, (bool)1, NULL);
+	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+	String_t* cur = ts->___caps != NULL ? AurCapJoin(ts->___caps) : ts->___text;
+	U3CU3Ec__DisplayClass1005_0_tF7728A24F2E7EFB42406241233973E827AD425C7* d = (U3CU3Ec__DisplayClass1005_0_tF7728A24F2E7EFB42406241233973E827AD425C7*)il2cpp_codegen_object_new(AUR_RMV(U3CU3Ec__DisplayClass1005_0_tF7728A24F2E7EFB42406241233973E827AD425C7_il2cpp_TypeInfo_var));
+	U3CU3Ec__DisplayClass1005_0__ctor_m3BA661EC58ED0365582132ABCCA14527D96C5ABE(d, NULL);
+	d->___ts = ts; Il2CppCodeGenWriteBarrier((void**)(&d->___ts), (void*)ts);
+	d->___U3CU3E4__this = c; Il2CppCodeGenWriteBarrier((void**)(&d->___U3CU3E4__this), (void*)c);
+	Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A* act = (Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A*)il2cpp_codegen_object_new(AUR_RMV(Action_1_t3CB5D1A819C3ED3F99E9E39F890F18633253949A_il2cpp_TypeInfo_var));
+	Action_1__ctor_m9DC2953C55C4D7D4B7BEFE03D84DA1F9362D652C(act, d, (intptr_t)((void*)AUR_RMV(U3CU3Ec__DisplayClass1005_0_U3CQPanelTextU3Eb__0_m8B17F4DC7EBD3454CCD8AF8869CFCC7C40D208D5_RuntimeMethod_var)), NULL);
+	AurFXController_Prompt_mAB76916EF31129EE06CB812B9D177BE99C16AA69(c, il2cpp_codegen_string_new_wrapper("Edit text"), cur != NULL ? cur : il2cpp_codegen_string_new_wrapper(""), act, NULL);
+	return true;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpenPrecomp_mD3005C9B37701584C0CBBB07940885124624C1E4 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, int32_t ___0_idx, const RuntimeMethod* method) 
 {
+	if (AurTextEditTap(__this, ___0_idx)) return;
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
