@@ -23617,6 +23617,8 @@ IL_001d:
 	}
 	{
 		float L_6 = V_0;
+		// AuraFX: never hand NaN/inf to a shader (it renders the clip black)
+		if (!(L_6 == L_6) || fabsf(L_6) > 1.0e30f) { float aurS = __this->___staticValue; return (aurS == aurS && fabsf(aurS) < 1.0e30f) ? aurS : 0.0f; }
 		return L_6;
 	}
 
@@ -23627,6 +23629,7 @@ IL_0028:
 		float L_9 = V_0;
 		float L_10;
 		L_10 = ExpressionEngine_Eval_m4BEA6835401E82B18595B1D320EF620DD4B9C6BC(L_7, L_8, L_9, __this, NULL);
+		if (!(L_10 == L_10) || fabsf(L_10) > 1.0e30f) { float aurV = V_0; return (aurV == aurV && fabsf(aurV) < 1.0e30f) ? aurV : 0.0f; }
 		return L_10;
 	}
 }
