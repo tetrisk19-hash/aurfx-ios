@@ -448,6 +448,7 @@ struct U3CU3Ec__DisplayClass184_1_t1B068604368FB920F7BDFFA684F40DC741D80857;
 struct U3CU3Ec__DisplayClass186_0_t8363433044CC31DFE00951B7DBA82512473F5714;
 extern "C" bool AurSeeOwns(void* v);
 extern "C" void AurSeeLock(int32_t id);
+extern "C" void AurTextFx(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int k);
 struct U3CU3Ec__DisplayClass188_0_t35CD59A3B08C4515E4B7DA12956EF51E864028F2;
 struct U3CU3Ec__DisplayClass198_0_t45357646FA3C18F4363F8AA28D821850394FAA17;
 struct U3CU3Ec__DisplayClass199_0_tBE484CD3D16BE59BB7879A0F0F56CA657D4358A7;
@@ -6282,6 +6283,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass1003_0_U3CQPanelCan
 	{
 		// AuraFX: exact comp size buttons (Composition Settings). ar < 0 encodes -(w*4096 + h);
 		// ar == -1 swaps width and height.
+		if (__this->___ar < 0.0f && __this->___ar > -0.9f && __this->___U3CU3E4__this != NULL)
+		{
+			AurTextFx(__this->___U3CU3E4__this, (int)(-__this->___ar * 1000.0f + 0.5f) - 1);   // AuraFX text effects
+			return;
+		}
 		if (__this->___ar < 0.0f && __this->___U3CU3E4__this != NULL)
 		{
 			AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* aurC = __this->___U3CU3E4__this;

@@ -122604,6 +122604,194 @@ IL_021b:
 	}
 }
 // Method Definition Index: 29236
+// ---------------------------------------------------------------- AuraFX text effects
+// Layer-level text animations at the playhead (aggressive and soft styles) and "Next word here", which
+// reveals a text layer word by word at the times you tap it. Buttons reuse the Canvas panel's closure
+// (DisplayClass1003_0.b__6) with ar in (-1, 0): ar = -(k + 1) / 1000 runs effect k.
+extern "C" EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* AurLayerScaleWH(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, int which);
+static const char* kAurTextFx[] = {
+	"Stretch In", "Slam", "Flicker", "Shake Hit", "Squash Pop", "Drop In", "Stretch Out", "Glitch Jump",
+	"Soft Rise", "Soft Zoom", "Swing In", "Blur Fade", "Breathe", "Fade Out", "Float", "Pulse Beat" };
+static const int kAurTextFxN = 16;
+// key p at t to v with interpolation (0 linear, 1 hold, 2 smooth, 3 ease out, 4 ease in)
+static void AurKey(EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p, float t, float v, int interp)
+{
+	if (p == NULL) return;
+	EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(p, t, v, NULL);
+	if (p->___keys == NULL) return;
+	List_1_t9E8DE54E10F8E2AFBFB3AE1D388DD9E2AD461BB3* ks = p->___keys;
+	for (int32_t i = 0; i < ks->____size; i++)
+	{
+		Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* k = *(Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716**)il2cpp_array_addr_with_size((RuntimeArray*)ks->____items, sizeof(void*), i);
+		if (k != NULL && fabsf(k->___time - t) < 1e-4f) { k->___interp = interp; k->___custom = false; }
+	}
+}
+static float AurNow(EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p, float t)
+{
+	return p ? EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(p, t, NULL) : 0.0f;
+}
+static void AurWordNext(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l);
+extern "C" void AurTextFx(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int k)
+{
+	static bool s_init = false;
+	if (!s_init) { il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B_il2cpp_TypeInfo_var); s_init = true; }
+	if (c == NULL || c->___timeline == NULL) return;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL);
+	if (l == NULL) { AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Select a layer first"), NULL); return; }
+	if (k == 50) { AurWordNext(c, l); return; }
+	if (k < 0 || k >= kAurTextFxN) return;
+	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+	float t = c->___timeline->___time, fps = c->___timeline->___fps > 1.0f ? c->___timeline->___fps : 30.0f, f = 1.0f / fps;
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* sw = AurLayerScaleWH(l, 0);
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* sh = AurLayerScaleWH(l, 1);
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* sc = l->___scale;
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* op = l->___opacity;
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* px = l->___posX;
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* py = l->___posY;
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* ro = l->___rotation;
+	float s0 = AurNow(sc, t), o0 = AurNow(op, t), x0 = AurNow(px, t), y0 = AurNow(py, t), r0 = AurNow(ro, t);
+	if (o0 < 1.0f) o0 = 100.0f;
+	uint32_t seed = (uint32_t)(t * 1000.0f) * 2654435761u + 12345u;
+	#define AUR_RND() ((seed = seed * 1664525u + 1013904223u), (float)((seed >> 8) & 0xFFFF) / 65535.0f)
+	switch (k)
+	{
+	case 0:   // Stretch In: wide and flat, snaps to shape
+		AurKey(sw, t, 260, 3); AurKey(sw, t + 6 * f, 100, 0);
+		AurKey(sh, t, 35, 3); AurKey(sh, t + 6 * f, 100, 0);
+		AurKey(op, t, 0, 0); AurKey(op, t + 2 * f, o0, 0);
+		break;
+	case 1:   // Slam: huge to normal in 4 frames, with a little overshoot
+		AurKey(sc, t, s0 * 2.6f, 3); AurKey(sc, t + 4 * f, s0 * 0.94f, 2); AurKey(sc, t + 7 * f, s0, 0);
+		AurKey(op, t, 0, 0); AurKey(op, t + 2 * f, o0, 0);
+		break;
+	case 2:   // Flicker: random on/off for 12 frames, then on
+		for (int i = 0; i < 12; i++) AurKey(op, t + i * f, (AUR_RND() < 0.5f) ? 0.0f : o0, 1);
+		AurKey(op, t + 12 * f, o0, 1);
+		break;
+	case 3:   // Shake Hit: hard jitter for 8 frames, settling
+		for (int i = 0; i < 8; i++)
+		{
+			float a = (1.0f - i / 8.0f);
+			AurKey(px, t + i * f, x0 + (AUR_RND() - 0.5f) * 0.06f * a, 1);
+			AurKey(py, t + i * f, y0 + (AUR_RND() - 0.5f) * 0.06f * a, 1);
+			AurKey(ro, t + i * f, r0 + (AUR_RND() - 0.5f) * 8.0f * a, 1);
+		}
+		AurKey(px, t + 8 * f, x0, 1); AurKey(py, t + 8 * f, y0, 1); AurKey(ro, t + 8 * f, r0, 1);
+		break;
+	case 4:   // Squash Pop: squash and stretch bounce
+		AurKey(sw, t, 60, 3); AurKey(sw, t + 3 * f, 125, 2); AurKey(sw, t + 6 * f, 92, 2); AurKey(sw, t + 9 * f, 100, 0);
+		AurKey(sh, t, 140, 3); AurKey(sh, t + 3 * f, 85, 2); AurKey(sh, t + 6 * f, 106, 2); AurKey(sh, t + 9 * f, 100, 0);
+		AurKey(op, t, 0, 0); AurKey(op, t + f, o0, 0);
+		break;
+	case 5:   // Drop In: falls from above and bounces
+		AurKey(py, t, y0 - 0.35f, 4); AurKey(py, t + 6 * f, y0 + 0.02f, 3); AurKey(py, t + 9 * f, y0, 0);
+		AurKey(op, t, 0, 0); AurKey(op, t + 2 * f, o0, 0);
+		break;
+	case 6:   // Stretch Out: snaps wide and flat, then gone
+		AurKey(sw, t, 100, 4); AurKey(sw, t + 6 * f, 260, 0);
+		AurKey(sh, t, 100, 4); AurKey(sh, t + 6 * f, 35, 0);
+		AurKey(op, t + 4 * f, o0, 0); AurKey(op, t + 6 * f, 0, 0);
+		break;
+	case 7:   // Glitch Jump: sideways jumps and width glitches on random frames
+		for (int i = 0; i < 10; i++)
+		{
+			bool hit = AUR_RND() < 0.55f;
+			AurKey(px, t + i * f, hit ? x0 + (AUR_RND() - 0.5f) * 0.12f : x0, 1);
+			AurKey(sw, t + i * f, hit ? 100.0f + (AUR_RND() - 0.3f) * 120.0f : 100.0f, 1);
+		}
+		AurKey(px, t + 10 * f, x0, 1); AurKey(sw, t + 10 * f, 100, 1);
+		break;
+	case 8:   // Soft Rise: fades up a little
+		AurKey(py, t, y0 + 0.05f, 3); AurKey(py, t + 18 * f, y0, 0);
+		AurKey(op, t, 0, 3); AurKey(op, t + 15 * f, o0, 0);
+		break;
+	case 9:   // Soft Zoom: gentle grow in
+		AurKey(sc, t, s0 * 0.85f, 3); AurKey(sc, t + 20 * f, s0, 0);
+		AurKey(op, t, 0, 3); AurKey(op, t + 15 * f, o0, 0);
+		break;
+	case 10:  // Swing In
+		AurKey(ro, t, r0 - 14.0f, 3); AurKey(ro, t + 15 * f, r0, 0);
+		AurKey(op, t, 0, 3); AurKey(op, t + 10 * f, o0, 0);
+		break;
+	case 11:  // Blur Fade (soft): slow fade with a slight stretch that settles
+		AurKey(sw, t, 112, 3); AurKey(sw, t + 20 * f, 100, 0);
+		AurKey(op, t, 0, 2); AurKey(op, t + 20 * f, o0, 0);
+		break;
+	case 12:  // Breathe: slow 4% pulse over 1.2 s
+		AurKey(sc, t, s0, 2); AurKey(sc, t + 0.6f, s0 * 1.04f, 2); AurKey(sc, t + 1.2f, s0, 2);
+		break;
+	case 13:  // Fade Out
+		AurKey(op, t, o0, 2); AurKey(op, t + 12 * f, 0, 0);
+		break;
+	case 14:  // Float: drifts up slowly for 2 s
+		AurKey(py, t, y0, 2); AurKey(py, t + 2.0f, y0 - 0.04f, 2);
+		break;
+	case 15:  // Pulse Beat: punch on the playhead (for beats)
+		AurKey(sc, t, s0 * 1.18f, 3); AurKey(sc, t + 5 * f, s0, 0);
+		break;
+	}
+	#undef AUR_RND
+	c->___timelineDirty = true; c->___inspectorDirty = true;
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+	c->___lastRenderedTime = -1.0f;
+	std::string msg = std::string("Added ") + kAurTextFx[k];
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(msg.c_str()), NULL);
+}
+// "Next word here": each tap shows one more word of the text layer from the playhead on.
+static void AurWordNext(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts = l->___text;
+	if (!Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(ts, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL) || ts->___text == NULL || ts->___text->____stringLength == 0)
+	{ AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Select a text layer to reveal word by word"), NULL); return; }
+	const Il2CppChar* u = &ts->___text->____firstChar; int32_t len = ts->___text->____stringLength;
+	// word starts (character index of each word's first letter); the end of word w is the start of word w+1
+	std::vector<int> starts;
+	for (int32_t i = 0; i < len; i++)
+	{
+		bool sp = u[i] == ' ' || u[i] == '\n' || u[i] == '\r' || u[i] == '\t';
+		bool prevSp = i == 0 || u[i - 1] == ' ' || u[i - 1] == '\n' || u[i - 1] == '\r' || u[i - 1] == '\t';
+		if (!sp && prevSp) starts.push_back(i);
+	}
+	if (starts.empty()) return;
+	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+	float t = c->___timeline->___time, fps = c->___timeline->___fps > 1.0f ? c->___timeline->___fps : 30.0f;
+	// find our animator, or make it (opacity 0 on the hidden words)
+	TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a = NULL;
+	List_1_t5674606C2B0A43866799C7C108D9ADCF54E58DF7* al = ts->___animators;
+	for (int32_t i = 0; al != NULL && i < al->____size; i++)
+	{
+		TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* x = *(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B**)il2cpp_array_addr_with_size((RuntimeArray*)al->____items, sizeof(void*), i);
+		if (x != NULL && x->___name != NULL && x->___name->____stringLength == 11 && (&x->___name->____firstChar)[0] == 'W' && (&x->___name->____firstChar)[5] == 'R') { a = x; break; }
+	}
+	bool fresh = false;
+	if (a == NULL)
+	{
+		a = (TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B*)il2cpp_codegen_object_new(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B_il2cpp_TypeInfo_var);
+		TextAnimator__ctor_m927C6AAB3ADBC1B6A08CCC6A2A9ACC0A3AF3590E(a, il2cpp_codegen_string_new_wrapper("Word Reveal"), NULL);
+		a->___opacity->___value = 0.0f; a->___opacity->___staticValue = 0.0f;
+		List_1_Add_mB950EF06E238E819AB61B5C4500FFB698839C7BF_inline(al, a, List_1_Add_mB950EF06E238E819AB61B5C4500FFB698839C7BF_RuntimeMethod_var);
+		fresh = true;
+	}
+	// how many words show just before t
+	float cur = fresh ? 0.0f : AurNow(a->___rangeStart, t - 0.5f / fps);
+	int shown = 0;
+	for (size_t w = 0; w < starts.size(); w++)
+	{
+		float endPct = (w + 1 < starts.size() ? starts[w + 1] : len) * 100.0f / len;
+		if (cur >= endPct - 0.01f) shown = (int)w + 1;
+	}
+	if (shown >= (int)starts.size()) { AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Every word is showing already"), NULL); return; }
+	float before = shown == 0 ? 0.0f : (shown < (int)starts.size() ? starts[shown] : len) * 100.0f / len;
+	float after = (shown + 1 < (int)starts.size() ? starts[shown + 1] : len) * 100.0f / len;
+	if (fresh) AurKey(a->___rangeStart, 0.0f, 0.0f, 1);
+	if (t - 1.0f / fps > 0.0f) AurKey(a->___rangeStart, t - 1.0f / fps, before, 1);
+	AurKey(a->___rangeStart, t, after, 1);
+	c->___timelineDirty = true; c->___inspectorDirty = true;
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+	c->___lastRenderedTime = -1.0f;
+	char msg[64]; snprintf(msg, sizeof(msg), "Word %d of %d shows here", shown + 1, (int)starts.size());
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(msg), NULL);
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_QPanelText_m4EEF33926DFCCEC1D79C2A7B8C30ACB4B432B9E5 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -122944,6 +123132,32 @@ IL_01bc:
 		//<source_info:Assets/Scripts/AurFXQuick.cs:424>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_80 = ___0_l;
 		AurFXController_TextGroups_m360CAFD51E563158952A20D5CBEADFF54C138E28(__this, L_80, NULL);
+		{
+			// AuraFX: Text effects + Next word here
+			il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass1003_0_t2DDE8A3D184AD6E69000B5E5B6338213AA4C5B95_il2cpp_TypeInfo_var);
+			il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass1003_0_U3CQPanelCanvasU3Eb__6_m2218EE598F108E7B8F779D4BCD7AFEDBD8CFB4F7_RuntimeMethod_var);
+			il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+			for (int aurSec = 0; aurSec < 3; aurSec++)
+			{
+				VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* aurBox = AurFXController_Plain_m5CF0F40BC200C1D5BA77BF844B4417D4D135574A(__this, NULL);
+				AurFXController_QHead_mFA1E1F88DF7941F169B5539F5A45D276632C45A1(__this, aurBox, il2cpp_codegen_string_new_wrapper(aurSec == 0 ? "Text effects \xC2\xB7 aggressive" : aurSec == 1 ? "Text effects \xC2\xB7 soft" : "Word by word, on your taps"), (String_t*)NULL, (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)NULL, NULL);
+				VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* aurGrid = AurFXController_PGrid_m50FC51E336C7DCCB4EF7F3C4F5EBD4014FEA4A9C(__this, aurBox, NULL);
+				int aurFrom = aurSec == 0 ? 0 : aurSec == 1 ? 8 : 50, aurTo = aurSec == 0 ? 8 : aurSec == 1 ? kAurTextFxN : 51;
+				for (int aurK = aurFrom; aurK < aurTo; aurK++)
+				{
+					U3CU3Ec__DisplayClass1003_0_t2DDE8A3D184AD6E69000B5E5B6338213AA4C5B95* aurCl = (U3CU3Ec__DisplayClass1003_0_t2DDE8A3D184AD6E69000B5E5B6338213AA4C5B95*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass1003_0_t2DDE8A3D184AD6E69000B5E5B6338213AA4C5B95_il2cpp_TypeInfo_var);
+					U3CU3Ec__DisplayClass1003_0__ctor_m02E0A02A2285923B2CE2CA8CE88A9A379DE79493(aurCl, NULL);
+					aurCl->___U3CU3E4__this = __this;
+					Il2CppCodeGenWriteBarrier((void**)(&aurCl->___U3CU3E4__this), (void*)__this);
+					aurCl->___ar = -(float)(aurK + 1) / 1000.0f;
+					Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* aurA = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+					Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(aurA, aurCl, (intptr_t)((void*)U3CU3Ec__DisplayClass1003_0_U3CQPanelCanvasU3Eb__6_m2218EE598F108E7B8F779D4BCD7AFEDBD8CFB4F7_RuntimeMethod_var), NULL);
+					AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, aurGrid, il2cpp_codegen_string_new_wrapper(aurK == 50 ? "Next word here" : kAurTextFx[aurK]), aurA, (bool)0, (bool)0, (bool)(aurK == 50), NULL);
+				}
+				if (aurSec == 2)
+					AurFXController_Note_m06AFA3C7EA24B80FC838909BFB12972D9B9253A1(__this, aurBox, il2cpp_codegen_string_new_wrapper("Move the playhead to where the next word should pop up and tap. Undo takes a word back."), NULL);
+			}
+		}
 		//<source_info:Assets/Scripts/AurFXQuick.cs:425>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_81;
 		L_81 = AurFXController_Plain_m5CF0F40BC200C1D5BA77BF844B4417D4D135574A(__this, NULL);
