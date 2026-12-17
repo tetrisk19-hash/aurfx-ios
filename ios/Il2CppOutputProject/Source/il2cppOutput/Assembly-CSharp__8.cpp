@@ -23092,38 +23092,58 @@ static bool AurFsIs(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a)
 	for (int i=0;i<n;i++) if (c[i]!=(Il2CppChar)k[i]) return false;
 	return true;
 }
-// One "hit" like the reference edit: when a word lands the whole line smears sideways
-// for a frame or two (letters stretched so they overlap and look heavy, jolted left/right,
-// sometimes the front of the line torn away), then it snaps sharp and stays still.
+// Patterns copied from the reference edit (frame by frame):
+//  * a word lands -> frame 0: the whole line jumps ~10-18% wider about its centre and smears sideways
+//    like a horizontal zoom-blur; the ends of the line smear and ghost the most, the middle stays readable.
+//  * frame 1: still a bit wide but washed out, the ends fading away (sometimes skipped, straight to sharp).
+//  * sometimes a double hit: two smear frames, a near-blank frame, then sharp.
+//  * just before a word, sometimes one washed-out frame with the ends gone (or a fully blank frame).
+//  * the first word of a new line flashes in faint for one frame instead of smearing.
+//  * the line leaves with a glitch: a faint / blank flicker, then a last frame with vertical bands of
+//    letters cut out and the line knocked sideways (or flipped mirrored), then gone.
 // df = frames (30 fps) since the hit, k = which hit (keeps each hit's randomness stable).
-static void AurFsHit(int32_t gi, int32_t n, float unit, float df, uint32_t k, float w, float* px, float* sx, float* al)
+static inline float AurFsEdge(int32_t gi, int32_t n){ if (n<=1) return 0.0f; float u=2.0f*(float)gi/(float)(n-1)-1.0f; return u<0.0f?-u:u; }
+static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, bool first, float w, float* px, float* sx, float* al)
 {
-	if (df<0.0f || df>=3.0f) return;
-	uint32_t g=(uint32_t)gi; int32_t nn=n>0?n:1;
-	float st=1.0f, dx=0.0f, vis=1.0f;
-	if (df<1.0f)
+	if (df<0.0f || df>=4.0f) return;
+	float d=AurFsEdge(gi,n), d2=d*d;
+	float S=1.0f, st=1.0f, vis=1.0f, dx=0.0f;
+	bool dbl=AurFsR(k,40)<0.3f;
+	if (first)
 	{
-		st=1.25f+0.25f*AurFsR(k,3);                         // heavy horizontal smear
-		dx=(AurFsR(k*7U+g,5)-0.5f)*unit*0.10f + (AurFsR(k,6)-0.5f)*unit*0.12f;
-		if (AurFsR(k,9)<0.5f)                               // tear: first or last chunk of the line missing
-		{
-			int32_t cut=1+(int32_t)(AurFsR(k,10)*(float)(nn/3>1?nn/3:1));
-			bool front=AurFsR(k,11)<0.6f;
-			if (front ? gi<cut : gi>=nn-cut) vis=AurFsR(k*13U+g,12)<0.3f?0.35f:0.0f;
-		}
+		if (df<1.0f) { S=1.04f; vis=0.4f; }
 	}
-	else if (df<2.0f)
+	else if (df<1.0f || (dbl && df<2.0f))
 	{
-		st=1.08f+0.10f*AurFsR(k,14);
-		dx=(AurFsR(k*17U+g,15)-0.5f)*unit*0.04f;
-		if (AurFsR(k,16)<0.35f) vis=0.55f;                  // sometimes a washed-out frame
+		float r=AurFsR(k+(df>=1.0f?7U:0U),41);
+		S=1.10f+0.08f*r;
+		st=1.12f+(0.6f+0.7f*r)*d2;                       // ends smear the most
+		vis=0.88f-0.3f*d2;
+		dx=(AurFsR(k*7U+(uint32_t)gi,42)-0.5f)*unit*0.012f*(1.0f+3.0f*d2);
 	}
-	else if (AurFsR(k,18)<0.25f) { dx=(AurFsR(k,19)-0.5f)*unit*0.03f; }
-	*sx*=1.0f+(st-1.0f)*w;
-	*px+=dx*w;
+	else if (dbl ? df<3.0f : df<2.0f)
+	{
+		if (dbl) vis=0.1f;                                // near-blank frame after a double hit
+		else if (AurFsR(k,43)<0.6f) { S=1.06f; st=1.0f+0.3f*d2; vis=0.45f*(1.0f-0.85f*d2); }
+	}
+	float Sx=1.0f+(S-1.0f)*w;
+	*px+=(bx*(Sx-1.0f)+dx)*w;
+	*sx*=Sx*(1.0f+(st-1.0f)*w);
 	*al*=1.0f+(vis-1.0f)*w;
 }
-static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
+// Glyphs inside 2-3 random vertical bands of the line vanish (the cut-out look on the way out).
+static bool AurFsBand(int32_t gi, int32_t n, uint32_t q)
+{
+	float u=n>1?(float)gi/(float)(n-1):0.5f;
+	int32_t nb=2+(AurFsR(q,50)<0.5f?1:0);
+	for (int32_t b=0;b<nb;b++)
+	{
+		float c=AurFsR(q+(uint32_t)b*11U,51), hw=0.06f+0.1f*AurFsR(q+(uint32_t)b*11U,52);
+		if (u>c-hw && u<c+hw) return true;
+	}
+	return false;
+}
+static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t gi, int32_t n, float unit, float bx, float* px, float* sx, float* al)
 {
 	*sx=1.0f;
 	List_1_t5674606C2B0A43866799C7C108D9ADCF54E58DF7* L=ts->___animators;
@@ -23141,14 +23161,17 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	float t=TextSource_get_LocalTime_m2E429CA18BFE9A5802EE78886AFE4B7036D211B9(ts, NULL);
 	if (t<0.0f) t=0.0f;
 	float fr=t*30.0f;
-	// plain text has no word timings: hit on arrival, then again every 0.6-1.4 s
+	// plain text has no word timings: faint flash on arrival, then a hit every 0.5-1.3 s
 	float h=0.0f; uint32_t k=0;
-	for (;;) { float nx=h+18.0f+24.0f*AurFsR(k,1); if (nx>fr) break; h=nx; k++; if (k>100000U) break; }
-	if (k==0 && fr<1.0f) { *al*=1.0f-w; return; } // first frame blank, then it lands
-	AurFsHit(gi, n, unit, fr-h-(k==0?1.0f:0.0f), k+1U, w, px, sx, al);
-	// occasional blank frame right before a hit
-	float nx=h+18.0f+24.0f*AurFsR(k,1);
-	if (nx-fr<1.0f && AurFsR(k+1U,20)<0.35f) *al*=1.0f-w;
+	for (;;) { float nx=h+15.0f+24.0f*AurFsR(k,1); if (nx>fr) break; h=nx; k++; if (k>100000U) break; }
+	float nx=h+15.0f+24.0f*AurFsR(k,1);
+	if (nx-fr<1.0f)                                        // frame before the next hit
+	{
+		float r=AurFsR(k+1U,20);
+		if (r<0.15f) { *al*=1.0f-w; return; }
+		if (r<0.45f) { *al*=1.0f+(0.35f*(1.0f-AurFsEdge(gi,n))-1.0f)*w; return; }
+	}
+	AurFsHit(gi, n, unit, bx, fr-h, k*2654435761U+3U, k==0, w, px, sx, al);
 }
 // Captions with the "Flicker Stretch" caption animation (anim 16): words build up one by one
 // (Word by Word timing), each new word hits the whole line, and the line glitches out at the end.
@@ -23157,7 +23180,9 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c=ts->___caps;
 	if (!c || !c->___style || c->___style->___anim!=16 || !c->___words || gi<0) return;
 	int32_t cnt=c->___words->____size;
-	if (i0<0) i0=0; if (i1>=cnt) i1=cnt-1; if (i1<i0) return;
+	if (i0<0) i0=0;
+	if (i1>=cnt) i1=cnt-1;
+	if (i1<i0) return;
 	#define AUR_CW(i) (*(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B**)il2cpp_array_addr_with_size((RuntimeArray*)c->___words->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)(i)))
 	int32_t k=-1; float ka=0.0f, na=1e9f;
 	for (int32_t i=i0;i<=i1;i++)
@@ -23171,20 +23196,35 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	if (k<0) return;
 	float end=last?last->___b:1e9f;
 	float s2=1.0f;
-	// line exit: last ~3 frames before the phrase ends it smears, tears apart, then flips mirrored for a frame
+	uint32_t q=(uint32_t)i1*977U+5U;
 	float e=(end-t)*30.0f;
-	if (k==i1 && e>=0.0f && e<3.0f)
+	if (k==i1 && e>=0.0f && e<4.0f && (t-ka)*30.0f>=3.0f)
 	{
-		uint32_t q=(uint32_t)i1*977U+5U;
-		if (e<1.0f && AurFsR(q,30)<0.6f) { s2=-1.0f; *px=-2.0f*bx-*px; }
-		else if (e<2.0f) { if (AurFsR(q*31U+(uint32_t)gi,31)<0.45f) *al=0.0f; *px+=(AurFsR(q*37U+(uint32_t)gi,32)-0.5f)*unit*0.12f; s2=1.2f; }
-		else AurFsHit(gi, n, unit, 0.5f, q, 1.0f, px, &s2, al);
+		if (e<1.0f)                                       // last frame: cut bands + knocked sideways, or mirrored
+		{
+			float r=AurFsR(q,30);
+			if (r<0.25f) { s2=-1.0f; *px=-2.0f*bx-*px; }
+			else if (r<0.85f)
+			{
+				if (AurFsBand(gi,n,q)) { *al=0.0f; return; }
+				*px+=(AurFsR(q,31)<0.5f?-1.0f:1.0f)*unit*(0.12f+0.2f*AurFsR(q,32));
+				*al*=0.9f;
+			}
+			else { *al=0.0f; return; }
+		}
+		else if (e<2.0f) { if (AurFsR(q,33)<0.5f) { *al=0.0f; return; } *al*=0.4f; }
+		else if (e<3.0f) { if (AurFsR(q,34)<0.5f) *al*=0.45f*(1.0f-0.7f*AurFsEdge(gi,n)); }
+		else if (AurFsR(q,35)<0.3f) { *al=0.0f; return; }
 		*sx*=s2;
 		return;
 	}
-	// blank frame just before the next word sometimes
-	if ((na-t)*30.0f<1.0f && AurFsR((uint32_t)k*131U+7U,33)<0.35f) { *al=0.0f; return; }
-	AurFsHit(gi, n, unit, (t-ka)*30.0f, (uint32_t)k*2654435761U+3U, 1.0f, px, &s2, al);
+	if ((na-t)*30.0f<1.0f)                                 // frame just before the next word
+	{
+		float r=AurFsR((uint32_t)k*131U+7U,33);
+		if (r<0.15f) { *al=0.0f; return; }
+		if (r<0.45f) { *al*=0.35f*(1.0f-AurFsEdge(gi,n)); return; }
+	}
+	AurFsHit(gi, n, unit, bx, (t-ka)*30.0f, (uint32_t)k*2654435761U+3U, k==i0, 1.0f, px, &s2, al);
 	*sx*=s2;
 }
 // Method Definition Index: 31463
@@ -24816,7 +24856,7 @@ IL_09b8_1:
 
 IL_09d4:
 	{
-		float aurFsX=1.0f; AurFlickStretch(__this, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);
+		float aurFsX=1.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
 		if (__this->___caps) AurCapFlickStretch(__this, V_19, V_58, V_17, V_18, V_55, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:302>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_444 = V_49;
