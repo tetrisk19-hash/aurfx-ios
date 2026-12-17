@@ -4577,6 +4577,46 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void BeatResult__ctor_mD19D75889497AE3507AC3A
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
 // Method Definition Index: 30987
+#include <algorithm>
+#include <vector>
+// AuraFX AI beats (AurBeatNet.h via AurPhone.mm). Keeps the classic onset hits; replaces beats, bpm and bar.
+extern "C" int AurBeatAI(const float* y, int n, float* beats, int maxBeats, float* downs, int maxDowns, int* nDowns);
+static void AurBeatAIApply(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* x, BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* res)
+{
+	if (x == NULL || res == NULL || res->___beats == NULL) return;
+	int n = (int)((RuntimeArray*)x)->max_length;
+	if (n < 22050 * 2) return;
+	const int MB = 8192;
+	std::vector<float> b(MB), d(MB); int nd = 0;
+	int nb = AurBeatAI((const float*)il2cpp_array_addr_with_size((RuntimeArray*)x, sizeof(float), 0), n, b.data(), MB, d.data(), MB, &nd);
+	if (nb < 4) return;
+	{
+		// half-time reads (common on phonk / 808 edits) are too slow to cut to: under 78 BPM, add the beats in between
+		std::vector<float> ib0; for (int i = 1; i < nb; i++) ib0.push_back(b[i] - b[i - 1]);
+		std::sort(ib0.begin(), ib0.end());
+		if (ib0[ib0.size() / 2] > 60.0f / 78.0f)
+		{
+			std::vector<float> b2; b2.reserve(nb * 2);
+			for (int i = 0; i < nb; i++) { b2.push_back(b[i]); if (i + 1 < nb && b[i + 1] - b[i] < 2.0f) b2.push_back(0.5f * (b[i] + b[i + 1])); }
+			nb = std::min((int)b2.size(), MB); for (int i = 0; i < nb; i++) b[i] = b2[i];
+		}
+	}
+	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L = res->___beats;
+	L->____size = 0; L->____version++;
+	for (int i = 0; i < nb; i++) List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L, b[i], List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+	std::vector<float> ib; for (int i = 1; i < nb; i++) ib.push_back(b[i] - b[i - 1]);
+	std::sort(ib.begin(), ib.end()); float med = ib[ib.size() / 2];
+	if (med > 0.15f) res->___bpm = 60.0f / med;
+	// bar: the phase (0..3) where most downbeats land
+	if (nd > 0)
+	{
+		int votes[4] = { 0, 0, 0, 0 };
+		for (int k = 0; k < nd; k++)
+			for (int i = 0; i < nb; i++) if (fabsf(b[i] - d[k]) < 0.002f) { votes[i % 4]++; break; }
+		int best = 0; for (int p = 1; p < 4; p++) if (votes[p] > votes[best]) best = p;
+		if (votes[best] > 0) res->___bar = best;
+	}
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* BeatDetector_Run_m4BFD2177213CFF37E6F98FF51D9211144A4E91CA (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_x, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4616,6 +4656,7 @@ IL_000e:
 	{
 		//<source_info:Assets/Scripts/Core/BeatDetector.cs:40>
 		BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* L_6 = V_0;
+		AurBeatAIApply(___0_x, L_6);   // AuraFX: AI beats and downbeats replace the classic ones when the model runs
 		return L_6;
 	}
 }

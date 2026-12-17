@@ -105,6 +105,7 @@
 		A0289E65B28D0F1FCE1AAE9C /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 60C87A34237BDAAD4758D5B4 /* AVFoundation.framework */; };
 		A17B2A03F56BD747B6A0DE7E /* Speech.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2F898EC3549F56A48EEAFD7 /* Speech.framework */; };
 		A17B2A03F56BD747B6A0DE7F /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2F898EC3549F56A48EEAFD8 /* UserNotifications.framework */; };
+		A17B2A03F56BD747B6A0DE80 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2F898EC3549F56A48EEAFD9 /* Accelerate.framework */; };
 		A2DA744A04AAF5E04726BB28 /* UnityAppController+UnityInterface.h in Headers */ = {isa = PBXBuildFile; fileRef = 107ED7BB920065C4558EECC2 /* UnityAppController+UnityInterface.h */; };
 		A4E8229B1D9502E9F8C502D1 /* UnityWebRequest.mm in Sources */ = {isa = PBXBuildFile; fileRef = 77A48A2BB7401CA008A09B2F /* UnityWebRequest.mm */; };
 		A5C000FC7C551667F37C1347 /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5201A6004A8A0023F5541676 /* CoreText.framework */; };
@@ -576,6 +577,7 @@
 		C2CA2D324D9CC969EAD21B65 /* UnityViewControllerBase+iOS.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "UnityViewControllerBase+iOS.h"; path = "Classes/UI/UnityViewControllerBase+iOS.h"; sourceTree = SOURCE_ROOT; };
 		C2F898EC3549F56A48EEAFD7 /* Speech.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Speech.framework; path = System/Library/Frameworks/Speech.framework; sourceTree = SDKROOT; };
 		C2F898EC3549F56A48EEAFD8 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		C2F898EC3549F56A48EEAFD9 /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
 		C3BE4E914F97EA08F1A34702 /* iOSStepCounter.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = iOSStepCounter.mm; path = Libraries/com.unity.inputsystem/InputSystem/Runtime/Plugins/iOS/iOSStepCounter.mm; sourceTree = SOURCE_ROOT; };
 		C3C2D72757B1A8A28AE76822 /* mscorlib__10.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib__10.cpp; path = Il2CppOutputProject/Source/il2cppOutput/mscorlib__10.cpp; sourceTree = SOURCE_ROOT; };
 		C40C9D5FB5363330524518CB /* Assembly-CSharp.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp.cpp"; path = "Il2CppOutputProject/Source/il2cppOutput/Assembly-CSharp.cpp"; sourceTree = SOURCE_ROOT; };
@@ -737,6 +739,7 @@
 				3E36854BAFB7A4D641A04607 /* PhotosUI.framework in Frameworks */,
 				A17B2A03F56BD747B6A0DE7E /* Speech.framework in Frameworks */,
 				A17B2A03F56BD747B6A0DE7F /* UserNotifications.framework in Frameworks */,
+				A17B2A03F56BD747B6A0DE80 /* Accelerate.framework in Frameworks */,
 				5F331ED60DFDADC3FD222F7A /* UniformTypeIdentifiers.framework in Frameworks */,
 				FC9357B7BBC2DA3E3CF8A8AE /* Vision.framework in Frameworks */,
 				574A8D1BFDF4103B13A6538A /* GameController.framework in Frameworks */,
@@ -838,6 +841,7 @@
 				5358B0594857BFF1F3D62D92 /* Security.framework */,
 				C2F898EC3549F56A48EEAFD7 /* Speech.framework */,
 				C2F898EC3549F56A48EEAFD8 /* UserNotifications.framework */,
+				C2F898EC3549F56A48EEAFD9 /* Accelerate.framework */,
 				E997E8735A09F89C0365D60D /* SystemConfiguration.framework */,
 				830B5C100E5ED4C100C7819F /* UIKit.framework */,
 				56822652AF6B590E7180C756 /* UniformTypeIdentifiers.framework */,

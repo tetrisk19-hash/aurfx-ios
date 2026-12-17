@@ -1315,3 +1315,40 @@ extern "C" int AurScenesPoll(float* outTimes, int max)
     g_scState = 0; g_scCuts = nil;
     return n;
 }
+
+// ---------------------------------------------------------------- AuraFX AI beats
+// Runs the on-device "Beat This!" model (AurBeatNet.h) on mono 22050 Hz audio. Called from the
+// beat detector's background task. Returns the beat count (0 if the model is missing or fails).
+#include "AurBeatNet.h"
+#include <mutex>
+static aurbeat::Net* g_beatNet = nullptr;
+static bool g_beatNetTried = false;
+static std::mutex g_beatNetLock;
+extern "C" int AurBeatAI(const float* y, int n, float* beats, int maxBeats, float* downs, int maxDowns, int* nDowns)
+{
+    if (nDowns) *nDowns = 0;
+    if (y == nullptr || n <= 0) return 0;
+    std::lock_guard<std::mutex> lock(g_beatNetLock);
+    if (!g_beatNetTried)
+    {
+        g_beatNetTried = true;
+        @autoreleasepool
+        {
+            NSString* p = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"Data/Raw/AuraFX/beatnet.bin"];
+            aurbeat::Net* net = new aurbeat::Net();
+            if (net->load([p fileSystemRepresentation])) g_beatNet = net;
+            else { delete net; NSLog(@"AuraFX: AI beat model not found at %@", p); }
+        }
+    }
+    if (g_beatNet == nullptr) return 0;
+    std::vector<float> b, d;
+    double t0 = CFAbsoluteTimeGetCurrent();
+    if (!g_beatNet->run(y, n, b, d)) return 0;
+    NSLog(@"AuraFX: AI beats %d (downbeats %d) for %.1f s of audio in %.2f s", (int)b.size(), (int)d.size(), n / 22050.0, CFAbsoluteTimeGetCurrent() - t0);
+    int nb = std::min((int)b.size(), maxBeats);
+    for (int i = 0; i < nb; i++) beats[i] = b[i];
+    int nd = std::min((int)d.size(), maxDowns);
+    for (int i = 0; i < nd; i++) downs[i] = d[i];
+    if (nDowns) *nDowns = nd;
+    return nb;
+}

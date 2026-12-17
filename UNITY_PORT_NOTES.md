@@ -264,3 +264,16 @@ Overall Amplitude start key is 2–3 instead of 1–2.
 ## 28. Text effects
 - `AurTextFx` (`__1`): keyframes the layer at the playhead. Aggressive: Stretch In, Slam, Flicker, Shake Hit, Squash Pop, Drop In, Stretch Out, Glitch Jump. Soft: Soft Rise, Soft Zoom, Swing In, Blur Fade, Breathe, Fade Out, Float, Pulse Beat. Buttons use DisplayClass1003_0.b__6 with `ar = -(k+1)/1000`.
 - "Next word here" (k = 50): a "Word Reveal" text animator (opacity 0) whose Range Start steps one word forward, with hold keys, each time it is tapped.
+
+## 29. AI beat detector
+- Model: "Beat This!" small (Foscarin, Schlüter, Widmer, ISMIR 2024; MIT licence, github.com/CPJKU/beat_this), checkpoint `small0`.
+  Its weights are exported to fp16 in `Data/Raw/AuraFX/beatnet.bin` (4.2 MB, format `ABN1`: count, then per tensor name, dims and fp16 data; the `model.` prefix is dropped, as are BN counters and rotary freqs).
+- `Libraries/Plugins/iOS/AurBeatNet.h`: a C++ port of the whole pipeline.
+  - Log-mel spectrogram: 22050 Hz, FFT 1024, hop 441, 128 slaney mels from 30 to 11000 Hz, log1p(1000·x).
+  - Network: frontend (stem conv, three blocks of frequency and time attention with conv), six RoFormer layers, then the sum head.
+  - Long audio runs in 1500-frame chunks with a 6-frame border, earliest chunk wins.
+  - Peak picking: ±3-frame max with logit > 0, adjacent peaks merged, sub-frame parabola refinement; downbeats snap to the nearest beat.
+  - Matrix multiplies use Accelerate `cblas_sgemm` (Accelerate.framework added to the Xcode project).
+- `AurPhone.mm` `AurBeatAI` loads the model once and runs it.
+- `BeatDetector_Run` (`__7`) → `AurBeatAIApply`: after the classic detector, AI beats replace `beats`. `bpm` = 60 / median interval, and `bar` = the beat phase (mod 4) where most downbeats land. Classic `hits` (onsets) are kept. Below 78 BPM, in-between beats are added (half-time reads). If the model is missing or fails, the classic result stays.
+- Checked offline on synthetic tracks: 140 BPM, 92 BPM with swing, soft chords at 120 BPM, and bass-boosted/clipped versions. Tempo was correct and beats were within about 15 ms.
