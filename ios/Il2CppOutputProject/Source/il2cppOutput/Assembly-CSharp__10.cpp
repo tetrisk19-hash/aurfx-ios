@@ -8232,6 +8232,13 @@ IL_0036:
 		float L_13;
 		L_13 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((1.0f), L_12, NULL);
 		V_0 = L_13;
+		// AuraFX: BCC Ripple Dissolve (mode 13): the wave height was ~3x too strong for the
+		// wave width, folding the image into jagged noise. Scale it down to a clean ripple.
+		if (__this->___pass == 13 && __this->___v != NULL && (((RuntimeArray*)__this->___v)->max_length) > 1)
+		{
+			float aurH = (__this->___v)->GetAt(1);
+			(__this->___v)->SetAt(1, aurH * 0.3f);
+		}
 		//<source_info:Assets/Scripts/Effects/KitEffects.cs:19>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_14 = ((Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331*)__this)->___mat;
 		SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* L_15 = __this->___v;

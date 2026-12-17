@@ -107777,6 +107777,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AeKeys_m30B90DCCD513B869
 	bool V_3 = false;
 	bool V_4 = false;
 	float V_5 = 0.0f;
+	int32_t aurN = 0; int32_t aurI = 0; float aurT0 = 0.0f; float aurGap = 0.0f; bool aurSquash = false;
 	int32_t G_B5_0 = 0;
 	Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* G_B8_0 = NULL;
 	Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* G_B8_1 = NULL;
@@ -107857,6 +107858,22 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AeKeys_m30B90DCCD513B869
 		List_1_Clear_m9C3D4E9CCF3EB88C2BB662C75ADB896CD1E44313_inline(L_1, List_1_Clear_m9C3D4E9CCF3EB88C2BB662C75ADB896CD1E44313_RuntimeMethod_var);
 		//<source_info:Assets/Scripts/AurFXPresets.cs:116>
 		List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D* L_2 = ___1_keys;
+		// AuraFX: some bundled presets came through with their keyframes squashed into a few ten-thousandths
+		// of a second (zoom in/out, slides, fisheye, ghost... they jumped instantly). Spread such a track out
+		// to normal edit timing: 2 frames (30 fps) per key for bounces/shakes, 4 frames for a simple A->B move.
+		aurN = (___1_keys != NULL) ? List_1_get_Count_m4407E4C389F22B8CEC282C15D56516658746C383_inline(___1_keys, List_1_get_Count_m4407E4C389F22B8CEC282C15D56516658746C383_RuntimeMethod_var) : 0;
+		if (aurN >= 2)
+		{
+			List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D* aurA = (List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D*)IsInstClass((RuntimeObject*)List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38(___1_keys, 0, List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38_RuntimeMethod_var), List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D_il2cpp_TypeInfo_var);
+			List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D* aurB = (List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D*)IsInstClass((RuntimeObject*)List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38(___1_keys, aurN - 1, List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38_RuntimeMethod_var), List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D_il2cpp_TypeInfo_var);
+			if (aurA != NULL && aurB != NULL)
+			{
+				aurT0 = AurFXController_JF_m1BFAEDB3EE0B8EE93F5F04CB933CD5F4103B8F8C(List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38(aurA, 0, List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38_RuntimeMethod_var), NULL);
+				float aurT1 = AurFXController_JF_m1BFAEDB3EE0B8EE93F5F04CB933CD5F4103B8F8C(List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38(aurB, 0, List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38_RuntimeMethod_var), NULL);
+				aurSquash = (aurT1 - aurT0) < 0.025f;
+				aurGap = aurN >= 3 ? (2.0f / 30.0f) : (4.0f / 30.0f);
+			}
+		}
 		NullCheck(L_2);
 		Enumerator_t9473BAB568A27E2339D48C1F91319E0F6D244D7A L_3;
 		L_3 = List_1_GetEnumerator_mD8294A7FA2BEB1929487127D476F8EC1CDC23BFC(L_2, List_1_GetEnumerator_mD8294A7FA2BEB1929487127D476F8EC1CDC23BFC_RuntimeMethod_var);
@@ -107953,6 +107970,8 @@ IL_0056_1:
 				il2cpp_codegen_runtime_class_init_inline(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6_il2cpp_TypeInfo_var);
 				float L_24;
 				L_24 = AurFXController_JF_m1BFAEDB3EE0B8EE93F5F04CB933CD5F4103B8F8C(L_23, NULL);
+				if (aurSquash) L_24 = aurT0 + (float)aurI * aurGap;
+				aurI++;
 				float L_25 = ___4_stretch;
 				NullCheck(L_20);
 				L_20->___time = ((float)il2cpp_codegen_add(L_21, ((float)il2cpp_codegen_multiply(L_24, L_25))));
@@ -143488,6 +143507,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CAeSpanU3Eg__SeeU7C462
 		float L_9;
 		L_9 = AurFXController_JF_m1BFAEDB3EE0B8EE93F5F04CB933CD5F4103B8F8C(L_8, NULL);
 		V_1 = L_9;
+		{
+			// AuraFX: same squashed-track spreading as AeKeys, so the length sheet sees the real span.
+			int32_t aurN = L_6;
+			List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D* aurA = (List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D*)IsInstClass((RuntimeObject*)List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38(L_4, 0, List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38_RuntimeMethod_var), List_1_tA239CB83DE5615F348BB0507E45F490F4F7C9A8D_il2cpp_TypeInfo_var);
+			if (aurA != NULL)
+			{
+				float aurT0 = AurFXController_JF_m1BFAEDB3EE0B8EE93F5F04CB933CD5F4103B8F8C(List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38(aurA, 0, List_1_get_Item_m33561245D64798C2AB07584C0EC4F240E4839A38_RuntimeMethod_var), NULL);
+				if (V_1 - aurT0 < 0.025f) V_1 = aurT0 + (float)(aurN - 1) * (aurN >= 3 ? (2.0f / 30.0f) : (4.0f / 30.0f));
+			}
+		}
 		//<source_info:Assets/Scripts/AurFXEasy.cs:45>
 		float L_10 = V_1;
 		if ((!(((float)L_10) < ((float)(19.8999996f)))))

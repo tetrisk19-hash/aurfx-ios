@@ -236,3 +236,10 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   is unchanged; export still renders full size.
 - `Update`: the idle re-render that picks up late video/RIFE frames (every 0.12 s with retimed layers, 0.5 s
   otherwise) backs off to every 2 s once nothing has changed for 3 s.
+
+## 24. Preset fixes: squashed keyframes, twitch, fisheye, ripple
+
+- **Squashed keyframes** (`AeKeys` / `AeSpan` in `Assembly-CSharp__1.cpp`): some imported presets have every key within 0.025 s, so they snapped instantly. The fix spreads those keys 2 frames apart (4 frames apart when there are only 2 keys) at 30 fps. Affects 22 presets, including the sukefx zoom in/out, slides, skew shake and fisheye.
+- **Twitch** (`TwitchEffect_Render`, `__11`): the time is stepped (8–30 Hz from Speed) and slide is ×3, so it jumps in discrete random hits instead of a soft wobble.
+- **Fisheye** (`SFisheyeEffect_Render`, `__11`): a pre-scaled blit plus the inverse amount. The center now magnifies and the corners stay fixed; negative values pinch.
+- **BCC Ripple Dissolve** (`KitEffect_Render`, mode 13, `__10`): Height ×0.3, so the ripples stay smooth instead of folding into noise.

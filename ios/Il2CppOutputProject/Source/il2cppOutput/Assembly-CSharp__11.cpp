@@ -1700,6 +1700,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Graphics_Blit_m1875691D6AAA8CF8EDE850853
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* EffectParam_Choices_m9B74107FE332166CA7920FC6E9899F409F91783D (EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* __this, StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* ___0_c, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RenderTextureDescriptor_t69845881CE6437E4E61F92074F2F84079F23FA46 RenderTexture_get_descriptor_m2FABD5CF6CCF410D1311FCBC7C9D9ECDEE9C7CC2 (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* RenderTexture_GetTemporary_mA8C827B80D3C07D0B8CDF7F5270FB5D3E53DD235 (RenderTextureDescriptor_t69845881CE6437E4E61F92074F2F84079F23FA46 ___0_desc, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Graphics_Blit_mAE476D82DF9AE8AA0C0565B55E34332DFE68C421 (Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* ___0_source, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_dest, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___2_scale, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___3_offset, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504 (Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* ___0_source, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_dest, const RuntimeMethod* method) ;
 
 // ---- AurFX: Twixtor uses the app's RIFE AI interpolator for in-between frames during export ----
@@ -6037,15 +6038,36 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SFisheyeEffect_Render_m014112AD76267765F
 		NullCheck(L_1);
 		float L_2 = L_1->___value;
 		NullCheck(L_0);
-		Material_SetFloat_m879CF81D740BAE6F23C9822400679F4D16365836(L_0, _stringLiteralB9A1D99FCEB48E9EA569B020096B8F46208388A7, L_2, NULL);
-		//<source_info:Assets/Scripts/Effects/SapphireBlurDistort.cs:60>
-		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_3 = ___0_src;
-		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_4 = ___1_dst;
-		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_5 = ((Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331*)__this)->___mat;
-		il2cpp_codegen_runtime_class_init_inline(Graphics_t99CD970FFEA58171C70F54DF0C06D315BD452F2C_il2cpp_TypeInfo_var);
-		Graphics_Blit_m1875691D6AAA8CF8EDE8508538714CF895E36779(L_3, L_4, L_5, 0, NULL);
-		//<source_info:Assets/Scripts/Effects/SapphireBlurDistort.cs:61>
-		return;
+		// AuraFX: the stock shader maps r -> r/(1+a r), which magnifies the edges, not the middle - an inside-out
+		// lens. Run it with the sign flipped (that profile squeezes the edges and enlarges the centre, a real
+		// fisheye) after a zoom that pins the corners back onto the frame corners. Negative Amount pinches.
+		{
+			il2cpp_codegen_runtime_class_init_inline(Graphics_t99CD970FFEA58171C70F54DF0C06D315BD452F2C_il2cpp_TypeInfo_var);
+			RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* aurSrc = ___0_src;
+			float aurA = L_2;
+			if (fabsf(aurA) < 0.0001f)
+			{
+				Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504(aurSrc, ___1_dst, NULL);
+				return;
+			}
+			float aurW = (float)VirtualFuncInvoker0< int32_t >::Invoke(4, aurSrc);
+			float aurH = (float)VirtualFuncInvoker0< int32_t >::Invoke(6, aurSrc);
+			float aurAsp = aurW / fmaxf(1.0f, aurH);
+			float aurRc = sqrtf(0.25f * aurAsp * aurAsp + 0.25f);
+			float aurK = -aurA;
+			float aurLim = 0.85f / aurRc;
+			if (aurK < -aurLim) aurK = -aurLim;
+			if (aurK > aurLim) aurK = aurLim;
+			float aurS = 1.0f + aurK * aurRc;
+			RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* aurTmp = RenderTexture_GetTemporary_mA8C827B80D3C07D0B8CDF7F5270FB5D3E53DD235(RenderTexture_get_descriptor_m2FABD5CF6CCF410D1311FCBC7C9D9ECDEE9C7CC2(aurSrc, NULL), NULL);
+			Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 aurSc; aurSc.___x = aurS; aurSc.___y = aurS;
+			Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 aurOf; aurOf.___x = 0.5f * (1.0f - aurS); aurOf.___y = 0.5f * (1.0f - aurS);
+			Graphics_Blit_mAE476D82DF9AE8AA0C0565B55E34332DFE68C421(aurSrc, aurTmp, aurSc, aurOf, NULL);
+			Material_SetFloat_m879CF81D740BAE6F23C9822400679F4D16365836(L_0, _stringLiteralB9A1D99FCEB48E9EA569B020096B8F46208388A7, aurK, NULL);
+			Graphics_Blit_m1875691D6AAA8CF8EDE8508538714CF895E36779(aurTmp, ___1_dst, L_0, 0, NULL);
+			RenderTexture_ReleaseTemporary_mEEF2C1990196FF06FDD0DC190928AD3A023EBDD2(aurTmp, NULL);
+			return;
+		}
 	}
 }
 #ifdef __clang__
@@ -8112,6 +8134,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TwitchEffect_Render_mB449FB11CF67F34E57D
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralB2A2A23C0F95CC4BF23BDB0980D559F59E054C4B);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralB5F5F8D4A176CE7DD149E47282DE40A942958C52);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralB9A1D99FCEB48E9EA569B020096B8F46208388A7);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
 	{
@@ -8129,6 +8152,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TwitchEffect_Render_mB449FB11CF67F34E57D
 		float L_5 = L_4->___value;
 		NullCheck(L_3);
 		Material_SetFloat_m879CF81D740BAE6F23C9822400679F4D16365836(L_3, _stringLiteral39E3629B886CB412720ADA081113F5133F78CE75, L_5, NULL);
+		{
+			// AuraFX: Video Copilot's Twitch jumps to a fresh random state on each beat; the stock shader slides
+			// smoothly through value noise, which reads as a slow wobble. Hold the noise time on whole ticks so
+			// every tick is a new random jump: Speed sets the tick rate (8..30 per second).
+			static String_t* s_aurMaeTime = NULL;
+			if (s_aurMaeTime == NULL) { s_aurMaeTime = il2cpp_codegen_string_new_wrapper("_MAE_Time"); il2cpp_gchandle_new((Il2CppObject*)s_aurMaeTime, false); }
+			float aurT = ((CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_StaticFields*)il2cpp_codegen_static_fields_for(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var))->___Time;
+			float aurRate = fminf(30.0f, fmaxf(8.0f, L_5 * 1.5f));
+			float aurTick = floorf(fmaxf(0.0f, aurT) * aurRate + 0.0001f);
+			Material_SetFloat_m879CF81D740BAE6F23C9822400679F4D16365836(L_3, s_aurMaeTime, aurTick, NULL);
+			Material_SetFloat_m879CF81D740BAE6F23C9822400679F4D16365836(L_3, _stringLiteral39E3629B886CB412720ADA081113F5133F78CE75, 1.0f, NULL);
+		}
 		//<source_info:Assets/Scripts/Effects/ShakeEffects.cs:231>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_6 = ((Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331*)__this)->___mat;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_7 = __this->___seed;
@@ -8142,7 +8177,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TwitchEffect_Render_mB449FB11CF67F34E57D
 		NullCheck(L_10);
 		float L_11 = L_10->___value;
 		NullCheck(L_9);
-		Material_SetFloat_m879CF81D740BAE6F23C9822400679F4D16365836(L_9, _stringLiteral5B438B0AF36B8754A0E3322F0835134CB2E6D66C, ((float)(L_11/(100.0f))), NULL);
+		Material_SetFloat_m879CF81D740BAE6F23C9822400679F4D16365836(L_9, _stringLiteral5B438B0AF36B8754A0E3322F0835134CB2E6D66C, ((float)(L_11/(100.0f))) * 3.0f, NULL); // AuraFX: stock slide reach was ~3% of the width
 		//<source_info:Assets/Scripts/Effects/ShakeEffects.cs:232>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_12 = ((Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331*)__this)->___mat;
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_13 = __this->___scale;
