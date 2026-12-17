@@ -134049,6 +134049,61 @@ IL_0079:
 	}
 }
 // Method Definition Index: 29288
+// AuraFX: black-bar detection for the Fill snap. Reads the layer's current picture at 96x96 and finds
+// the black rows / columns at each edge; returns the picture rect shrunk to the real image.
+static Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D AurNoBars(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D pic)
+{
+	static bool s_init = false;
+	if (!s_init)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
+		s_init = true;
+	}
+	if (l == NULL || !l->___videoSource && String_IsNullOrEmpty_mEA9E3FB005AC28FE02E69FCF95A7B8456192B478(l->___imageUrl, NULL)) return pic;
+	Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* src = Layer_get_Source_m7C4BA01639DB66F0A3F92DE489EAF733F976DC15(l, NULL);
+	if (!Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(src, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL)) return pic;
+	const int N = 96;
+	RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* rt = RenderTexture_GetTemporary_m5B16E03FC6142149BDC336285A5C18D5152CA2C3(N, N, 0, NULL);
+	Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504(src, rt, NULL);
+	RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* prev = RenderTexture_get_active_mA4434B3E79DEF2C01CAE0A53061598B16443C9E7(NULL);
+	RenderTexture_set_active_m5EE8E2327EF9B306C1425014CC34C41A8384E7AB(rt, NULL);
+	Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* tex = (Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4*)il2cpp_codegen_object_new(Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4_il2cpp_TypeInfo_var);
+	Texture2D__ctor_m3BA82E87442B7F69E118477069AE11101B9DF796(tex, N, N, NULL);
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D rr;
+	Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline(&rr, 0.0f, 0.0f, (float)N, (float)N, NULL);
+	Texture2D_ReadPixels_m6B45DF7C051BF599C72ED09691F21A6C769EEBD9(tex, rr, 0, 0, NULL);
+	RenderTexture_set_active_m5EE8E2327EF9B306C1425014CC34C41A8384E7AB(prev, NULL);
+	RenderTexture_ReleaseTemporary_mEEF2C1990196FF06FDD0DC190928AD3A023EBDD2(rt, NULL);
+	Color32U5BU5D_t38116C3E91765C4C5726CE12C77FAD7F9F737259* px = Texture2D_GetPixels32_m48230192E7543765C1A517F251D1D9BFCFB58C3D(tex, NULL);
+	Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(tex, NULL);
+	if (px == NULL || ((RuntimeArray*)px)->max_length < (il2cpp_array_size_t)(N * N)) return pic;
+	const uint8_t* b = (const uint8_t*)il2cpp_array_addr_with_size((RuntimeArray*)px, 4, 0);
+	// a pixel is "black" when its brightest channel is below 20
+	#define AUR_DARK(x, y) (b[((y) * N + (x)) * 4] < 20 && b[((y) * N + (x)) * 4 + 1] < 20 && b[((y) * N + (x)) * 4 + 2] < 20)
+	int rowDark[96], colDark[96];
+	int any = 0;
+	for (int y = 0; y < N; y++) { int c = 0; for (int x = 0; x < N; x++) c += AUR_DARK(x, y) ? 1 : 0; rowDark[y] = c >= N - 2; any += c; }
+	for (int x = 0; x < N; x++) { int c = 0; for (int y = 0; y < N; y++) c += AUR_DARK(x, y) ? 1 : 0; colDark[x] = c >= N - 2; }
+	#undef AUR_DARK
+	if (any >= N * N - 4) return pic;   // a fully black frame says nothing about bars
+	int bot = 0, top = 0, lef = 0, rig = 0;
+	while (bot < N * 2 / 5 && rowDark[bot]) bot++;
+	while (top < N * 2 / 5 && rowDark[N - 1 - top]) top++;
+	while (lef < N * 2 / 5 && colDark[lef]) lef++;
+	while (rig < N * 2 / 5 && colDark[N - 1 - rig]) rig++;
+	if (bot + top + lef + rig == 0) return pic;
+	// small bars only count from 2 rows (about 2% of the picture), so noise in the first row is ignored
+	if (bot + top < 2) bot = top = 0;
+	if (lef + rig < 2) lef = rig = 0;
+	float fx0 = lef / (float)N, fx1 = rig / (float)N, fyT = top / (float)N, fyB = bot / (float)N;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D o;
+	Rect__ctor_m18C3033D135097BEE424AAA68D91C706D2647F23_inline(&o,
+		pic.___m_XMin + pic.___m_Width * fx0,
+		pic.___m_YMin + pic.___m_Height * fyT,
+		pic.___m_Width * (1.0f - fx0 - fx1),
+		pic.___m_Height * (1.0f - fyT - fyB), NULL);
+	return o;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D AurFXController_FillRect_m5965C3C077A8815D18BD755F4D82CCE2E8FBB3CF (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___1_pic, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -134079,7 +134134,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0
 	}
 	{
 		//<source_info:Assets/Scripts/AurFXViewer.cs:218>
-		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_2 = ___1_pic;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_2 = AurNoBars(___0_l, ___1_pic);
 		return L_2;
 	}
 
@@ -134327,7 +134382,7 @@ IL_00e4:
 	{
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_48 = V_0;
 		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D L_49;
-		L_49 = AurFXController_PictureRect_m19550C8B236A7086365B463B4AAE9BA46F2A4783(__this, L_48, NULL);
+		L_49 = AurNoBars(L_48, AurFXController_PictureRect_m19550C8B236A7086365B463B4AAE9BA46F2A4783(__this, L_48, NULL));
 		// AurFX: the clip inside the precomp may already be scaled (e.g. filled before Auto Jugg precomposed
 		// it); count that, so Fill on the precomp doesn't zoom twice
 		if (L_48->___scale != NULL && __this->___timeline != NULL)
