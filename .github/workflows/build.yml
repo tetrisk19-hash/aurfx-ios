@@ -100,6 +100,14 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R dd/Build/Products/Release-iphoneos/*.app Payload/
+          # YouTubeKit loads its JavaScript helpers from YouTubeKit_YouTubeKit.bundle and stops the app if the
+          # bundle isn't there: make sure the app carries it (next to the app's own files)
+          APP=$(ls -d Payload/*.app | head -1)
+          B=$(find dd/Build/Products/Release-iphoneos -maxdepth 3 -type d -name 'YouTubeKit_YouTubeKit.bundle' | head -1)
+          echo "YouTubeKit bundle built at: ${B:-NOT FOUND}"
+          if [ -n "$B" ] && [ ! -d "$APP/YouTubeKit_YouTubeKit.bundle" ]; then cp -R "$B" "$APP/"; fi
+          echo "resource bundles in the app:"; find "$APP" -maxdepth 4 -type d -name '*.bundle' || true
+          ls "$APP/YouTubeKit_YouTubeKit.bundle" || echo "WARNING: YouTubeKit resources missing - YouTube links will be refused"
           ls -la Payload Payload/*.app
           zip -qry AuraFX.ipa Payload
           ls -la AuraFX.ipa

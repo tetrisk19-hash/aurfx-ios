@@ -1788,6 +1788,12 @@ static void AurLinkStart(NSString* go, NSString* dir, NSURL* link)
         NSString* h = link.host.lowercaseString ?: @"";
         if ([h hasSuffix:@"youtube.com"] || [h isEqualToString:@"youtu.be"])
         {
+            // YouTubeKit stops the whole app if its resource bundle is missing - check first
+            NSString* app = [NSBundle mainBundle].bundlePath;
+            NSFileManager* fm = [NSFileManager defaultManager];
+            if (![fm fileExistsAtPath:[app stringByAppendingPathComponent:@"YouTubeKit_YouTubeKit.bundle"]] &&
+                ![fm fileExistsAtPath:[app stringByAppendingPathComponent:@"Frameworks/UnityFramework.framework/YouTubeKit_YouTubeKit.bundle"]])
+            { Send(go, @"OnPhonePick", @"YouTube links don't work in this build (a part is missing). Save the video to your phone and add it with From Phone…"); return; }
             gLinkBusy = 1;
             gYTGo = go;
             AurYTFetch(link.absoluteString.UTF8String, dir.UTF8String, AurYTDone);
