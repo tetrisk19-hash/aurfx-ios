@@ -22291,6 +22291,60 @@ IL_003c:
 	}
 }
 // Method Definition Index: 31459
+// AuraFX: Flicker Stretch zoom streaks. A Flicker Stretch layer builds every letter three times: the letter plus two
+// copies (glyphs[i+len], glyphs[i+2*len]). The copies stay hidden except on smear frames, where they are drawn fainter and
+// pushed outward from the line's centre by more the further out the letter sits - the reference's horizontal zoom-blur
+// look (middle sharp, ends dragged out into doubled, streaky letters).
+enum { AUR_FS_COPIES = 2 };
+static inline int32_t AurFsGlyphCount(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t len) { return AurFsActive(ts) ? len*(1+AUR_FS_COPIES) : len; }
+static inline TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* AurFsGlyphAt(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t i)
+{
+	List_1_t32CCFF13113DCEF594E35706966E2F153D513750* L=ts->___glyphs;
+	if (!L || i<0 || i>=L->____size) return NULL;
+	return *(TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8**)il2cpp_array_addr_with_size((RuntimeArray*)L->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)i);
+}
+static inline void AurFsCopyShow(TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* g, bool on)
+{
+	if (!g) return;
+	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* go=Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)g, NULL);
+	if (go) GameObject_SetActive_m638E92E1E75E519E5B24CF150B08CA8E0CDFAB92(go, on, NULL);
+}
+// the copies of letter i are hidden until AurFsCopies shows them for this frame
+static void AurFsHideCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t i, int32_t len)
+{
+	List_1_t32CCFF13113DCEF594E35706966E2F153D513750* L=ts->___glyphs;
+	if (!L || len<=0 || L->____size<len*(1+AUR_FS_COPIES)) return;
+	for (int32_t c=1;c<=AUR_FS_COPIES;c++) AurFsCopyShow(AurFsGlyphAt(ts,i+c*len), false);
+}
+// sm = how hard this frame smears (0 = none), bx = the letter's x from the line centre; pos/rot/scl/size/col = the letter's own
+static void AurFsCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t i, int32_t len, float sm, float bx,
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 pos, Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 rot, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 scl, float size, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F col)
+{
+	List_1_t32CCFF13113DCEF594E35706966E2F153D513750* L=ts->___glyphs;
+	if (sm<=0.0f || col.___a<=0.01f || !L || len<=0 || L->____size<len*(1+AUR_FS_COPIES)) return;
+	for (int32_t c=1;c<=AUR_FS_COPIES;c++)
+	{
+		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* g=AurFsGlyphAt(ts,i+c*len);
+		if (!g) continue;
+		float k=(0.045f+0.05f*sm)*(float)c;                   // how far this copy is zoomed out
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 p=pos; p.___x+=bx*k;
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 sc=scl; sc.___x*=1.0f+k*1.6f;
+		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F cc=col; cc.___a*=(c==1?0.55f:0.3f);
+		AurFsCopyShow(g, true);
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tr=Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)g, NULL);
+		Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(tr, p, NULL);
+		Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(tr, rot, NULL);
+		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(tr, sc, NULL);
+		TextMesh_set_characterSize_mAEAE87C4648EF49409BDA93E5F504356B68D6052(g, size, NULL);
+		TextMesh_set_color_mF08F30C3CD797C16289225B567724B9F07DC641E(g, cc, NULL);
+	}
+}
+// glyphs need rebuilding when Flicker Stretch was switched on after they were built
+static bool AurFsCopiesStale(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, String_t* s)
+{
+	if (!s || !ts->___glyphs || !AurFsActive(ts)) return false;
+	return ts->___glyphs->____size < s->____stringLength*(1+AUR_FS_COPIES);
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_RebuildGlyphs_m18D152558BAFF64EC0853D9B1D778DC755F7D448 (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, String_t* ___0_s, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -22338,7 +22392,7 @@ IL_0012:
 		String_t* L_3 = ___0_s;
 		NullCheck(L_3);
 		int32_t L_4;
-		L_4 = String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_3, NULL);
+		L_4 = AurFsGlyphCount(__this, String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_3, NULL));   // AuraFX: + zoom-streak copies
 		if ((((int32_t)L_2) < ((int32_t)L_4)))
 		{
 			goto IL_004e;
@@ -22492,7 +22546,7 @@ IL_0107:
 		int32_t L_45 = V_0;
 		NullCheck(L_44);
 		Il2CppChar L_46;
-		L_46 = String_get_Chars_mC49DF0CD2D3BE7BE97B3AD9C995BE3094F8E36D3(L_44, L_45, NULL);
+		L_46 = String_get_Chars_mC49DF0CD2D3BE7BE97B3AD9C995BE3094F8E36D3(L_44, L_45 % String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_44, NULL), NULL);   // AuraFX: copies repeat the text
 		V_3 = L_46;
 		il2cpp_codegen_runtime_class_init_inline(il2cpp_defaults.char_class);
 		String_t* L_47;
@@ -22521,7 +22575,7 @@ IL_012c:
 		String_t* L_52 = ___0_s;
 		NullCheck(L_52);
 		int32_t L_53;
-		L_53 = String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_52, NULL);
+		L_53 = AurFsGlyphCount(__this, String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_52, NULL));
 		List_1_t32CCFF13113DCEF594E35706966E2F153D513750* L_54 = __this->___glyphs;
 		NullCheck(L_54);
 		int32_t L_55;
@@ -22791,7 +22845,7 @@ IL_0032:
 	{
 		int32_t L_11 = __this->___drawnLook;
 		int32_t L_12 = __this->___lookVer;
-		if ((((int32_t)L_11) == ((int32_t)L_12)))
+		if ((((int32_t)L_11) == ((int32_t)L_12)) && !AurFsCopiesStale(__this, V_0))   // AuraFX: Flicker Stretch needs its copies
 		{
 			goto IL_0065;
 		}
@@ -23143,7 +23197,7 @@ static void* AurSmearLook(void* ts, float* amt, float* cu, float* cv)
 {
 	AurSmearRec* r=AurSmearGet(ts,false);
 	if (!r || r->cnt<=0 || r->amt<=0.0f) return NULL;
-	*amt=r->amt*70.0f;   // sideways blur length (px at 1080p) at the strongest hit                                    // Radial Blur "Amount" at the strongest hit frame
+	*amt=r->amt*45.0f;   // AuraFX: lighter now that the zoom-streak copies carry the stretch   // sideways blur length (px at 1080p) at the strongest hit                                    // Radial Blur "Amount" at the strongest hit frame
 	float cx=0.5f*(r->minx+r->maxx), cy=r->sumy/(float)r->cnt;
 	*cu=0.5f+cx/(2.0f*(r->ux>0.001f?r->ux:5.0f));
 	*cv=0.5f+cy/(2.0f*r->uy);
@@ -23166,6 +23220,13 @@ extern "C" bool AurTextPlainWhite(void* ts)
 	AurSmearRec* r=AurSmearGet(ts,false);
 	return r && r->white;
 }
+// a ghost frame often loses one end of the line (the first or last 10-35% of the letters)
+static inline bool AurFsCut(int32_t gi, int32_t n, uint32_t k)
+{
+	if (AurFsR(k,90)<0.35f || n<=1) return false;
+	float u=(float)gi/(float)(n-1), c=0.1f+0.25f*AurFsR(k,91);
+	return AurFsR(k,92)<0.5f ? u<c : u>1.0f-c;
+}
 static inline float AurFsEdge(int32_t gi, int32_t n){ if (n<=1) return 0.0f; float u=2.0f*(float)gi/(float)(n-1)-1.0f; return u<0.0f?-u:u; }
 // How a word reacts when it lands - counted frame by frame in the reference (30 fps), picked at random per word:
 // 0 ghost: 1 frame at ~30% then sharp                      1 smear: 1 frame of sideways streak then sharp
@@ -23174,7 +23235,7 @@ static inline float AurFsEdge(int32_t gi, int32_t n){ if (n<=1) return 0.0f; flo
 static int AurFsType(uint32_t k)
 {
 	float r=AurFsR(k,67);
-	return r<0.18f?0 : r<0.38f?1 : r<0.63f?2 : r<0.78f?3 : r<0.90f?4 : 5;
+	return r<0.12f?0 : r<0.30f?1 : r<0.55f?2 : r<0.67f?3 : r<0.77f?4 : 5;   // AuraFX: smears ~2/3 of words, like the reference
 }
 static void AurFsFlipFlash(float bx, float* px, float* sx);
 static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, uint32_t kp, bool first, float w, float* px, float* sx, float* al)
@@ -23196,9 +23257,9 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 	float u=n>1?(float)gi/(float)(n-1):0.5f;
 	switch (type)
 	{
-		case 0: if (df<1.0f) vis=0.3f; break;
+		case 0: if (df<1.0f) vis=AurFsCut(gi,n,k)?0.0f:0.3f; break;
 		case 1: smear=df<1.0f; break;
-		case 2: if (df<1.0f) smear=true; else if (df<2.0f) { smear=true; sm*=0.6f; vis=0.45f; lineJolt=-lineJolt; } break;
+		case 2: if (df<1.0f) smear=true; else if (df<2.0f) { smear=true; sm*=0.45f; vis=AurFsCut(gi,n,k*3U+1U)?0.0f:0.4f; lineJolt=-lineJolt; } break;
 		case 3: if (df<1.0f) vis=0.3f; else if (df<2.0f) vis=0.0f; break;
 		case 4: if (df<1.0f) vis = u < 0.25f+0.3f*AurFsR(k,63) ? 0.0f : 0.35f; else if (df<2.0f) vis=0.08f; break;
 		case 5: if (df<2.0f) { smear=true; if (df>=1.0f) sm*=0.8f; } else if (df<3.0f) vis=0.08f; break;
@@ -23208,8 +23269,8 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 	}
 	if (smear)
 	{
-		S=1.0f+(0.04f+0.05f*AurFsR(k,41))*sm;             // the line jumps a little wider...
-		st=1.02f+0.22f*sm*d2;                             // ...its ends the most
+		S=1.0f+(0.05f+0.06f*AurFsR(k,41))*sm;             // the line jumps wider...
+		st=1.03f+0.3f*sm*d2;                              // ...its ends the most
 		vis=std::min(vis,1.0f);
 		dx=lineJolt+(AurFsR(k*7U+(uint32_t)gi,42)-0.5f)*unit*0.01f*(1.0f+3.0f*d2);
 		gAurFsSmear=sm;
@@ -23227,9 +23288,15 @@ static bool AurFsIdle(int32_t F, int32_t gi, int32_t n, float unit, float bx, fl
 	// While a word holds, the reference mostly sits still, but now and then it blinks: a short burst
 	// (~8 frames) where single frames drop out completely ("AND" blinks off twice in six frames).
 	uint32_t win=(uint32_t)(F>>3)*2654435761U+17U;
-	bool burst=AurFsR(win,70)<0.16f;
-	float p=burst?0.35f:0.015f;
-	if (AurFsR((uint32_t)F*2246822519U+11U,71)<p) { *al*=1.0f-w; return true; }
+	bool burst=AurFsR(win,70)<0.2f;
+	float r=AurFsR((uint32_t)F*2246822519U+11U,71);
+	float pb=burst?0.22f:0.012f, pg=burst?0.18f:0.025f;
+	if (r<pb) { *al*=1.0f-w; return true; }                // a blank frame
+	if (r<pb+pg)                                           // a ghost frame, often with one end cut off
+	{
+		float v=AurFsCut(gi,n,(uint32_t)F*747796405U+5U)?0.0f:0.32f;
+		*al*=1.0f+(v-1.0f)*w; return true;
+	}
 	(void)gi; (void)n; (void)unit; (void)bx; (void)px; (void)sx;
 	return false;
 }
@@ -23313,6 +23380,7 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	{
 		float r=AurFsR(k+1U,20);
 		if (r<0.1f) { *al*=1.0f-w; return; }
+		if (r<0.3f) { float v=AurFsCut(gi,n,k*131U+9U)?0.0f:0.3f; *al*=1.0f+(v-1.0f)*w; return; }
 	}
 	if (fr-h>=4.0f && nx-fr>=2.0f && AurFsIdle(F, gi, n, unit, bx, w, px, sx, al)) return;
 	AurFsHit(gi, n, unit, bx, fr-h, k*2654435761U+3U, (k-1U)*2654435761U+3U, k==0, w, px, sx, al);
@@ -23409,6 +23477,7 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	{
 		float r=AurFsR((uint32_t)k*131U+7U,33);
 		if (r<0.12f) { *al=0.0f; return; }
+		if (r<0.32f) { *al*=AurFsCut(gi,n,(uint32_t)k*131U+9U)?0.0f:0.3f; return; }   // AuraFX: a ghost just before the hit
 	}
 	if (dk>=4.0f && dn>=2.0f && AurFsIdle(F, gi, n, unit, bx, 1.0f, px, &s2, al)) { *sx*=s2; return; }
 	AurFsHit(gi, n, unit, bx, dk, (uint32_t)k*2654435761U+3U, (uint32_t)(k-1)*2654435761U+3U, k==i0, 1.0f, px, &s2, al);
@@ -24639,6 +24708,7 @@ IL_070e:
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_301;
 		L_301 = List_1_get_Item_m28309A8FBF51487121572D19B38937DD5B8572BB(L_299, L_300, List_1_get_Item_m28309A8FBF51487121572D19B38937DD5B8572BB_RuntimeMethod_var);
 		V_49 = L_301;
+		AurFsHideCopies(__this, V_47, V_1);   // AuraFX: zoom-streak copies only show on smear frames
 		//<source_info:Assets/Scripts/Core/TextSource.cs:281>
 		String_t* L_302 = V_0;
 		int32_t L_303 = V_47;
@@ -25117,6 +25187,7 @@ IL_09d4:
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_477), L_468, L_470, L_472, ((float)il2cpp_codegen_multiply(L_474, L_476)), NULL);
 		NullCheck(L_466);
 		TextMesh_set_color_mF08F30C3CD797C16289225B567724B9F07DC641E(L_466, L_477, NULL);
+		AurFsCopies(__this, V_47, V_1, aurSm, V_55, L_450, L_458, L_463, L_465, L_477);   // AuraFX: zoom streaks
 	}
 
 IL_0a6c:
