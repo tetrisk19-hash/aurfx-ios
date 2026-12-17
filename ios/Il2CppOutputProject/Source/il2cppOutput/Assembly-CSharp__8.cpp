@@ -22342,7 +22342,7 @@ IL_003c:
 // copies (glyphs[i+len], glyphs[i+2*len]). The copies stay hidden except on smear frames, where they are drawn fainter and
 // pushed outward from the line's centre by more the further out the letter sits - the reference's horizontal zoom-blur
 // look (middle sharp, ends dragged out into doubled, streaky letters).
-enum { AUR_FS_COPIES = 4 };
+enum { AUR_FS_COPIES = 5 };   // 4 zoom-streak copies + 1 weight copy (slot 5)
 static inline int32_t AurFsGlyphCount(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t len) { return AurFsActive(ts) ? len*(1+AUR_FS_COPIES) : len; }
 static inline TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* AurFsGlyphAt(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t i)
 {
@@ -22368,8 +22368,26 @@ static void AurFsCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 pos, Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 rot, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 scl, float size, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F col)
 {
 	List_1_t32CCFF13113DCEF594E35706966E2F153D513750* L=ts->___glyphs;
-	if (sm<=0.0f || col.___a<=0.01f || !L || len<=0 || L->____size<len*(1+AUR_FS_COPIES)) return;
-	for (int32_t c=1;c<=AUR_FS_COPIES;c++)
+	if (col.___a<=0.01f || !L || len<=0 || L->____size<len*(1+AUR_FS_COPIES)) return;
+	// weight copy: the same letter nudged right by ~1.7% of an em thickens the stems to the
+	// reference's medium weight (TextMesh only has regular or a far heavier synthetic bold)
+	if (col.___a>0.9f)
+	{
+		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* g=AurFsGlyphAt(ts,i+5*len);
+		if (g)
+		{
+			Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 p=pos; p.___x+=0.017f*size*12.8f*fabsf(scl.___y);
+			AurFsCopyShow(g, true);
+			Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tr=Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)g, NULL);
+			Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(tr, p, NULL);
+			Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(tr, rot, NULL);
+			Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(tr, scl, NULL);
+			TextMesh_set_characterSize_mAEAE87C4648EF49409BDA93E5F504356B68D6052(g, size, NULL);
+			TextMesh_set_color_mF08F30C3CD797C16289225B567724B9F07DC641E(g, col, NULL);
+		}
+	}
+	if (sm<=0.0f) return;
+	for (int32_t c=1;c<=4;c++)
 	{
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* g=AurFsGlyphAt(ts,i+c*len);
 		if (!g) continue;
