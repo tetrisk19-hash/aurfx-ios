@@ -59742,7 +59742,7 @@ IL_000f:
 		//<source_info:Assets/Scripts/AurFXController.cs:2917>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_4 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_4, __this, (intptr_t)((void*)AurFXController_U3COpenAddLayerSheetU3Eb__437_0_m54438998835F5E580610C9E384FC700AE2304681_RuntimeMethod_var), NULL);
-		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, _stringLiteral45507EF68D245D3079C2F6997166C44C8E7427D5, _stringLiteralA27DCD4FF23E393152ED99D1F9D402821EBF4190, L_4, (bool)0, (bool)0, (bool)0, NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, il2cpp_codegen_string_new_wrapper("From a link\xE2\x80\xA6"), il2cpp_codegen_string_new_wrapper("copy a video link, then tap here \xC2\xB7 direct video links and pages that share their video"), L_4, (bool)0, (bool)0, (bool)0, NULL);   // AuraFX: import from a link
 		//<source_info:Assets/Scripts/AurFXController.cs:2918>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_5 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_5, __this, (intptr_t)((void*)AurFXController_ImportAudio_mB4986ED007A61CECE651CAB2AE6BB7BC06D7361A_RuntimeMethod_var), NULL);
@@ -144315,6 +144315,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CRebuildTimelineU3Eb__
 	}
 }
 // Method Definition Index: 29350
+extern "C" void AurPhoneLink(const char* go, const char* dir);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3COpenAddLayerSheetU3Eb__437_0_m54438998835F5E580610C9E384FC700AE2304681 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -144326,7 +144327,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3COpenAddLayerSheetU3Eb
 	}
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:2917>
-		AurFXController_AddSampleVideo_mC5554A672FBD5CB7F9D52484D0F2A9A3DD2BD57E(__this, _stringLiteral67A008FD3A2B5994998CDF3CBFFB523879BF2291, _stringLiteralFE49264AE030D08F9001AB8982CEF06A973B7B78, NULL);
+		// AuraFX: "From a link…" (was the bundled test clip): the native side downloads the video the copied link
+		// points to and hands it over like a picked file (OnWebFilePicked)
+		{
+			String_t* go = Object_get_name_mAC2F6B897CF1303BA4249B4CB55271AFACBB6392(Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(__this, NULL), NULL);
+			il2cpp_codegen_runtime_class_init_inline(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6_il2cpp_TypeInfo_var);
+			String_t* dir = AurFXController_get_MediaDir_mB7759619318FFE567C735C70EB5A187449A9A408(NULL);
+			AurPhoneLink(AurBkU8(go).c_str(), AurBkU8(dir).c_str());
+		}
 		return;
 	}
 }

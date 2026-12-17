@@ -1496,3 +1496,207 @@ extern "C" int AurBeatAI(const float* y, int n, float* beats, int maxBeats, floa
     if (nDowns) *nDowns = nd;
     return nb;
 }
+
+// ---------------------------------------------------------------- import from a link
+// "From a link…" in Add Layer: takes the link on the clipboard. A link straight to a video file (mp4, mov,
+// m4v, webm, or an HLS .m3u8 stream) is downloaded as it is. For a web page, the video the page itself
+// publishes for link previews and players is used: og:video / twitter:player:stream meta tags, a <video> or
+// <source> tag, or schema.org "contentUrl". No log-ins and nothing hidden behind them: sites that don't
+// publish a file (YouTube, and TikTok or Instagram for most posts) get a message saying how to bring the
+// video in with From Phone instead.
+static NSString* const kAurLinkUA = @"Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
+static volatile int gLinkBusy = 0;
+
+static NSString* LinkUnescape(NSString* s)
+{
+    NSMutableString* m = [s mutableCopy];
+    NSDictionary* r = @{ @"\\u0026": @"&", @"\\u002F": @"/", @"\\u002f": @"/", @"\\/": @"/", @"&amp;": @"&", @"&#38;": @"&", @"&quot;": @"\"", @"&#x2F;": @"/", @"&#47;": @"/" };
+    for (NSString* k in r) [m replaceOccurrencesOfString:k withString:r[k] options:0 range:NSMakeRange(0, m.length)];
+    return [m stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+}
+
+static NSArray<NSURL*>* LinkFindVideos(NSString* html, NSURL* base)
+{
+    NSArray* pats = @[
+        @"<meta[^>]+(?:property|name)\\s*=\\s*[\"'](?:og:video:secure_url|og:video:url|og:video|twitter:player:stream)[\"'][^>]*?content\\s*=\\s*[\"']([^\"']+)[\"']",
+        @"<meta[^>]+content\\s*=\\s*[\"']([^\"']+)[\"'][^>]*?(?:property|name)\\s*=\\s*[\"'](?:og:video:secure_url|og:video:url|og:video|twitter:player:stream)[\"']",
+        @"<video[^>]+src\\s*=\\s*[\"']([^\"']+)[\"']",
+        @"<source[^>]+src\\s*=\\s*[\"']([^\"']+)[\"']",
+        @"\"contentUrl\"\\s*:\\s*\"([^\"]+)\"",
+    ];
+    NSMutableArray<NSURL*>* out = [NSMutableArray array];
+    NSMutableSet* seen = [NSMutableSet set];
+    for (NSString* p in pats)
+    {
+        NSRegularExpression* re = [NSRegularExpression regularExpressionWithPattern:p options:NSRegularExpressionCaseInsensitive error:nil];
+        for (NSTextCheckingResult* m in [re matchesInString:html options:0 range:NSMakeRange(0, html.length)])
+        {
+            if (m.numberOfRanges < 2 || [m rangeAtIndex:1].location == NSNotFound) continue;
+            NSString* s = LinkUnescape([html substringWithRange:[m rangeAtIndex:1]]);
+            if ([s hasPrefix:@"blob:"] || [s hasPrefix:@"data:"]) continue;
+            NSURL* u = [NSURL URLWithString:s relativeToURL:base].absoluteURL;
+            if (!u || !([u.scheme isEqualToString:@"https"] || [u.scheme isEqualToString:@"http"])) continue;
+            NSString* ext = u.pathExtension.lowercaseString;
+            if ([@[@"jpg", @"jpeg", @"png", @"webp", @"gif", @"svg", @"js", @"css", @"html", @"htm", @"php"] containsObject:ext]) continue;
+            if ([seen containsObject:u.absoluteString]) continue;
+            [seen addObject:u.absoluteString]; [out addObject:u];
+        }
+    }
+    // plain files first (mp4/mov/m4v), then streams, then anything else
+    [out sortWithOptions:NSSortStable usingComparator:^NSComparisonResult(NSURL* a, NSURL* b) {
+        int (^rank)(NSURL*) = ^int(NSURL* u) { NSString* e = u.pathExtension.lowercaseString; return [@[@"mp4", @"mov", @"m4v"] containsObject:e] ? 0 : [e isEqualToString:@"m3u8"] ? 1 : 2; };
+        int x = rank(a), y = rank(b); return x < y ? NSOrderedAscending : x > y ? NSOrderedDescending : NSOrderedSame;
+    }];
+    return out;
+}
+
+static NSURLSession* LinkSession(void)
+{
+    static NSURLSession* s; static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        NSURLSessionConfiguration* c = [NSURLSessionConfiguration ephemeralSessionConfiguration];
+        c.HTTPAdditionalHeaders = @{ @"User-Agent": kAurLinkUA, @"Accept-Language": @"en-US,en;q=0.9" };
+        c.timeoutIntervalForRequest = 30; c.timeoutIntervalForResource = 60 * 30;
+        s = [NSURLSession sessionWithConfiguration:c];
+    });
+    return s;
+}
+
+// the first bytes of the page (up to 3 MB); also says what the link really is
+static NSData* LinkPeek(NSURL* u, NSString** mime, NSURL** finalUrl, NSString** err)
+{
+    __block NSData* got = nil; __block NSURLResponse* resp = nil; __block NSError* e = nil;
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    NSMutableURLRequest* rq = [NSMutableURLRequest requestWithURL:u];
+    [rq setValue:@"bytes=0-3145727" forHTTPHeaderField:@"Range"];
+    [[LinkSession() dataTaskWithRequest:rq completionHandler:^(NSData* d, NSURLResponse* r, NSError* x) { got = d; resp = r; e = x; dispatch_semaphore_signal(sem); }] resume];
+    dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, 45 * NSEC_PER_SEC));
+    if (e || !resp) { *err = e.localizedDescription ?: @"the site didn't answer"; return nil; }
+    NSInteger code = [resp isKindOfClass:[NSHTTPURLResponse class]] ? ((NSHTTPURLResponse*)resp).statusCode : 200;
+    if (code >= 400) { *err = [NSString stringWithFormat:@"the site said no (%ld)", (long)code]; return nil; }
+    *mime = resp.MIMEType.lowercaseString ?: @""; *finalUrl = resp.URL ?: u;
+    return got;
+}
+
+static NSString* LinkDownload(NSURL* u, NSURL* referer, NSString* go, NSURL* dst)
+{
+    __block NSURL* tmp = nil; __block NSURLResponse* resp = nil; __block NSError* e = nil;
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    NSMutableURLRequest* rq = [NSMutableURLRequest requestWithURL:u];
+    if (referer) [rq setValue:referer.absoluteString forHTTPHeaderField:@"Referer"];
+    NSURLSessionDownloadTask* t = [LinkSession() downloadTaskWithRequest:rq completionHandler:^(NSURL* l, NSURLResponse* r, NSError* x) {
+        if (l) { NSURL* keep = [dst URLByAppendingPathExtension:@"part"]; [[NSFileManager defaultManager] removeItemAtURL:keep error:nil];
+                 if ([[NSFileManager defaultManager] moveItemAtURL:l toURL:keep error:nil]) tmp = keep; }
+        resp = r; e = x; dispatch_semaphore_signal(sem);
+    }];
+    [t resume];
+    while (dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, 1500 * NSEC_PER_MSEC)) != 0)
+    {
+        int64_t got = t.countOfBytesReceived, all = t.countOfBytesExpectedToReceive;
+        NSString* msg = all > 0 ? [NSString stringWithFormat:@"Downloading the video… %d%%", (int)(100 * got / all)]
+                                : [NSString stringWithFormat:@"Downloading the video… %.1f MB", got / 1048576.0];
+        Send(go, @"OnPhonePick", msg);
+    }
+    NSInteger code = [resp isKindOfClass:[NSHTTPURLResponse class]] ? ((NSHTTPURLResponse*)resp).statusCode : 200;
+    if (e || !tmp || code >= 400) { if (tmp) [[NSFileManager defaultManager] removeItemAtURL:tmp error:nil];
+        return e.localizedDescription ?: (code >= 400 ? [NSString stringWithFormat:@"the site said no (%ld)", (long)code] : @"the download failed"); }
+    [[NSFileManager defaultManager] removeItemAtURL:dst error:nil];
+    if (![[NSFileManager defaultManager] moveItemAtURL:tmp toURL:dst error:nil]) return @"couldn't keep the file";
+    return nil;
+}
+
+static NSString* LinkStream(NSURL* u, NSURL* dst)   // an HLS stream, copied into one mp4 file
+{
+    AVURLAsset* a = [AVURLAsset URLAssetWithURL:u options:@{ @"AVURLAssetHTTPHeaderFieldsKey": @{ @"User-Agent": kAurLinkUA } }];
+    AVAssetExportSession* x = [AVAssetExportSession exportSessionWithAsset:a presetName:AVAssetExportPresetHighestQuality];
+    if (!x) return @"can't read that stream";
+    [[NSFileManager defaultManager] removeItemAtURL:dst error:nil];
+    x.outputURL = dst; x.outputFileType = AVFileTypeMPEG4; x.shouldOptimizeForNetworkUse = YES;
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    [x exportAsynchronouslyWithCompletionHandler:^{ dispatch_semaphore_signal(sem); }];
+    dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER);
+    return x.status == AVAssetExportSessionStatusCompleted ? nil : (x.error.localizedDescription ?: @"the stream couldn't be saved");
+}
+
+static NSString* LinkSiteHelp(NSString* host)
+{
+    host = host.lowercaseString;
+    if ([host hasSuffix:@"youtube.com"] || [host isEqualToString:@"youtu.be"])
+        return @"YouTube doesn't let other apps download its videos, so its links can't be imported. Use a copy of the video on your phone (From Phone…)";
+    if ([host hasSuffix:@"tiktok.com"])
+        return @"TikTok didn't share a video file for this link. In TikTok tap Share \u203A Save video, then add it with From Phone…";
+    if ([host hasSuffix:@"instagram.com"])
+        return @"Instagram only shows this video to its own app. Save it to your phone first, then add it with From Phone…";
+    if ([host hasSuffix:@"twitter.com"] || [host hasSuffix:@"x.com"])
+        return @"X didn't share a video file for this link. Save the video to your phone first, then add it with From Phone…";
+    return @"That page doesn't share a video file AuraFX can download. Save the video to your phone first, then add it with From Phone…";
+}
+
+extern "C" void AurPhoneLink(const char* goC, const char* dirC)
+{
+    NSString* go = Str(goC); NSString* dir = Str(dirC);
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (gLinkBusy) { Send(go, @"OnPhonePick", @"Still getting the last link…"); return; }
+        UIPasteboard* pb = [UIPasteboard generalPasteboard];
+        NSURL* link = pb.hasURLs ? pb.URL : nil;
+        if (!link && pb.hasStrings)
+        {
+            NSString* s = pb.string ?: @"";
+            NSDataDetector* dd = [NSDataDetector dataDetectorWithTypes:NSTextCheckingTypeLink error:nil];
+            NSTextCheckingResult* m = [dd firstMatchInString:s options:0 range:NSMakeRange(0, s.length)];
+            link = m.URL;
+        }
+        if (!link || !([link.scheme isEqualToString:@"https"] || [link.scheme isEqualToString:@"http"]))
+        { Send(go, @"OnPhonePick", @"Copy a video link first (in the app: Share \u203A Copy link), then tap From a link… again"); return; }
+        NSString* h = link.host.lowercaseString ?: @"";
+        if ([h hasSuffix:@"youtube.com"] || [h isEqualToString:@"youtu.be"]) { Send(go, @"OnPhonePick", LinkSiteHelp(h)); return; }
+        gLinkBusy = 1;
+        Send(go, @"OnPhonePick", [@"Getting the video from " stringByAppendingString:h]);
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{ @autoreleasepool {
+            NSString* fail = nil; NSURL* video = nil; NSURL* page = nil; BOOL stream = NO;
+            NSString* mime = nil; NSURL* fin = nil;
+            NSData* d = LinkPeek(link, &mime, &fin, &fail);
+            NSString* ext = (fin ?: link).pathExtension.lowercaseString;
+            if (d)
+            {
+                if ([mime hasPrefix:@"video/"] || [@[@"mp4", @"mov", @"m4v"] containsObject:ext]) video = fin ?: link;
+                else if ([mime containsString:@"mpegurl"] || [ext isEqualToString:@"m3u8"]) { video = fin ?: link; stream = YES; }
+                else
+                {
+                    NSString* html = [[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding] ?: [[NSString alloc] initWithData:d encoding:NSISOLatin1StringEncoding] ?: @"";
+                    page = fin ?: link;
+                    NSArray<NSURL*>* found = LinkFindVideos(html, page);
+                    for (NSURL* v in found)
+                    {
+                        if ([v.pathExtension.lowercaseString isEqualToString:@"m3u8"]) { video = v; stream = YES; break; }
+                        NSString* m2 = nil; NSURL* f2 = nil; NSString* e2 = nil;
+                        // a quick look, so a player page (not a file) isn't downloaded as the video
+                        NSData* p2 = LinkPeek(v, &m2, &f2, &e2);
+                        if (p2 && ([m2 hasPrefix:@"video/"] || [m2 isEqualToString:@"application/octet-stream"] || [m2 isEqualToString:@"binary/octet-stream"])) { video = f2 ?: v; break; }
+                        if (p2 && [m2 containsString:@"mpegurl"]) { video = f2 ?: v; stream = YES; break; }
+                    }
+                    if (!video) fail = LinkSiteHelp(page.host ?: @"");
+                }
+            }
+            else fail = [@"Couldn't open that link: " stringByAppendingString:fail ?: @"unknown"];
+            NSURL* dst = nil;
+            if (video)
+            {
+                [[NSFileManager defaultManager] createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
+                NSString* key = [[[NSUUID UUID].UUIDString stringByReplacingOccurrencesOfString:@"-" withString:@""] lowercaseString];
+                NSString* vext = stream ? @"mp4" : ([@[@"mp4", @"mov", @"m4v"] containsObject:video.pathExtension.lowercaseString] ? video.pathExtension.lowercaseString : @"mp4");
+                dst = [NSURL fileURLWithPath:[dir stringByAppendingPathComponent:[key stringByAppendingPathExtension:vext]]];
+                if (stream) Send(go, @"OnPhonePick", @"Saving the video stream…");
+                NSString* why = stream ? LinkStream(video, dst) : LinkDownload(video, page, go, dst);
+                if (why) { fail = [@"Couldn't download the video: " stringByAppendingString:why]; dst = nil; }
+                else if ([AVURLAsset URLAssetWithURL:dst options:nil].tracks.count == 0)
+                { fail = @"That link didn't give a video AuraFX can play"; [[NSFileManager defaultManager] removeItemAtURL:dst error:nil]; dst = nil; }
+            }
+            gLinkBusy = 0;
+            if (!dst) { Send(go, @"OnPhonePick", fail ?: @"Couldn't get a video from that link"); return; }
+            NSString* name = page.host ?: link.host ?: @"Link";
+            name = [[name stringByReplacingOccurrencesOfString:@"www." withString:@""] stringByAppendingString:@" video"];
+            SendJson(go, @"OnWebFilePicked", @{ @"url": [@"file://" stringByAppendingString:dst.path], @"name": [name stringByAppendingPathExtension:dst.pathExtension] ?: name, @"type": @"video/", @"size": @0 });
+        } });
+    });
+}
