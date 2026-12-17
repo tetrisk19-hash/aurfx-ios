@@ -47503,6 +47503,42 @@ IL_0041:
 extern "C" { int32_t g_aurTlDesel = -1; } // layer index whose timeline highlight was tapped away (-1 = none)
 static bool s_aurEmptyTap = false;
 static Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 s_aurEmptyPos;
+static bool AurTlStrIs(String_t* s, const char* c)
+{
+	if (!s) return false;
+	int32_t n=(int32_t)strlen(c);
+	if (s->____stringLength!=n) return false;
+	const Il2CppChar* p=&s->____firstChar;
+	for (int32_t i=0;i<n;i++) if (p[i]!=(Il2CppChar)c[i]) return false;
+	return true;
+}
+static bool AurTlStrHas(String_t* s, const char* c)
+{
+	if (!s) return false;
+	int32_t n=(int32_t)strlen(c), m=s->____stringLength;
+	const Il2CppChar* p=&s->____firstChar;
+	for (int32_t i=0;i+n<=m;i++) { int32_t j=0; while (j<n && p[i+j]==(Il2CppChar)c[j]) j++; if (j==n) return true; }
+	return false;
+}
+// Was this touch on empty timeline space? Walk up from the touched element to the tracks area: empty if it
+// lands on a layer's lane (the strip the clips sit in) without passing a clip, or on the tracks area / its
+// scroll view itself. Anything else (clip bars and their handles, name cells, buttons, keyframes) is not empty.
+static bool AurTlEmptyAt(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* t, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* wrap)
+{
+	if (!t) return false;
+	if (t==wrap) return true;
+	for (int32_t d=0; t && t!=wrap && d<12; d++, t=VisualElement_get_parent_m80978E6D0A928AB4885EE4CD0E2295C72AA73000(t, NULL))
+	{
+		String_t* nm=VisualElement_get_name_m1B977173A2473D1D4D7F74A109AAB551CCA494FA(t, NULL);
+		if (AurTlStrIs(nm,"lane")) return true;
+		if (AurTlStrHas(nm,"unity-content") || AurTlStrIs(nm,"unity-content-container") || AurTlStrIs(nm,"unity-content-viewport")) continue;
+		if (VisualElement_ClassListContains_m202159CA74B09E919CBF4497AA5FAD6AD9B1666F(t, il2cpp_codegen_string_new_wrapper("unity-scroll-view__content-container"), NULL)
+		 || VisualElement_ClassListContains_m202159CA74B09E919CBF4497AA5FAD6AD9B1666F(t, il2cpp_codegen_string_new_wrapper("unity-scroll-view__content-viewport"), NULL)
+		 || VisualElement_ClassListContains_m202159CA74B09E919CBF4497AA5FAD6AD9B1666F(t, il2cpp_codegen_string_new_wrapper("unity-scroll-view"), NULL)) continue;
+		return false;   // some other element (clip, handle, row cell, button...) - not empty
+	}
+	return t==wrap;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindTimelinePanU3Eb__386_1_mD18B4EF95707147262433980EE775DFE639EC1D6 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerDownEvent_tABAAD1BACBB98156D6BCCED51E11883EAFE03A51* ___0_e, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -47517,6 +47553,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindTimelinePanU3Eb__
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral7D843060C5740601962A5188D113B98C3A932DA7);
 		s_Il2CppMethodInitialized = true;
 	}
+	s_aurEmptyTap = false;
 	bool V_0 = false;
 	float V_1 = 0.0f;
 	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* V_2 = NULL;
@@ -47644,7 +47681,7 @@ IL_005b:
 		V_3 = L_20;
 		{
 			VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* aurT = (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)IsInstClass((RuntimeObject*)EventBase_get_target_m9E5CB6AC9A51E9F61D9540D279BFA53C04AD010E((EventBase_tD7F89B936EB8074AE31E7B15976C072277371F7C*)___0_e, NULL), VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115_il2cpp_TypeInfo_var);
-			s_aurEmptyTap = aurT && (aurT == __this->___tracksWrap || VisualElement_ClassListContains_m202159CA74B09E919CBF4497AA5FAD6AD9B1666F(aurT, _stringLiteral7D843060C5740601962A5188D113B98C3A932DA7, NULL));
+			s_aurEmptyTap = AurTlEmptyAt(aurT, __this->___tracksWrap);
 			s_aurEmptyPos = L_20;
 		}
 		__this->___panPos = L_20;
@@ -47740,6 +47777,21 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindTimelinePanU3Eb__
 		s_Il2CppMethodInitialized = true;
 	}
 	{
+		if (s_aurEmptyTap) {
+			s_aurEmptyTap = false;
+			Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 aurUp = Vector2_op_Implicit_mE8EBEE9291F11BB02F062D6E000F4798968CBD96_inline(PointerEventBase_1_get_position_mCB56A25EEB83B6926E29A65E30F5208A3CF6374D_gshared_inline((PointerEventBase_1_tCC99C5B34F8B8F012105435FC4A3CE4FD098045F*)(void*)___0_e, NULL), NULL);
+			float aurDx = aurUp.___x - s_aurEmptyPos.___x, aurDy = aurUp.___y - s_aurEmptyPos.___y;
+			if (aurDx*aurDx + aurDy*aurDy < 144.0f && (!__this->___qHome || g_aurTlDesel != __this->___sel)) {
+				g_aurTlDesel = __this->___sel;
+				// same as the quick bar's back chip: nothing selected, home tools, timeline redraw drops the highlight
+				__this->___qHome = (bool)1;
+				if (!__this->___pro) AurFXController_SetInspector_mB32A04777AA628503AB9E3120938D92DF9E97435(__this, (bool)0, NULL);
+				__this->___inspectorDirty = (bool)1;
+				__this->___timelineDirty = (bool)1;
+			}
+		}
+	}
+	{
 		//<source_info:Assets/Scripts/AurFXController.cs:2265>
 		bool L_0 = __this->___panOn;
 		if (!L_0)
@@ -47767,19 +47819,6 @@ IL_0016:
 
 IL_0017:
 	{
-		if (s_aurEmptyTap) {
-			s_aurEmptyTap = false;
-			Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 aurUp = Vector2_op_Implicit_mE8EBEE9291F11BB02F062D6E000F4798968CBD96_inline(PointerEventBase_1_get_position_mCB56A25EEB83B6926E29A65E30F5208A3CF6374D_gshared_inline((PointerEventBase_1_tCC99C5B34F8B8F012105435FC4A3CE4FD098045F*)(void*)___0_e, NULL), NULL);
-			float aurDx = aurUp.___x - s_aurEmptyPos.___x, aurDy = aurUp.___y - s_aurEmptyPos.___y;
-			if (!__this->___panGo && aurDx*aurDx + aurDy*aurDy < 144.0f && (!__this->___qHome || g_aurTlDesel != __this->___sel)) {
-				g_aurTlDesel = __this->___sel;
-				// same as the quick bar's back chip: nothing selected, home tools, timeline redraw drops the highlight
-				__this->___qHome = (bool)1;
-				if (!__this->___pro) AurFXController_SetInspector_mB32A04777AA628503AB9E3120938D92DF9E97435(__this, (bool)0, NULL);
-				__this->___inspectorDirty = (bool)1;
-				__this->___timelineDirty = (bool)1;
-			}
-		}
 		//<source_info:Assets/Scripts/AurFXController.cs:2266>
 		bool L_4 = __this->___panGo;
 		if (!L_4)

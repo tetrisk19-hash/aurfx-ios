@@ -54085,6 +54085,7 @@ IL_014f:
 		float L_46 = L_45->___y;
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_47 = V_1;
 		float L_48 = L_47.___y;
+		{ /* lots of layers: vertical drag moves the list faster than the finger (1x up to 6 layers, ~3x at 30+) */ int32_t aurNL = (__this->___comp && __this->___comp->___layers) ? __this->___comp->___layers->____size : 0; L_48 *= aurNL <= 6 ? 1.0f : std::min(3.0f, 1.0f + (float)(aurNL - 6) * 0.085f); }
 		float L_49;
 		L_49 = Mathf_Max_mF5379E63D2BBAC76D090748695D833934F8AD051_inline((0.0f), ((float)il2cpp_codegen_subtract(L_46, L_48)), NULL);
 		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 L_50;
