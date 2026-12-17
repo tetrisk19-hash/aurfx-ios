@@ -21996,6 +21996,7 @@ IL_0164:
 		//<source_info:Assets/Scripts/Core/TextSource.cs:154>
 		int32_t L_56 = __this->___width;
 		V_7 = ((float)il2cpp_codegen_multiply(((float)L_56), (0.879999995f)));
+		V_7 = 3.0e38f;   // AuraFX: CapCut-style - a caption line never auto-wraps; text size just scales it
 		//<source_info:Assets/Scripts/Core/TextSource.cs:155>
 		int32_t L_57 = V_1;
 		V_8 = L_57;
