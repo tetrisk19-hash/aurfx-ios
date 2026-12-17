@@ -878,8 +878,152 @@ static NSArray* HearPart(SFSpeechRecognizer* rec, AVAudioPCMBuffer* buf, BOOL de
     }
 }
 
+// ---------------------------------------------------------------- Whisper (Auto Captions)
+// whisper.cpp (MIT) with the multilingual "small" model, on the phone: far better words than Apple's
+// recognizer on edits and music, and a time for every word (DTW alignment heads). Built by the workflow
+// into Libraries/whisper/libwhisper_all.a; the model is Data/Raw/AuraFX/whisper-small.bin.
+#include "whisper/whisper.h"
+#include <vector>
+#include <string>
+#include <algorithm>
+static struct whisper_context* g_wctx = nullptr;
+static bool g_wTried = false;
+static NSString* WhisperModelPath(void)
+{
+    return [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"Data/Raw/AuraFX/whisper-small.bin"];
+}
+static struct whisper_context* WhisperCtx(void)
+{
+    if (g_wTried) return g_wctx;
+    g_wTried = true;
+    NSString* p = WhisperModelPath();
+    if (![[NSFileManager defaultManager] fileExistsAtPath:p]) { NSLog(@"[AurFX] whisper: no model at %@", p); return nullptr; }
+    struct whisper_context_params cp = whisper_context_default_params();
+    cp.use_gpu = true;
+    cp.flash_attn = false;                       // DTW word times need it off
+    cp.dtw_token_timestamps = true;
+    cp.dtw_aheads_preset = WHISPER_AHEADS_SMALL;
+    g_wctx = whisper_init_from_file_with_params(p.fileSystemRepresentation, cp);
+    if (!g_wctx)
+    {
+        cp.use_gpu = false;                      // Metal refused: CPU still works
+        g_wctx = whisper_init_from_file_with_params(p.fileSystemRepresentation, cp);
+    }
+    NSLog(@"[AurFX] whisper: model %@", g_wctx ? @"loaded" : @"failed to load");
+    return g_wctx;
+}
+struct AurWhisperProg { void (^prog)(int); };
+static void WhisperProgress(struct whisper_context*, struct whisper_state*, int p, void* u)
+{
+    AurWhisperProg* w = (AurWhisperProg*)u; if (w && w->prog) w->prog(MAX(0, MIN(99, p)));
+}
+static bool WhisperPunct(const std::string& s)
+{
+    if (s.empty()) return false;
+    for (unsigned char ch : s) if (!(ch == '.' || ch == ',' || ch == '!' || ch == '?' || ch == ':' || ch == ';' || ch == '"' || ch == ')' || ch == '-' || ch == ' ')) return false;
+    return true;   // only punctuation: it belongs to the word before
+}
+// words of the sound in [start, start+dur] of the wav at tmp (times in seconds of the file); nil when it worked
+static NSString* HearWhisper(NSURL* tmp, double start, double dur, NSString* lang, NSMutableArray* words, void (^prog)(int))
+{
+    struct whisper_context* ctx = WhisperCtx();
+    if (!ctx) return @"whisper unavailable";
+    NSError* e = nil; AVAudioFile* f = [[AVAudioFile alloc] initForReading:tmp commonFormat:AVAudioPCMFormatFloat32 interleaved:NO error:&e];
+    if (!f) return e.localizedDescription ?: @"can't read the sound";
+    const double sr = f.processingFormat.sampleRate; const int chs = (int)f.processingFormat.channelCount;
+    int64_t a = (int64_t)(MAX(0.0, start) * sr), b = MIN((int64_t)f.length, (int64_t)((MAX(0.0, start) + dur) * sr));
+    if (b - a < (int64_t)(sr * 0.3)) return nil;
+    // mono at 16 kHz (a 3-tap smoothing then linear resampling; plenty for speech)
+    std::vector<float> mono; mono.reserve((size_t)(b - a));
+    f.framePosition = a;
+    while ((int64_t)mono.size() < b - a)
+    {
+        @autoreleasepool
+        {
+            AVAudioFrameCount want = (AVAudioFrameCount)MIN((int64_t)(sr * 10), b - a - (int64_t)mono.size());
+            AVAudioPCMBuffer* buf = [[AVAudioPCMBuffer alloc] initWithPCMFormat:f.processingFormat frameCapacity:want];
+            if (!buf || ![f readIntoBuffer:buf frameCount:want error:nil] || buf.frameLength == 0) break;
+            for (AVAudioFrameCount i = 0; i < buf.frameLength; i++) { float v = 0; for (int c = 0; c < chs; c++) v += buf.floatChannelData[c][i]; mono.push_back(v / chs); }
+        }
+    }
+    if (mono.size() < 1000) return nil;
+    std::vector<float> pcm; double step = sr / 16000.0; size_t n16 = (size_t)(mono.size() / step);
+    pcm.resize(n16); float peak = 1e-6f;
+    for (size_t i = 0; i < n16; i++)
+    {
+        double x = i * step; size_t k = (size_t)x; double fr = x - k;
+        auto at = [&](size_t j) { j = std::min(j, mono.size() - 1); float s = mono[j]; if (j > 0) s += mono[j - 1]; else s += mono[j]; if (j + 1 < mono.size()) s += mono[j + 1]; else s += mono[j]; return s / 3.0f; };
+        float v = (float)((1 - fr) * at(k) + fr * at(k + 1)); pcm[i] = v; peak = std::max(peak, fabsf(v));
+    }
+    if (peak > 1.0f) for (auto& v : pcm) v /= peak;   // clipped edit audio: bring it back to full scale
+    struct whisper_full_params wp = whisper_full_default_params(WHISPER_SAMPLING_BEAM_SEARCH);
+    wp.beam_search.beam_size = 3;
+    std::string lc = lang.length >= 2 ? [[lang substringToIndex:2] lowercaseString].UTF8String : "auto";
+    if (whisper_lang_id(lc.c_str()) < 0) lc = "auto";
+    wp.language = lc.c_str();
+    wp.translate = false;
+    wp.n_threads = (int)MAX(2, MIN(4, (int)NSProcessInfo.processInfo.activeProcessorCount - 2));
+    wp.print_progress = false; wp.print_realtime = false; wp.print_timestamps = false; wp.print_special = false;
+    wp.token_timestamps = true;
+    wp.suppress_blank = true; wp.suppress_nst = true;
+    wp.no_speech_thold = 0.6f;
+    AurWhisperProg pr = { prog };
+    wp.progress_callback = WhisperProgress; wp.progress_callback_user_data = &pr;
+    double t0 = CFAbsoluteTimeGetCurrent();
+    if (whisper_full(ctx, wp, pcm.data(), (int)pcm.size()) != 0) return @"whisper failed";
+    const double base = a / sr;
+    const whisper_token eot = whisper_token_eot(ctx);
+    struct W { std::string w; double t; double e; };
+    std::vector<W> out;
+    int ns = whisper_full_n_segments(ctx);
+    for (int s = 0; s < ns; s++)
+    {
+        // skip what is most likely not speech (music hallucinations): high no-speech, or very unsure words
+        int nt = whisper_full_n_tokens(ctx, s); double lp = 0; int cnt = 0;
+        for (int j = 0; j < nt; j++) { whisper_token_data td = whisper_full_get_token_data(ctx, s, j); if (td.id >= eot) continue; lp += td.plog; cnt++; }
+        if (cnt == 0) continue;
+        if (whisper_full_get_segment_no_speech_prob(ctx, s) > 0.6f && lp / cnt < -1.0) continue;
+        if (lp / cnt < -1.6) continue;
+        double segEnd = whisper_full_get_segment_t1(ctx, s) / 100.0;
+        for (int j = 0; j < nt; j++)
+        {
+            whisper_token_data td = whisper_full_get_token_data(ctx, s, j);
+            if (td.id >= eot) continue;
+            const char* tx = whisper_full_get_token_text(ctx, s, j); if (!tx || !*tx) continue;
+            std::string t = tx;
+            double tt = td.t_dtw >= 0 ? td.t_dtw / 100.0 : td.t0 / 100.0;
+            bool startsWord = t[0] == ' ' || out.empty();
+            std::string core = t; while (!core.empty() && core[0] == ' ') core.erase(0, 1);
+            if (core.empty()) continue;
+            if (!startsWord || (WhisperPunct(core) && !out.empty())) { out.back().w += core; out.back().e = std::max(out.back().e, td.t1 / 100.0); continue; }
+            out.push_back({ core, tt, std::min(segEnd, td.t1 / 100.0) });
+        }
+    }
+    for (size_t i = 0; i < out.size(); i++)
+    {
+        double t = out[i].t, nx = i + 1 < out.size() ? out[i + 1].t : out[i].e + 0.4;
+        double d = std::max(0.08, std::min(nx - t, 1.2));
+        if (out[i].w.empty()) continue;
+        NSString* w = [NSString stringWithUTF8String:out[i].w.c_str()]; if (!w) continue;
+        [words addObject:@{ @"t": @(base + t), @"d": @(d), @"w": w }];
+    }
+    NSLog(@"[AurFX] whisper: %lu words in %.1f s for %.1f s of sound (%s)", (unsigned long)words.count, CFAbsoluteTimeGetCurrent() - t0, pcm.size() / 16000.0, lc.c_str());
+    prog(100);
+    return nil;
+}
+
 static NSString* HearAll(NSURL* src, NSURL* tmp, double start, double dur, NSString* lang, NSMutableArray* words, void (^prog)(int))
 {
+    // Whisper first; Apple's recognizer only if Whisper isn't there or fails
+    if (WhisperCtx())
+    {
+        [[NSFileManager defaultManager] removeItemAtURL:tmp error:nil];
+        NSString* bad = WriteWav(src, tmp); if (bad) return bad;
+        NSMutableArray* got = [NSMutableArray array];
+        NSString* werr = HearWhisper(tmp, start, dur, lang, got, prog);
+        if (werr == nil) { [words addObjectsFromArray:got]; [[NSFileManager defaultManager] removeItemAtURL:tmp error:nil]; return @""; }
+        NSLog(@"[AurFX] whisper: %@ - using Apple's recognizer", werr);
+    }
     __block SFSpeechRecognizerAuthorizationStatus st = SFSpeechRecognizerAuthorizationStatusNotDetermined;
     dispatch_semaphore_t sem = dispatch_semaphore_create(0);
     [SFSpeechRecognizer requestAuthorization:^(SFSpeechRecognizerAuthorizationStatus s) { st = s; dispatch_semaphore_signal(sem); }];

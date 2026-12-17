@@ -23,6 +23,46 @@ jobs:
           chmod +x ios/usymtool ios/usymtoolarm64 2>/dev/null || true
           chmod -R +x ios/Il2CppOutputProject/IL2CPP/build
           xcodebuild -version
+      - name: Restore Whisper (speech-to-text) library and model
+        id: whisper-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ios/Libraries/whisper
+            ios/Data/Raw/AuraFX/whisper-small.bin
+          key: whisper-v1.9.6-small-q5_1-r1
+      - name: Build Whisper for iPhone and fetch its model
+        if: steps.whisper-cache.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          git clone -q --depth 1 -b v1.9.6 https://github.com/ggml-org/whisper.cpp "$RUNNER_TEMP/wcpp"
+          cmake -S "$RUNNER_TEMP/wcpp" -B "$RUNNER_TEMP/wb" -G Xcode \
+            -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphoneos -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=16.4 -DCMAKE_XCODE_ATTRIBUTE_SUPPORTED_PLATFORMS=iphoneos \
+            -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_REQUIRED=NO -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO \
+            -DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_EXAMPLES=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF \
+            -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON -DGGML_METAL_USE_BF16=OFF -DGGML_BLAS_DEFAULT=ON \
+            -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF \
+            -DCMAKE_C_FLAGS="-Wno-macro-redefined -Wno-shorten-64-to-32 -Wno-unused-command-line-argument" \
+            -DCMAKE_CXX_FLAGS="-Wno-macro-redefined -Wno-shorten-64-to-32 -Wno-unused-command-line-argument" > whisper-cmake.log 2>&1 || { tail -60 whisper-cmake.log; exit 1; }
+          cmake --build "$RUNNER_TEMP/wb" --config Release -- -quiet > whisper-build.log 2>&1 || { grep -n "error" whisper-build.log | head -40; tail -40 whisper-build.log; exit 1; }
+          mkdir -p ios/Libraries/whisper
+          find "$RUNNER_TEMP/wb" -path "*Release-iphoneos*" -name "lib*.a" | tee whisper-libs.txt
+          libtool -static -o ios/Libraries/whisper/libwhisper_all.a $(cat whisper-libs.txt)
+          ls -la ios/Libraries/whisper
+          mkdir -p ios/Data/Raw/AuraFX
+          curl -L --fail --retry 3 -o ios/Data/Raw/AuraFX/whisper-small.bin \
+            https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin
+          ls -la ios/Data/Raw/AuraFX
+      - name: Save Whisper library and model
+        if: steps.whisper-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: |
+            ios/Libraries/whisper
+            ios/Data/Raw/AuraFX/whisper-small.bin
+          key: whisper-v1.9.6-small-q5_1-r1
       - uses: actions/cache/restore@v4
         with:
           path: dd

@@ -2439,6 +2439,7 @@
 					"-weak-lSystem",
 					"$(OTHER_LDFLAGS_FRAMEWORK)",
 					"\"$CONFIGURATION_BUILD_DIR/il2cpp.a\"",
+					"\"$(PROJECT_DIR)/Libraries/whisper/libwhisper_all.a\"",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.unity3d.framework;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -2517,6 +2518,7 @@
 					"-weak-lSystem",
 					"$(OTHER_LDFLAGS_FRAMEWORK)",
 					"\"$CONFIGURATION_BUILD_DIR/il2cpp.a\"",
+					"\"$(PROJECT_DIR)/Libraries/whisper/libwhisper_all.a\"",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.unity3d.framework;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -2595,6 +2597,7 @@
 					"-weak-lSystem",
 					"$(OTHER_LDFLAGS_FRAMEWORK)",
 					"\"$CONFIGURATION_BUILD_DIR/il2cpp.a\"",
+					"\"$(PROJECT_DIR)/Libraries/whisper/libwhisper_all.a\"",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.unity3d.framework;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
@@ -2675,6 +2678,7 @@
 					"-weak-lSystem",
 					"$(OTHER_LDFLAGS_FRAMEWORK)",
 					"\"$CONFIGURATION_BUILD_DIR/il2cpp.a\"",
+					"\"$(PROJECT_DIR)/Libraries/whisper/libwhisper_all.a\"",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.unity3d.framework;
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";

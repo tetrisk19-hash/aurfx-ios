@@ -281,3 +281,16 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   - Level: the input is scaled so the 90th-percentile 0.1 s RMS sits at 0.07 (about -23 dBFS).
   - Beat grid: beats come from a dynamic-programming grid over the beat probabilities (Ellis 2007). The tempo comes from autocorrelation weighted towards 125 BPM, with tightness 100. Beats are kept only within 1.5 beats of some activity.
   - Result: 136.4 BPM with 100% of intervals on the grid (was about 60% in the drop). The synthetic tests are unchanged, and phonk now reads 130 directly.
+
+## 30. Auto Captions: Whisper, one layer per line
+- `AurPhone.mm` `HearAll` tries Whisper first (`HearWhisper`) and falls back to Apple's `SFSpeechRecognizer` only if the model is missing or Whisper fails.
+  - whisper.cpp v1.9.6 (MIT, headers in `Libraries/Plugins/iOS/whisper/`), model ggml `small-q5_1` (multilingual) at `Data/Raw/AuraFX/whisper-small.bin`.
+  - Context: Metal when possible, DTW word times (`WHISPER_AHEADS_SMALL`, flash attention off as DTW requires).
+  - Audio: mono, 16 kHz, clipped audio brought back to full scale. Decoding: beam size 3, language from the caption language (first two letters, else auto).
+  - Words: tokens are joined into words at leading spaces, with punctuation attached to the word before. Start = DTW time, length = until the next word (0.08–1.2 s).
+  - Segments that are likely music hallucinations are dropped: no-speech probability > 0.6 with mean log-probability < -1, or mean log-probability < -1.6.
+- Build: the workflow builds whisper.cpp for iOS arm64 with CMake (Xcode generator, Metal embedded, BLAS through Accelerate, deployment target 16.4) and joins the libraries into `Libraries/whisper/libwhisper_all.a` with libtool. It also downloads the model from Hugging Face. Both are cached under key `whisper-v1.9.6-small-q5_1-r1`. UnityFramework links the library through `OTHER_LDFLAGS`.
+- `AddCaptions` → `AurCapSplit` (`__1`): each caption line (words up to one marked `e`) becomes its own text layer.
+  - Each layer gets its own `CaptionTrack` holding only that line's words (built by `AurCapWords` in `__5`) and the same style. Its text is the line, its name is "Captions N · words…", and it uses the same size, position and stroke.
+  - In/out: from 0.05 s before the first word until the next line starts (at most 0.7 s after the last word).
+  - At most 80 layers; longer tracks group lines together.
