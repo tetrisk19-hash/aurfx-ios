@@ -23159,12 +23159,12 @@ extern "C" bool AurTextPlainWhite(void* ts)
 }
 static inline float AurFsEdge(int32_t gi, int32_t n){ if (n<=1) return 0.0f; float u=2.0f*(float)gi/(float)(n-1)-1.0f; return u<0.0f?-u:u; }
 // How a word reacts when it lands - picked per word at random so it never reads like a preset:
-// 0 clean pop, 1 smear frame, 2 smear then a short white run, 3 double smear + near-blank,
-// 4 lands a frame late (blank) maybe white, 5 the line goes white for a few frames.
+// 0 clean pop, 1 smear frame, 2 smear then a lighter knocked-sideways smear, 3 double smear + near-blank,
+// 4 lands a frame late (blank). (Plain white only happens when the line is finishing - see the exit.)
 static int AurFsType(uint32_t k)
 {
 	float r=AurFsR(k,67);
-	return r<0.18f?0 : r<0.48f?1 : r<0.68f?2 : r<0.78f?3 : r<0.88f?4 : 5;
+	return r<0.22f?0 : r<0.57f?1 : r<0.75f?2 : r<0.87f?3 : 4;
 }
 static void AurFsFlipFlash(float bx, float* px, float* sx);
 static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, uint32_t kp, bool first, float w, float* px, float* sx, float* al)
@@ -23174,25 +23174,21 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 	float d=AurFsEdge(gi,n), d2=d*d;
 	float S=1.0f, st=1.0f, vis=1.0f, dx=0.0f;
 	int type;
-	if (first) { float r=AurFsR(k,60); type = r<0.5f?10 : r<0.7f?11 : 12; }
+	if (first) type = AurFsR(k,60)<0.6f ? 12 : 4;
 	else
 	{
 		type=AurFsType(k);
-		if (type==AurFsType(kp)) type=(type+1+(int)(AurFsR(k,61)*4.0f))%6;   // never the same reaction twice in a row
+		if (type==AurFsType(kp)) type=(type+1+(int)(AurFsR(k,61)*3.0f))%5;   // never the same reaction twice in a row
 	}
 	float sm=0.55f+0.75f*AurFsR(k,62);                    // how hard this word hits
 	float lineJolt=(AurFsR(k,68)-0.5f)*unit*0.05f*sm;      // smear is not always centred
-	int wl=1+(int)(AurFsR(k,63)*3.0f);
 	bool smear=false, white=false;
 	switch (type)
 	{
 		case 1: smear=df<1.0f; break;
-		case 2: if (df<1.0f) smear=true; else if (df<1.0f+(float)wl) white=true; break;
+		case 2: if (df<1.0f) smear=true; else if (df<2.0f) { smear=true; sm*=0.5f; lineJolt=-lineJolt*1.5f; } break;
 		case 3: if (df<2.0f) { smear=true; if (df>=1.0f) sm*=0.8f; } else if (df<3.0f) vis=0.08f; break;
-		case 4: if (df<1.0f) vis=0.0f; else if (df<2.0f && AurFsR(k,64)<0.5f) white=true; break;
-		case 5: if (df<2.0f+(float)(int)(AurFsR(k,65)*5.0f)) white=true; break;
-		case 10: if (df<1.0f+(float)(int)(AurFsR(k,66)*5.0f)) white=true; break;
-		case 11: if (df<1.0f) { AurFsFlipFlash(bx, px, sx); return; } else if (df<2.0f) vis=0.0f; break;
+		case 4: if (df<1.0f) vis=0.0f; break;
 		default: break;
 	}
 	if (smear)
@@ -23219,10 +23215,8 @@ static bool AurFsIdle(int32_t F, int32_t gi, int32_t n, float unit, float bx, fl
 		uint32_t st0=(uint32_t)(F-j)*2246822519U+11U;
 		if (AurFsR(st0,70)>=0.045f) continue;
 		float r=AurFsR(st0,71);
-		int len = r<0.4f?1 : r<0.8f?2+(int)(AurFsR(st0,72)*3.0f) : 1;
-		if (j>=len) continue;
-		if (r<0.4f) { *al*=1.0f-w; return true; }
-		if (r<0.8f) { gAurFsWhite=true; return true; }
+		if (j>=1) continue;
+		if (r<0.5f) { *al*=1.0f-w; return true; }
 		float sm=0.4f+0.4f*AurFsR(st0,73), S=1.0f+0.06f*sm;
 		*px+=bx*(S-1.0f)*w; *sx*=1.0f+(S*(1.0f+0.2f*sm*AurFsEdge(gi,n)*AurFsEdge(gi,n))-1.0f)*w;
 		gAurFsSmear=sm*w;
@@ -23248,6 +23242,34 @@ static bool AurFsBand(int32_t gi, int32_t n, uint32_t q)
 	}
 	return false;
 }
+// The line finishing (e = frames left, 0..4), all in plain white (from the reference): cut apart + knocked
+// sideways -> a mirrored, blown-up copy (left-right, or upside down and stretched tall) -> sometimes bigger -> gone.
+static void AurFsExit(float e, uint32_t q, int32_t gi, int32_t n, float unit, float bx, float* px, float* s2p, float* al)
+{
+	float s2=1.0f;
+	// exit, all in plain white (from the reference): cut apart + knocked sideways -> a mirrored,
+	// blown-up copy (left-right, or upside down and stretched tall) -> sometimes bigger still -> gone
+	bool vflip=AurFsR(q,36)<0.35f;
+	if (e>=2.0f && e<3.0f)
+	{
+		gAurFsWhite=true;
+		if (AurFsBand(gi,n,q)) { *al=0.0f; *s2p=s2; return; }
+		*px+=(AurFsR(q,31)<0.5f?-1.0f:1.0f)*unit*(0.06f+0.12f*AurFsR(q,32));
+	}
+	else if (e>=1.0f && e<2.0f)
+	{
+		if (vflip) AurFsFlipFlash(bx, px, &s2);
+		else { float S=1.4f; *px+=-bx*S-bx; s2=-S; gAurFsSY=S; gAurFsWhite=true; }
+	}
+	else if (e<1.0f)
+	{
+		if (vflip || AurFsR(q,37)<0.4f) { *al=0.0f; *s2p=s2; return; }
+		float S=2.5f; *px+=-bx*S-bx; s2=-S; gAurFsSY=S; gAurFsWhite=true;
+		if (AurFsBand(gi,n,q+3U)) { *al=0.0f; *s2p=s2; return; }
+	}
+	else if (AurFsR(q,35)<0.3f) { *al=0.0f; *s2p=s2; return; }
+	*s2p=s2;
+}
 static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t gi, int32_t n, float unit, float bx, float* px, float* sx, float* al)
 {
 	*sx=1.0f;
@@ -23266,6 +23288,11 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	float t=TextSource_get_LocalTime_m2E429CA18BFE9A5802EE78886AFE4B7036D211B9(ts, NULL);
 	if (t<0.0f) t=0.0f;
 	float fr=t*30.0f;
+	if (ts->___owner)
+	{
+		float e=(ts->___owner->___outPoint-ts->___evalTime)*30.0f;
+		if (e>=0.0f && e<4.0f && fr>=6.0f) { float s2=1.0f; AurFsExit(e, 0x5bd1e995U, gi, n, unit, bx, px, &s2, al); *sx*=s2; return; }
+	}
 	// plain text has no word timings: a reaction on arrival, then one every 0.25-1.3 s, plus random glitches
 	float h=0.0f; uint32_t k=0;
 	for (;;) { float nx=h+8.0f+32.0f*AurFsR(k,1); if (nx>fr) break; h=nx; k++; if (k>100000U) break; }
@@ -23274,7 +23301,6 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	{
 		float r=AurFsR(k+1U,20);
 		if (r<0.1f) { *al*=1.0f-w; return; }
-		if (r<0.18f) { AurFsFlipFlash(bx, px, sx); return; }
 	}
 	if (fr-h>=4.0f && nx-fr>=2.0f && AurFsIdle((int32_t)fr, gi, n, unit, bx, w, px, sx, al)) return;
 	AurFsHit(gi, n, unit, bx, fr-h, k*2654435761U+3U, (k-1U)*2654435761U+3U, k==0, w, px, sx, al);
@@ -23306,27 +23332,7 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	float e=(end-t)*30.0f;
 	if (k==i1 && e>=0.0f && e<4.0f && (t-ka)*30.0f>=3.0f)
 	{
-		// exit, all in plain white (from the reference): cut apart + knocked sideways -> a mirrored,
-		// blown-up copy (left-right, or upside down and stretched tall) -> sometimes bigger still -> gone
-		bool vflip=AurFsR(q,36)<0.35f;
-		if (e>=2.0f && e<3.0f)
-		{
-			gAurFsWhite=true;
-			if (AurFsBand(gi,n,q)) { *al=0.0f; return; }
-			*px+=(AurFsR(q,31)<0.5f?-1.0f:1.0f)*unit*(0.06f+0.12f*AurFsR(q,32));
-		}
-		else if (e>=1.0f && e<2.0f)
-		{
-			if (vflip) AurFsFlipFlash(bx, px, &s2);
-			else { float S=1.4f; *px+=-bx*S-bx; s2=-S; gAurFsSY=S; gAurFsWhite=true; }
-		}
-		else if (e<1.0f)
-		{
-			if (vflip || AurFsR(q,37)<0.4f) { *al=0.0f; return; }
-			float S=2.5f; *px+=-bx*S-bx; s2=-S; gAurFsSY=S; gAurFsWhite=true;
-			if (AurFsBand(gi,n,q+3U)) { *al=0.0f; return; }
-		}
-		else if (AurFsR(q,35)<0.3f) { *al=0.0f; return; }
+		AurFsExit(e, q, gi, n, unit, bx, px, &s2, al);
 		*sx*=s2;
 		return;
 	}
@@ -23334,7 +23340,6 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	{
 		float r=AurFsR((uint32_t)k*131U+7U,33);
 		if (r<0.12f) { *al=0.0f; return; }
-		if (r<0.3f) { gAurFsWhite=true; *al*=1.0f-0.6f*AurFsEdge(gi,n); return; }
 	}
 	if ((t-ka)*30.0f>=4.0f && (na-t)*30.0f>=2.0f && AurFsIdle((int32_t)floorf(t*30.0f), gi, n, unit, bx, 1.0f, px, &s2, al)) { *sx*=s2; return; }
 	AurFsHit(gi, n, unit, bx, (t-ka)*30.0f, (uint32_t)k*2654435761U+3U, (uint32_t)(k-1)*2654435761U+3U, k==i0, 1.0f, px, &s2, al);
