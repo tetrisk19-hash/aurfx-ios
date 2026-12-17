@@ -23080,7 +23080,7 @@ IL_021d:
 	}
 }
 
-// ---- AuraFX: "Flicker Stretch" text animator (random flicker + horizontal letter stretches) ----
+// ---- AuraFX: "Flicker Stretch" text animator (word-hit smear/stretch glitch, copied from the reference edit) ----
 static inline uint32_t AurFsH(uint32_t x){ x^=x>>16; x*=0x7feb352dU; x^=x>>15; x*=0x846ca68bU; x^=x>>16; return x; }
 static inline float AurFsR(uint32_t a, uint32_t b){ return (float)(AurFsH(a*0x9E3779B1U ^ AurFsH(b+0x51ED27U)) & 0xFFFFFF)/16777216.0f; }
 static bool AurFsIs(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a)
@@ -23091,34 +23091,34 @@ static bool AurFsIs(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a)
 	for (int i=0;i<n;i++) if (c[i]!=(Il2CppChar)k[i]) return false;
 	return true;
 }
-static void AurFsApply(int32_t gi, int32_t n, float unit, float t, float appear, float w, float* px, float* sx, float* al)
+// One "hit" like the reference edit: when a word lands the whole line smears sideways
+// for a frame or two (letters stretched so they overlap and look heavy, jolted left/right,
+// sometimes the front of the line torn away), then it snaps sharp and stays still.
+// df = frames (30 fps) since the hit, k = which hit (keeps each hit's randomness stable).
+static void AurFsHit(int32_t gi, int32_t n, float unit, float df, uint32_t k, float w, float* px, float* sx, float* al)
 {
-	uint32_t f=(uint32_t)floorf(t*24.0f);          // steps like film frames so it reads as random hits
-	uint32_t g=(uint32_t)gi;
-	int32_t nn=n>0?n:1;
-	// intro: every letter pops in at its own random moment, flickering a few frames first
-	if (appear<-1e8f) appear=0.03f+0.5f*AurFsR(g,7);
-	float vis=1.0f;
-	if (t<appear) vis=0.0f;
-	else if (t<appear+0.22f) vis=(AurFsR(g*31U+f,11)<0.55f)?1.0f:0.12f;
-	// ongoing random flicker: sometimes the whole line blinks, sometimes single letters
-	if (AurFsR(f,13)<0.05f) vis*=0.08f;
-	else if (AurFsR(g*131U+f,17)<0.045f) vis*=0.2f;
-	// random stretches: on some frames a run of letters gets smeared wide
-	float st=1.0f, dx=0.0f;
-	if (AurFsR(f,19)<0.14f)
+	if (df<0.0f || df>=3.0f) return;
+	uint32_t g=(uint32_t)gi; int32_t nn=n>0?n:1;
+	float st=1.0f, dx=0.0f, vis=1.0f;
+	if (df<1.0f)
 	{
-		int32_t c0=(int32_t)(AurFsR(f,23)*nn);
-		int32_t len=1+(int32_t)(AurFsR(f,29)*(float)(nn/3>1?nn/3:1));
-		if (gi>=c0 && gi<c0+len)
+		st=1.25f+0.25f*AurFsR(k,3);                         // heavy horizontal smear
+		dx=(AurFsR(k*7U+g,5)-0.5f)*unit*0.10f + (AurFsR(k,6)-0.5f)*unit*0.12f;
+		if (AurFsR(k,9)<0.5f)                               // tear: first or last chunk of the line missing
 		{
-			st=1.6f+2.6f*AurFsR(f,31);
-			dx=(AurFsR(f,37)-0.5f)*unit*0.08f;
+			int32_t cut=1+(int32_t)(AurFsR(k,10)*(float)(nn/3>1?nn/3:1));
+			bool front=AurFsR(k,11)<0.6f;
+			if (front ? gi<cut : gi>=nn-cut) vis=AurFsR(k*13U+g,12)<0.3f?0.35f:0.0f;
 		}
 	}
-	// a letter that just appeared arrives stretched and snaps back
-	if (t>=appear && t<appear+0.12f) { float k=1.0f-(t-appear)/0.12f; float s2=1.0f+2.8f*k; if (s2>st) st=s2; }
-	*sx=1.0f+(st-1.0f)*w;
+	else if (df<2.0f)
+	{
+		st=1.08f+0.10f*AurFsR(k,14);
+		dx=(AurFsR(k*17U+g,15)-0.5f)*unit*0.04f;
+		if (AurFsR(k,16)<0.35f) vis=0.55f;                  // sometimes a washed-out frame
+	}
+	else if (AurFsR(k,18)<0.25f) { dx=(AurFsR(k,19)-0.5f)*unit*0.03f; }
+	*sx*=1.0f+(st-1.0f)*w;
 	*px+=dx*w;
 	*al*=1.0f+(vis-1.0f)*w;
 }
@@ -23139,18 +23139,51 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	if (w>1.0f) w=1.0f;
 	float t=TextSource_get_LocalTime_m2E429CA18BFE9A5802EE78886AFE4B7036D211B9(ts, NULL);
 	if (t<0.0f) t=0.0f;
-	AurFsApply(gi, n, unit, t, -1e9f, w, px, sx, al);
+	float fr=t*30.0f;
+	// plain text has no word timings: hit on arrival, then again every 0.6-1.4 s
+	float h=0.0f; uint32_t k=0;
+	for (;;) { float nx=h+18.0f+24.0f*AurFsR(k,1); if (nx>fr) break; h=nx; k++; if (k>100000U) break; }
+	if (k==0 && fr<1.0f) { *al*=1.0f-w; return; } // first frame blank, then it lands
+	AurFsHit(gi, n, unit, fr-h-(k==0?1.0f:0.0f), k+1U, w, px, sx, al);
+	// occasional blank frame right before a hit
+	float nx=h+18.0f+24.0f*AurFsR(k,1);
+	if (nx-fr<1.0f && AurFsR(k+1U,20)<0.35f) *al*=1.0f-w;
 }
-// Captions with the "Flicker Stretch" caption animation (anim 16): each word flickers/stretches in at its own time.
-static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float t, int32_t word, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
+// Captions with the "Flicker Stretch" caption animation (anim 16): words build up one by one
+// (Word by Word timing), each new word hits the whole line, and the line glitches out at the end.
+static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float t, int32_t word, int32_t i0, int32_t i1, float bx, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
 {
 	CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c=ts->___caps;
-	if (!c || !c->___style || c->___style->___anim!=16 || !c->___words || word<0 || word>=c->___words->____size || gi<0) return;
-	CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* cw=*(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B**)il2cpp_array_addr_with_size((RuntimeArray*)c->___words->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)word);
-	if (!cw) return;
-	float appear=cw->___a+0.05f*AurFsR((uint32_t)gi,41);
+	if (!c || !c->___style || c->___style->___anim!=16 || !c->___words || gi<0) return;
+	int32_t cnt=c->___words->____size;
+	if (i0<0) i0=0; if (i1>=cnt) i1=cnt-1; if (i1<i0) return;
+	#define AUR_CW(i) (*(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B**)il2cpp_array_addr_with_size((RuntimeArray*)c->___words->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)(i)))
+	int32_t k=-1; float ka=0.0f, na=1e9f;
+	for (int32_t i=i0;i<=i1;i++)
+	{
+		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* cw=AUR_CW(i);
+		if (!cw) continue;
+		if (cw->___a<=t) { k=i; ka=cw->___a; } else { na=cw->___a; break; }
+	}
+	CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* last=AUR_CW(i1);
+	#undef AUR_CW
+	if (k<0) return;
+	float end=last?last->___b:1e9f;
 	float s2=1.0f;
-	AurFsApply(gi, n, unit, t, appear, 1.0f, px, &s2, al);
+	// line exit: last ~3 frames before the phrase ends it smears, tears apart, then flips mirrored for a frame
+	float e=(end-t)*30.0f;
+	if (k==i1 && e>=0.0f && e<3.0f)
+	{
+		uint32_t q=(uint32_t)i1*977U+5U;
+		if (e<1.0f && AurFsR(q,30)<0.6f) { s2=-1.0f; *px=-2.0f*bx-*px; }
+		else if (e<2.0f) { if (AurFsR(q*31U+(uint32_t)gi,31)<0.45f) *al=0.0f; *px+=(AurFsR(q*37U+(uint32_t)gi,32)-0.5f)*unit*0.12f; s2=1.2f; }
+		else AurFsHit(gi, n, unit, 0.5f, q, 1.0f, px, &s2, al);
+		*sx*=s2;
+		return;
+	}
+	// blank frame just before the next word sometimes
+	if ((na-t)*30.0f<1.0f && AurFsR((uint32_t)k*131U+7U,33)<0.35f) { *al=0.0f; return; }
+	AurFsHit(gi, n, unit, (t-ka)*30.0f, (uint32_t)k*2654435761U+3U, 1.0f, px, &s2, al);
 	*sx*=s2;
 }
 // Method Definition Index: 31463
@@ -24783,7 +24816,7 @@ IL_09b8_1:
 IL_09d4:
 	{
 		float aurFsX=1.0f; AurFlickStretch(__this, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);
-		if (__this->___caps) AurCapFlickStretch(__this, V_19, V_58, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);
+		if (__this->___caps) AurCapFlickStretch(__this, V_19, V_58, V_17, V_18, V_55, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:302>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_444 = V_49;
 		NullCheck(L_444);
