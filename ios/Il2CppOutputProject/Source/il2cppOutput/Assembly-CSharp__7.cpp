@@ -14002,6 +14002,7 @@ IL_0078:
 		return;
 	}
 }
+extern "C" bool AurTextPlainWhite(void* ts);
 // Method Definition Index: 31043
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_Render_m304E819DDE6DB589DF9A6A06A125D86819A8C17D (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_output, bool ___1_straight, const RuntimeMethod* method) 
 {
@@ -14509,7 +14510,7 @@ IL_0213:
 		NullCheck(L_100);
 		TextLook_tAD0670A9CD2BC53A72A6D4ADD618DDA83F6ABA6A* L_101 = L_100->___look;
 		NullCheck(L_101);
-		bool L_102 = L_101->___invert;
+		bool L_102 = L_101->___invert && !AurTextPlainWhite(L_100);   // AuraFX: Flicker Stretch white frames drop the invert
 		if (L_102)
 		{
 			G_B39_0 = G_B37_0;

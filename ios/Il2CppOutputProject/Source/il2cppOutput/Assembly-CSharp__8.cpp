@@ -23112,7 +23112,7 @@ static bool AurFsIs(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a)
 //    letters cut out and the line knocked sideways (or flipped mirrored), then gone.
 // df = frames (30 fps) since the hit, k = which hit (keeps each hit's randomness stable).
 // Per text layer: how much real zoom-blur smear this frame, and where the line sits (filled by Layout).
-struct AurSmearRec { void* ts; float amt; float minx, maxx, sumy; int cnt; float ux, uy; };
+struct AurSmearRec { void* ts; float amt; float minx, maxx, sumy; int cnt; float ux, uy; bool white; };
 static AurSmearRec gAurSmear[64];
 static AurSmearRec* AurSmearGet(void* ts, bool make)
 {
@@ -23125,7 +23125,7 @@ static AurSmearRec* AurSmearGet(void* ts, bool make)
 static void AurSmearReset(void* ts)
 {
 	AurSmearRec* r=AurSmearGet(ts,false);
-	if (r) { r->amt=0.0f; r->cnt=0; r->sumy=0.0f; r->minx=1e9f; r->maxx=-1e9f; }
+	if (r) { r->amt=0.0f; r->cnt=0; r->sumy=0.0f; r->minx=1e9f; r->maxx=-1e9f; r->white=false; }
 }
 static void AurSmearGlyph(void* ts, float amt, float x, float y, float ux)
 {
@@ -23148,6 +23148,15 @@ static void* AurSmearLook(void* ts, float* amt, float* cu, float* cv)
 	return r;
 }
 static float gAurFsSmear=0.0f;   // set by AurFsHit for the glyph being laid out
+// Extra per-glyph outputs (reset by Layout before the hooks run):
+//  white = this frame the text is drawn plain white instead of inverted (the reference flips between the two)
+//  sy/py = vertical scale (negative = upside down) and vertical offset in font heights
+static bool gAurFsWhite=false; static float gAurFsSY=1.0f, gAurFsPY=0.0f;
+extern "C" bool AurTextPlainWhite(void* ts)
+{
+	AurSmearRec* r=AurSmearGet(ts,false);
+	return r && r->white;
+}
 static inline float AurFsEdge(int32_t gi, int32_t n){ if (n<=1) return 0.0f; float u=2.0f*(float)gi/(float)(n-1)-1.0f; return u<0.0f?-u:u; }
 static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, bool first, float w, float* px, float* sx, float* al)
 {
@@ -23158,7 +23167,7 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 	bool dbl=AurFsR(k,40)<0.3f;
 	if (first)
 	{
-		if (df<1.0f) { S=1.04f; vis=0.4f; }
+		if (df<1.0f) { S=1.04f; gAurFsWhite=true; if (AurFsR(k,44)<0.35f) gAurFsSY=-1.0f; }
 	}
 	else if (df<1.0f || (dbl && df<2.0f))
 	{
@@ -23172,13 +23181,19 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 	else if (dbl ? df<3.0f : df<2.0f)
 	{
 		if (dbl) vis=0.1f;                                // near-blank frame after a double hit
-		else if (AurFsR(k,43)<0.6f) { S=1.06f; st=1.0f+0.3f*d2; vis=0.45f*(1.0f-0.85f*d2); gAurFsSmear=0.45f; }
+		else if (AurFsR(k,43)<0.6f) { S=1.06f; st=1.0f+0.3f*d2; vis=1.0f-0.6f*d2; gAurFsWhite=true; gAurFsSmear=0.45f; }
 	}
 	float Sx=1.0f+(S-1.0f)*w;
 	*px+=(bx*(Sx-1.0f)+dx)*w;
 	*sx*=Sx*(1.0f+(st-1.0f)*w);
 	*al*=1.0f+(vis-1.0f)*w;
 	gAurFsSmear*=w;
+}
+// The upside-down flash: the line blown up wide, flipped vertically, stretched tall, dropped down, in plain white.
+static void AurFsFlipFlash(float bx, float* px, float* sx)
+{
+	*px+=bx*0.6f; *sx*=1.6f;
+	gAurFsSY=-2.2f; gAurFsPY=-1.3f; gAurFsWhite=true;
 }
 // Glyphs inside 2-3 random vertical bands of the line vanish (the cut-out look on the way out).
 static bool AurFsBand(int32_t gi, int32_t n, uint32_t q)
@@ -23217,8 +23232,9 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	if (nx-fr<1.0f)                                        // frame before the next hit
 	{
 		float r=AurFsR(k+1U,20);
-		if (r<0.15f) { *al*=1.0f-w; return; }
-		if (r<0.45f) { *al*=1.0f+(0.35f*(1.0f-AurFsEdge(gi,n))-1.0f)*w; return; }
+		if (r<0.12f) { *al*=1.0f-w; return; }
+		if (r<0.24f) { AurFsFlipFlash(bx, px, sx); return; }
+		if (r<0.5f) { gAurFsWhite=true; *al*=1.0f-0.6f*AurFsEdge(gi,n)*w; return; }
 	}
 	AurFsHit(gi, n, unit, bx, fr-h, k*2654435761U+3U, k==0, w, px, sx, al);
 }
@@ -23249,20 +23265,26 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	float e=(end-t)*30.0f;
 	if (k==i1 && e>=0.0f && e<4.0f && (t-ka)*30.0f>=3.0f)
 	{
-		if (e<1.0f)                                       // last frame: cut bands + knocked sideways, or mirrored
+		// exit, all in plain white (from the reference): cut apart + knocked sideways -> a mirrored,
+		// blown-up copy (left-right, or upside down and stretched tall) -> sometimes bigger still -> gone
+		bool vflip=AurFsR(q,36)<0.35f;
+		if (e>=2.0f && e<3.0f)
 		{
-			float r=AurFsR(q,30);
-			if (r<0.25f) { s2=-1.0f; *px=-2.0f*bx-*px; }
-			else if (r<0.85f)
-			{
-				if (AurFsBand(gi,n,q)) { *al=0.0f; return; }
-				*px+=(AurFsR(q,31)<0.5f?-1.0f:1.0f)*unit*(0.12f+0.2f*AurFsR(q,32));
-				*al*=0.9f;
-			}
-			else { *al=0.0f; return; }
+			gAurFsWhite=true;
+			if (AurFsBand(gi,n,q)) { *al=0.0f; return; }
+			*px+=(AurFsR(q,31)<0.5f?-1.0f:1.0f)*unit*(0.06f+0.12f*AurFsR(q,32));
 		}
-		else if (e<2.0f) { if (AurFsR(q,33)<0.5f) { *al=0.0f; return; } *al*=0.4f; }
-		else if (e<3.0f) { if (AurFsR(q,34)<0.5f) *al*=0.45f*(1.0f-0.7f*AurFsEdge(gi,n)); }
+		else if (e>=1.0f && e<2.0f)
+		{
+			if (vflip) AurFsFlipFlash(bx, px, &s2);
+			else { float S=1.4f; *px+=-bx*S-bx; s2=-S; gAurFsSY=S; gAurFsWhite=true; }
+		}
+		else if (e<1.0f)
+		{
+			if (vflip || AurFsR(q,37)<0.4f) { *al=0.0f; return; }
+			float S=2.5f; *px+=-bx*S-bx; s2=-S; gAurFsSY=S; gAurFsWhite=true;
+			if (AurFsBand(gi,n,q+3U)) { *al=0.0f; return; }
+		}
 		else if (AurFsR(q,35)<0.3f) { *al=0.0f; return; }
 		*sx*=s2;
 		return;
@@ -23271,7 +23293,7 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	{
 		float r=AurFsR((uint32_t)k*131U+7U,33);
 		if (r<0.15f) { *al=0.0f; return; }
-		if (r<0.45f) { *al*=0.35f*(1.0f-AurFsEdge(gi,n)); return; }
+		if (r<0.45f) { gAurFsWhite=true; *al*=1.0f-0.6f*AurFsEdge(gi,n); return; }
 	}
 	AurFsHit(gi, n, unit, bx, (t-ka)*30.0f, (uint32_t)k*2654435761U+3U, k==i0, 1.0f, px, &s2, al);
 	*sx*=s2;
@@ -24906,10 +24928,12 @@ IL_09b8_1:
 
 IL_09d4:
 	{
-		float aurFsX=1.0f; gAurFsSmear=0.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
+		float aurFsX=1.0f; gAurFsSmear=0.0f; gAurFsWhite=false; gAurFsSY=1.0f; gAurFsPY=0.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
 		float aurSm=gAurFsSmear; gAurFsSmear=0.0f;
 		if (__this->___caps) { AurCapFlickStretch(__this, V_19, V_58, V_17, V_18, V_55, V_48, V_9, V_3, &V_50, &aurFsX, &V_54); if (gAurFsSmear>aurSm) aurSm=gAurFsSmear; }
 		AurSmearGlyph(__this, aurSm, V_55, V_56, V_3);
+		float aurFsY=gAurFsSY; V_51 += gAurFsPY*V_5;
+		if (gAurFsWhite) { V_57.___r=1.0f; V_57.___g=1.0f; V_57.___b=1.0f; AurSmearRec* aurR=AurSmearGet(__this,true); aurR->white=true; }
 		//<source_info:Assets/Scripts/Core/TextSource.cs:302>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_444 = V_49;
 		NullCheck(L_444);
@@ -24950,7 +24974,7 @@ IL_09d4:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_463;
 		L_463 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_461, L_462, NULL);
 		NullCheck(L_460);
-		L_463.___x *= aurFsX;
+		L_463.___x *= aurFsX; L_463.___y *= aurFsY;
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(L_460, L_463, NULL);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:305>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_464 = V_49;
