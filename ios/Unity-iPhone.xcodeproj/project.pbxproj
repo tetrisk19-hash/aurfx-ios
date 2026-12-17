@@ -3,10 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A0F1E2D3C4B5A69788990011 /* AurYouTube.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F1E2D3C4B5A69788990012 /* AurYouTube.swift */; };
+		A0F1E2D3C4B5A69788990013 /* YouTubeKit in Frameworks */ = {isa = PBXBuildFile; productRef = A0F1E2D3C4B5A69788990014 /* YouTubeKit */; };
 		00000000008063A1000160D3 /* libiPhone-lib.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D8A1C72A0E8063A1000160D3 /* libiPhone-lib.a */; };
 		02E266F5EC37F510C1FC96A8 /* iPhone_Sensors.h in Headers */ = {isa = PBXBuildFile; fileRef = 0E962712F03732960A8B8D33 /* iPhone_Sensors.h */; };
 		03D511E658AE17A360EACBE2 /* LifeCycleListener.mm in Sources */ = {isa = PBXBuildFile; fileRef = 797A8B83CAB5D0BA14B0C94C /* LifeCycleListener.mm */; };
@@ -220,6 +222,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A0F1E2D3C4B5A69788990012 /* AurYouTube.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AurYouTube.swift; path = Libraries/Plugins/iOS/AurYouTube.swift; sourceTree = SOURCE_ROOT; };
 		0084A6F53FDC53D8C88D04BC /* mscorlib__14.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib__14.cpp; path = Il2CppOutputProject/Source/il2cppOutput/mscorlib__14.cpp; sourceTree = SOURCE_ROOT; };
 		01542E4A7351BF537D5F9A2D /* UnityEngine.TextCoreTextEngineModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.TextCoreTextEngineModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.TextCoreTextEngineModule.cpp; sourceTree = SOURCE_ROOT; };
 		02241488FE72E459A0C905E3 /* UnityScene.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = UnityScene.mm; path = Classes/UI/UnityScene.mm; sourceTree = SOURCE_ROOT; };
@@ -719,6 +722,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				00000000008063A1000160D3 /* libiPhone-lib.a in Frameworks */,
+				A0F1E2D3C4B5A69788990013 /* YouTubeKit in Frameworks */,
 				7F4E05AB2717219200A2CBE4 /* libGameAssembly.a in Frameworks */,
 				9D0A618B21BFE7F30094DC33 /* libiconv.2.tbd in Frameworks */,
 				63ACF7178776C648B96974EB /* baselib.a in Frameworks */,
@@ -1227,6 +1231,7 @@
 			isa = PBXGroup;
 			children = (
 				2C39382813F2DCF7E2B9F716 /* AurPhone.mm */,
+				A0F1E2D3C4B5A69788990012 /* AurYouTube.swift */,
 				2CB5A6F573499858CFDE8F23 /* AurVideoExporter.mm */,
 				F7CD61133C0397A038C4AE09 /* AurVision.mm */,
 			);
@@ -1537,6 +1542,9 @@
 				7F401A4D272AC77C005AF450 /* PBXTargetDependency */,
 			);
 			name = UnityFramework;
+			packageProductDependencies = (
+				A0F1E2D3C4B5A69788990014 /* YouTubeKit */,
+			);
 			productName = UnityFramework;
 			productReference = 9D25AB9D213FB47800354C27 /* UnityFramework.framework */;
 			productType = "com.apple.product-type.framework";
@@ -1586,6 +1594,9 @@
 				en,
 			);
 			mainGroup = 29B97314FDCFA39411CA2CEA /* CustomTemplate */;
+			packageReferences = (
+				A0F1E2D3C4B5A69788990015 /* XCRemoteSwiftPackageReference "YouTubeKit" */,
+			);
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -1698,6 +1709,7 @@
 			files = (
 				9C3AE3B544576CC77A224BDC /* AurVideoExporter.mm in Sources */,
 				52D96CB83A54E940C6D137FB /* AurPhone.mm in Sources */,
+				A0F1E2D3C4B5A69788990011 /* AurYouTube.swift in Sources */,
 				4C58D8A355BEC1D0283AF255 /* AurVision.mm in Sources */,
 				75A9F7D5CC9A96E3960B6458 /* iOSStepCounter.mm in Sources */,
 				D68A2D92E86446856C4F6FF9 /* InternalProfiler.cpp in Sources */,
@@ -2384,6 +2396,8 @@
 		9D25ABA7213FB47800354C27 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				SWIFT_VERSION = 5.0;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
 				CLANG_CXX_LIBRARY = "libc++";
@@ -2462,6 +2476,8 @@
 		9D25ABA8213FB47800354C27 /* ReleaseForProfiling */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				SWIFT_VERSION = 5.0;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
 				CLANG_CXX_LIBRARY = "libc++";
@@ -2541,6 +2557,8 @@
 		9D25ABA9213FB47800354C27 /* ReleaseForRunning */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				SWIFT_VERSION = 5.0;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
 				CLANG_CXX_LIBRARY = "libc++";
@@ -2620,6 +2638,8 @@
 		9D25ABAA213FB47800354C27 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				SWIFT_VERSION = 5.0;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
 				CLANG_CXX_LIBRARY = "libc++";
@@ -2848,6 +2868,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A0F1E2D3C4B5A69788990015 /* XCRemoteSwiftPackageReference "YouTubeKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/alexeichhorn/YouTubeKit";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.4.12;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A0F1E2D3C4B5A69788990014 /* YouTubeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0F1E2D3C4B5A69788990015 /* XCRemoteSwiftPackageReference "YouTubeKit" */;
+			productName = YouTubeKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 29B97313FDCFA39411CA2CEA /* Project object */;
 }

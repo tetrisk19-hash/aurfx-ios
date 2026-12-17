@@ -59742,7 +59742,7 @@ IL_000f:
 		//<source_info:Assets/Scripts/AurFXController.cs:2917>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_4 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_4, __this, (intptr_t)((void*)AurFXController_U3COpenAddLayerSheetU3Eb__437_0_m54438998835F5E580610C9E384FC700AE2304681_RuntimeMethod_var), NULL);
-		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, il2cpp_codegen_string_new_wrapper("From a link\xE2\x80\xA6"), il2cpp_codegen_string_new_wrapper("copy a video link, then tap here \xC2\xB7 direct video links and pages that share their video"), L_4, (bool)0, (bool)0, (bool)0, NULL);   // AuraFX: import from a link
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, il2cpp_codegen_string_new_wrapper("From a link\xE2\x80\xA6"), il2cpp_codegen_string_new_wrapper("copy a video link, then tap here \xC2\xB7 YouTube, direct video links and pages that share their video"), L_4, (bool)0, (bool)0, (bool)0, NULL);   // AuraFX: import from a link
 		//<source_info:Assets/Scripts/AurFXController.cs:2918>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_5 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_5, __this, (intptr_t)((void*)AurFXController_ImportAudio_mB4986ED007A61CECE651CAB2AE6BB7BC06D7361A_RuntimeMethod_var), NULL);

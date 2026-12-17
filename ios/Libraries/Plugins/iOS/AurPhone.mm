@@ -1622,7 +1622,7 @@ static NSString* LinkSiteHelp(NSString* host)
 {
     host = host.lowercaseString;
     if ([host hasSuffix:@"youtube.com"] || [host isEqualToString:@"youtu.be"])
-        return @"YouTube doesn't let other apps download its videos, so its links can't be imported. Use a copy of the video on your phone (From Phone…)";
+        return @"Couldn't read that YouTube link. Copy it again from YouTube (Share \u203A Copy link)";
     if ([host hasSuffix:@"tiktok.com"])
         return @"TikTok didn't share a video file for this link. In TikTok tap Share \u203A Save video, then add it with From Phone…";
     if ([host hasSuffix:@"instagram.com"])
@@ -1630,6 +1630,23 @@ static NSString* LinkSiteHelp(NSString* host)
     if ([host hasSuffix:@"twitter.com"] || [host hasSuffix:@"x.com"])
         return @"X didn't share a video file for this link. Save the video to your phone first, then add it with From Phone…";
     return @"That page doesn't share a video file AuraFX can download. Save the video to your phone first, then add it with From Phone…";
+}
+
+// YouTube links go through YouTubeKit (AurYouTube.swift)
+typedef void (*AurYTCallback)(int32_t kind, const char* text);
+extern "C" void AurYTFetch(const char* link, const char* dir, AurYTCallback cb);
+static NSString* gYTGo = nil;
+static void AurYTDone(int32_t kind, const char* textC)
+{
+    NSString* text = textC ? [NSString stringWithUTF8String:textC] : @"";
+    dispatch_async(dispatch_get_main_queue(), ^{
+        NSString* go = gYTGo;
+        if (!go) return;
+        if (kind == 0) { Send(go, @"OnPhonePick", text); return; }
+        gLinkBusy = 0;
+        if (kind == 2 || text.length == 0) { Send(go, @"OnPhonePick", text.length ? text : @"Couldn't get that YouTube video"); return; }
+        SendJson(go, @"OnWebFilePicked", @{ @"url": [@"file://" stringByAppendingString:text], @"name": @"YouTube video.mp4", @"type": @"video/", @"size": @0 });
+    });
 }
 
 extern "C" void AurPhoneLink(const char* goC, const char* dirC)
@@ -1649,7 +1666,13 @@ extern "C" void AurPhoneLink(const char* goC, const char* dirC)
         if (!link || !([link.scheme isEqualToString:@"https"] || [link.scheme isEqualToString:@"http"]))
         { Send(go, @"OnPhonePick", @"Copy a video link first (in the app: Share \u203A Copy link), then tap From a link… again"); return; }
         NSString* h = link.host.lowercaseString ?: @"";
-        if ([h hasSuffix:@"youtube.com"] || [h isEqualToString:@"youtu.be"]) { Send(go, @"OnPhonePick", LinkSiteHelp(h)); return; }
+        if ([h hasSuffix:@"youtube.com"] || [h isEqualToString:@"youtu.be"])
+        {
+            gLinkBusy = 1;
+            gYTGo = go;
+            AurYTFetch(link.absoluteString.UTF8String, dir.UTF8String, AurYTDone);
+            return;
+        }
         gLinkBusy = 1;
         Send(go, @"OnPhonePick", [@"Getting the video from " stringByAppendingString:h]);
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{ @autoreleasepool {
