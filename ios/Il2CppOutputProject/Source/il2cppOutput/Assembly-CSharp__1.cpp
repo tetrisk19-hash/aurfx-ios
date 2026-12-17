@@ -95051,6 +95051,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AddAnimator_m864F40C92C1
 		float L_12;
 		L_12 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_9, ((float)il2cpp_codegen_add(L_11, (1.0f))), NULL);
 		(&V_0)->___t1 = L_12;
+		if (___1_preset == 6) { (&V_0)->___a->___name = il2cpp_codegen_string_new_wrapper("Flicker Stretch"); Il2CppCodeGenWriteBarrier((void**)(&(&V_0)->___a->___name), (void*)(&V_0)->___a->___name); goto IL_01ec; }
 		int32_t L_13 = ___1_preset;
 		switch (((int32_t)il2cpp_codegen_subtract(L_13, 1)))
 		{
@@ -123752,7 +123753,7 @@ IL_0236:
 		L_96->___g = L_98;
 		Il2CppCodeGenWriteBarrier((void**)(&L_96->___g), (void*)L_98);
 		//<source_info:Assets/Scripts/AurFXQuick.cs:431>
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_99 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)5);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_99 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)6);
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_100 = L_99;
 		NullCheck(L_100);
 		(L_100)->SetAt(static_cast<il2cpp_array_size_t>(0), (String_t*)_stringLiteral4A68AE46BE4760B4C6E69377278C16D5FED3C8AF);
@@ -123768,6 +123769,7 @@ IL_0236:
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_104 = L_103;
 		NullCheck(L_104);
 		(L_104)->SetAt(static_cast<il2cpp_array_size_t>(4), (String_t*)_stringLiteralB5AB6511DD9F1AD84038397B220A8195192ED8BF);
+		(L_104)->SetAt(static_cast<il2cpp_array_size_t>(5), (String_t*)il2cpp_codegen_string_new_wrapper("Flicker Stretch"));
 		V_3 = L_104;
 		//<source_info:Assets/Scripts/AurFXQuick.cs:432>
 		V_8 = 0;

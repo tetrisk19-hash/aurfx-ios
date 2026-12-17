@@ -23079,6 +23079,64 @@ IL_021d:
 		return;
 	}
 }
+
+// ---- AuraFX: "Flicker Stretch" text animator (random flicker + horizontal letter stretches) ----
+static inline uint32_t AurFsH(uint32_t x){ x^=x>>16; x*=0x7feb352dU; x^=x>>15; x*=0x846ca68bU; x^=x>>16; return x; }
+static inline float AurFsR(uint32_t a, uint32_t b){ return (float)(AurFsH(a*0x9E3779B1U ^ AurFsH(b+0x51ED27U)) & 0xFFFFFF)/16777216.0f; }
+static bool AurFsIs(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a)
+{
+	static const char k[]="Flicker Stretch"; const int n=15;
+	if (!a || !a->___name || a->___name->____stringLength!=n) return false;
+	const Il2CppChar* c=&a->___name->____firstChar;
+	for (int i=0;i<n;i++) if (c[i]!=(Il2CppChar)k[i]) return false;
+	return true;
+}
+static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
+{
+	*sx=1.0f;
+	List_1_t5674606C2B0A43866799C7C108D9ADCF54E58DF7* L=ts->___animators;
+	if (!L || L->____size<=0 || gi<0) return;
+	float w=0.0f;
+	for (int32_t i=0;i<L->____size;i++)
+	{
+		TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a=*(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B**)il2cpp_array_addr_with_size((RuntimeArray*)L->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)i);
+		if (!AurFsIs(a)) continue;
+		float ww=TextAnimator_Weight_m86058E28723EBFD915E015FC02D5C4DDA20EA0F6(a, gi, n, NULL);
+		if (ww>w) w=ww;
+	}
+	if (w<=0.0f) return;
+	if (w>1.0f) w=1.0f;
+	float t=TextSource_get_LocalTime_m2E429CA18BFE9A5802EE78886AFE4B7036D211B9(ts, NULL);
+	if (t<0.0f) t=0.0f;
+	uint32_t f=(uint32_t)floorf(t*24.0f);          // steps like film frames so it reads as random hits
+	uint32_t g=(uint32_t)gi;
+	int32_t nn=n>0?n:1;
+	// intro: every letter pops in at its own random moment, flickering a few frames first
+	float appear=0.03f+0.5f*AurFsR(g,7);
+	float vis=1.0f;
+	if (t<appear) vis=0.0f;
+	else if (t<appear+0.22f) vis=(AurFsR(g*31U+f,11)<0.55f)?1.0f:0.12f;
+	// ongoing random flicker: sometimes the whole line blinks, sometimes single letters
+	if (AurFsR(f,13)<0.05f) vis*=0.08f;
+	else if (AurFsR(g*131U+f,17)<0.045f) vis*=0.2f;
+	// random stretches: on some frames a run of letters gets smeared wide
+	float st=1.0f, dx=0.0f;
+	if (AurFsR(f,19)<0.14f)
+	{
+		int32_t c0=(int32_t)(AurFsR(f,23)*nn);
+		int32_t len=1+(int32_t)(AurFsR(f,29)*(float)(nn/3>1?nn/3:1));
+		if (gi>=c0 && gi<c0+len)
+		{
+			st=1.6f+2.6f*AurFsR(f,31);
+			dx=(AurFsR(f,37)-0.5f)*unit*0.08f;
+		}
+	}
+	// a letter that just appeared arrives stretched and snaps back
+	if (t>=appear && t<appear+0.12f) { float k=1.0f-(t-appear)/0.12f; float s2=1.0f+2.8f*k; if (s2>st) st=s2; }
+	*sx=1.0f+(st-1.0f)*w;
+	*px+=dx*w;
+	*al*=1.0f+(vis-1.0f)*w;
+}
 // Method Definition Index: 31463
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_Layout_m51ABA239DF5A5F5B02B5CDF15DC357940A52B1FA (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
@@ -24708,6 +24766,7 @@ IL_09b8_1:
 
 IL_09d4:
 	{
+		float aurFsX=1.0f; AurFlickStretch(__this, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:302>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_444 = V_49;
 		NullCheck(L_444);
@@ -24748,6 +24807,7 @@ IL_09d4:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_463;
 		L_463 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_461, L_462, NULL);
 		NullCheck(L_460);
+		L_463.___x *= aurFsX;
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(L_460, L_463, NULL);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:305>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_464 = V_49;
