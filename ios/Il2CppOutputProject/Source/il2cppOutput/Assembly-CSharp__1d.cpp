@@ -37523,6 +37523,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_BindViewer_m879864378B9F
 	}
 }
 // Method Definition Index: 29284
+extern "C" int32_t g_aurTlDesel;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AurFXController_ViewGrab_m52016CBA203CBF75BD4B253EA8A486084B16FBF6 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___0_panelPos, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -37591,6 +37592,7 @@ IL_0012:
 		//<source_info:Assets/Scripts/AurFXViewer.cs:96>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_2;
 		L_2 = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(__this, NULL);
+		if (g_aurTlDesel >= 0 && g_aurTlDesel == __this->___sel) return (bool)0;   // AuraFX: nothing selected (tapped away on the timeline)
 		V_0 = L_2;
 		//<source_info:Assets/Scripts/AurFXViewer.cs:97>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_3 = V_0;

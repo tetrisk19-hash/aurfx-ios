@@ -50926,6 +50926,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_UpdateSelectionBox_mA499
 		//<source_info:Assets/Scripts/AurFXController.cs:2028>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0;
 		L_0 = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(__this, NULL);
+		if (g_aurTlDesel >= 0 && g_aurTlDesel == __this->___sel) L_0 = NULL;   // AuraFX: tapped away on the timeline
 		V_0 = L_0;
 		//<source_info:Assets/Scripts/AurFXController.cs:2029>
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_1 = V_0;
@@ -53774,8 +53775,29 @@ IL_0011:
 // The split runs a few cuts a frame, last cut first: the clip's first piece keeps its place in the layer list,
 // so each cut splits the same index whatever else happens. All of it is one undo step (it used to push one undo
 // snapshot of the whole project per cut, 100+ of them, and the undo list only keeps 80, so it could not be undone).
+// Vertical timeline drag is faster than the finger (many layers), but the timeline's own scroll view also follows
+// the finger 1:1. If the last move and the lift-off land in the same frame, the pan below has already stopped and
+// the scroll view's 1:1 position would stick (the jump on release): keep the pan's last position for a moment.
+static Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 s_aurTlLastOff;
+static bool s_aurTlWasGo = false, s_aurTlHasLast = false;
+static float s_aurTlHoldUntil = 0.0f;
+static void AurTlHold(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	bool go = c->___panOn && c->___panGo;
+	float now = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
+	if (s_aurTlWasGo && !go && s_aurTlHasLast) s_aurTlHoldUntil = now + 0.25f;
+	if (go) s_aurTlHoldUntil = 0.0f;
+	s_aurTlWasGo = go;
+	if (!go && s_aurTlHasLast && now < s_aurTlHoldUntil && c->___tracks)
+	{
+		Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 o = ScrollView_get_scrollOffset_m487978FA69DE7783183FA219CA9642AEB93EC511(c->___tracks, NULL);
+		if (o.___y != s_aurTlLastOff.___y) { o.___y = s_aurTlLastOff.___y; ScrollView_set_scrollOffset_m220AFAC09FA2E3784CBB76EB53D6AD71C056A1D5(c->___tracks, o, NULL); }
+	}
+	if (!go && now >= s_aurTlHoldUntil) s_aurTlHasLast = false;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_TimelinePanTick_m218AD80C8F81987157D6F562E9AE79D3402B00A9 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
+	AurTlHold(__this);   // AuraFX
 	AurVidTick(__this);   // AuraFX: video player budget
 	if (AurSceneTick(__this)) return;   // AuraFX
 	static bool s_Il2CppMethodInitialized;
@@ -54093,6 +54115,7 @@ IL_014f:
 		Vector2__ctor_m9525B79969AFFE3254B303A40997A56DEEB6F548_inline((&L_50), L_44, L_49, NULL);
 		NullCheck(L_42);
 		ScrollView_set_scrollOffset_m220AFAC09FA2E3784CBB76EB53D6AD71C056A1D5(L_42, L_50, NULL);
+		s_aurTlLastOff = L_50; s_aurTlHasLast = true;
 		//<source_info:Assets/Scripts/AurFXController.cs:2297>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_51 = __this->___tracksWrap;
 		NullCheck(L_51);
