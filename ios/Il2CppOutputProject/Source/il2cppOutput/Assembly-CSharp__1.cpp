@@ -53781,8 +53781,43 @@ IL_0011:
 static Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 s_aurTlLastOff;
 static bool s_aurTlWasGo = false, s_aurTlHasLast = false;
 static float s_aurTlHoldUntil = 0.0f;
+// New layers are appended to the end of the list (= the top of the timeline). If a layer was selected when one
+// new layer arrives (import, add text/shape/solid...), move it to just above that layer instead.
+// Watched per frame so every add path - including imports that finish later - is covered; several layers
+// arriving at once (captions, scene split) are left alone.
+static void* s_aurNlComp = NULL; static int32_t s_aurNlCount = -1; static void* s_aurNlSel = NULL;
+extern "C" int32_t g_aurTlDesel;
+static void AurNewLayerAboveSel(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* comp = c->___comp;
+	if (!comp || !comp->___layers) { s_aurNlComp = NULL; s_aurNlCount = -1; s_aurNlSel = NULL; return; }
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* L = comp->___layers;
+	int32_t n = L->____size;
+	#define AUR_NL(i) (*(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55**)il2cpp_array_addr_with_size((RuntimeArray*)L->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)(i)))
+	if ((void*)comp == s_aurNlComp && n == s_aurNlCount + 1 && n >= 3 && s_aurNlSel && c->___sel == n - 1 && !c->___exporting)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* added = AUR_NL(n - 1);
+		int32_t at = -1;
+		for (int32_t i = 0; i < n - 1; i++) if ((void*)AUR_NL(i) == s_aurNlSel) { at = i; break; }
+		if (added && (void*)added != s_aurNlSel && at >= 0 && at + 1 < n - 1)
+		{
+			int32_t to = at + 1;
+			for (int32_t j = n - 1; j > to; j--) { Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* v = AUR_NL(j - 1); AUR_NL(j) = v; Il2CppCodeGenWriteBarrier((void**)&AUR_NL(j), (void*)v); }
+			AUR_NL(to) = added; Il2CppCodeGenWriteBarrier((void**)&AUR_NL(to), (void*)added);
+			L->____version++;
+			c->___sel = to;
+			AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+		}
+	}
+	// what counts as "a layer selected" for the next add: not tapped away on the timeline, not the Easy home bar
+	bool has = c->___sel >= 0 && c->___sel < L->____size && !(g_aurTlDesel >= 0 && g_aurTlDesel == c->___sel) && !(c->___qHome && !c->___pro);
+	s_aurNlComp = (void*)comp; s_aurNlCount = L->____size;
+	s_aurNlSel = has ? (void*)AUR_NL(c->___sel) : NULL;
+	#undef AUR_NL
+}
 static void AurTlHold(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
+	AurNewLayerAboveSel(c);
 	// a control lock (long press) pins the scroll views and, on release, restores each one's fling rate - but it
 	// treats the timeline's deliberate 0 as unset and gives it 0.135, so from then on every lift-off flung the list
 	// (every scroll "jumped"). The timeline pans itself: keep its own fling off.
