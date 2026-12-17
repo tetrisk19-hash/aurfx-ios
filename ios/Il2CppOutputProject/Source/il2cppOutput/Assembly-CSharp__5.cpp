@@ -17851,6 +17851,27 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CDetectBeatsU3Ed__6_System_IDisposable
 	}
 }
 // Method Definition Index: 30743
+// AuraFX: a new caption word list holding words [from, to] of another (used to give each caption line its own layer)
+extern "C" List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* AurCapWords(List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* src, int32_t from, int32_t to)
+{
+	static bool s_init = false;
+	if (!s_init)
+	{
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1__ctor_mB7A759F34061A2AF549BAEFBCCFF6EC205B81776_RuntimeMethod_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_mC4960C36F59A2737093ED08E5B7BF840837F06D6_RuntimeMethod_var);
+		s_init = true;
+	}
+	List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* l = (List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F*)il2cpp_codegen_object_new(List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F_il2cpp_TypeInfo_var);
+	List_1__ctor_mB7A759F34061A2AF549BAEFBCCFF6EC205B81776(l, List_1__ctor_mB7A759F34061A2AF549BAEFBCCFF6EC205B81776_RuntimeMethod_var);
+	if (src == NULL) return l;
+	for (int32_t i = from; i <= to && i < src->____size; i++)
+	{
+		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* w = *(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B**)il2cpp_array_addr_with_size((RuntimeArray*)src->____items, sizeof(void*), i);
+		List_1_Add_mC4960C36F59A2737093ED08E5B7BF840837F06D6_inline(l, w, List_1_Add_mC4960C36F59A2737093ED08E5B7BF840837F06D6_RuntimeMethod_var);
+	}
+	return l;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CDetectBeatsU3Ed__6_MoveNext_m897AADAE3120A921C77784930F4CC2AD08C14CC8 (U3CDetectBeatsU3Ed__6_t73D4477C98A991FEE9B78AE2263D6A60040BB4E8* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;

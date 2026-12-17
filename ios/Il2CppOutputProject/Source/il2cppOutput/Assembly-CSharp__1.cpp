@@ -23113,6 +23113,83 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AurFXController_UseLyrics_m6B1
 	}
 }
 // Method Definition Index: 28678
+// AuraFX: every caption line gets its own text layer (its own in/out on the timeline), so each one can be
+// edited, moved and styled on its own. Very long tracks are grouped so there are at most 80 layers.
+extern "C" List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* AurCapWords(List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* src, int32_t from, int32_t to);
+static void AurU16ToU8(const Il2CppChar* u, int32_t n, std::string& out)
+{
+	for (int32_t i = 0; i < n; i++)
+	{
+		uint32_t c = u[i];
+		if (c >= 0xD800 && c < 0xDC00 && i + 1 < n && u[i + 1] >= 0xDC00 && u[i + 1] < 0xE000) { c = 0x10000 + ((c - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
+		if (c < 0x80) out += (char)c;
+		else if (c < 0x800) { out += (char)(0xC0 | (c >> 6)); out += (char)(0x80 | (c & 0x3F)); }
+		else if (c < 0x10000) { out += (char)(0xE0 | (c >> 12)); out += (char)(0x80 | ((c >> 6) & 0x3F)); out += (char)(0x80 | (c & 0x3F)); }
+		else { out += (char)(0xF0 | (c >> 18)); out += (char)(0x80 | ((c >> 12) & 0x3F)); out += (char)(0x80 | ((c >> 6) & 0x3F)); out += (char)(0x80 | (c & 0x3F)); }
+	}
+}
+static std::string AurU8Cut(const std::string& s, size_t max)
+{
+	if (s.size() <= max) return s;
+	size_t k = max; while (k > 0 && ((unsigned char)s[k] & 0xC0) == 0x80) k--;
+	return s.substr(0, k) + "\xE2\x80\xA6";
+}
+static CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* AurCapAt(List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* l, int32_t i)
+{
+	return *(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B**)il2cpp_array_addr_with_size((RuntimeArray*)l->____items, sizeof(void*), i);
+}
+static void AurCapSplit(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* first, CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* ct, String_t* baseName)
+{
+	static bool s_init = false;
+	if (!s_init) { il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_il2cpp_TypeInfo_var); s_init = true; }
+	if (c == NULL || first == NULL || ct == NULL || ct->___words == NULL || first->___text == NULL) return;
+	List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* ws = ct->___words;
+	int32_t n = ws->____size; if (n == 0) return;
+	std::vector<std::pair<int, int>> lines; int st = 0;
+	for (int32_t i = 0; i < n; i++) { CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* w = AurCapAt(ws, i); if ((w && w->___e) || i == n - 1) { lines.push_back(std::make_pair(st, (int)i)); st = i + 1; } }
+	if (lines.size() <= 1) return;
+	const size_t maxLayers = 80;
+	if (lines.size() > maxLayers)
+	{
+		size_t per = (lines.size() + maxLayers - 1) / maxLayers; std::vector<std::pair<int, int>> g;
+		for (size_t i = 0; i < lines.size(); i += per) g.push_back(std::make_pair(lines[i].first, lines[std::min(lines.size() - 1, i + per - 1)].second));
+		lines.swap(g);
+	}
+	float in0 = first->___inPoint, out0 = first->___outPoint;
+	std::string base; if (baseName) AurU16ToU8(&baseName->____firstChar, baseName->____stringLength, base);
+	float fontSize = first->___text->___fontSize, posY = first->___posY ? first->___posY->___value : -0.24f;
+	CapStyle_t4B4F939892EE614293B07D3C070D742EC238EC8C* sty = ct->___style;
+	for (size_t k = 0; k < lines.size(); k++)
+	{
+		int a = lines[k].first, b = lines[k].second;
+		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* wa = AurCapAt(ws, a); CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* wb = AurCapAt(ws, b);
+		if (wa == NULL || wb == NULL) continue;
+		float t0 = wa->___a, t1 = wb->___b;
+		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* wn = k + 1 < lines.size() ? AurCapAt(ws, lines[k + 1].first) : NULL;
+		float nextStart = wn ? wn->___a : out0;
+		// shows from its first word until the next line starts (at most 0.7 s after its last word)
+		float lin = std::max(in0, t0 - 0.05f), lout = std::min(out0, std::max(t1 + 0.1f, std::min(nextStart, t1 + 0.7f)));
+		if (lout <= lin + 0.02f) lout = lin + 0.1f;
+		std::string text;
+		for (int i = a; i <= b; i++) { CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* w = AurCapAt(ws, i); if (w && w->___w) { if (!text.empty()) text += " "; AurU16ToU8(&w->___w->____firstChar, w->___w->____stringLength, text); } }
+		std::string nm = base + " " + std::to_string(k + 1) + " \xC2\xB7 " + AurU8Cut(text, 22);
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L = k == 0 ? first : AurFXController_NewTextLayer_m1F287B63C2B573E69A3FA7EFC40DA85DFAA6BC04(c, il2cpp_codegen_string_new_wrapper(text.c_str()), NULL);
+		if (L == NULL || L->___text == NULL) continue;
+		CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* t = (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B*)il2cpp_codegen_object_new(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_il2cpp_TypeInfo_var);
+		CaptionTrack__ctor_m8E6AF67286F54ED97A151F5C593379959CD627EB(t, NULL);
+		t->___words = AurCapWords(ws, a, b); Il2CppCodeGenWriteBarrier((void**)(&t->___words), (void*)t->___words);
+		if (sty && t->___style) { t->___style->___anim = sty->___anim; t->___style->___per = sty->___per; t->___style->___upper = sty->___upper; t->___style->___bold = sty->___bold; t->___style->___hr = sty->___hr; t->___style->___hg = sty->___hg; t->___style->___hb = sty->___hb; }
+		L->___text->___caps = t; Il2CppCodeGenWriteBarrier((void**)(&L->___text->___caps), (void*)t);
+		String_t* ts = il2cpp_codegen_string_new_wrapper(text.c_str());
+		L->___text->___text = ts; Il2CppCodeGenWriteBarrier((void**)(&L->___text->___text), (void*)ts);
+		L->___text->___fontSize = fontSize;
+		if (L->___text->___look) { L->___text->___look->___stroke = true; L->___text->___look->___strokeW = 9.0f; }
+		if (L->___posY) { L->___posY->___value = posY; L->___posY->___staticValue = posY; }
+		String_t* ln = il2cpp_codegen_string_new_wrapper(nm.c_str());
+		L->___name = ln; Il2CppCodeGenWriteBarrier((void**)(&L->___name), (void*)ln);
+		L->___inPoint = lin; L->___outPoint = lout;
+	}
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AddCaptions_m7A0E3BFE313CA4768CE737E17C41CF31443A7153 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_src, List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* ___1_ws, String_t* ___2_name, int32_t ___3_per, int32_t ___4_anim, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23282,6 +23359,7 @@ IL_0085:
 		TextLook_tAD0670A9CD2BC53A72A6D4ADD618DDA83F6ABA6A* L_48 = L_47->___look;
 		NullCheck(L_48);
 		L_48->___strokeW = (9.0f);
+		AurCapSplit(__this, V_2, V_3, ___2_name);   // AuraFX: one text layer per caption line
 		//<source_info:Assets/Scripts/AurFXCaptions.cs:197>
 		AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(__this, (bool)1, NULL);
 		//<source_info:Assets/Scripts/AurFXCaptions.cs:197>
