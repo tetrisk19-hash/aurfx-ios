@@ -25591,7 +25591,7 @@ extern "C" void AurFsLookApply(void* p)
 	TextLook_tAD0670A9CD2BC53A72A6D4ADD618DDA83F6ABA6A* k = ts->___look;
 	String_t* f = il2cpp_codegen_string_new_wrapper("Times New Roman");
 	k->___font = f; Il2CppCodeGenWriteBarrier((void**)(&k->___font), (void*)f);
-	k->___letterCase = 1; k->___bold = true; k->___italic = false;
+	k->___letterCase = 1; k->___bold = false; k->___italic = false;
 	k->___stroke = false; k->___shadow = false; k->___bg = false; k->___grad = false; k->___invert = true;
 	if (ts->___caps != NULL && ts->___caps->___style != NULL) { ts->___caps->___style->___upper = true; ts->___caps->___style->___bold = false; ts->___caps->___version++; }
 }
@@ -47646,6 +47646,7 @@ IL_000f:
 	}
 }
 // Method Definition Index: 28816
+extern "C" float g_aurCompFps;   // Flicker Stretch counts in the open comp's frames (Assembly-CSharp__8)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Update_m099FB334118B06C55A00B06C0A98DEC54CF5CBB2 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
 	AurExportWatch(__this);   // AurFX
@@ -47690,6 +47691,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Update_m099FB334118B06C5
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralF1BBC4AA408BDEF9AD588E869939002F94F4E364);
 		s_Il2CppMethodInitialized = true;
 	}
+	if (__this->___comp != NULL && __this->___comp->___fps >= 1.0f) g_aurCompFps = __this->___comp->___fps;   // AuraFX
 	float V_0 = 0.0f;
 	float V_1 = 0.0f;
 	float V_2 = 0.0f;

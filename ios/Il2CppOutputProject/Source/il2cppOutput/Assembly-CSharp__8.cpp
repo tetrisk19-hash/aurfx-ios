@@ -22212,8 +22212,10 @@ IL_026b:
 	}
 }
 // Method Definition Index: 31458
+static bool AurFsActive(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t TextSource_get_Face_m7185417F0950A3F3E167E5CF5929DE9C421A1DC4 (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
+	if (AurFsActive(__this)) return 0;   // AuraFX: Flicker Stretch is plain Times New Roman (the reference is not bold)
 	int32_t G_B5_0 = 0;
 	int32_t G_B7_0 = 0;
 	int32_t G_B6_0 = 0;
@@ -23148,6 +23150,13 @@ static void* AurSmearLook(void* ts, float* amt, float* cu, float* cv)
 	return r;
 }
 static float gAurFsSmear=0.0f;   // set by AurFsHit for the glyph being laid out
+// AuraFX: Flicker Stretch runs on the comp's own frames (its frame rate, its clock), not a fixed 30 fps clock that
+// starts with the layer: every reaction lasts whole comp frames, so none fall between frames at 24 fps or double up at 60.
+extern "C" { float g_aurCompFps = 30.0f; }   // set each frame by AurFXController.Update from the open comp
+static inline float AurFsFps() { float f=g_aurCompFps; return (f>=1.0f && f<=240.0f) ? f : 30.0f; }
+static inline int32_t AurFsFrame(float compT) { return (int32_t)floorf(compT*AurFsFps()+0.001f); }
+// comp time of a time measured on the layer (layer time = comp time - inPoint + sourceOffset)
+static inline float AurFsCompT(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float lt) { return ts->___owner ? lt+ts->___owner->___inPoint-ts->___owner->___sourceOffset : lt; }
 // Extra per-glyph outputs (reset by Layout before the hooks run):
 //  white = this frame the text is drawn plain white instead of inverted (the reference flips between the two)
 //  sy/py = vertical scale (negative = upside down) and vertical offset in font heights
@@ -23285,24 +23294,27 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	}
 	if (w<=0.0f) return;
 	if (w>1.0f) w=1.0f;
-	float t=TextSource_get_LocalTime_m2E429CA18BFE9A5802EE78886AFE4B7036D211B9(ts, NULL);
-	if (t<0.0f) t=0.0f;
-	float fr=t*30.0f;
+	// AuraFX: whole comp frames on the comp's clock (F = comp frame now, F0 = the layer's first frame)
+	float fps=AurFsFps();
+	int32_t F=AurFsFrame(ts->___evalTime);
+	int32_t F0=ts->___owner ? AurFsFrame(ts->___owner->___inPoint) : 0;
+	float fr=(float)(F-F0); if (fr<0.0f) fr=0.0f;
 	if (ts->___owner)
 	{
-		float e=(ts->___owner->___outPoint-ts->___evalTime)*30.0f;
+		float e=(float)(AurFsFrame(ts->___owner->___outPoint)-F-1);   // 0 = the layer's last frame
 		if (e>=0.0f && e<4.0f && fr>=6.0f) { float s2=1.0f; AurFsExit(e, 0x5bd1e995U, gi, n, unit, bx, px, &s2, al); *sx*=s2; return; }
 	}
 	// plain text has no word timings: a reaction on arrival, then one every 0.25-1.3 s, plus random glitches
+	float sp=fps/30.0f;                                     // the gaps between hits stay the same in seconds
 	float h=0.0f; uint32_t k=0;
-	for (;;) { float nx=h+8.0f+32.0f*AurFsR(k,1); if (nx>fr) break; h=nx; k++; if (k>100000U) break; }
-	float nx=h+8.0f+32.0f*AurFsR(k,1);
-	if (nx-fr<1.0f)                                        // frame before the next hit
+	for (;;) { float nx=h+floorf((8.0f+32.0f*AurFsR(k,1))*sp+0.5f); if (nx>fr) break; h=nx; k++; if (k>100000U) break; }
+	float nx=h+floorf((8.0f+32.0f*AurFsR(k,1))*sp+0.5f);
+	if (nx-fr<=1.0f)                                       // frame before the next hit
 	{
 		float r=AurFsR(k+1U,20);
 		if (r<0.1f) { *al*=1.0f-w; return; }
 	}
-	if (fr-h>=4.0f && nx-fr>=2.0f && AurFsIdle((int32_t)fr, gi, n, unit, bx, w, px, sx, al)) return;
+	if (fr-h>=4.0f && nx-fr>=2.0f && AurFsIdle(F, gi, n, unit, bx, w, px, sx, al)) return;
 	AurFsHit(gi, n, unit, bx, fr-h, k*2654435761U+3U, (k-1U)*2654435761U+3U, k==0, w, px, sx, al);
 }
 // Flicker Stretch text is squeezed tall and narrow like the reference edit's captions
@@ -23382,20 +23394,24 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	float end=last?last->___b:1e9f;
 	float s2=1.0f;
 	uint32_t q=(uint32_t)i1*977U+5U;
-	float e=(end-t)*30.0f;
-	if (k==i1 && e>=0.0f && e<4.0f && (t-ka)*30.0f>=3.0f)
+	// AuraFX: count in whole comp frames on the comp's clock (word times are layer times)
+	int32_t F=AurFsFrame(AurFsCompT(ts,t));
+	float dk=(float)(F-AurFsFrame(AurFsCompT(ts,ka)));            // frames since this word landed
+	float dn=na<1e8f ? (float)(AurFsFrame(AurFsCompT(ts,na))-F) : 1e9f;   // frames until the next word
+	float e=end<1e8f ? (float)(AurFsFrame(AurFsCompT(ts,end))-F-1) : 1e9f; // 0 = the line's last frame
+	if (k==i1 && e>=0.0f && e<4.0f && dk>=3.0f)
 	{
 		AurFsExit(e, q, gi, n, unit, bx, px, &s2, al);
 		*sx*=s2;
 		return;
 	}
-	if ((na-t)*30.0f<1.0f)                                 // frame just before the next word
+	if (dn<=1.0f)                                          // frame just before the next word
 	{
 		float r=AurFsR((uint32_t)k*131U+7U,33);
 		if (r<0.12f) { *al=0.0f; return; }
 	}
-	if ((t-ka)*30.0f>=4.0f && (na-t)*30.0f>=2.0f && AurFsIdle((int32_t)floorf(t*30.0f), gi, n, unit, bx, 1.0f, px, &s2, al)) { *sx*=s2; return; }
-	AurFsHit(gi, n, unit, bx, (t-ka)*30.0f, (uint32_t)k*2654435761U+3U, (uint32_t)(k-1)*2654435761U+3U, k==i0, 1.0f, px, &s2, al);
+	if (dk>=4.0f && dn>=2.0f && AurFsIdle(F, gi, n, unit, bx, 1.0f, px, &s2, al)) { *sx*=s2; return; }
+	AurFsHit(gi, n, unit, bx, dk, (uint32_t)k*2654435761U+3U, (uint32_t)(k-1)*2654435761U+3U, k==i0, 1.0f, px, &s2, al);
 	*sx*=s2;
 }
 // Method Definition Index: 31463
@@ -25028,7 +25044,7 @@ IL_09b8_1:
 
 IL_09d4:
 	{
-		float aurCx=AurFsActive(__this)?0.62f:1.0f; V_55*=aurCx;
+		float aurCx=AurFsActive(__this)?0.47f:1.0f;   // AuraFX: measured from the reference: plain Times New Roman at ~47% width V_55*=aurCx;
 		if (V_16 && __this->___caps) V_55 += AurFsRecenter(__this, V_0, V_19, V_17, V_18, V_47)*V_61.___lineScale*aurCx;
 		float aurFsX=1.0f; gAurFsSmear=0.0f; gAurFsWhite=false; gAurFsSY=1.0f; gAurFsPY=0.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
 		float aurSm=gAurFsSmear; gAurFsSmear=0.0f;
