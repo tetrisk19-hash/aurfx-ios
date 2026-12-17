@@ -99695,6 +99695,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_PanelComp_mCEC39169C8925
 	{
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_1_t310F18CB4338A2740CA701F160C62E2C3198E66A_il2cpp_TypeInfo_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass1003_0_t2DDE8A3D184AD6E69000B5E5B6338213AA4C5B95_il2cpp_TypeInfo_var);
+		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&U3CU3Ec__DisplayClass1003_0_U3CQPanelCanvasU3Eb__6_m2218EE598F108E7B8F779D4BCD7AFEDBD8CFB4F7_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AurFXController_PickFps_m403FCEFE6CFDEB4A89B4A090957224A2B33089DD_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AurFXController_PrecomposeSelected_mC03B9181058CFE786713A65B5F6FB8E66123D6AB_RuntimeMethod_var);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AurFXController_TrimCompToContent_m2CED852D0B347B6EF145649450EC5485A3D11F82_RuntimeMethod_var);
@@ -100088,6 +100090,26 @@ IL_0176:
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_71;
 		L_71 = AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, L_69, _stringLiteralD5DA02FACB98A336F3EFC7A16213FE6BC1BC67E4, L_70, (bool)0, (bool)0, (bool)1, NULL);
 		//<source_info:Assets/Scripts/AurFXPanels.cs:636>
+		// AuraFX: change the comp size right here (no new edit needed). Each button reuses the Canvas
+		// panel's resize closure with an exact-size code (see b__6 in Assembly-CSharp__3.cpp).
+		{
+			static const char* aurNames[] = { "1920 × 1080", "1080 × 1920", "1440 × 1080", "1080 × 1080", "1080 × 1350", "3840 × 2160", "Swap W ↔ H" };
+			static const int aurW[] = { 1920, 1080, 1440, 1080, 1080, 3840, 0 };
+			static const int aurH[] = { 1080, 1920, 1080, 1080, 1350, 2160, 0 };
+			VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* aurGrid = AurFXController_PGrid_m50FC51E336C7DCCB4EF7F3C4F5EBD4014FEA4A9C(__this, V_2, NULL);
+			for (int aurK = 0; aurK < 7; aurK++)
+			{
+				U3CU3Ec__DisplayClass1003_0_t2DDE8A3D184AD6E69000B5E5B6338213AA4C5B95* aurCl = (U3CU3Ec__DisplayClass1003_0_t2DDE8A3D184AD6E69000B5E5B6338213AA4C5B95*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass1003_0_t2DDE8A3D184AD6E69000B5E5B6338213AA4C5B95_il2cpp_TypeInfo_var);
+				U3CU3Ec__DisplayClass1003_0__ctor_m02E0A02A2285923B2CE2CA8CE88A9A379DE79493(aurCl, NULL);
+				aurCl->___U3CU3E4__this = __this;
+				Il2CppCodeGenWriteBarrier((void**)(&aurCl->___U3CU3E4__this), (void*)__this);
+				aurCl->___ar = aurW[aurK] ? -(float)(aurW[aurK] * 4096 + aurH[aurK]) : -1.0f;
+				Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* aurA = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+				Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(aurA, aurCl, (intptr_t)((void*)U3CU3Ec__DisplayClass1003_0_U3CQPanelCanvasU3Eb__6_m2218EE598F108E7B8F779D4BCD7AFEDBD8CFB4F7_RuntimeMethod_var), NULL);
+				bool aurOn = aurW[aurK] == __this->___compW && aurH[aurK] == __this->___compH;
+				AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, aurGrid, il2cpp_codegen_string_new_wrapper(aurNames[aurK]), aurA, aurOn, (bool)0, (bool)0, NULL);
+			}
+		}
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_72 = V_2;
 		AurFXController_CompPresetGroup_m839FDC4F89EEDD3496982001198F74405EF9420B(__this, L_72, NULL);
 		//<source_info:Assets/Scripts/AurFXPanels.cs:638>

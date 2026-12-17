@@ -6279,6 +6279,18 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass1003_0_U3CQPanelCan
 	int32_t G_B3_0 = 0;
 	int32_t G_B6_0 = 0;
 	{
+		// AuraFX: exact comp size buttons (Composition Settings). ar < 0 encodes -(w*4096 + h);
+		// ar == -1 swaps width and height.
+		if (__this->___ar < 0.0f && __this->___U3CU3E4__this != NULL)
+		{
+			AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* aurC = __this->___U3CU3E4__this;
+			int32_t aurCode = (int32_t)(-__this->___ar + 0.5f);
+			int32_t aurW, aurH;
+			if (aurCode == 1) { aurW = aurC->___compH; aurH = aurC->___compW; }
+			else { aurW = aurCode / 4096; aurH = aurCode % 4096; }
+			AurFXController_ResizeComp_m85E62A08592A041330AACD26A69A31605502E018(aurC, aurW, aurH, (bool)1, NULL);
+			return;
+		}
 		//<source_info:Assets/Scripts/AurFXQuick.cs:395>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
 		NullCheck(L_0);
