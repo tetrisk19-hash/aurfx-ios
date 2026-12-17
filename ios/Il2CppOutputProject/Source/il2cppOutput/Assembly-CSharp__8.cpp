@@ -25244,7 +25244,7 @@ IL_09b8_1:
 
 IL_09d4:
 	{
-		float aurCx=AurFsActive(__this)?0.47f:1.0f;   // AuraFX: measured from the reference: plain Times New Roman at ~47% width V_55*=aurCx;
+		float aurCx=AurFsActive(__this)?0.47f:1.0f; V_55*=aurCx;   // AuraFX: measured from the reference: plain Times New Roman at ~47% width
 		if (V_16 && __this->___caps) V_55 += AurFsRecenter(__this, V_0, V_19, V_17, V_18, V_47)*V_61.___lineScale*aurCx;
 		float aurFsX=1.0f; gAurFsSmear=0.0f; gAurFsWhite=false; gAurFsSY=1.0f; gAurFsPY=0.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
 		float aurSm=gAurFsSmear; gAurFsSmear=0.0f;
