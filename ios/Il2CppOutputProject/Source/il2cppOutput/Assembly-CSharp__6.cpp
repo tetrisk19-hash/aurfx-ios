@@ -12582,6 +12582,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CiOSExportRoutineU3Ed__1123_System_IDi
 	}
 }
 // Method Definition Index: 30933
+extern "C" bool AurVidOffscreen(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l);
+extern "C" bool AurVidExportGate(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int frame);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CiOSExportRoutineU3Ed__1123_MoveNext_mC539D300B29813711655D09477598A711524D6AF (U3CiOSExportRoutineU3Ed__1123_t2B1ACFFD51CF1408B186435EDAA25A07EC7B4FC9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12803,6 +12805,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CiOSExportRoutineU3Ed__1123_MoveNext_m
 			case 14:
 			{
 				goto IL_0d7d;
+			}
+			case 15:
+			{
+				__this->___U3CU3E1__state = (-1);
+				goto IL_05c2;
 			}
 		}
 	}
@@ -13641,6 +13648,13 @@ IL_058a:
 
 IL_05c2:
 	{
+		// AuraFX: clips on screen at this frame have their video player open and ready first (players open near the playhead only)
+		if (AurVidExportGate(V_1, __this->___U3CfU3E5__11))
+		{
+			__this->___U3CU3E2__current = NULL;
+			__this->___U3CU3E1__state = 15;
+			return (bool)1;
+		}
 		// AurFX: settle the comp clock and time remap for this frame before Twixtor picks its two source frames
 		{
 			AurTwixMark(__this->___U3CfU3E5__11, __this->___U3CpassU3E5__12);
@@ -13700,7 +13714,8 @@ IL_05df_1:
 				bool L_202;
 				L_202 = Object_op_Equality_mB6120F782D83091EF56A198FCEBCF066DB4A9605(L_201, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
 				// AurFX: a hidden video layer draws nothing, so the export doesn't wait for its frames
-				if (L_202 || !KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_inline((&V_13), KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_RuntimeMethod_var)->___visible)
+				if (L_202 || !KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_inline((&V_13), KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_RuntimeMethod_var)->___visible
+					|| AurVidOffscreen(V_1, KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_inline((&V_13), KeyValuePair_2_get_Key_mFAC56D9090D161D4CBB5064E835F5EC74DBF82E3_RuntimeMethod_var)))   // AuraFX: nor one off screen at this frame
 				{
 					goto IL_06be_1;
 				}

@@ -33289,6 +33289,171 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AurFXController_DecodeAudio_mC
 	}
 }
 // Method Definition Index: 28764
+// AuraFX: video player budget. Every video layer used to keep its own video player (a hardware decoder plus a
+// frame texture) for as long as the project was open. Split Scenes on a long clip made 100+ of them and the
+// phone ran out of memory and closed the app (also when the project was opened again). Now only the clips near
+// the playhead, and the selected one, hold a player: the others open one when the playhead gets close and give
+// it back when it moves away. Time remap and Twixtor live on the layer, not in the player, so nothing is lost.
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_ResetReady_mBDA1FBED6075D48BC9AFD604D84AC19F8CCD1E4B (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void VideoLayerSource_PrimeForExport_m696F1FC247792F7C31C69F1AE196FDA2AB75ACD4 (VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* __this, const RuntimeMethod* method) ;
+static const int kAurVidKeep = 6;
+static float g_aurVidNext = 0.0f;
+static VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* g_aurVidFresh[32];
+static int g_aurVidFreshN = 0;
+static bool g_aurVidForce = false;   // AurVidOpen: this attach is wanted, skip the budget check
+static Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* AurVidComp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c->___exporting) return AurFXController_get_RootComp_m804DE4661787D929F916688FFC57443BF913BB74(c, NULL);
+	return c->___comp;
+}
+static float AurVidAhead(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c->___exporting) return 3.0f;
+	return (c->___timeline != NULL && c->___timeline->___playing) ? 2.5f : 1.0f;
+}
+static bool AurVidNear(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float ahead, float behind)
+{
+	float t = c->___timeline->___time;
+	return t >= l->___inPoint - ahead && t <= l->___outPoint + behind;
+}
+static bool AurVidIsClip(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	return l != NULL && l->___videoSource && l->___precomp == NULL && l->___videoUrl != NULL && l->___videoUrl->____stringLength > 0;
+}
+// AttachVideo asks this first (fresh imports always get their player).
+extern "C" bool AurVidSkip(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	if (g_aurVidForce || c == NULL || l == NULL || c->___timeline == NULL || c->___layerRemap == NULL) return false;
+	Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* comp = AurVidComp(c);
+	if (comp == NULL || comp->___layers == NULL) return false;
+	if (Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED(c->___layerRemap, NULL) < kAurVidKeep) return false;
+	if (List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(comp->___layers, l, NULL) < 0) return false;   // inside a precomp: its own clock
+	if (l == AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL)) return false;
+	return !AurVidNear(c, l, AurVidAhead(c), 0.5f);
+}
+static void AurVidRelease(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293* tr = NULL;
+	Dictionary_2_TryGetValue_mAA5F32F75AEF4F5A34762A5F5DE671109D868B6F(c->___layerRemap, l, &tr, NULL);
+	Dictionary_2_Remove_m50A4406FE1FE0060E4D00392002D8D4387C57C5F(c->___layerRemap, l, NULL);
+	l->___sourceProvider = NULL;
+	if (tr != NULL && tr->___video != NULL)
+	{
+		VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* v = tr->___video;
+		for (int i = 0; i < g_aurVidFreshN; i++) if (g_aurVidFresh[i] == v) { g_aurVidFresh[i] = g_aurVidFresh[--g_aurVidFreshN]; break; }
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		if (Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(v, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL))
+			Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(v, NULL), NULL);
+	}
+}
+// Opens the player of a clip (the export calls this for a clip on screen that has none yet).
+extern "C" VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* AurVidOpen(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293* tr = NULL;
+	if (!Dictionary_2_TryGetValue_mAA5F32F75AEF4F5A34762A5F5DE671109D868B6F(c->___layerRemap, l, &tr, NULL))
+	{
+		g_aurVidForce = true;
+		AurFXController_AttachVideo_mFFCED0C0C35BB5A100012AA0A1205E5C156D6CA5(c, l, (bool)0, NULL);
+		g_aurVidForce = false;
+		tr = NULL;
+		if (!Dictionary_2_TryGetValue_mAA5F32F75AEF4F5A34762A5F5DE671109D868B6F(c->___layerRemap, l, &tr, NULL) || tr == NULL) return NULL;
+		if (c->___exporting && tr->___video != NULL && g_aurVidFreshN < 32) g_aurVidFresh[g_aurVidFreshN++] = tr->___video;
+	}
+	return tr != NULL ? tr->___video : NULL;
+}
+// The export primes a player opened in the middle of it once it is ready (players open at the start got this then).
+extern "C" bool AurVidTakeFresh(VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* v)
+{
+	for (int i = 0; i < g_aurVidFreshN; i++) if (g_aurVidFresh[i] == v) { g_aurVidFresh[i] = g_aurVidFresh[--g_aurVidFreshN]; return true; }
+	return false;
+}
+extern "C" void AurVidForgetFresh(void) { g_aurVidFreshN = 0; }
+// The export only waits for (and reads frames of) the clips on screen at this frame: a clip in the main comp
+// whose time range doesn't hold the export's clock draws nothing. Clips inside precomps run on their own clock.
+extern "C" bool AurVidOffscreen(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	if (c == NULL || l == NULL || c->___timeline == NULL) return false;
+	Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* root = AurFXController_get_RootComp_m804DE4661787D929F916688FFC57443BF913BB74(c, NULL);
+	if (root == NULL || root->___layers == NULL || List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(root->___layers, l, NULL) < 0) return false;
+	float t = c->___timeline->___time;
+	return t < l->___inPoint - 0.02f || t > l->___outPoint + 0.02f;
+}
+// Before the export reads a frame: open the player of every clip on screen that has none yet, and wait (up to
+// 10 s per frame) until those players are ready, priming the ones opened during the export. True = wait a frame.
+extern "C" bool AurVidExportGate(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int frame)
+{
+	static int s_f = -1; static float s_t0 = 0.0f;
+	if (c == NULL || c->___timeline == NULL || c->___layerRemap == NULL) return false;
+	Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* root = AurFXController_get_RootComp_m804DE4661787D929F916688FFC57443BF913BB74(c, NULL);
+	if (root == NULL || root->___layers == NULL) return false;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = root->___layers;
+	int n = List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(layers, NULL);
+	bool wait = false;
+	for (int i = 0; i < n; i++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, NULL);
+		if (!AurVidIsClip(l) || !l->___visible || AurVidOffscreen(c, l)) continue;
+		if (AurFXController_MediaMissing_m4AB0B8DC12417DBA846E9FE7DE790FF566BC0C41(l->___videoUrl, NULL)) continue;
+		VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* v = AurVidOpen(c, l);
+		if (v == NULL) continue;
+		if (!v->___prepared) { wait = true; continue; }
+		if (AurVidTakeFresh(v))
+		{
+			VideoLayerSource_set_Muted_m0907F03CA5EA4D1F1C0431D7051092D1A3627C40(v, (bool)1, NULL);
+			VideoLayerSource_ResetReady_mBDA1FBED6075D48BC9AFD604D84AC19F8CCD1E4B(v, NULL);
+			VideoLayerSource_PrimeForExport_m696F1FC247792F7C31C69F1AE196FDA2AB75ACD4(v, NULL);
+			v->___scrubFails = 0;
+			wait = true;
+		}
+	}
+	if (!wait) { s_f = -1; return false; }
+	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	if (s_f != frame) { s_f = frame; s_t0 = now; }
+	return now - s_t0 < 10.0f;
+}
+static void AurVidTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c == NULL || c->___timeline == NULL || c->___layerRemap == NULL) return;
+	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	if (now < g_aurVidNext) return;
+	g_aurVidNext = now + (c->___exporting ? 0.05f : 0.12f);
+	Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* comp = AurVidComp(c);
+	if (comp == NULL || comp->___layers == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = comp->___layers;
+	int n = List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(layers, NULL);
+	float ahead = AurVidAhead(c);
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* sel = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL);
+	// open the players the playhead is coming up to (two a tick, so a jump doesn't open many at once)
+	int opened = 0;
+	for (int i = 0; i < n && opened < 2; i++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, NULL);
+		if (!AurVidIsClip(l) || AurFXController_MediaMissing_m4AB0B8DC12417DBA846E9FE7DE790FF566BC0C41(l->___videoUrl, NULL)) continue;
+		if (!AurVidNear(c, l, ahead, 0.5f) && l != sel) continue;
+		if (Dictionary_2_ContainsKey_mCDF4A80D597A234A609F3F19F45CAEA5AEA9B6CC(c->___layerRemap, l, NULL)) continue;
+		AurVidOpen(c, l);
+		opened++;
+	}
+	// give back the players of clips far from the playhead, furthest first, down to the budget
+	int live = Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED(c->___layerRemap, NULL);
+	float t = c->___timeline->___time;
+	while (live > kAurVidKeep)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* far = NULL; float farD = 0.0f;
+		for (int i = 0; i < n; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, NULL);
+			if (!AurVidIsClip(l) || l == sel) continue;
+			if (AurVidNear(c, l, ahead + 1.5f, 2.0f)) continue;
+			if (!Dictionary_2_ContainsKey_mCDF4A80D597A234A609F3F19F45CAEA5AEA9B6CC(c->___layerRemap, l, NULL)) continue;
+			float d = t < l->___inPoint ? l->___inPoint - t : t - l->___outPoint;
+			if (far == NULL || d > farD) { far = l; farD = d; }
+		}
+		if (far == NULL) break;
+		AurVidRelease(c, far);
+		live--;
+	}
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AttachVideo_mFFCED0C0C35BB5A100012AA0A1205E5C156D6CA5 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, bool ___1_fresh, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -33308,6 +33473,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AttachVideo_mFFCED0C0C35
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralAE2BCA8839B5A08320FB095B2EE849717CF5323F);
 		s_Il2CppMethodInitialized = true;
 	}
+	if (!___1_fresh && AurVidSkip(__this, ___0_l)) return;   // AuraFX: video player budget (AurVidTick opens it near the playhead)
 	U3CU3Ec__DisplayClass250_0_tD58CF7175F72F55D17683636583A248B4725C7F3* V_0 = NULL;
 	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* V_1 = NULL;
 	{
@@ -40935,8 +41101,10 @@ IL_0096:
 	}
 }
 // Method Definition Index: 28793
+extern bool g_aurUndoMute;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
+	if (g_aurUndoMute) { AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(__this, NULL); return; }   // AuraFX: one undo step for a multi-step edit
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -51789,8 +51957,69 @@ extern "C" void AurSceneBegin(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 	AurScenesStart(url.c_str(), from, to);
 	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Finding scenes\xE2\x80\xA6"), NULL);
 }
+// The split runs a few cuts a frame, last cut first: the clip's first piece keeps its place in the layer list,
+// so each cut splits the same index whatever else happens. All of it is one undo step (it used to push one undo
+// snapshot of the whole project per cut, 100+ of them, and the undo list only keeps 80, so it could not be undone).
+#include <vector>
+bool g_aurUndoMute = false;   // PushUndo does nothing while this is set
+static float g_aurScCut[2048];
+static int g_aurScN = 0, g_aurScMade = 0, g_aurScIdx = -1;
+static float g_aurScIn0 = 0.0f, g_aurScKeep = 0.0f;
+static std::vector<Il2CppChar> g_aurScUrl;   // a copy: a static pointer to a managed string isn't seen by the GC
+static bool AurScSameUrl(String_t* u)
+{
+	if (u == NULL || (size_t)u->____stringLength != g_aurScUrl.size()) return false;
+	return g_aurScUrl.empty() || memcmp(&u->____firstChar, g_aurScUrl.data(), g_aurScUrl.size() * sizeof(Il2CppChar)) == 0;
+}
+static void AurSceneFinish(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* why)
+{
+	g_aurUndoMute = false;
+	g_aurScN = 0; g_aurScIdx = -1; g_aurScUrl.clear();
+	if (c->___timeline != NULL) c->___timeline->___time = g_aurScKeep;
+	c->___timelineDirty = true;
+	char msg[96];
+	if (why != NULL) snprintf(msg, sizeof(msg), "%s", why);
+	else snprintf(msg, sizeof(msg), g_aurScMade ? "Split into %d scenes \xC2\xB7 one Undo takes it all back" : "No scene cuts found in this clip", g_aurScMade + 1);
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(msg), NULL);
+}
 static bool AurSceneTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
+	if (g_aurScIdx >= 0)
+	{
+		// splitting: up to 3 cuts this frame
+		List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp != NULL ? c->___comp->___layers : NULL;
+		for (int k = 0; k < 3 && g_aurScN > 0; k++)
+		{
+			int cnt = layers != NULL ? List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(layers, NULL) : 0;
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* cur = g_aurScIdx < cnt ? List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, g_aurScIdx, NULL) : NULL;
+			if (cur == NULL || !cur->___videoSource || !AurScSameUrl(cur->___videoUrl)
+				|| fabsf(cur->___inPoint - g_aurScIn0) > 0.01f)
+			{
+				AurSceneFinish(c, g_aurScMade ? "Scene split stopped early (the clip changed) \xC2\xB7 Undo takes it back" : "Scene split stopped: the clip changed");
+				return true;
+			}
+			float t = g_aurScCut[--g_aurScN];
+			float fps = c->___timeline->___fps > 1.0f ? c->___timeline->___fps : 30.0f;
+			if (t <= cur->___inPoint + 1.5f / fps || t >= cur->___outPoint - 1.5f / fps) continue;
+			c->___sel = g_aurScIdx;
+			c->___timeline->___time = t;
+			g_aurUndoMute = g_aurScMade > 0;   // the first cut saves the undo step for the whole split
+			AurFXController_DuplicateAt_m2F4C9E62D7E2C38D6DD61F8272E3727B2A3B565D(c, g_aurScIdx, (bool)1, NULL);
+			g_aurUndoMute = false;
+			g_aurScMade++;
+			layers = c->___comp != NULL ? c->___comp->___layers : NULL;
+		}
+		c->___sel = g_aurScIdx;
+		if (g_aurScN <= 0) { AurSceneFinish(c, NULL); return true; }
+		float now = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
+		if (now > g_aurSceneToastAt)
+		{
+			g_aurSceneToastAt = now + 0.5f;
+			char msg[64]; snprintf(msg, sizeof(msg), "Splitting scenes\xE2\x80\xA6 %d left", g_aurScN);
+			AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(msg), NULL);
+		}
+		return true;
+	}
 	if (!g_aurSceneOn) return false;
 	static float cuts[2048];
 	int n = AurScenesPoll(cuts, 2048);
@@ -51815,27 +52044,30 @@ static bool AurSceneTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FA
 	g_aurSceneLayer = NULL;
 	float sp = AurFXController_Speed_m21AFFB066595AB54F20F6FCD563C8C445912736F(c, l, NULL);
 	if (sp <= 0.01f) sp = 100.0f;
-	float in0 = l->___inPoint, off0 = l->___sourceOffset;
-	float keepTime = c->___timeline->___time;
-	int made = 0;
-	for (int i = 0; i < n; i++)
+	float fps = c->___timeline->___fps > 1.0f ? c->___timeline->___fps : 30.0f;
+	float in0 = l->___inPoint, off0 = l->___sourceOffset, last = in0;
+	int m = 0;
+	for (int i = 0; i < n && m < 2048; i++)
 	{
 		float t = in0 + (cuts[i] - off0) * 100.0f / sp;
-		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* cur = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL);
-		if (cur == NULL) break;
-		float fps = c->___timeline->___fps > 1.0f ? c->___timeline->___fps : 30.0f;
-		if (t <= cur->___inPoint + 1.5f / fps || t >= cur->___outPoint - 1.5f / fps) continue;
-		c->___timeline->___time = t;
-		AurFXController_DuplicateAt_m2F4C9E62D7E2C38D6DD61F8272E3727B2A3B565D(c, c->___sel, (bool)1, NULL);
-		made++;
+		if (!(t == t) || t <= in0 + 1.5f / fps || t >= l->___outPoint - 1.5f / fps) continue;   // NaN or at the clip's ends
+		if (t - last < 2.0f / fps) continue;                                                      // two cuts a frame apart
+		g_aurScCut[m++] = t; last = t;
 	}
-	c->___timeline->___time = keepTime;
-	char msg[64]; snprintf(msg, sizeof(msg), made ? "Split into %d scenes \xC2\xB7 Undo takes it back" : "No scene cuts found in this clip", made + 1);
-	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(msg), NULL);
-	return made > 0;
+	if (m == 0)
+	{
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("No scene cuts found in this clip"), NULL);
+		return false;
+	}
+	g_aurScN = m; g_aurScMade = 0; g_aurScIdx = c->___sel; g_aurScIn0 = in0;
+	g_aurScUrl.assign(&l->___videoUrl->____firstChar, &l->___videoUrl->____firstChar + l->___videoUrl->____stringLength);
+	g_aurScKeep = c->___timeline->___time;
+	g_aurSceneToastAt = 0.0f;
+	return true;
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_TimelinePanTick_m218AD80C8F81987157D6F562E9AE79D3402B00A9 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
+	AurVidTick(__this);   // AuraFX: video player budget
 	if (AurSceneTick(__this)) return;   // AuraFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
