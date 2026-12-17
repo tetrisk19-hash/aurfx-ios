@@ -11289,6 +11289,7 @@ IL_0057:
 	}
 }
 // Method Definition Index: 31029
+extern "C" EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* AurLayerScaleWH(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, int which);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A Composition_Inverse_mF3250C08C57C7B6EB89E1655C82588DD0F3FF2D5 (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, float ___1_t, float ___2_aspect, bool ___3_anim, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11429,6 +11430,17 @@ IL_0056:
 		(&V_7)->___c = ((float)il2cpp_codegen_multiply(L_30, L_31));
 		float L_32 = V_3;
 		(&V_7)->___d = L_32;
+		{
+			// AuraFX: separate width / height scale (inverse map: divide row 0 by W, row 1 by H)
+			EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* aurPW = AurLayerScaleWH(___0_l, 0);
+			EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* aurPH = AurLayerScaleWH(___0_l, 1);
+			float aurKX = aurPW ? EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(aurPW, ___1_t, NULL) * 0.01f : 1.0f;
+			float aurKY = aurPH ? EffectParam_ValueAt_m44F42A60E08627D23CCBCE41569C626C18FD6EC6(aurPH, ___1_t, NULL) * 0.01f : 1.0f;
+			if (fabsf(aurKX) < 0.001f) aurKX = aurKX < 0.0f ? -0.001f : 0.001f;
+			if (fabsf(aurKY) < 0.001f) aurKY = aurKY < 0.0f ? -0.001f : 0.001f;
+			(&V_7)->___a /= aurKX; (&V_7)->___b /= aurKX;
+			(&V_7)->___c /= aurKY; (&V_7)->___d /= aurKY;
+		}
 		Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A L_33 = V_7;
 		V_4 = L_33;
 		//<source_info:Assets/Scripts/Core/Composition.cs:58>

@@ -4514,11 +4514,29 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Layer__ctor_mF552C887E7F3ABEE94A276D2F2E
 		L_18 = Layer_T_m3439206088650A365888B4B314D7AA2BFBFCCE27(__this, _stringLiteralE0FE11C20A5916E0E929AFA9125D2509F13FF4A1, (100.0f), (0.0f), (100.0f), NULL);
 		__this->___opacity = L_18;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___opacity), (void*)L_18);
+		// AuraFX: separate width / height scale (like AE), on top of the uniform Scale.
+		EffectParam_Slider_m17D83A3A0F3BCB258403063E69EBC2B67AE2052F(Layer_T_m3439206088650A365888B4B314D7AA2BFBFCCE27(__this, il2cpp_codegen_string_new_wrapper("Scale W"), (100.0f), (-10000.0f), (10000.0f), NULL), (0.0f), (300.0f), NULL);
+		EffectParam_Slider_m17D83A3A0F3BCB258403063E69EBC2B67AE2052F(Layer_T_m3439206088650A365888B4B314D7AA2BFBFCCE27(__this, il2cpp_codegen_string_new_wrapper("Scale H"), (100.0f), (-10000.0f), (10000.0f), NULL), (0.0f), (300.0f), NULL);
 		//<source_info:Assets/Scripts/Core/Layer.cs:84>
 		return;
 	}
 }
 // Method Definition Index: 31280
+// AuraFX: a layer's "Scale W" (which = 0) or "Scale H" (which = 1) param; NULL if the layer has none.
+extern "C" EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* AurLayerScaleWH(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, int which)
+{
+	if (l == NULL || l->___transform == NULL) return NULL;
+	List_1_t15FFAB5C3A35C7B2BEEBA675A7CDD87BAE13CE25* tl = l->___transform;
+	Il2CppChar want = which ? (Il2CppChar)'H' : (Il2CppChar)'W';
+	for (int32_t i = tl->____size - 1; i >= 0; i--)
+	{
+		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p = *(EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416**)il2cpp_array_addr_with_size((RuntimeArray*)tl->____items, sizeof(void*), i);
+		if (p == NULL || p->___name == NULL || p->___name->____stringLength != 7) continue;
+		Il2CppChar* c = &p->___name->____firstChar;
+		if (c[0]=='S' && c[1]=='c' && c[2]=='a' && c[3]=='l' && c[4]=='e' && c[5]==' ' && c[6]==want) return p;
+	}
+	return NULL;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* Layer_T_m3439206088650A365888B4B314D7AA2BFBFCCE27 (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* __this, String_t* ___0_n, float ___1_def, float ___2_min, float ___3_max, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
