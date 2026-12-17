@@ -51414,6 +51414,33 @@ IL_009f:
 	}
 }
 // Method Definition Index: 29006
+// AuraFX: put the "Reference Look" preset (the reference edit's colour grade + its moving grain) into
+// Effect Presets once; deleting it afterwards keeps it deleted
+static String_t* AurFxPresetsSeeded(String_t* key, String_t* def)
+{
+	String_t* js = PlayerPrefs_GetString_mE80FED64ACC3134149C8202FDDDE774C29CB0AF2(key, def, NULL);
+	String_t* flag = il2cpp_codegen_string_new_wrapper("aur.refLookAdded");
+	if (PlayerPrefs_GetInt_m8AD1FA8BA54CC6CE2B2AEEE36B6D75587BB1692D(flag, 0, NULL) != 0) return js;
+	static const char* kP = "{\"name\":\"Reference Look\",\"fx\":["
+		"{\"name\":\"Apply Color LUT\",\"enabled\":true,\"ps\":[{\"name\":\"Look\",\"value\":14.0,\"expression\":\"\",\"keys\":[]},{\"name\":\"Intensity\",\"value\":100.0,\"expression\":\"\",\"keys\":[]}]},"
+		"{\"name\":\"Add Grain\",\"enabled\":true,\"ps\":[{\"name\":\"Intensity\",\"value\":9.0,\"expression\":\"\",\"keys\":[]},{\"name\":\"Size\",\"value\":2.0,\"expression\":\"\",\"keys\":[]}]}]}";
+	std::string cur; if (js != NULL) AurU16ToU8(&js->____firstChar, js->____stringLength, cur);
+	std::string out;
+	size_t at = cur.find("\"items\":[");
+	if (cur.empty() || at == std::string::npos) out = std::string("{\"items\":[") + kP + "]}";
+	else
+	{
+		size_t ins = at + 9;
+		size_t q = cur.find_first_not_of(" \t\r\n", ins);
+		bool empty = q != std::string::npos && cur[q] == ']';
+		out = cur.substr(0, ins) + kP + (empty ? "" : ",") + cur.substr(ins);
+	}
+	String_t* ns = il2cpp_codegen_string_new_wrapper(out.c_str());
+	PlayerPrefs_SetString_mF4F457C81BB75F0213547C6287BA36E15E1F0256(key, ns, NULL);
+	PlayerPrefs_SetInt_m956D3E2DB966F20CF42F842880DDF9E2BE94D948(flag, 1, NULL);
+	PlayerPrefs_Save_m82567E045D69C838112EA204B60C144D4C1EA3AE(NULL);
+	return ns;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR FxPresetList_t7C228099D531A3A3F80B2F98A3AC2654AEF202C8* AurFXController_LoadFxPresets_m32F902AA25BC70882943F1345F583B109A91B3C7 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -51435,7 +51462,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR FxPresetList_t7C228099D531A3A3F80B2F98A3AC265
 		{
 			//<source_info:Assets/Scripts/AurFXLegacy.cs:107>
 			String_t* L_0;
-			L_0 = PlayerPrefs_GetString_mE80FED64ACC3134149C8202FDDDE774C29CB0AF2(_stringLiteral15093753BA32C88E4B6892BD4A4A60B03D31FEBA, _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709, NULL);
+			L_0 = AurFxPresetsSeeded(_stringLiteral15093753BA32C88E4B6892BD4A4A60B03D31FEBA, _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709);   // AuraFX
 			V_0 = L_0;
 			//<source_info:Assets/Scripts/AurFXLegacy.cs:107>
 			String_t* L_1 = V_0;
