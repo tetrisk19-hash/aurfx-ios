@@ -53783,6 +53783,11 @@ static bool s_aurTlWasGo = false, s_aurTlHasLast = false;
 static float s_aurTlHoldUntil = 0.0f;
 static void AurTlHold(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
+	// a control lock (long press) pins the scroll views and, on release, restores each one's fling rate - but it
+	// treats the timeline's deliberate 0 as unset and gives it 0.135, so from then on every lift-off flung the list
+	// (every scroll "jumped"). The timeline pans itself: keep its own fling off.
+	if (c->___tracks && ScrollView_get_scrollDecelerationRate_m1BAC522C47FF21D9EA3FE421D96EDC8E1C39137A(c->___tracks, NULL) != 0.0f)
+		ScrollView_set_scrollDecelerationRate_m5488890E58182A0F67E48A0A6BA1EEEE381FCE01(c->___tracks, 0.0f, NULL);
 	bool go = c->___panOn && c->___panGo;
 	float now = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
 	if (s_aurTlWasGo && !go && s_aurTlHasLast) s_aurTlHoldUntil = now + 0.25f;
