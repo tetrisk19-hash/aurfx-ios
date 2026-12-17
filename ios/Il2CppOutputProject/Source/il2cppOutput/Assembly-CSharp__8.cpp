@@ -23091,28 +23091,13 @@ static bool AurFsIs(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a)
 	for (int i=0;i<n;i++) if (c[i]!=(Il2CppChar)k[i]) return false;
 	return true;
 }
-static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
+static void AurFsApply(int32_t gi, int32_t n, float unit, float t, float appear, float w, float* px, float* sx, float* al)
 {
-	*sx=1.0f;
-	List_1_t5674606C2B0A43866799C7C108D9ADCF54E58DF7* L=ts->___animators;
-	if (!L || L->____size<=0 || gi<0) return;
-	float w=0.0f;
-	for (int32_t i=0;i<L->____size;i++)
-	{
-		TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a=*(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B**)il2cpp_array_addr_with_size((RuntimeArray*)L->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)i);
-		if (!AurFsIs(a)) continue;
-		float ww=TextAnimator_Weight_m86058E28723EBFD915E015FC02D5C4DDA20EA0F6(a, gi, n, NULL);
-		if (ww>w) w=ww;
-	}
-	if (w<=0.0f) return;
-	if (w>1.0f) w=1.0f;
-	float t=TextSource_get_LocalTime_m2E429CA18BFE9A5802EE78886AFE4B7036D211B9(ts, NULL);
-	if (t<0.0f) t=0.0f;
 	uint32_t f=(uint32_t)floorf(t*24.0f);          // steps like film frames so it reads as random hits
 	uint32_t g=(uint32_t)gi;
 	int32_t nn=n>0?n:1;
 	// intro: every letter pops in at its own random moment, flickering a few frames first
-	float appear=0.03f+0.5f*AurFsR(g,7);
+	if (appear<-1e8f) appear=0.03f+0.5f*AurFsR(g,7);
 	float vis=1.0f;
 	if (t<appear) vis=0.0f;
 	else if (t<appear+0.22f) vis=(AurFsR(g*31U+f,11)<0.55f)?1.0f:0.12f;
@@ -23136,6 +23121,37 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	*sx=1.0f+(st-1.0f)*w;
 	*px+=dx*w;
 	*al*=1.0f+(vis-1.0f)*w;
+}
+static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
+{
+	*sx=1.0f;
+	List_1_t5674606C2B0A43866799C7C108D9ADCF54E58DF7* L=ts->___animators;
+	if (!L || L->____size<=0 || gi<0) return;
+	float w=0.0f;
+	for (int32_t i=0;i<L->____size;i++)
+	{
+		TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a=*(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B**)il2cpp_array_addr_with_size((RuntimeArray*)L->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)i);
+		if (!AurFsIs(a)) continue;
+		float ww=TextAnimator_Weight_m86058E28723EBFD915E015FC02D5C4DDA20EA0F6(a, gi, n, NULL);
+		if (ww>w) w=ww;
+	}
+	if (w<=0.0f) return;
+	if (w>1.0f) w=1.0f;
+	float t=TextSource_get_LocalTime_m2E429CA18BFE9A5802EE78886AFE4B7036D211B9(ts, NULL);
+	if (t<0.0f) t=0.0f;
+	AurFsApply(gi, n, unit, t, -1e9f, w, px, sx, al);
+}
+// Captions with the "Flicker Stretch" caption animation (anim 16): each word flickers/stretches in at its own time.
+static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float t, int32_t word, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
+{
+	CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c=ts->___caps;
+	if (!c || !c->___style || c->___style->___anim!=16 || !c->___words || word<0 || word>=c->___words->____size || gi<0) return;
+	CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* cw=*(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B**)il2cpp_array_addr_with_size((RuntimeArray*)c->___words->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)word);
+	if (!cw) return;
+	float appear=cw->___a+0.05f*AurFsR((uint32_t)gi,41);
+	float s2=1.0f;
+	AurFsApply(gi, n, unit, t, appear, 1.0f, px, &s2, al);
+	*sx*=s2;
 }
 // Method Definition Index: 31463
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_Layout_m51ABA239DF5A5F5B02B5CDF15DC357940A52B1FA (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
@@ -24767,6 +24783,7 @@ IL_09b8_1:
 IL_09d4:
 	{
 		float aurFsX=1.0f; AurFlickStretch(__this, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);
+		if (__this->___caps) AurCapFlickStretch(__this, V_19, V_58, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:302>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_444 = V_49;
 		NullCheck(L_444);

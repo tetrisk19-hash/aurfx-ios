@@ -9632,7 +9632,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Look_t7C2EFD8193C9B32AD838EE6CF48C3B615A5BE36
 		CapStyle_t4B4F939892EE614293B07D3C070D742EC238EC8C* L_15 = __this->___style;
 		NullCheck(L_15);
 		int32_t L_16 = L_15->___anim;
-		V_6 = L_16;
+		V_6 = (L_16 == 16) ? 6 : L_16;   // AuraFX: Flicker Stretch = Word by Word timing + flicker/stretch (TextSource.Layout)
 		int32_t L_17 = V_6;
 		switch (((int32_t)il2cpp_codegen_subtract(L_17, 1)))
 		{
@@ -10204,7 +10204,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack__cctor_m0EA175C9DBE1B0AB6EA
 	}
 	{
 		//<source_info:Assets/Scripts/Core/Captions.cs:15>
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_0 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)((int32_t)16));
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_0 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)((int32_t)17));
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_1 = L_0;
 		NullCheck(L_1);
 		(L_1)->SetAt(static_cast<il2cpp_array_size_t>(0), (String_t*)_stringLiteral548D93DDB2AC6B24373148B19D9A625571AB2318);
@@ -10253,6 +10253,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack__cctor_m0EA175C9DBE1B0AB6EA
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_16 = L_15;
 		NullCheck(L_16);
 		(L_16)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)15)), (String_t*)_stringLiteral3646933A39DEE105F20D239F1D5C5A4468A869FA);
+		(L_16)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)16)), (String_t*)il2cpp_codegen_string_new_wrapper("Flicker Stretch"));
 		((CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_StaticFields*)il2cpp_codegen_static_fields_for(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_il2cpp_TypeInfo_var))->___ANIMS = L_16;
 		Il2CppCodeGenWriteBarrier((void**)(&((CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_StaticFields*)il2cpp_codegen_static_fields_for(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_il2cpp_TypeInfo_var))->___ANIMS), (void*)L_16);
 		return;
