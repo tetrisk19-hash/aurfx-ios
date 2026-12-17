@@ -84,5 +84,5 @@ jobs:
           grep -nE "error:|fatal error|Undefined symbol|ld: |BUILD|AurPhone.mm|AurVideoExporter.mm" ../build.log 2>/dev/null | cut -c1-600 | tail -200 > errors.txt || true
           tail -150 ../build.log 2>/dev/null | cut -c1-1500 > tail.txt || true
           git init -q -b build-status && git add -A
-          git -c user.name=AurFX -c user.email=aurfx@https://github.com commit -qm "$RESULT"
-          git push -qf "https://x-access-token:${{ github.token }}@https://github.com" build-status
+          git -c user.name=AurFX -c user.email=aurfx@users.noreply.github.com commit -qm "$RESULT"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:build-status
