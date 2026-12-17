@@ -3304,7 +3304,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void FractalNoiseEffect__ctor_m5BF54B5DFB532C
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___brightness), (void*)L_2);
 		//<source_info:Assets/Scripts/Effects/NoiseEffects.cs:14>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_3;
-		L_3 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteral0970CF2FD3560786B3DFD69BC3EE83E1A9521103, (100.0f), (10.0f), (10000.0f), NULL);
+		L_3 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteral0970CF2FD3560786B3DFD69BC3EE83E1A9521103, (100.0f), (1.0f), (10000.0f), NULL);
 		NullCheck(L_3);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_4;
 		L_4 = EffectParam_Slider_m17D83A3A0F3BCB258403063E69EBC2B67AE2052F(L_3, (20.0f), (600.0f), NULL);
@@ -6325,7 +6325,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void SShakeEffect__ctor_m3E066B6A105F895FD644
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___moBlurLen), (void*)L_22);
 		//<source_info:Assets/Scripts/Effects/ShakeEffects.cs:40>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_23;
-		L_23 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteralFD14F6B50F55DEE7CCA9BC116D0C4F6214E463B7, (0.123000003f), (0.0f), (1.0f), NULL);   // AurFX: AE-style seed 0-1, default 0.123
+		L_23 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteralFD14F6B50F55DEE7CCA9BC116D0C4F6214E463B7, (0.123000003f), (0.0f), (10.0f), NULL);   // AurFX: AE-style seed 0-1, default 0.123
 		NullCheck(L_23);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_24;
 		L_24 = EffectParam_Slider_m17D83A3A0F3BCB258403063E69EBC2B67AE2052F(L_23, (0.0f), (100.0f), NULL);
@@ -6616,12 +6616,12 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float SShakeEffect_RandComp_m831031B59519A5CE
 		NullCheck(L_0);
 		// AurFX: Seed works like Sapphire in AE (0-1, 3 decimals). The shake uses seed x 1000, so an old
 		// project's seed N (0-100000 scale) shows as N/1000 and keeps exactly the same shake.
-		if (L_0->___value > 1.0f && (L_0->___keys == NULL || L_0->___keys->____size == 0))
+		if (L_0->___value >= 10.0f && (L_0->___keys == NULL || L_0->___keys->____size == 0))
 		{
 			float aurNew = floorf(fmodf(L_0->___value, 1000.0f) + 0.5f) / 1000.0f;
 			L_0->___value = aurNew; L_0->___staticValue = aurNew;
 		}
-		float L_1 = L_0->___value > 1.0f ? fmodf(L_0->___value, 1000.0f) : L_0->___value * 1000.0f;
+		float L_1 = L_0->___value >= 10.0f ? fmodf(L_0->___value, 1000.0f) : L_0->___value * 1000.0f;
 		float L_2 = ___2_salt;
 		(&V_0)->___sd = ((float)il2cpp_codegen_add(((float)il2cpp_codegen_multiply(L_1, (17.3099995f))), L_2));
 		//<source_info:Assets/Scripts/Effects/ShakeEffects.cs:97>
@@ -9460,7 +9460,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MotionTileEffect__ctor_mAB99FEBCD0FD6C98
 		Il2CppCodeGenWriteBarrier((void**)(&((Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331*)__this)->___effectName), (void*)_stringLiteral5F5D56070EB2C35F9503068F9470D494195F673F);
 		//<source_info:Assets/Scripts/Effects/SpatialEffects2.cs:128>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0;
-		L_0 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteralACC42E2CCB180FEE2103BC1A6FB688D9EF4B97DC, (0.5f), (-2.0f), (3.0f), NULL);
+		L_0 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteralACC42E2CCB180FEE2103BC1A6FB688D9EF4B97DC, (0.5f), (-20.0f), (20.0f), NULL);
 		NullCheck(L_0);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_1;
 		L_1 = EffectParam_Slider_m17D83A3A0F3BCB258403063E69EBC2B67AE2052F(L_0, (0.0f), (1.0f), NULL);
@@ -9468,7 +9468,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void MotionTileEffect__ctor_mAB99FEBCD0FD6C98
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___cx), (void*)L_1);
 		//<source_info:Assets/Scripts/Effects/SpatialEffects2.cs:129>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_2;
-		L_2 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteral3C99A0A28F12588F9AE303A04DF572B28918EEA8, (0.5f), (-2.0f), (3.0f), NULL);
+		L_2 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteral3C99A0A28F12588F9AE303A04DF572B28918EEA8, (0.5f), (-20.0f), (20.0f), NULL);
 		NullCheck(L_2);
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_3;
 		L_3 = EffectParam_Slider_m17D83A3A0F3BCB258403063E69EBC2B67AE2052F(L_2, (0.0f), (1.0f), NULL);
@@ -13599,7 +13599,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void OpticsCompensationEffect__ctor_m9AE8F130
 		Il2CppCodeGenWriteBarrier((void**)(&((Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331*)__this)->___effectName), (void*)_stringLiteral93371F04A26BE17C04ABB6491179A8DCEF89AE1E);
 		//<source_info:Assets/Scripts/Effects/Wave6Effects.cs:112>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0;
-		L_0 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteral1203B668322286723E3C8ABE96B4660C07670385, (0.300000012f), (-1.0f), (1.0f), NULL);
+		L_0 = Effect_AddParam_mB433604320FC74D280C57A4095773E01243D9190(__this, _stringLiteral1203B668322286723E3C8ABE96B4660C07670385, (0.300000012f), (-2.0f), (2.0f), NULL);
 		__this->___amount = L_0;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___amount), (void*)L_0);
 		//<source_info:Assets/Scripts/Effects/Wave6Effects.cs:112>
