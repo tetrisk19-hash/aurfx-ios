@@ -28946,6 +28946,7 @@ extern "C" void* il2cpp_gchandle_new(Il2CppObject* obj, bool pinned);
 extern "C" Il2CppObject* il2cpp_gchandle_get_target(void* gchandle);
 extern "C" void il2cpp_gchandle_free(void* gchandle);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void RadialBlurEffect_Render_m558C0CCFE2D42AE40F910DB38487416A9A1508DF (RadialBlurEffect_t23CE3CC43AC6B1362621D886C187C9AB5881F033* __this, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_src, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_dst, const RuntimeMethod* method);
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void DirectionalBlurEffect_Render_m3C2DB9748AA458DF7D252B347109508275D4FDF7 (DirectionalBlurEffect_t03806BC0952110D32150E5452B3D9BF1F57AE557* __this, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_src, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_dst, const RuntimeMethod* method);
 IL2CPP_EXTERN_C String_t* _stringLiteral787984D270B549500FD6EE450785085D7058DF70;
 struct AurSmearSlot { void* h; void* key; float et; float amt; float cu; float cv; };
 extern "C" RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* AurSmearBlit(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* src, float amount, float cu, float cv, void* key, float et)
@@ -28954,17 +28955,16 @@ extern "C" RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* AurSmearBlit
 	static AurSmearSlot ring[6];
 	static int ri=0;
 	if (!src || amount<=0.01f) return src;
-	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&RadialBlurEffect_t23CE3CC43AC6B1362621D886C187C9AB5881F033_il2cpp_TypeInfo_var);
-	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral787984D270B549500FD6EE450785085D7058DF70);
-	RadialBlurEffect_t23CE3CC43AC6B1362621D886C187C9AB5881F033* eff=hEff?(RadialBlurEffect_t23CE3CC43AC6B1362621D886C187C9AB5881F033*)il2cpp_gchandle_get_target(hEff):NULL;
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&DirectionalBlurEffect_t03806BC0952110D32150E5452B3D9BF1F57AE557_il2cpp_TypeInfo_var);
+	DirectionalBlurEffect_t03806BC0952110D32150E5452B3D9BF1F57AE557* eff=hEff?(DirectionalBlurEffect_t03806BC0952110D32150E5452B3D9BF1F57AE557*)il2cpp_gchandle_get_target(hEff):NULL;
 	if (!eff)
 	{
-		eff=(RadialBlurEffect_t23CE3CC43AC6B1362621D886C187C9AB5881F033*)il2cpp_codegen_object_new(RadialBlurEffect_t23CE3CC43AC6B1362621D886C187C9AB5881F033_il2cpp_TypeInfo_var);
-		RadialBlurEffect__ctor_m288FCAA921D32B6827894CF7544750D7DB68A277(eff, NULL);
+		eff=(DirectionalBlurEffect_t03806BC0952110D32150E5452B3D9BF1F57AE557*)il2cpp_codegen_object_new(DirectionalBlurEffect_t03806BC0952110D32150E5452B3D9BF1F57AE557_il2cpp_TypeInfo_var);
+		DirectionalBlurEffect__ctor_m405B68B8EB369665E5562E585199E706F429DA7B(eff, NULL);
 		hEff=il2cpp_gchandle_new((Il2CppObject*)eff, false);
 	}
 	Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* mat=((Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331*)eff)->___mat;
-	if (!mat || !eff->___amount || !eff->___type) return src;
+	if (!mat || !eff->___angle || !eff->___length) return src;
 	// the same layer can be asked for its picture several times in one frame: reuse the result
 	for (int i=0;i<6;i++)
 	{
@@ -28995,13 +28995,11 @@ extern "C" RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* AurSmearBlit
 		if (!dst) return src;
 		s.h=il2cpp_gchandle_new((Il2CppObject*)dst, false);
 	}
-	eff->___amount->___value=amount;
-	eff->___type->___value=1.0f;            // Zoom
-	Vector4_t58B63D32F48C0DBF50DE2C60794C4676C80EDBE3 c;
-	memset(&c, 0, sizeof(c));
-	Vector4__ctor_m96B2CD8B862B271F513AF0BDC2EABD58E4DBC813_inline(&c, cu, cv, 0.0f, 0.0f, NULL);
-	Material_SetVector_m69444B8040D955821F241113446CC8713C9E12D1(mat, _stringLiteral787984D270B549500FD6EE450785085D7058DF70, c, NULL);
-	RadialBlurEffect_Render_m558C0CCFE2D42AE40F910DB38487416A9A1508DF(eff, src, dst, NULL);
+	// the reference's hit smear streaks the line sideways only (letters keep their height): a horizontal
+	// motion blur. This effect blurs up and down at 0 degrees, so 90 is sideways. amount = blur length.
+	eff->___angle->___value=90.0f;
+	eff->___length->___value=amount;
+	DirectionalBlurEffect_Render_m3C2DB9748AA458DF7D252B347109508275D4FDF7(eff, src, dst, NULL);
 	s.key=key; s.et=et; s.amt=amount; s.cu=cu; s.cv=cv;
 	return dst;
 }

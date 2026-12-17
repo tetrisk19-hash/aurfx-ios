@@ -23141,7 +23141,7 @@ static void* AurSmearLook(void* ts, float* amt, float* cu, float* cv)
 {
 	AurSmearRec* r=AurSmearGet(ts,false);
 	if (!r || r->cnt<=0 || r->amt<=0.0f) return NULL;
-	*amt=r->amt*4.0f;                                      // Radial Blur "Amount" at the strongest hit frame
+	*amt=r->amt*70.0f;   // sideways blur length (px at 1080p) at the strongest hit                                    // Radial Blur "Amount" at the strongest hit frame
 	float cx=0.5f*(r->minx+r->maxx), cy=r->sumy/(float)r->cnt;
 	*cu=0.5f+cx/(2.0f*(r->ux>0.001f?r->ux:5.0f));
 	*cv=0.5f+cy/(2.0f*r->uy);
@@ -23158,13 +23158,14 @@ extern "C" bool AurTextPlainWhite(void* ts)
 	return r && r->white;
 }
 static inline float AurFsEdge(int32_t gi, int32_t n){ if (n<=1) return 0.0f; float u=2.0f*(float)gi/(float)(n-1)-1.0f; return u<0.0f?-u:u; }
-// How a word reacts when it lands - picked per word at random so it never reads like a preset:
-// 0 clean pop, 1 smear frame, 2 smear then a lighter knocked-sideways smear, 3 double smear + near-blank,
-// 4 lands a frame late (blank). (Plain white only happens when the line is finishing - see the exit.)
+// How a word reacts when it lands - counted frame by frame in the reference (30 fps), picked at random per word:
+// 0 ghost: 1 frame at ~30% then sharp                      1 smear: 1 frame of sideways streak then sharp
+// 2 smear, then a lighter, fainter streak, then sharp     3 ghost, a blank frame, then sharp
+// 4 the line half-cut and faint, nearly blank, then sharp 5 double smear (lands mid-word), near blank, sharp
 static int AurFsType(uint32_t k)
 {
 	float r=AurFsR(k,67);
-	return r<0.22f?0 : r<0.57f?1 : r<0.75f?2 : r<0.87f?3 : 4;
+	return r<0.18f?0 : r<0.38f?1 : r<0.63f?2 : r<0.78f?3 : r<0.90f?4 : 5;
 }
 static void AurFsFlipFlash(float bx, float* px, float* sx);
 static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, uint32_t kp, bool first, float w, float* px, float* sx, float* al)
@@ -23174,32 +23175,36 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 	float d=AurFsEdge(gi,n), d2=d*d;
 	float S=1.0f, st=1.0f, vis=1.0f, dx=0.0f;
 	int type;
-	if (first) type = AurFsR(k,60)<0.6f ? 12 : 4;
+	if (first) type = AurFsR(k,60)<0.5f ? 10 : 11;   // a new line: sharp then a ghost frame, or a ghost frame first
 	else
 	{
 		type=AurFsType(k);
-		if (type==AurFsType(kp)) type=(type+1+(int)(AurFsR(k,61)*3.0f))%5;   // never the same reaction twice in a row
+		if (type==AurFsType(kp)) type=(type+1+(int)(AurFsR(k,61)*4.0f))%6;   // never the same reaction twice in a row
 	}
-	float sm=0.55f+0.75f*AurFsR(k,62);                    // how hard this word hits
-	float lineJolt=(AurFsR(k,68)-0.5f)*unit*0.05f*sm;      // smear is not always centred
-	bool smear=false, white=false;
+	float sm=0.6f+0.7f*AurFsR(k,62);                      // how hard this word hits
+	float lineJolt=(AurFsR(k,68)-0.5f)*unit*0.04f*sm;      // the streak is not always centred
+	bool smear=false;
+	float u=n>1?(float)gi/(float)(n-1):0.5f;
 	switch (type)
 	{
+		case 0: if (df<1.0f) vis=0.3f; break;
 		case 1: smear=df<1.0f; break;
-		case 2: if (df<1.0f) smear=true; else if (df<2.0f) { smear=true; sm*=0.5f; lineJolt=-lineJolt*1.5f; } break;
-		case 3: if (df<2.0f) { smear=true; if (df>=1.0f) sm*=0.8f; } else if (df<3.0f) vis=0.08f; break;
-		case 4: if (df<1.0f) vis=0.0f; break;
+		case 2: if (df<1.0f) smear=true; else if (df<2.0f) { smear=true; sm*=0.6f; vis=0.45f; lineJolt=-lineJolt; } break;
+		case 3: if (df<1.0f) vis=0.3f; else if (df<2.0f) vis=0.0f; break;
+		case 4: if (df<1.0f) vis = u < 0.25f+0.3f*AurFsR(k,63) ? 0.0f : 0.35f; else if (df<2.0f) vis=0.08f; break;
+		case 5: if (df<2.0f) { smear=true; if (df>=1.0f) sm*=0.8f; } else if (df<3.0f) vis=0.08f; break;
+		case 10: if (df>=1.0f && df<2.0f) vis=0.3f; break;
+		case 11: if (df<1.0f) vis=0.3f; break;
 		default: break;
 	}
 	if (smear)
 	{
-		S=1.0f+(0.08f+0.08f*AurFsR(k,41))*sm;
-		st=1.02f+0.12f*sm*d2;                             // ends smear the most (the zoom blur adds the rest)
-		vis=0.95f-0.15f*d2;
-		dx=lineJolt+(AurFsR(k*7U+(uint32_t)gi,42)-0.5f)*unit*0.012f*(1.0f+3.0f*d2);
+		S=1.0f+(0.04f+0.05f*AurFsR(k,41))*sm;             // the line jumps a little wider...
+		st=1.02f+0.22f*sm*d2;                             // ...its ends the most
+		vis=std::min(vis,1.0f);
+		dx=lineJolt+(AurFsR(k*7U+(uint32_t)gi,42)-0.5f)*unit*0.01f*(1.0f+3.0f*d2);
 		gAurFsSmear=sm;
 	}
-	if (white) { gAurFsWhite=true; vis*=1.0f-0.35f*d2*AurFsR(k,69); }
 	float Sx=1.0f+(S-1.0f)*w;
 	*px+=(bx*(Sx-1.0f)+dx)*w;
 	*sx*=Sx*(1.0f+(st-1.0f)*w);
@@ -23210,18 +23215,13 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 // F = absolute frame number (30 fps) so they land at different moments in every line.
 static bool AurFsIdle(int32_t F, int32_t gi, int32_t n, float unit, float bx, float w, float* px, float* sx, float* al)
 {
-	for (int32_t j=0;j<4;j++)
-	{
-		uint32_t st0=(uint32_t)(F-j)*2246822519U+11U;
-		if (AurFsR(st0,70)>=0.045f) continue;
-		float r=AurFsR(st0,71);
-		if (j>=1) continue;
-		if (r<0.5f) { *al*=1.0f-w; return true; }
-		float sm=0.4f+0.4f*AurFsR(st0,73), S=1.0f+0.06f*sm;
-		*px+=bx*(S-1.0f)*w; *sx*=1.0f+(S*(1.0f+0.2f*sm*AurFsEdge(gi,n)*AurFsEdge(gi,n))-1.0f)*w;
-		gAurFsSmear=sm*w;
-		return true;
-	}
+	// While a word holds, the reference mostly sits still, but now and then it blinks: a short burst
+	// (~8 frames) where single frames drop out completely ("AND" blinks off twice in six frames).
+	uint32_t win=(uint32_t)(F>>3)*2654435761U+17U;
+	bool burst=AurFsR(win,70)<0.16f;
+	float p=burst?0.35f:0.015f;
+	if (AurFsR((uint32_t)F*2246822519U+11U,71)<p) { *al*=1.0f-w; return true; }
+	(void)gi; (void)n; (void)unit; (void)bx; (void)px; (void)sx;
 	return false;
 }
 // The upside-down flash: the line blown up wide, flipped vertically, stretched tall, dropped down, in plain white.
