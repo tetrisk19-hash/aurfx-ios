@@ -888,16 +888,98 @@ static NSArray* HearPart(SFSpeechRecognizer* rec, AVAudioPCMBuffer* buf, BOOL de
 #include <algorithm>
 static struct whisper_context* g_wctx = nullptr;
 static bool g_wTried = false;
+// The model isn't in the app (it would make the app ~190 MB bigger): it downloads once, the first time
+// Auto Captions runs, into Application Support, in pieces that resume if the connection drops.
+static NSString* const kWhisperModelUrl = @"https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin";
 static NSString* WhisperModelPath(void)
 {
-    return [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"Data/Raw/AuraFX/whisper-small.bin"];
+    NSString* bundled = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"Data/Raw/AuraFX/whisper-small.bin"];
+    if ([[NSFileManager defaultManager] fileExistsAtPath:bundled]) return bundled;
+    NSString* dir = [NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, YES).firstObject stringByAppendingPathComponent:@"AuraFX"];
+    return [dir stringByAppendingPathComponent:@"whisper-small.bin"];
+}
+// Gets the model if it isn't on the phone yet. say() gets progress messages. nil = ready, else why not.
+static volatile bool g_wDownloading = false;
+extern "C" bool AurWhisperDownloading(void) { return g_wDownloading; }
+struct AurWDFlag { AurWDFlag() { g_wDownloading = true; } ~AurWDFlag() { g_wDownloading = false; } };
+static NSString* WhisperEnsureModel(void (^say)(NSString*))
+{
+    NSFileManager* fm = [NSFileManager defaultManager];
+    NSString* path = WhisperModelPath();
+    if ([fm fileExistsAtPath:path]) return nil;
+    [fm createDirectoryAtPath:path.stringByDeletingLastPathComponent withIntermediateDirectories:YES attributes:nil error:nil];
+    NSString* part = [path stringByAppendingString:@".part"];
+    if (![fm fileExistsAtPath:part]) [fm createFileAtPath:part contents:nil attributes:nil];
+    NSFileHandle* h = [NSFileHandle fileHandleForWritingAtPath:part];
+    if (!h) return @"can't save the speech model";
+    AurWDFlag busy;
+    unsigned long long pos = [h seekToEndOfFile];
+    long long total = -1;
+    const unsigned long long chunk = 8ull << 20;
+    NSURLSessionConfiguration* cfg = [NSURLSessionConfiguration ephemeralSessionConfiguration];
+    cfg.timeoutIntervalForRequest = 60;
+    NSURLSession* ses = [NSURLSession sessionWithConfiguration:cfg];
+    NSURL* url = [NSURL URLWithString:kWhisperModelUrl];
+    CFAbsoluteTime lastSay = 0;
+    int fails = 0;
+    say(pos > 0 ? @"Auto Captions: continuing the one-time speech model download…" : @"Auto Captions: downloading the speech model (one time, about 190 MB)…");
+    while (total < 0 || (long long)pos < total)
+    {
+        NSMutableURLRequest* rq = [NSMutableURLRequest requestWithURL:url];
+        [rq setValue:[NSString stringWithFormat:@"bytes=%llu-%llu", pos, pos + chunk - 1] forHTTPHeaderField:@"Range"];
+        __block NSData* got = nil; __block NSHTTPURLResponse* resp = nil; __block NSError* err = nil;
+        dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+        [[ses dataTaskWithRequest:rq completionHandler:^(NSData* d, NSURLResponse* r, NSError* e) { got = d; resp = (NSHTTPURLResponse*)r; err = e; dispatch_semaphore_signal(sem); }] resume];
+        dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER);
+        NSInteger code = [resp isKindOfClass:[NSHTTPURLResponse class]] ? resp.statusCode : 0;
+        if (code == 416 && total < 0) break;   // the .part already holds the whole file
+        if (err || !(code == 206 || code == 200) || got.length == 0)
+        {
+            if (++fails > 12) { [h closeFile]; [ses invalidateAndCancel]; return [NSString stringWithFormat:@"the speech model download kept failing (%@)", err.localizedDescription ?: [NSString stringWithFormat:@"HTTP %ld", (long)code]]; }
+            say(@"Auto Captions: connection dropped, retrying the model download…");
+            [NSThread sleepForTimeInterval:MIN(20.0, 1.5 * fails)];
+            continue;
+        }
+        fails = 0;
+        if (code == 200) { [h truncateFileAtOffset:0]; pos = 0; }   // server ignored the range: it sent the whole file
+        [h writeData:got];
+        pos += got.length;
+        if (code == 200) { total = (long long)pos; break; }
+        NSString* cr = resp.allHeaderFields[@"Content-Range"];
+        NSRange sl = [cr rangeOfString:@"/" options:NSBackwardsSearch];
+        if (total < 0 && sl.location != NSNotFound) total = [[cr substringFromIndex:sl.location + 1] longLongValue];
+        if (total <= 0 && got.length < chunk) { total = (long long)pos; break; }
+        if (CFAbsoluteTimeGetCurrent() - lastSay > 2.0 && total > 0)
+        {
+            lastSay = CFAbsoluteTimeGetCurrent();
+            say([NSString stringWithFormat:@"Auto Captions: speech model %d%%  (%llu of %lld MB, one time only)", (int)(pos * 100 / total), pos >> 20, total >> 20]);
+        }
+    }
+    [h closeFile];
+    [ses finishTasksAndInvalidate];
+    // a real ggml model starts with the magic 0x67676d6c
+    NSFileHandle* r = [NSFileHandle fileHandleForReadingAtPath:part];
+    NSData* head = [r readDataOfLength:4]; [r closeFile];
+    uint32_t magic = 0; if (head.length == 4) memcpy(&magic, head.bytes, 4);
+    unsigned long long sz = [[fm attributesOfItemAtPath:part error:nil] fileSize];
+    if (magic != 0x67676d6c || sz < (50ull << 20))
+    {
+        [fm removeItemAtPath:part error:nil];
+        return @"the speech model download was damaged; try Auto Captions again";
+    }
+    [fm removeItemAtPath:path error:nil];
+    if (![fm moveItemAtPath:part toPath:path error:nil]) return @"can't save the speech model";
+    NSURL* u = [NSURL fileURLWithPath:path];
+    [u setResourceValue:@YES forKey:NSURLIsExcludedFromBackupKey error:nil];
+    say(@"Auto Captions: speech model ready");
+    return nil;
 }
 static struct whisper_context* WhisperCtx(void)
 {
     if (g_wTried) return g_wctx;
-    g_wTried = true;
     NSString* p = WhisperModelPath();
     if (![[NSFileManager defaultManager] fileExistsAtPath:p]) { NSLog(@"[AurFX] whisper: no model at %@", p); return nullptr; }
+    g_wTried = true;
     struct whisper_context_params cp = whisper_context_default_params();
     cp.use_gpu = true;
     cp.flash_attn = false;                       // DTW word times need it off
@@ -1224,6 +1306,8 @@ extern "C"
         NSString* g = Str(go); NSURL* u = FileUrl(Str(url)); NSURL* w = [NSURL fileURLWithPath:Str(tmp)]; NSString* la = Str(lang); NSString* t = Str(tag);
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
             NSMutableArray* words = [NSMutableArray array];
+            NSString* why = WhisperEnsureModel(^(NSString* m) { Send(g, @"OnPhonePick", m); });
+            if (why) Send(g, @"OnPhonePick", [why stringByAppendingString:@" - using Apple's speech recognition this time"]);
             NSString* err = HearAll(u, w, start, dur, la, words, ^(int p) { Send(g, @"OnSpeechProg", [NSString stringWithFormat:@"%d", p]); });
             SendJson(g, @"OnSpeech", @{ @"tag": t, @"error": err ?: @"", @"words": words });
         });

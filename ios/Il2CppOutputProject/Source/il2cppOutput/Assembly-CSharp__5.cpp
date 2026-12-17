@@ -6311,6 +6311,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Guid_t Guid_NewGuid_m1F4894E8DC089811D6252148
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Guid_ToString_mDAA91A4A993E3A7AD8339665E3F0CC35FE00E833 (Guid_t* __this, String_t* ___0_format, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Application_get_temporaryCachePath_mE4483A939988E69570C19F8B31AB9FB17B0FD97D (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* AurFXController_get_CapLang_m43BA79499A5684913E744392F6350776C0277B90 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) ;
+extern "C" bool AurWhisperDownloading(void);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AurPhoneSpeech_m93D11D62021DD9B0309FDAA0E83D7FB650BA2F7A (String_t* ___0_go, String_t* ___1_url, String_t* ___2_tmp, double ___3_start, double ___4_dur, String_t* ___5_lang, String_t* ___6_tag, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Heard__ctor_mFB317A4457491796732BF3D1548A1AD0AC06F9DE (Heard_t0D145618380B6C7D67E16E3C9FDC6E39E7A89DDE* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_QThumbBase_m9686F7833E736CB3E1D0ADBA934F72B0A03863C2 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) ;
@@ -21276,6 +21277,7 @@ IL_00e6:
 	{
 		float L_34;
 		L_34 = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+		if (AurWhisperDownloading()) __this->___U3CidleU3E5__2 = L_34;   // AuraFX: one-time model download, don't time out
 		float L_35 = __this->___U3CidleU3E5__2;
 		float L_36 = __this->___dur;
 		if ((((float)((float)il2cpp_codegen_subtract(L_34, L_35))) < ((float)((float)il2cpp_codegen_add((60.0f), ((float)il2cpp_codegen_multiply(L_36, (3.0f))))))))

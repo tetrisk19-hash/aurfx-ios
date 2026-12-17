@@ -63,6 +63,8 @@ jobs:
             ios/Libraries/whisper
             ios/Data/Raw/AuraFX/whisper-small.bin
           key: whisper-v1.9.6-small-q5_1-r1
+      - name: Leave the speech model out of the app (it downloads on first Auto Captions)
+        run: rm -f ios/Data/Raw/AuraFX/whisper-small.bin
       - uses: actions/cache/restore@v4
         with:
           path: dd
