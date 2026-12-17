@@ -25591,7 +25591,7 @@ extern "C" void AurFsLookApply(void* p)
 	TextLook_tAD0670A9CD2BC53A72A6D4ADD618DDA83F6ABA6A* k = ts->___look;
 	String_t* f = il2cpp_codegen_string_new_wrapper("Times New Roman");
 	k->___font = f; Il2CppCodeGenWriteBarrier((void**)(&k->___font), (void*)f);
-	k->___letterCase = 1; k->___bold = false; k->___italic = false;
+	k->___letterCase = 1; k->___bold = true; k->___italic = false;
 	k->___stroke = false; k->___shadow = false; k->___bg = false; k->___grad = false; k->___invert = true;
 	if (ts->___caps != NULL && ts->___caps->___style != NULL) { ts->___caps->___style->___upper = true; ts->___caps->___style->___bold = false; ts->___caps->___version++; }
 }

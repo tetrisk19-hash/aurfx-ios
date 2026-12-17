@@ -23141,7 +23141,7 @@ static void* AurSmearLook(void* ts, float* amt, float* cu, float* cv)
 {
 	AurSmearRec* r=AurSmearGet(ts,false);
 	if (!r || r->cnt<=0 || r->amt<=0.0f) return NULL;
-	*amt=r->amt*11.0f;                                    // Radial Blur "Amount" at the strongest hit frame
+	*amt=r->amt*4.0f;                                      // Radial Blur "Amount" at the strongest hit frame
 	float cx=0.5f*(r->minx+r->maxx), cy=r->sumy/(float)r->cnt;
 	*cu=0.5f+cx/(2.0f*(r->ux>0.001f?r->ux:5.0f));
 	*cv=0.5f+cy/(2.0f*r->uy);
@@ -23194,8 +23194,8 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 	if (smear)
 	{
 		S=1.0f+(0.08f+0.08f*AurFsR(k,41))*sm;
-		st=1.03f+0.35f*sm*d2;                             // ends smear the most (the zoom blur adds the rest)
-		vis=0.88f-0.3f*d2;
+		st=1.02f+0.12f*sm*d2;                             // ends smear the most (the zoom blur adds the rest)
+		vis=0.95f-0.15f*d2;
 		dx=lineJolt+(AurFsR(k*7U+(uint32_t)gi,42)-0.5f)*unit*0.012f*(1.0f+3.0f*d2);
 		gAurFsSmear=sm;
 	}
@@ -23317,6 +23317,46 @@ static bool AurFsActive(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts
 		if (AurFsIs(a)) return true;
 	}
 	return false;
+}
+// Captions build up word by word but are laid out as the whole line: shift the line so the words shown so far
+// sit centred (the reference re-centres the line every time a word lands). Returns the x shift in layout units.
+static float AurFsRecenter(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, String_t* s, float t, int32_t i0, int32_t i1, int32_t gi)
+{
+	CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c=ts->___caps;
+	if (!c || !c->___style || c->___style->___anim!=16 || !c->___words || !s || !ts->___capOf || !ts->___bx || !ts->___by) return 0.0f;
+	int32_t cnt=c->___words->____size;
+	if (i0<0) i0=0;
+	if (i1>=cnt) i1=cnt-1;
+	if (i1<i0) return 0.0f;
+	int32_t k=-1;
+	for (int32_t i=i0;i<=i1;i++)
+	{
+		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* cw=*(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B**)il2cpp_array_addr_with_size((RuntimeArray*)c->___words->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)i);
+		if (!cw) continue;
+		if (cw->___a<=t) k=i; else break;
+	}
+	if (k<0 || k>=i1) return 0.0f;
+	int32_t m=s->____stringLength;
+	if (ts->___capOf->____size<m) m=ts->___capOf->____size;
+	if ((int32_t)ts->___bx->max_length<m) m=(int32_t)ts->___bx->max_length;
+	if ((int32_t)ts->___by->max_length<m) m=(int32_t)ts->___by->max_length;
+	if (gi<0 || gi>=m) return 0.0f;
+	const Il2CppChar* ch=&s->____firstChar;
+	const int32_t* wo=(const int32_t*)il2cpp_array_addr_with_size((RuntimeArray*)ts->___capOf->____items, (int32_t)sizeof(int32_t), 0);
+	float rowY=ts->___by->m_Items[gi];
+	float aMin=1e9f,aMax=-1e9f,vMin=1e9f,vMax=-1e9f;
+	for (int32_t j=0;j<m;j++)
+	{
+		if (ch[j]==(Il2CppChar)' ' || ch[j]==(Il2CppChar)10) continue;
+		int32_t w=wo[j];
+		if (w<i0 || w>i1) continue;
+		float y=ts->___by->m_Items[j]; if (y-rowY>0.001f || rowY-y>0.001f) continue;
+		float x=ts->___bx->m_Items[j];
+		if (x<aMin) aMin=x; if (x>aMax) aMax=x;
+		if (w<=k) { if (x<vMin) vMin=x; if (x>vMax) vMax=x; }
+	}
+	if (vMax<vMin || aMax<aMin) return 0.0f;
+	return 0.5f*(aMin+aMax)-0.5f*(vMin+vMax);
 }
 // Captions with the "Flicker Stretch" caption animation (anim 16): words build up one by one
 // (Word by Word timing), each new word hits the whole line, and the line glitches out at the end.
@@ -24989,6 +25029,7 @@ IL_09b8_1:
 IL_09d4:
 	{
 		float aurCx=AurFsActive(__this)?0.62f:1.0f; V_55*=aurCx;
+		if (V_16 && __this->___caps) V_55 += AurFsRecenter(__this, V_0, V_19, V_17, V_18, V_47)*V_61.___lineScale*aurCx;
 		float aurFsX=1.0f; gAurFsSmear=0.0f; gAurFsWhite=false; gAurFsSY=1.0f; gAurFsPY=0.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
 		float aurSm=gAurFsSmear; gAurFsSmear=0.0f;
 		if (__this->___caps) { AurCapFlickStretch(__this, V_19, V_58, V_17, V_18, V_55, V_48, V_9, V_3, &V_50, &aurFsX, &V_54); if (gAurFsSmear>aurSm) aurSm=gAurFsSmear; }
