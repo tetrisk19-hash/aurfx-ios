@@ -447,6 +447,7 @@ struct U3CU3Ec__DisplayClass184_0_t56C612C71B9ACBDD299D02EF64E369445BBE5788;
 struct U3CU3Ec__DisplayClass184_1_t1B068604368FB920F7BDFFA684F40DC741D80857;
 struct U3CU3Ec__DisplayClass186_0_t8363433044CC31DFE00951B7DBA82512473F5714;
 extern "C" bool AurSeeOwns(void* v);
+extern "C" void AurSeeLock(int32_t id);
 struct U3CU3Ec__DisplayClass188_0_t35CD59A3B08C4515E4B7DA12956EF51E864028F2;
 struct U3CU3Ec__DisplayClass198_0_t45357646FA3C18F4363F8AA28D821850394FAA17;
 struct U3CU3Ec__DisplayClass199_0_tBE484CD3D16BE59BB7879A0F0F56CA657D4358A7;
@@ -12498,6 +12499,7 @@ IL_0040:
 		// scroll never gets the drag (it scrolled until the drag router saw a level enough move)
 		if (AurSeeOwns(__this->___s))
 		{
+			AurSeeLock(PointerEventBase_1_get_pointerId_m2666488A68716BD85D3277905899BDE7CF3826C8_inline(___0_e, PointerEventBase_1_get_pointerId_m2666488A68716BD85D3277905899BDE7CF3826C8_RuntimeMethod_var));
 			goto IL_005b;
 		}
 	}

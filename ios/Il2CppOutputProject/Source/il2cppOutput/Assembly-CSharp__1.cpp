@@ -31441,6 +31441,8 @@ static bool AurInSee(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* 
 // the export preview scrub bar takes a touch at once (no wait for the drag router), so the page never scrolls
 static AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* g_aurSeeCtrl = NULL;
 extern "C" bool AurSeeOwns(void* v) { return g_aurSeeCtrl != NULL && AurInSee(g_aurSeeCtrl, (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)v); }
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_LockNow_mC45043A61CCB433AF84460547086DBA5C8ED2AF4 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, int32_t ___0_id, const RuntimeMethod* method) ;
+extern "C" void AurSeeLock(int32_t id) { if (g_aurSeeCtrl != NULL) { if (g_aurSeeCtrl->___gateId == id) g_aurSeeCtrl->___gateId = -1; AurFXController_LockNow_mC45043A61CCB433AF84460547086DBA5C8ED2AF4(g_aurSeeCtrl, id, NULL); } }
 static void AurPinDrop() { if (g_aurPinH) il2cpp_gchandle_free(g_aurPinH); g_aurPinH = NULL; g_aurPinSV = NULL; g_aurPinHeld = false; }
 static void AurPinStart(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* v)
 {
@@ -103598,6 +103600,14 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_RouteDrop_m7866C2629E7E8
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_GateBegin_m84DD2D6174B2F10EE32C2C86DE7A774D52B4E151 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___0_v, int32_t ___1_id, Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 ___2_at, String_t* ___3_type, const RuntimeMethod* method) 
 {
 	AurPinStart(__this, ___0_v);   // AurFX
+	// AuraFX: the export preview bar locks the page at once, like the other sliders once they win the
+	// drag; it skips the wait-for-direction gate, so a slightly diagonal drag never scrolls the page.
+	if (AurInSee(__this, ___0_v))
+	{
+		if (__this->___gateId == ___1_id) __this->___gateId = -1;
+		AurFXController_LockNow_mC45043A61CCB433AF84460547086DBA5C8ED2AF4(__this, ___1_id, NULL);
+		return;
+	}
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
