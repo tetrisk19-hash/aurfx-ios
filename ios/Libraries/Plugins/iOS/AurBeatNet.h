@@ -375,18 +375,86 @@ struct Net
         }
         return out;
     }
-    bool run(const float* y, int n, std::vector<float>& beats, std::vector<float>& downs, volatile float* progress = nullptr) const
+    // Steady beat grid through the model's beat probabilities (dynamic programming, Ellis 2007):
+    // a few smeared beats (clipped, bass-boosted drops) can't break the grid, and tempo can still drift.
+    static std::vector<float> grid(const std::vector<float>& lg, float& bpmOut)
+    {
+        const int T = (int)lg.size(); const double fps = 50.0;
+        std::vector<double> o(T); double mean = 0;
+        for (int t = 0; t < T; t++) { o[t] = 1.0 / (1.0 + exp(-lg[t])); mean += o[t]; }
+        mean /= std::max(1, T);
+        // tempo: autocorrelation over 50..250 BPM, weighted towards ~125 BPM
+        int bestL = 0; double bestV = -1e30; std::vector<double> ac(64, 0.0);
+        for (int L = 11; L <= 62 && L < T; L++)
+        {
+            double a = 0; for (int t = L; t < T; t++) a += (o[t] - mean) * (o[t - L] - mean);
+            ac[L] = a;
+        }
+        for (int L = 12; L <= 60 && L < T - 1; L++)
+        {
+            double bpm = 60.0 * fps / L, lw = log2(bpm / 125.0) / 0.9, v = ac[L] * exp(-0.5 * lw * lw);
+            if (v > bestV) { bestV = v; bestL = L; }
+        }
+        if (bestL == 0) { bpmOut = 0; return std::vector<float>(); }
+        double P = bestL;
+        { double a = ac[bestL - 1], b = ac[bestL], c = ac[bestL + 1], den = a - 2 * b + c; if (den < 0) { double off = 0.5 * (a - c) / den; if (fabs(off) < 1) P += off; } }
+        bpmOut = (float)(60.0 * fps / P);
+        const double tight = 100.0;
+        std::vector<double> score(o); std::vector<int> back(T, -1);
+        for (int t = 0; t < T; t++)
+        {
+            int lo = (int)std::max(0.0, t - 2 * P), hi = (int)(t - P / 2);
+            double best = 0; int bi = -1;
+            for (int tau = lo; tau < hi; tau++)
+            {
+                double r = log((t - tau) / P), c = score[tau] - tight * r * r;
+                if (c > best) { best = c; bi = tau; }
+            }
+            if (bi >= 0) { score[t] = o[t] + best; back[t] = bi; }
+        }
+        int t = T - 1; double bs = -1;
+        for (int k = T - 1; k >= std::max(0, T - 1 - (int)P); k--) if (score[k] > bs) { bs = score[k]; t = k; }
+        std::vector<int> fr; for (; t >= 0; t = back[t]) { fr.push_back(t); if (back[t] < 0) break; }
+        std::reverse(fr.begin(), fr.end());
+        // only where there is music: some beat activity within 1.5 beats
+        std::vector<int> pre(T + 1, 0); for (int k = 0; k < T; k++) pre[k + 1] = pre[k] + (o[k] > 0.2 ? 1 : 0);
+        int wnd = (int)(P * 1.5);
+        std::vector<float> out;
+        for (int f : fr)
+        {
+            int a = std::max(0, f - wnd), e = std::min(T, f + wnd + 1);
+            if (pre[e] - pre[a] == 0) continue;
+            double p = f;   // sub-frame position
+            if (f > 0 && f < T - 1) { double a1 = lg[f - 1], b1 = lg[f], c1 = lg[f + 1], den = a1 - 2 * b1 + c1; if (den < -1e-6 && b1 >= a1 && b1 >= c1) { double off = 0.5 * (a1 - c1) / den; if (fabs(off) < 0.5) p += off; } }
+            out.push_back((float)(p / fps));
+        }
+        return out;
+    }
+    bool run(const float* y0, int n, std::vector<float>& beats, std::vector<float>& downs, volatile float* progress = nullptr) const
     {
         if (!ok || n < 22050) return false;
-        int T = 0; std::vector<float> sp = spect(y, n, T);
+        // level: bass-boosted edits decode far past full scale, which the model never heard in training.
+        // Scale so the loud parts (90th percentile of 0.1 s RMS) sit at about -23 dBFS.
+        std::vector<float> y(y0, y0 + n);
+        {
+            std::vector<float> r; for (int i = 0; i + 2205 <= n; i += 2205) { double s = 0; for (int k = 0; k < 2205; k++) s += (double)y[i + k] * y[i + k]; r.push_back((float)sqrt(s / 2205)); }
+            if (!r.empty())
+            {
+                std::sort(r.begin(), r.end()); float loud = r[(size_t)(r.size() * 0.9)];
+                if (loud > 1e-4f) { float g = 0.07f / loud; for (auto& v : y) v *= g; }
+            }
+        }
+        int T = 0; std::vector<float> sp = spect(y.data(), n, T);
         std::vector<float> b, d; logits(sp, T, b, d, progress);
-        beats = peaks(b); std::vector<float> dd = peaks(d);
+        float bpm = 0; beats = grid(b, bpm);
+        if (beats.size() < 4) beats = peaks(b);
+        std::vector<float> dd = peaks(d);
         downs.clear();
         for (float t : dd)
         {
             if (beats.empty()) break;
             float best = beats[0]; for (float bt : beats) if (fabsf(bt - t) < fabsf(best - t)) best = bt;
-            if (downs.empty() || downs.back() != best) downs.push_back(best);
+            if (fabsf(best - t) < 0.15f && (downs.empty() || downs.back() != best)) downs.push_back(best);
         }
         std::sort(downs.begin(), downs.end()); downs.erase(std::unique(downs.begin(), downs.end()), downs.end());
         return beats.size() >= 2;

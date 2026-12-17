@@ -277,3 +277,7 @@ Overall Amplitude start key is 2–3 instead of 1–2.
 - `AurPhone.mm` `AurBeatAI` loads the model once and runs it.
 - `BeatDetector_Run` (`__7`) → `AurBeatAIApply`: after the classic detector, AI beats replace `beats`. `bpm` = 60 / median interval, and `bar` = the beat phase (mod 4) where most downbeats land. Classic `hits` (onsets) are kept. Below 78 BPM, in-between beats are added (half-time reads). If the model is missing or fails, the classic result stays.
 - Checked offline on synthetic tracks: 140 BPM, 92 BPM with swing, soft chords at 120 BPM, and bass-boosted/clipped versions. Tempo was correct and beats were within about 15 ms.
+- Tested on a real bass-boosted edit audio (38.7 s, clipped drop decoding at about 2× full scale). The raw peaks were uneven in the drop. Two fixes:
+  - Level: the input is scaled so the 90th-percentile 0.1 s RMS sits at 0.07 (about -23 dBFS).
+  - Beat grid: beats come from a dynamic-programming grid over the beat probabilities (Ellis 2007). The tempo comes from autocorrelation weighted towards 125 BPM, with tightness 100. Beats are kept only within 1.5 beats of some activity.
+  - Result: 136.4 BPM with 100% of intervals on the grid (was about 60% in the drop). The synthetic tests are unchanged, and phonk now reads 130 directly.
