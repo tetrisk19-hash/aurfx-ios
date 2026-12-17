@@ -34956,7 +34956,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool AurFXController_DoubleTap_m2BC587992C2EB
 		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L_0 = ___0_l;
 		NullCheck(L_0);
 		Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* L_1 = L_0->___precomp;
-		if (L_1)
+		if (L_1 || L_0->___text)   // AuraFX: text layers double-tap too (opens Edit text)
 		{
 			goto IL_0011;
 		}
