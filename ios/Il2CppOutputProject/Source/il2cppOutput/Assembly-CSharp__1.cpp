@@ -30637,6 +30637,345 @@ IL_0031:
 		return;
 	}
 }
+// AuraFX: hand-animated startup logo. The logo sheet's spare cells hold every part on its own (A left
+// stroke, A right leg, blue crossbar, u r a F X, plus a dot, a ring, a speed streak and a sparkle), each at
+// its finished spot in the 576x216 logo frame. Every part is its own Image, moved, squashed, rotated and
+// faded by hand every frame (no frame-by-frame sheet, no motion blur), at up to 120 fps.
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Image_set_tintColor_mC31CD616F73A112FD66D6AB9B0CAC57C1B96E036 (Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3* __this, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F ___0_value, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D VisualElementExtensions_WorldToLocal_m6F92CEAE8BF73F6729262B535191AD1437DC1A9F (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___0_ele, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D ___1_r, const RuntimeMethod* method) ;
+enum { AUR_IN_N = 33 };
+// part kinds: 0..7 logo parts (cells 0..7), 8 dot, 9 ring, 10 streak, 11 sparkle
+static const int s_aurInCell[AUR_IN_N] = {
+	10,10,10,10,10,      // 0-4  speed streaks (behind everything)
+	9,9,                 // 5-6  rings
+	8,8,8,8,8,8,8,8,     // 7-14 dots
+	1,0,                 // 15 A leg, 16 A left stroke
+	3,4,5,6,7,           // 17-21 u r a F X
+	2,                   // 22 blue crossbar
+	11,11,11,11,11,11,11,11,11,11 }; // 23-32 sparkles
+// box of each cell's drawing in logo pixels (x0,y0,x1,y1), filled from the sheet generator
+static const float s_aurInBox[12][4] = { {175.0f,85.0f,203.0f,131.0f}, {194.0f,85.0f,220.0f,131.0f}, {185.0f,111.0f,210.0f,119.0f}, {223.0f,94.0f,258.0f,134.0f}, {262.0f,93.0f,287.0f,133.0f}, {284.0f,93.0f,319.0f,134.0f}, {323.0f,82.0f,360.0f,133.0f}, {359.0f,82.0f,402.0f,133.0f}, {263.0f,83.0f,313.0f,133.0f}, {224.0f,44.0f,352.0f,172.0f}, {148.0f,104.0f,428.0f,112.0f}, {247.0f,67.0f,329.0f,149.0f} };
+static Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3* s_aurIn[AUR_IN_N];
+static bool s_aurInFast;
+
+static inline float AurInC01(float x) { return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x); }
+static inline float AurInP(float t, float a, float d) { return AurInC01((t - a) / d); }
+static inline float AurInOutCubic(float p) { p = AurInC01(p); float q = 1.0f - p; return 1.0f - q * q * q; }
+static inline float AurInInOut(float p) { p = AurInC01(p); return p < 0.5f ? 4.0f * p * p * p : 1.0f - powf(-2.0f * p + 2.0f, 3.0f) * 0.5f; }
+static inline float AurInBack(float p, float s) { p = AurInC01(p); float q = p - 1.0f; return 1.0f + q * q * ((s + 1.0f) * q + s); }
+static inline float AurInSmooth(float p) { p = AurInC01(p); return p * p * (3.0f - 2.0f * p); }
+// 0 -> 1 with springy overshoot that dies out (w = rad/s, z = damping per s)
+static inline float AurInSpring(float t, float w, float z) { if (t <= 0.0f) return 0.0f; return 1.0f - expf(-z * t) * (cosf(w * t) + (z / w) * sinf(w * t)); }
+// a wobble that starts at 0, kicks to +amp and rings down
+static inline float AurInJig(float t, float amp, float w, float z) { if (t <= 0.0f) return 0.0f; return amp * expf(-z * t) * sinf(w * t); }
+static inline float AurInBump(float p) { if (p <= 0.0f || p >= 1.0f) return 0.0f; return sinf(3.14159265f * p); }
+
+struct AurInState { float x, y, sx, sy, rot, a; };   // centre in logo px, scale, degrees, alpha
+
+static void AurInApply(Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3* im, const float* box, const Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D& L, const AurInState& s)
+{
+	if (!im) return;
+	float k = L.___m_Width / 576.0f;
+	float a = s.a < 0.0f ? 0.0f : (s.a > 1.0f ? 1.0f : s.a);
+	float w = (box[2] - box[0]) * k * fabsf(s.sx), h = (box[3] - box[1]) * k * fabsf(s.sy);
+	if (a <= 0.002f) { w = 0.0f; h = 0.0f; }
+	float cx = L.___m_XMin + s.x * k, cy = L.___m_YMin + s.y * k;
+	RuntimeObject* st = VisualElement_get_style_mDCFF8D835BE0AFE412905E108F48B32A83734224((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)im, NULL);
+	InterfaceActionInvoker1< StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 >::Invoke(71, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, st, StyleLength_op_Implicit_mA1ED6E9AD696C34231A35B83084B1298A700B019(cx - w * 0.5f, NULL));
+	InterfaceActionInvoker1< StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 >::Invoke(115, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, st, StyleLength_op_Implicit_mA1ED6E9AD696C34231A35B83084B1298A700B019(cy - h * 0.5f, NULL));
+	InterfaceActionInvoker1< StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 >::Invoke(173, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, st, StyleLength_op_Implicit_mA1ED6E9AD696C34231A35B83084B1298A700B019(w, NULL));
+	InterfaceActionInvoker1< StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 >::Invoke(67, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, st, StyleLength_op_Implicit_mA1ED6E9AD696C34231A35B83084B1298A700B019(h, NULL));
+	Angle_t0229F612898D65B3CC646C40A32D93D8A33C1DFC an; memset(&an, 0, sizeof(an));
+	Angle__ctor_mA83F5422B70FB2DE9FABA3540068A508C8536885(&an, s.rot, NULL);
+	Rotate_tE965CA0281A547AB38B881A3416FF97756D3F4D7 ro; memset(&ro, 0, sizeof(ro));
+	Rotate__ctor_mC2FF8DC5F131DDA8027CE5CD2EA36B7B0D8F01B4(&ro, an, NULL);
+	InterfaceActionInvoker1< StyleRotate_t59305F0FBB44EA70AE332ECF9279C270B3F2283B >::Invoke(107, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, st, StyleRotate_op_Implicit_mC89BF78C0795D68A17DAB894A0DCB4DD4D151AD2(ro, NULL));
+	Color_tD001788D726C3A7F1379BEED0260B9591F440C1F c; c.___r = 1.0f; c.___g = 1.0f; c.___b = 1.0f; c.___a = a;
+	Image_set_tintColor_mC31CD616F73A112FD66D6AB9B0CAC57C1B96E036(im, c, NULL);
+}
+
+// Called from OpeningLogo (its runtime metadata is set up there).
+static void AurIntroBuild(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* cover, Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* tex)
+{
+	for (int i = 0; i < AUR_IN_N; i++)
+	{
+		int cell = s_aurInCell[i];
+		const float* b = s_aurInBox[cell];
+		Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3* im = (Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3*)il2cpp_codegen_object_new(Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3_il2cpp_TypeInfo_var);
+		Image__ctor_m62D27E02AF8B7138AEFE16892CE266F19E8F041B(im, NULL);
+		Image_set_image_mF6FBE8FC8B449E1BB7780C7FE7BDD2F047743171(im, tex, NULL);
+		Image_set_scaleMode_m9F71B37C4DB7CB7DAB58CB838F566AF8E3DCE166(im, 0, NULL);
+		VisualElement_set_pickingMode_m4B12358A0C59640E752A2BB5B3E6F5C76CB9ACD0((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)im, 1, NULL);
+		// sheet is 4 x 10 cells of 576x216 (2304x2160), uv origin bottom-left
+		int col = cell % 4, row = cell / 4;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D uv; memset(&uv, 0, sizeof(uv));
+		uv.___m_XMin = (col * 576.0f + b[0]) / 2304.0f;
+		uv.___m_YMin = 1.0f - (row * 216.0f + b[3]) / 2160.0f;
+		uv.___m_Width = (b[2] - b[0]) / 2304.0f;
+		uv.___m_Height = (b[3] - b[1]) / 2160.0f;
+		Image_set_uv_m66C6D168D4F94F459052BBA90B7F21661CDFD6D6(im, uv, NULL);
+		RuntimeObject* st = VisualElement_get_style_mDCFF8D835BE0AFE412905E108F48B32A83734224((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)im, NULL);
+		InterfaceActionInvoker1< StyleEnum_1_tDDEAB09F1AAFEA72821D32D702E5349040FF46D9 >::Invoke(103, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, st, StyleEnum_1_op_Implicit_m3CDF632B66BE956AED4D451BF8A5C2F7F1B7B48D(1, StyleEnum_1_op_Implicit_m3CDF632B66BE956AED4D451BF8A5C2F7F1B7B48D_RuntimeMethod_var));
+		InterfaceActionInvoker1< StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 >::Invoke(173, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, st, StyleLength_op_Implicit_mA1ED6E9AD696C34231A35B83084B1298A700B019(0.0f, NULL));
+		InterfaceActionInvoker1< StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 >::Invoke(67, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, st, StyleLength_op_Implicit_mA1ED6E9AD696C34231A35B83084B1298A700B019(0.0f, NULL));
+		VisualElement_Add_mE2571CCB23C09103F8732EEC73833683F7236A7F(cover, (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)im, NULL);
+		s_aurIn[i] = im;
+	}
+}
+
+static inline float AurInCX(int cell) { return (s_aurInBox[cell][0] + s_aurInBox[cell][2]) * 0.5f; }
+static inline float AurInCY(int cell) { return (s_aurInBox[cell][1] + s_aurInBox[cell][3]) * 0.5f; }
+static inline AurInState AurInRest(int cell) { AurInState s; s.x = AurInCX(cell); s.y = AurInCY(cell); s.sx = 1.0f; s.sy = 1.0f; s.rot = 0.0f; s.a = 1.0f; return s; }
+static inline AurInState AurInHidden() { AurInState s; s.x = 0; s.y = 0; s.sx = 1; s.sy = 1; s.rot = 0; s.a = 0; return s; }
+
+// The whole show, T = seconds since the start. Returns true once it has landed on the home logo.
+extern "C" bool AurIntroTick(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* cover, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* spot, float T)
+{
+	if (!s_aurIn[0]) return T > 1.0f;
+	if (!s_aurInFast) { s_aurInFast = true; Application_set_targetFrameRate_mB90EEA60DAE55CD71C38D4B7DFDBE2B34EA6B46F(120, NULL); }
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D R = VisualElement_get_contentRect_m4D3C57AFA3D4DE425103F3AF9F2829EABA741A07(cover, NULL);
+	float lw = fminf(R.___m_Width * 0.92f, 540.0f), lh = lw * 0.375f;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D Lc; Lc.___m_XMin = (R.___m_Width - lw) * 0.5f; Lc.___m_YMin = R.___m_Height * 0.47f - lh * 0.5f; Lc.___m_Width = lw; Lc.___m_Height = lh;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D Ls = VisualElementExtensions_WorldToLocal_m6F92CEAE8BF73F6729262B535191AD1437DC1A9F(cover, VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(spot, NULL), NULL);
+	if (!(Ls.___m_Width > 1.0f)) Ls = Lc;
+
+	// ---- whole-logo life: breathe, then a little dip before it flies home ----
+	float g = 1.0f + 0.035f * AurInBump(AurInP(T, 3.05f, 0.6f)) - 0.045f * AurInSmooth(AurInP(T, 3.62f, 0.16f)) * (1.0f - AurInSmooth(AurInP(T, 3.8f, 0.2f)));
+	float gdy = 7.0f * AurInSmooth(AurInP(T, 3.62f, 0.16f)) * (1.0f - AurInSmooth(AurInP(T, 3.8f, 0.15f)));
+	{
+		float nw = Lc.___m_Width * g, nh = Lc.___m_Height * g;
+		Lc.___m_XMin -= (nw - Lc.___m_Width) * 0.5f; Lc.___m_YMin -= (nh - Lc.___m_Height) * 0.5f - gdy * Lc.___m_Width / 576.0f;
+		Lc.___m_Width = nw; Lc.___m_Height = nh;
+	}
+
+	AurInState st[AUR_IN_N];
+	for (int i = 0; i < AUR_IN_N; i++) st[i] = AurInHidden();
+	const float Ax = 198.0f, Ay = 108.0f;           // centre of the A
+	const float Abase = 127.0f;
+
+	// ---- 1. spark: a sparkle pops in where the A will be, spins, and pinches out ----
+	{
+		AurInState& s = st[23];
+		float t = T;
+		s.x = Ax; s.y = Ay;
+		float pop = AurInSpring(t, 22.0f, 7.0f) * (1.0f - AurInBack(AurInP(t, 0.42f, 0.16f), 2.0f));
+		s.sx = s.sy = 1.15f * pop;
+		s.rot = 200.0f * AurInOutCubic(AurInP(t, 0.0f, 0.6f));
+		s.a = pop > 0.01f ? 1.0f : 0.0f;
+		AurInState& r = st[5];
+		float p = AurInP(t, 0.16f, 0.5f);
+		r.x = Ax; r.y = Ay; r.sx = r.sy = 0.15f + 1.1f * AurInOutCubic(p); r.a = p > 0.0f ? 0.75f * (1.0f - p) : 0.0f;
+	}
+
+	// ---- 2. the blue crossbar shoots in from the right as a stretched streak, then wobbles into shape ----
+	float barArrive = 0.62f;
+	{
+		AurInState s = AurInRest(2);
+		float p = AurInP(T, 0.3f, barArrive - 0.3f);
+		float e = AurInOutCubic(p);
+		float stretch = (1.0f - p) * (1.0f - p) * 2.6f;
+		s.x += 300.0f * (1.0f - e);
+		s.y += -6.0f * AurInBump(p);
+		float ta = T - barArrive;
+		s.sx = (1.0f + stretch) * (1.0f + AurInJig(ta, -0.3f, 30.0f, 7.5f));
+		s.sy = (1.0f / (1.0f + stretch * 0.7f)) * (1.0f + AurInJig(ta, 0.45f, 30.0f, 7.5f));
+		s.rot = AurInJig(ta, -9.0f, 22.0f, 6.0f);
+		s.a = AurInSmooth(p * 5.0f);
+		st[22] = s;
+		// speed lines that trail it
+		for (int k = 0; k < 3; k++)
+		{
+			AurInState& l = st[k];
+			float lp = AurInP(T, 0.3f + 0.03f * k, barArrive - 0.24f);
+			l.x = s.x + 70.0f + 55.0f * k + 60.0f * lp;
+			l.y = AurInCY(2) + (k == 0 ? -9.0f : (k == 1 ? 7.0f : -1.0f));
+			l.sx = (0.35f + 0.25f * k) * (1.0f - 0.6f * lp); l.sy = k == 1 ? 0.7f : 1.0f;
+			l.a = (lp > 0.0f && lp < 1.0f) ? 0.55f * AurInBump(lp) : 0.0f;
+		}
+	}
+
+	// ---- 3. the A builds: the left stroke drops from above and lands with a squash, the leg swings in ----
+	float land = 1.0f;
+	{
+		AurInState s = AurInRest(0);
+		float p = AurInP(T, 0.62f, land - 0.62f);
+		float fall = p * p;                                 // gravity
+		s.y -= 190.0f * (1.0f - fall);
+		s.x -= 18.0f * (1.0f - fall);
+		s.rot = -38.0f * (1.0f - AurInOutCubic(p)) + AurInJig(T - land, 7.0f, 24.0f, 7.0f);
+		float tl = T - land;
+		float sq = AurInJig(tl, 0.3f, 32.0f, 8.0f);
+		s.sy = 1.0f - sq + (1.0f - p) * 0.25f * (p > 0.0f ? 1.0f : 0.0f);
+		s.sx = 1.0f + sq * 0.6f;
+		s.y += (1.0f - s.sy) * (Abase - AurInCY(0));        // squash from the feet, not the middle
+		s.a = AurInSmooth(p * 6.0f);
+		st[16] = s;
+
+		AurInState l = AurInRest(1);
+		float sp = AurInSpring(T - 0.82f, 15.0f, 6.5f);
+		l.x += 140.0f * (1.0f - sp);
+		l.y -= 60.0f * (1.0f - sp);
+		l.rot = 70.0f * (1.0f - sp);
+		l.sx = l.sy = 0.6f + 0.4f * sp;
+		l.a = AurInSmooth(AurInP(T, 0.82f, 0.12f));
+		float sq2 = AurInJig(tl - 0.08f, 0.2f, 30.0f, 8.0f);
+		l.sy *= 1.0f - sq2; l.sx *= 1.0f + sq2 * 0.5f; l.y += sq2 * (Abase - AurInCY(1));
+		st[15] = l;
+
+		// crossbar rides the impact
+		st[22].y += AurInJig(tl, 5.0f, 30.0f, 9.0f);
+		st[22].sx *= 1.0f + AurInJig(tl, 0.12f, 30.0f, 8.0f);
+
+		// shockwave ring on the floor + four sparks kicked up
+		AurInState& r = st[6];
+		float rp = AurInP(T, land, 0.5f);
+		r.x = Ax; r.y = Abase + 2.0f; r.sx = 0.2f + 1.5f * AurInOutCubic(rp); r.sy = r.sx * 0.3f;
+		r.a = (rp > 0.0f && rp < 1.0f) ? 0.7f * (1.0f - rp) : 0.0f;
+		static const float ang[4] = { -160.0f, -125.0f, -55.0f, -20.0f };
+		for (int k = 0; k < 4; k++)
+		{
+			AurInState& d = st[7 + k];
+			float dp = AurInP(T, land + 0.01f * k, 0.5f);
+			float rad = ang[k] * 0.0174533f, dist = 70.0f * AurInOutCubic(dp);
+			d.x = Ax + cosf(rad) * dist; d.y = Abase + sinf(rad) * dist + 40.0f * dp * dp;
+			d.sx = d.sy = 0.32f * (1.0f - dp);
+			d.a = (dp > 0.0f && dp < 1.0f) ? 1.0f : 0.0f;
+		}
+	}
+
+	// ---- 4. u r a F X pop out from behind the A one by one, hop across and land with a squash ----
+	const float L0 = 1.2f, stag = 0.1f, hopT = 0.42f;
+	for (int i = 0; i < 5; i++)
+	{
+		int cell = 3 + i;
+		AurInState s = AurInRest(cell);
+		float t0 = L0 + stag * i, t = T - t0;
+		float sp = AurInSpring(t, 12.5f, 6.2f);
+		float fx = AurInCX(cell);
+		s.x = Ax + (fx - Ax) * sp;
+		float hp = AurInP(t, 0.0f, hopT);
+		s.y += -42.0f * AurInBump(hp) * (1.0f - 0.15f * i);
+		s.rot = -28.0f * (1.0f - sp) + AurInJig(t - hopT, 9.0f * ((i & 1) ? -1.0f : 1.0f), 22.0f, 6.0f);
+		float grow = AurInSpring(t, 16.0f, 7.0f);
+		float sq = AurInJig(t - hopT, 0.26f, 30.0f, 8.0f);
+		s.sx = (0.25f + 0.75f * grow) * (1.0f + sq * 0.7f);
+		s.sy = (0.25f + 0.75f * grow) * (1.0f - sq) * (1.0f + 0.25f * AurInBump(hp));
+		s.y += sq * (Abase - AurInCY(cell)) * 0.9f;
+		s.a = AurInSmooth(AurInP(t, 0.0f, 0.12f));
+		st[17 + i] = s;
+		// a sparkle winks on each landing
+		AurInState& k = st[24 + i];
+		float kp = AurInP(t, hopT - 0.04f, 0.38f);
+		k.x = s_aurInBox[cell][2] + 4.0f; k.y = s_aurInBox[cell][1] - 2.0f;
+		k.sx = k.sy = 0.42f * AurInBump(kp);
+		k.rot = 160.0f * kp;
+		k.a = (kp > 0.0f && kp < 1.0f) ? 1.0f : 0.0f;
+	}
+	// the A gets shoved back as each letter launches
+	{
+		float push = 0.0f;
+		for (int i = 0; i < 5; i++) push += AurInJig(T - (L0 + stag * i), 3.2f, 20.0f, 6.0f);
+		st[15].x -= push; st[16].x -= push; st[22].x -= push;
+		st[16].rot -= push * 0.8f; st[15].rot -= push * 0.8f;
+	}
+
+	// ---- 5. FX flourish: F crouches and jumps, X does a full spin with a pop ----
+	{
+		AurInState& F = st[20];
+		float c = AurInBump(AurInP(T, 2.0f, 0.18f));      // crouch
+		float j = AurInBump(AurInP(T, 2.12f, 0.36f));     // jump
+		float tl = T - 2.48f;
+		float sq = AurInJig(tl, 0.22f, 30.0f, 8.0f);
+		F.sy *= (1.0f - 0.16f * c) * (1.0f + 0.14f * j) * (1.0f - sq);
+		F.sx *= (1.0f + 0.12f * c) * (1.0f - 0.08f * j) * (1.0f + sq * 0.6f);
+		F.y += -30.0f * j + (0.16f * c + sq) * (Abase - AurInCY(6)) * 0.9f;
+		F.rot += -12.0f * j + AurInJig(tl, 6.0f, 22.0f, 6.0f);
+
+		AurInState& X = st[21];
+		float xp = AurInP(T, 2.2f, 0.55f);
+		X.rot += 360.0f * AurInBack(xp, 1.4f);
+		float pop = AurInBump(xp);
+		X.sx *= 1.0f + 0.28f * pop; X.sy *= 1.0f + 0.28f * pop;
+		X.y -= 10.0f * pop;
+		// burst of dots off the X
+		for (int k = 0; k < 4; k++)
+		{
+			AurInState& d = st[11 + k];
+			float dp = AurInP(T, 2.62f, 0.45f);
+			float rad = (-150.0f + 70.0f * k) * 0.0174533f, dist = 60.0f * AurInOutCubic(dp);
+			d.x = AurInCX(7) + cosf(rad) * dist; d.y = AurInCY(7) + sinf(rad) * dist;
+			d.sx = d.sy = 0.22f * (1.0f - dp);
+			d.a = (dp > 0.0f && dp < 1.0f) ? 1.0f : 0.0f;
+		}
+		AurInState& k2 = st[29];
+		float kp = AurInP(T, 2.6f, 0.4f);
+		k2.x = AurInCX(7) + 20.0f; k2.y = AurInCY(7) - 26.0f; k2.sx = k2.sy = 0.6f * AurInBump(kp); k2.rot = -120.0f * kp;
+		k2.a = (kp > 0.0f && kp < 1.0f) ? 1.0f : 0.0f;
+	}
+
+	// ---- 6. a shine streak sweeps across and a wave ripples through every letter ----
+	{
+		float p = AurInP(T, 2.78f, 0.5f);
+		float sx = 120.0f + 360.0f * AurInInOut(p);
+		AurInState& sh = st[3];
+		sh.x = sx; sh.y = 106.0f; sh.sx = 0.55f; sh.sy = 2.2f; sh.rot = -64.0f;
+		sh.a = (p > 0.0f && p < 1.0f) ? 0.28f * AurInBump(p) : 0.0f;
+		AurInState& sh2 = st[4];
+		sh2 = sh; sh2.x = sx - 24.0f; sh2.sy = 1.1f; sh2.a *= 0.7f;
+		static const int wave[8] = { 16, 15, 22, 17, 18, 19, 20, 21 };
+		for (int k = 0; k < 8; k++)
+		{
+			AurInState& s = st[wave[k]];
+			float at = 2.78f + (s.x - 120.0f) / 360.0f * 0.5f;
+			float b = AurInBump(AurInP(T, at - 0.05f, 0.26f));
+			s.y -= 8.0f * b;
+			s.sx *= 1.0f + 0.05f * b; s.sy *= 1.0f + 0.09f * b;
+			s.rot += AurInJig(T - at, 4.0f, 20.0f, 7.0f);
+		}
+	}
+
+	// ---- 7. fly home: parts follow each other up to the home logo (follow-through), overshoot, settle ----
+	const float M0 = 3.8f, MD = 0.72f;
+	static const int chain[8] = { 16, 15, 22, 17, 18, 19, 20, 21 };
+	for (int k = 0; k < 8; k++)
+	{
+		AurInState& s = st[chain[k]];
+		float tm = T - (M0 + 0.018f * k);
+		float m = AurInBack(tm / MD, 1.25f);
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D Lk;
+		Lk.___m_XMin = Lc.___m_XMin + (Ls.___m_XMin - Lc.___m_XMin) * m;
+		Lk.___m_YMin = Lc.___m_YMin + (Ls.___m_YMin - Lc.___m_YMin) * m;
+		Lk.___m_Width = Lc.___m_Width + (Ls.___m_Width - Lc.___m_Width) * m;
+		Lk.___m_Height = Lc.___m_Height + (Ls.___m_Height - Lc.___m_Height) * m;
+		float flight = AurInBump(AurInC01(tm / MD));
+		s.rot += 7.0f * flight * ((k & 1) ? 1.0f : -1.0f) + AurInJig(tm - MD, 4.0f * ((k & 1) ? -1.0f : 1.0f), 24.0f, 8.0f);
+		s.sy *= 1.0f + 0.12f * flight; s.sx *= 1.0f - 0.06f * flight;  // stretch along the flight
+		if (T >= M0 + 0.018f * 7 + MD + 0.45f) { s = AurInRest(s_aurInCell[chain[k]]); }
+		AurInApply(s_aurIn[chain[k]], s_aurInBox[s_aurInCell[chain[k]]], Lk, s);
+	}
+	for (int i = 0; i < AUR_IN_N; i++)
+	{
+		bool inChain = false;
+		for (int k = 0; k < 8; k++) if (chain[k] == i) inChain = true;
+		if (inChain) continue;
+		AurInApply(s_aurIn[i], s_aurInBox[s_aurInCell[i]], Lc, st[i]);
+	}
+	// backdrop fades out as the logo heads home
+	{
+		float f = AurInC01((T - (M0 + 0.1f)) / 0.6f);
+		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F c; c.___r = c.___g = c.___b = 0.0705882385f; c.___a = 1.0f - AurInSmooth(f);
+		RuntimeObject* cs = VisualElement_get_style_mDCFF8D835BE0AFE412905E108F48B32A83734224(cover, NULL);
+		InterfaceActionInvoker1< StyleColor_tFC32BA34A15742AC48D6AACF8A137A6F71F04910 >::Invoke(9, IStyle_t4FD66C97CA5F46BFE328FED0C65277A37E0A89F7_il2cpp_TypeInfo_var, cs, StyleColor_op_Implicit_m3FA77647D59BDC823B5810F5ED299E90C9C044D1(c, NULL));
+	}
+	if (T > M0 + 0.018f * 7 + MD + 0.5f)
+	{
+		for (int i = 0; i < AUR_IN_N; i++) s_aurIn[i] = NULL;
+		if (s_aurInFast) { s_aurInFast = false; Application_set_targetFrameRate_mB90EEA60DAE55CD71C38D4B7DFDBE2B34EA6B46F(60, NULL); }
+		return true;
+	}
+	return false;
+}
+
 // Method Definition Index: 28719
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpeningLogo_m605833535DAD3CDBA1F6AB4E0ABC14868720336C (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* ___0_tex, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___1_spot, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___2_landed, const RuntimeMethod* method) 
 {
@@ -30799,6 +31138,8 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpeningLogo_m605833535DA
 		Image_tAEB35FD00A2200BF406AE5EDD15B4CB24DBBB8E3* L_52 = L_51->___img;
 		NullCheck(L_50);
 		VisualElement_Add_mE2571CCB23C09103F8732EEC73833683F7236A7F(L_50, L_52, NULL);
+		AurIntroBuild(L_50, ___0_tex);   // AuraFX: hand-animated parts
+		{ Color_tD001788D726C3A7F1379BEED0260B9591F440C1F aurClr; aurClr.___r = 1.0f; aurClr.___g = 1.0f; aurClr.___b = 1.0f; aurClr.___a = 0.0f; Image_set_tintColor_mC31CD616F73A112FD66D6AB9B0CAC57C1B96E036(L_52, aurClr, NULL); }   // AuraFX: the old one-piece logo stays hidden
 		//<source_info:Assets/Scripts/AurFXController.cs:602>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_53 = __this->___root;
 		U3CU3Ec__DisplayClass199_0_tBE484CD3D16BE59BB7879A0F0F56CA657D4358A7* L_54 = V_0;
@@ -30837,7 +31178,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpeningLogo_m605833535DA
 		L_62 = InterfaceFuncInvoker1< RuntimeObject*, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* >::Invoke(1, IVisualElementScheduler_tA68650FA9218398E77265748741B091638336FD8_il2cpp_TypeInfo_var, L_59, L_61);
 		NullCheck(L_62);
 		RuntimeObject* L_63;
-		L_63 = InterfaceFuncInvoker1< RuntimeObject*, int64_t >::Invoke(5, IVisualElementScheduledItem_t309F1A5445514122A9E3F64182D0D8A4DE34C48F_il2cpp_TypeInfo_var, L_62, ((int64_t)((int32_t)16)));
+		L_63 = InterfaceFuncInvoker1< RuntimeObject*, int64_t >::Invoke(5, IVisualElementScheduledItem_t309F1A5445514122A9E3F64182D0D8A4DE34C48F_il2cpp_TypeInfo_var, L_62, ((int64_t)((int32_t)1)));   // AuraFX: every frame (up to 120 fps)
 		//<source_info:Assets/Scripts/AurFXController.cs:617>
 		return;
 	}

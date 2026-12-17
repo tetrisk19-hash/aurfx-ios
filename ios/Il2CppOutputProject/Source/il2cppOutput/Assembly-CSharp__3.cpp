@@ -12938,6 +12938,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass199_0__ctor_mFCA209
 	}
 }
 // Method Definition Index: 29796
+extern "C" bool AurIntroTick(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* cover, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* spot, float T);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass199_0_U3COpeningLogoU3Eb__0_m6EFE239A42D612FCA9A75D63A9836678380132BB (U3CU3Ec__DisplayClass199_0_tBE484CD3D16BE59BB7879A0F0F56CA657D4358A7* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12992,6 +12993,19 @@ IL_0028:
 	}
 
 IL_0029:
+	{
+		// AuraFX: the hand-animated intro (AurIntroTick in Assembly-CSharp__1) drives every part each frame
+		float aurNow = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
+		if (__this->___t0 < 0.0f) __this->___t0 = aurNow + 0.6f;   // wait for the app fade-in
+		if (__this->___t0 > 1.0e8f) return;                        // already landed
+		if (AurIntroTick(__this->___cover, __this->___spot, aurNow - __this->___t0))
+		{
+			__this->___t0 = 1.0e9f;
+			Action_Invoke_m7126A54DACA72B845424072887B5F3A51FC3808E_inline(__this->___landed, NULL);
+			VisualElement_RemoveFromHierarchy_m5F43EA9B8CBA47EA2AEC2D75180713395AEECF64(__this->___cover, NULL);
+		}
+		return;
+	}
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:607>
 		float L_5 = __this->___t0;

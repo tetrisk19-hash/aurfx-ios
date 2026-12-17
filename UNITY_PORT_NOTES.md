@@ -294,3 +294,17 @@ Overall Amplitude start key is 2–3 instead of 1–2.
   - Each layer gets its own `CaptionTrack` holding only that line's words (built by `AurCapWords` in `__5`) and the same style. Its text is the line, its name is "Captions N · words…", and it uses the same size, position and stroke.
   - In/out: from 0.05 s before the first word until the next line starts (at most 0.7 s after the last word).
   - At most 80 layers; longer tracks group lines together.
+
+## 30. Hand-animated startup logo (120 fps)
+- `Resources/AurFX/logo` cells 0–11 (were the old 40-frame swipe) now hold single parts, each at its finished spot in
+  the 576x216 logo frame: 0 A left stroke, 1 A right leg (white at 53% alpha), 2 blue crossbar, 3–7 u r a F X,
+  8 dot, 9 ring, 10 tapered speed streak, 11 sparkle. Frame 39 (home logo) has its A redrawn from the same parts so the
+  hand-off matches exactly. Cells 12–38 are empty.
+- `AurIntroBuild` / `AurIntroTick` (`__1`, before `OpeningLogo`): 33 Images (parts + particles) placed with
+  left/top/width/height, `rotate` and `tintColor` alpha every frame. ~5.4 s: sparkle + ring, crossbar swipes in as a
+  stretched streak with speed lines, A stroke drops and squashes (floor shockwave + sparks), leg swings in, u r a F X hop
+  out from behind the A with squash-and-stretch and sparkle winks, F jumps / X spins, shine sweep with a wave through
+  the letters, breathe, dip, then the parts fly home one after another with overshoot while the backdrop fades.
+- `OpeningLogo` b__0 (`__3`) only calls `AurIntroTick`; the scheduler runs every frame (was every 16 ms).
+  `Application.targetFrameRate` is 120 during the intro and back to 60 after; Info.plist
+  `CADisableMinimumFrameDurationOnPhone` = true so ProMotion iPhones can run at 120.

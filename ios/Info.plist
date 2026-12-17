@@ -5,7 +5,7 @@
     <key>CADisableMinimumFrameDuration</key>
     <false />
     <key>CADisableMinimumFrameDurationOnPhone</key>
-    <false />
+    <true />
     <key>CFBundleAllowMixedLocalizations</key>
     <true />
     <key>CFBundleDevelopmentRegion</key>
