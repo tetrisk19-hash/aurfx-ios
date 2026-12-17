@@ -33683,6 +33683,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OnApplicationPause_m94E8
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
 		s_Il2CppMethodInitialized = true;
 	}
+	// leaving the app (home swipe / app switcher / lock): stop the preview instead of letting it run on
+	if (___0_paused && __this->___timeline && __this->___timeline->___playing && !__this->___exporting)
+		AurFXController_SetPlaying_mB7F920E553A52C639F7D864AF8E38DEBAEEDE0DB(__this, false, NULL);
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:871>
 		bool L_0 = ___0_paused;
