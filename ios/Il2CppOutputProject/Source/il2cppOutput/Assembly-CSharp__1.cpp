@@ -29971,6 +29971,195 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpenNewProjectSheet_m10C
 	}
 }
 // Method Definition Index: 28730
+// AuraFX: project backups. Before a save overwrites a project, the file on disk is copied to
+// <data>/AurBackups/<project>/<unix time>.json (at most every 3 minutes, and each time the project is opened),
+// keeping the latest 40. Project actions > "Earlier versions" lists them; picking one makes it the project again
+// (the version it replaces is kept as a backup too, so a restore can itself be undone).
+#include <dirent.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <string>
+#include <vector>
+#include <algorithm>
+static std::string AurBkU8(String_t* s)
+{
+	std::string o;
+	if (s == NULL) return o;
+	const Il2CppChar* u = &s->____firstChar; int32_t len = s->____stringLength;
+	for (int32_t i = 0; i < len; i++)
+	{
+		uint32_t ch = u[i];
+		if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
+		if (ch < 0x80) o += (char)ch;
+		else if (ch < 0x800) { o += (char)(0xC0 | (ch >> 6)); o += (char)(0x80 | (ch & 0x3F)); }
+		else if (ch < 0x10000) { o += (char)(0xE0 | (ch >> 12)); o += (char)(0x80 | ((ch >> 6) & 0x3F)); o += (char)(0x80 | (ch & 0x3F)); }
+		else { o += (char)(0xF0 | (ch >> 18)); o += (char)(0x80 | ((ch >> 12) & 0x3F)); o += (char)(0x80 | ((ch >> 6) & 0x3F)); o += (char)(0x80 | (ch & 0x3F)); }
+	}
+	return o;
+}
+static String_t* AurBkS(const std::string& s) { return il2cpp_codegen_string_new_wrapper(s.c_str()); }
+// <data>/Projects/name.json -> <data>/AurBackups/name
+static std::string AurBkDirOf(const std::string& ppath)
+{
+	size_t a = ppath.find_last_of('/');
+	if (a == std::string::npos || a == 0) return std::string();
+	std::string dir = ppath.substr(0, a), file = ppath.substr(a + 1);
+	size_t b = dir.find_last_of('/');
+	if (b == std::string::npos) return std::string();
+	size_t dot = file.find_last_of('.');
+	if (dot != std::string::npos && dot > 0) file = file.substr(0, dot);
+	return dir.substr(0, b) + "/AurBackups/" + file;
+}
+static void AurBkMkdirs(const std::string& p)
+{
+	for (size_t i = 1; i <= p.size(); i++)
+		if (i == p.size() || p[i] == '/') mkdir(p.substr(0, i).c_str(), 0755);
+}
+static std::vector<long long> AurBkList(const std::string& dir)
+{
+	std::vector<long long> v;
+	DIR* d = opendir(dir.c_str());
+	if (d == NULL) return v;
+	while (struct dirent* e = readdir(d))
+	{
+		const char* n = e->d_name; char* end = NULL;
+		long long t = strtoll(n, &end, 10);
+		if (t > 0 && end != NULL && strcmp(end, ".json") == 0) v.push_back(t);
+	}
+	closedir(d);
+	std::sort(v.begin(), v.end(), [](long long a, long long b) { return a > b; });
+	return v;
+}
+static bool AurBkRead(const std::string& p, std::string& out)
+{
+	FILE* f = fopen(p.c_str(), "rb");
+	if (f == NULL) return false;
+	out.clear(); char buf[65536]; size_t n;
+	while ((n = fread(buf, 1, sizeof(buf), f)) > 0) out.append(buf, n);
+	fclose(f);
+	return true;
+}
+static bool AurBkWrite(const std::string& p, const std::string& data)
+{
+	std::string tmp = p + ".tmp";
+	FILE* f = fopen(tmp.c_str(), "wb");
+	if (f == NULL) return false;
+	bool ok = fwrite(data.data(), 1, data.size(), f) == data.size();
+	ok = (fclose(f) == 0) && ok;
+	if (!ok) { remove(tmp.c_str()); return false; }
+	return rename(tmp.c_str(), p.c_str()) == 0;
+}
+// Copies the project file at ppath into its backups unless the newest backup is younger than minGap seconds
+// or already holds the same text.
+static void AurBkMake(const std::string& ppath, long long minGap)
+{
+	std::string dir = AurBkDirOf(ppath);
+	if (dir.empty()) return;
+	std::string cur;
+	if (!AurBkRead(ppath, cur) || cur.size() < 16) return;
+	std::vector<long long> have = AurBkList(dir);
+	long long now = (long long)time(NULL);
+	if (!have.empty())
+	{
+		if (now - have[0] < minGap) return;
+		std::string last;
+		if (AurBkRead(dir + "/" + std::to_string(have[0]) + ".json", last) && last == cur) return;
+		if (have[0] >= now) now = have[0] + 1;
+	}
+	AurBkMkdirs(dir);
+	if (!AurBkWrite(dir + "/" + std::to_string(now) + ".json", cur)) return;
+	have.insert(have.begin(), now);
+	for (size_t i = 40; i < have.size(); i++) remove((dir + "/" + std::to_string(have[i]) + ".json").c_str());
+}
+extern "C" void AurBkBeforeSave(String_t* ppath) { AurBkMake(AurBkU8(ppath), 180); }
+extern "C" void AurBkOnOpen(String_t* ppath) { AurBkMake(AurBkU8(ppath), 20); }
+static std::string AurBkWhen(long long t)
+{
+	time_t tt = (time_t)t, nw = time(NULL);
+	struct tm a, b; localtime_r(&tt, &a); localtime_r(&nw, &b);
+	char buf[64], hm[16];
+	strftime(hm, sizeof(hm), "%H:%M", &a);
+	if (a.tm_year == b.tm_year && a.tm_yday == b.tm_yday) snprintf(buf, sizeof(buf), "Today %s", hm);
+	else if ((a.tm_year == b.tm_year && a.tm_yday + 1 == b.tm_yday) || (nw - tt < 2 * 86400 && a.tm_yday > b.tm_yday)) snprintf(buf, sizeof(buf), "Yesterday %s", hm);
+	else strftime(buf, sizeof(buf), "%b %d, %H:%M", &a);
+	return buf;
+}
+static std::string AurBkAgo(long long t)
+{
+	long long d = (long long)time(NULL) - t;
+	char buf[48];
+	if (d < 90) snprintf(buf, sizeof(buf), "just now");
+	else if (d < 3600) snprintf(buf, sizeof(buf), "%lld min ago", d / 60);
+	else if (d < 86400) snprintf(buf, sizeof(buf), "%lld h %lld min ago", d / 3600, (d % 3600) / 60);
+	else snprintf(buf, sizeof(buf), "%lld days ago", d / 86400);
+	return buf;
+}
+// A menu row's action: a DisplayClass212_0 whose n starts with \x01 runs one of these (its b__2 checks).
+static Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* AurBkAction(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const std::string& tag)
+{
+	U3CU3Ec__DisplayClass212_0_t73F2F55CA1673D2238E657224191BE428282AB70* k = (U3CU3Ec__DisplayClass212_0_t73F2F55CA1673D2238E657224191BE428282AB70*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass212_0_t73F2F55CA1673D2238E657224191BE428282AB70_il2cpp_TypeInfo_var);
+	U3CU3Ec__DisplayClass212_0__ctor_m5C7C014C129AE23AC74BD2D72D46BFB0E989636B(k, NULL);
+	k->___U3CU3E4__this = c;
+	Il2CppCodeGenWriteBarrier((void**)(&k->___U3CU3E4__this), (void*)c);
+	String_t* n = AurBkS("\x01" + tag);
+	k->___n = n;
+	Il2CppCodeGenWriteBarrier((void**)(&k->___n), (void*)n);
+	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* a = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+	Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(a, k, (intptr_t)((void*)U3CU3Ec__DisplayClass212_0_U3COpenProjectActionsU3Eb__2_mA6FD8D965F35D87FDB48A1159C42A9546DAAB046_RuntimeMethod_var), NULL);
+	return a;
+}
+static void AurBkShow(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const std::string& name)
+{
+	std::string ppath = AurBkU8(AurFXController_PPath_m2936B1FD23FF39C405F135753F899C02A827C6F3(c, AurBkS(name), NULL));
+	std::string dir = AurBkDirOf(ppath);
+	std::vector<long long> have = AurBkList(dir);
+	if (have.empty())
+	{
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurBkS("No earlier versions yet \xC2\xB7 AuraFX keeps a copy every few minutes while you edit"), NULL);
+		return;
+	}
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurBkS("Earlier versions of " + name), (bool)0, AurBkS(""), NULL);
+	for (size_t i = 0; i < have.size() && i < 40; i++)
+	{
+		std::string p = dir + "/" + std::to_string(have[i]) + ".json";
+		struct stat st; long long kb = stat(p.c_str(), &st) == 0 ? (long long)(st.st_size + 1023) / 1024 : 0;
+		char sub[96]; snprintf(sub, sizeof(sub), "%s \xC2\xB7 %lld KB \xC2\xB7 tap to go back to this one", AurBkAgo(have[i]).c_str(), kb);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurBkS(AurBkWhen(have[i])), AurBkS(sub),
+			AurBkAction(c, "R" + std::to_string(have[i]) + "\x01" + name), (bool)0, (bool)0, (bool)0, NULL);
+	}
+}
+static void AurBkRestore(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, long long t, const std::string& name)
+{
+	String_t* nameS = AurBkS(name);
+	std::string ppath = AurBkU8(AurFXController_PPath_m2936B1FD23FF39C405F135753F899C02A827C6F3(c, nameS, NULL));
+	std::string dir = AurBkDirOf(ppath), data;
+	if (dir.empty() || !AurBkRead(dir + "/" + std::to_string(t) + ".json", data) || data.size() < 16)
+	{
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurBkS("That copy can't be read"), NULL);
+		return;
+	}
+	AurBkMake(ppath, 0);   // keep the version being replaced
+	if (!AurBkWrite(ppath, data))
+	{
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurBkS("Couldn't write the project file"), NULL);
+		return;
+	}
+	AurFXController_OpenProject_mD9FC735AD0D2804B753180501F69E2AE4932A148(c, nameS, NULL);
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurBkS("Back to the version from " + AurBkWhen(t) + " \xC2\xB7 the one you had is in Earlier versions"), NULL);
+}
+// b__2 (Duplicate) of the project actions menu: true when the row was one of ours.
+extern "C" bool AurBkTap(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, String_t* n)
+{
+	if (c == NULL || n == NULL || n->____stringLength < 2 || (&n->____firstChar)[0] != 1) return false;
+	std::string s = AurBkU8(n);
+	if (s[1] == 'M') AurBkShow(c, s.substr(2));
+	else if (s[1] == 'R')
+	{
+		size_t sep = s.find('\x01', 2);
+		if (sep != std::string::npos) AurBkRestore(c, strtoll(s.c_str() + 2, NULL, 10), s.substr(sep + 1));
+	}
+	return true;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpenProjectActions_m821E6AEA836E59DF98CD740772A5132116904340 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, String_t* ___0_n, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -30031,6 +30220,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpenProjectActions_m821E
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_11 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_11, L_10, (intptr_t)((void*)U3CU3Ec__DisplayClass212_0_U3COpenProjectActionsU3Eb__2_mA6FD8D965F35D87FDB48A1159C42A9546DAAB046_RuntimeMethod_var), NULL);
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, _stringLiteral083CE663F0EC95D74B0FD263119C03B03641DBA4, _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709, L_11, (bool)0, (bool)0, (bool)0, NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, AurBkS("Earlier versions"), AurBkS("go back to a copy AuraFX saved while you worked"), AurBkAction(__this, "M" + AurBkU8(___0_n)), (bool)0, (bool)0, (bool)1, NULL);   // AuraFX: backups
 		//<source_info:Assets/Scripts/AurFXController.cs:733>
 		U3CU3Ec__DisplayClass212_0_t73F2F55CA1673D2238E657224191BE428282AB70* L_12 = V_0;
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_13 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
@@ -30656,6 +30846,7 @@ IL_0047:
 		String_t* L_14;
 		L_14 = AurFXController_PPath_m2936B1FD23FF39C405F135753F899C02A827C6F3(__this, L_13, NULL);
 		String_t* L_15;
+		AurBkOnOpen(L_14);   // AuraFX: a backup of the project as it was opened
 		L_15 = File_ReadAllText_mA4A939F853D573379F7129AFDC469B91E9747BAA(L_14, NULL);
 		V_1 = L_15;
 		//<source_info:Assets/Scripts/AurFXController.cs:790>
@@ -31272,6 +31463,7 @@ IL_0016:
 			L_6 = AurFXController_PPath_m2936B1FD23FF39C405F135753F899C02A827C6F3(__this, L_5, NULL);
 			Func_2_t85D1F7C2022B349817C22FC72C474CD33FFABE93* L_7 = (Func_2_t85D1F7C2022B349817C22FC72C474CD33FFABE93*)il2cpp_codegen_object_new(Func_2_t85D1F7C2022B349817C22FC72C474CD33FFABE93_il2cpp_TypeInfo_var);
 			Func_2__ctor_m6A29D0BC8A4BCF6079AD2737B4119D3802B41814(L_7, NULL, (intptr_t)((void*)AurFXController_SaveUrl_mAC4A241FBDA72D2ECA13758C5505F0DD8C349107_RuntimeMethod_var), NULL);
+			AurBkBeforeSave(L_6);   // AuraFX: keep the file being overwritten as a backup
 			ProjectIO_Save_m065CBB60118BA718BFC96351FFCA5930ACD7DEE7(L_3, L_4, L_6, L_7, NULL);
 			//<source_info:Assets/Scripts/AurFXController.cs:839>
 			String_t* L_8 = __this->___currentProject;

@@ -13399,8 +13399,10 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass212_0_U3COpenProjec
 	}
 }
 // Method Definition Index: 29809
+extern "C" bool AurBkTap(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, String_t* n);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass212_0_U3COpenProjectActionsU3Eb__2_mA6FD8D965F35D87FDB48A1159C42A9546DAAB046 (U3CU3Ec__DisplayClass212_0_t73F2F55CA1673D2238E657224191BE428282AB70* __this, const RuntimeMethod* method) 
 {
+	if (AurBkTap(__this->___U3CU3E4__this, __this->___n)) return;   // AuraFX: Earlier versions rows
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
