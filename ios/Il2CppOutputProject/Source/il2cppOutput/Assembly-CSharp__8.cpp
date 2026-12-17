@@ -21543,6 +21543,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_Awake_mC29209C9FB3C8820D8F218
 	}
 }
 // Method Definition Index: 31454
+static void AurSkewWrap(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_BuildRig_m3E4F87364466D144031833DE8EF9921564732C5A (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21668,6 +21669,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_BuildRig_m3E4F87364466D144031
 		L_32 = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371(__this, NULL);
 		NullCheck(L_31);
 		Transform_SetParent_m9BDD7B7476714B2D7919B10BDC22CE75C0A0A195(L_31, L_32, (bool)0, NULL);
+		AurSkewWrap(__this);   // AuraFX: holders for slanted text
 		//<source_info:Assets/Scripts/Core/TextSource.cs:131>
 		int32_t L_33 = ((TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F_StaticFields*)il2cpp_codegen_static_fields_for(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F_il2cpp_TypeInfo_var))->___rigs;
 		int32_t L_34 = L_33;
@@ -22213,6 +22215,51 @@ IL_026b:
 }
 // Method Definition Index: 31458
 static bool AurFsActive(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts);
+// AuraFX: slanted (oblique) text. Unity can't skew a transform, but a non-uniformly scaled parent with
+// rotated children gives a true shear: glyphRoot sits inside two holders, A (rotate phi, scale sx/sy) and
+// B (rotate theta), so A*B = [1 s; 0 1] (tops of the letters lean right by s per unit of height).
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* Transform_get_parent_m65354E28A4C94EC00EBCF03532F7B0718380791E (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
+static void AurSkewWrap(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	if (!ts->___glyphRoot) return;
+	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* top=Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)ts, NULL);
+	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* a=(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)il2cpp_codegen_object_new(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F_il2cpp_TypeInfo_var);
+	GameObject__ctor_m37D512B05D292F954792225E6C6EEE95293A9B88(a, _stringLiteralF0CD59C8E266280CD3E6D9F98D6F6BC9BD80D4B1, NULL);
+	GameObject_t76FEDD663AB33C991A9C9A23129337651094216F* b=(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F*)il2cpp_codegen_object_new(GameObject_t76FEDD663AB33C991A9C9A23129337651094216F_il2cpp_TypeInfo_var);
+	GameObject__ctor_m37D512B05D292F954792225E6C6EEE95293A9B88(b, _stringLiteralF0CD59C8E266280CD3E6D9F98D6F6BC9BD80D4B1, NULL);
+	GameObject_set_layer_m6E1AF478A2CC86BD222B96317BEB78B7D89B18D0(a, 31, NULL);
+	GameObject_set_layer_m6E1AF478A2CC86BD222B96317BEB78B7D89B18D0(b, 31, NULL);
+	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ta=GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(a, NULL);
+	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tb=GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(b, NULL);
+	Transform_SetParent_m9BDD7B7476714B2D7919B10BDC22CE75C0A0A195(ta, top, (bool)0, NULL);
+	Transform_SetParent_m9BDD7B7476714B2D7919B10BDC22CE75C0A0A195(tb, ta, (bool)0, NULL);
+	Transform_SetParent_m9BDD7B7476714B2D7919B10BDC22CE75C0A0A195(GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(ts->___glyphRoot, NULL), tb, (bool)0, NULL);
+}
+static inline Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 AurQz(float rad)
+{
+	Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 q; q.___x=0.0f; q.___y=0.0f; q.___z=sinf(rad*0.5f); q.___w=cosf(rad*0.5f); return q;
+}
+static void AurSkewSet(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float sh)
+{
+	if (!ts->___glyphRoot) return;
+	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* top=Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)ts, NULL);
+	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tb=Transform_get_parent_m65354E28A4C94EC00EBCF03532F7B0718380791E(GameObject_get_transform_m0BC10ADFA1632166AE5544BDF9038A2650C2AE56(ts->___glyphRoot, NULL), NULL);
+	if (!tb || tb==top) return;                                    // not wrapped
+	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ta=Transform_get_parent_m65354E28A4C94EC00EBCF03532F7B0718380791E(tb, NULL);
+	if (!ta || ta==top) return;
+	// 2x2 SVD of [1 sh; 0 1] = R(phi) * diag(sx,sy) * R(theta)
+	float E=1.0f, F=0.0f, G=sh*0.5f, H=-sh*0.5f;
+	float Q=sqrtf(E*E+H*H), R=sqrtf(F*F+G*G);
+	float sx=Q+R, sy=Q-R;
+	float a1=atan2f(G,F), a2=atan2f(H,E);
+	float th=(a2-a1)*0.5f, ph=(a2+a1)*0.5f;
+	if (sh==0.0f) { th=0.0f; ph=0.0f; sx=1.0f; sy=1.0f; }
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 sc; sc.___x=sx; sc.___y=sy; sc.___z=1.0f;
+	Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(ta, AurQz(ph), NULL);
+	Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(ta, sc, NULL);
+	Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(tb, AurQz(th), NULL);
+}
+static const float AUR_FS_LEAN=0.0875f;   // tan(5 deg): the reference's letters lean ~5 degrees
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t TextSource_get_Face_m7185417F0950A3F3E167E5CF5929DE9C421A1DC4 (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
 	if (AurFsActive(__this)) return 0;   // AuraFX: Flicker Stretch is plain Times New Roman (the reference is not bold)
@@ -22295,7 +22342,7 @@ IL_003c:
 // copies (glyphs[i+len], glyphs[i+2*len]). The copies stay hidden except on smear frames, where they are drawn fainter and
 // pushed outward from the line's centre by more the further out the letter sits - the reference's horizontal zoom-blur
 // look (middle sharp, ends dragged out into doubled, streaky letters).
-enum { AUR_FS_COPIES = 2 };
+enum { AUR_FS_COPIES = 4 };
 static inline int32_t AurFsGlyphCount(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t len) { return AurFsActive(ts) ? len*(1+AUR_FS_COPIES) : len; }
 static inline TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* AurFsGlyphAt(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t i)
 {
@@ -22326,10 +22373,11 @@ static void AurFsCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts
 	{
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* g=AurFsGlyphAt(ts,i+c*len);
 		if (!g) continue;
-		float k=(0.045f+0.05f*sm)*(float)c;                   // how far this copy is zoomed out
+		static const float fade[4]={0.6f,0.42f,0.28f,0.16f};
+		float k=(0.03f+0.035f*sm)*(float)c;                   // how far this copy is zoomed out
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 p=pos; p.___x+=bx*k;
-		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 sc=scl; sc.___x*=1.0f+k*1.6f;
-		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F cc=col; cc.___a*=(c==1?0.55f:0.3f);
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 sc=scl; sc.___x*=1.0f+k*1.2f;
+		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F cc=col; cc.___a*=fade[(c-1)&3];
 		AurFsCopyShow(g, true);
 		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tr=Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)g, NULL);
 		Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(tr, p, NULL);
@@ -22923,6 +22971,7 @@ IL_0098_1:
 IL_00b1:
 	{
 		//<source_info:Assets/Scripts/Core/TextSource.cs:212>
+		AurSkewSet(__this, AurFsActive(__this) ? AUR_FS_LEAN : 0.0f);   // AuraFX: Flicker Stretch leans like the reference
 		TextSource_Layout_m51ABA239DF5A5F5B02B5CDF15DC357940A52B1FA(__this, NULL);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:214>
 		float L_21 = __this->___fontSize;
@@ -23197,7 +23246,7 @@ static void* AurSmearLook(void* ts, float* amt, float* cu, float* cv)
 {
 	AurSmearRec* r=AurSmearGet(ts,false);
 	if (!r || r->cnt<=0 || r->amt<=0.0f) return NULL;
-	*amt=r->amt*45.0f;   // AuraFX: lighter now that the zoom-streak copies carry the stretch   // sideways blur length (px at 1080p) at the strongest hit                                    // Radial Blur "Amount" at the strongest hit frame
+	*amt=r->amt*25.0f;   // AuraFX: light - the zoom copies carry the stretch and the letters stay readable   // sideways blur length (px at 1080p) at the strongest hit                                    // Radial Blur "Amount" at the strongest hit frame
 	float cx=0.5f*(r->minx+r->maxx), cy=r->sumy/(float)r->cnt;
 	*cu=0.5f+cx/(2.0f*(r->ux>0.001f?r->ux:5.0f));
 	*cv=0.5f+cy/(2.0f*r->uy);
@@ -23249,7 +23298,7 @@ static int AurFsPick(uint32_t k, int32_t len, int32_t gap, bool last, int prev)
 	bool strongPrev = prev==2 || prev==5;
 	int t;
 	if (gap<4) t = r<0.3f?0 : r<0.75f?1 : 6;                                    // quick: one frame only
-	else if (len<=2) t = r<0.3f?3 : r<0.6f?4 : r<0.85f?0 : 1;                    // filler word: light
+	else if (len<=2) t = r<0.25f?3 : r<0.5f?4 : r<0.7f?0 : 1;                    // filler word: light, sometimes a punch
 	else if (last || (len>=5 && gap>=6)) t = r<0.45f?5 : r<0.85f?2 : 1;          // the big words
 	else t = (strongPrev && r<0.25f)?6 : r<0.45f?1 : r<0.7f?2 : r<0.85f?0 : 3;   // everything else
 	if (t==prev && t!=6)                                                         // never the same twice in a row
