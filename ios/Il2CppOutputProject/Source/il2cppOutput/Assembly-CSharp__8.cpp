@@ -22342,6 +22342,7 @@ IL_003c:
 // copies (glyphs[i+len], glyphs[i+2*len]). The copies stay hidden except on smear frames, where they are drawn fainter and
 // pushed outward from the line's centre by more the further out the letter sits - the reference's horizontal zoom-blur
 // look (middle sharp, ends dragged out into doubled, streaky letters).
+static float gAurFsZa=0.0f;      // smear lopsidedness, -0.8..0.8: >0 the right end of the line pulls harder
 enum { AUR_FS_COPIES = 5 };   // 4 zoom-streak copies + 1 weight copy (slot 5)
 static inline int32_t AurFsGlyphCount(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t len) { return AurFsActive(ts) ? len*(1+AUR_FS_COPIES) : len; }
 static inline TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* AurFsGlyphAt(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t i)
@@ -22376,7 +22377,7 @@ static void AurFsCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* g=AurFsGlyphAt(ts,i+5*len);
 		if (g)
 		{
-			Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 p=pos; p.___x+=0.017f*size*12.8f*fabsf(scl.___y);
+			Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 p=pos; p.___x+=(0.017f+0.03f*fminf(sm,1.0f))*size*12.8f*fabsf(scl.___y);   // smears go bold
 			AurFsCopyShow(g, true);
 			Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tr=Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)g, NULL);
 			Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(tr, p, NULL);
@@ -22391,8 +22392,9 @@ static void AurFsCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts
 	{
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* g=AurFsGlyphAt(ts,i+c*len);
 		if (!g) continue;
-		static const float fade[4]={0.6f,0.42f,0.28f,0.16f};
-		float k=(0.03f+0.035f*sm)*(float)c;                   // how far this copy is zoomed out
+		static const float fade[4]={0.55f,0.33f,0.16f,0.07f};
+		float side=1.0f+gAurFsZa*(bx>=0.0f?1.0f:-1.0f); if (side<0.15f) side=0.15f;
+		float k=(0.03f+0.035f*sm)*side*(float)c;              // how far this copy is zoomed out (more on the pulling end)
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 p=pos; p.___x+=bx*k;
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 sc=scl; sc.___x*=1.0f+k*1.2f;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F cc=col; cc.___a*=fade[(c-1)&3];
@@ -23264,7 +23266,7 @@ static void* AurSmearLook(void* ts, float* amt, float* cu, float* cv)
 {
 	AurSmearRec* r=AurSmearGet(ts,false);
 	if (!r || r->cnt<=0 || r->amt<=0.0f) return NULL;
-	*amt=r->amt*25.0f;   // AuraFX: light - the zoom copies carry the stretch and the letters stay readable   // sideways blur length (px at 1080p) at the strongest hit                                    // Radial Blur "Amount" at the strongest hit frame
+	*amt=r->amt*12.0f;   // AuraFX: light - the zoom copies carry the stretch and the letters stay readable   // sideways blur length (px at 1080p) at the strongest hit                                    // Radial Blur "Amount" at the strongest hit frame
 	float cx=0.5f*(r->minx+r->maxx), cy=r->sumy/(float)r->cnt;
 	*cu=0.5f+cx/(2.0f*(r->ux>0.001f?r->ux:5.0f));
 	*cv=0.5f+cy/(2.0f*r->uy);
@@ -23310,31 +23312,35 @@ static void AurFsFlipFlash(float bx, float* px, float* sx);
 //  last = it ends the caption line, prev = the reaction the word before got.
 // Short filler words (TO, IS, MY) get a light touch; quick words only get a one-frame reaction;
 // long words that hold and the line's last word hit hardest; a big hit is sometimes followed by a clean word.
-static int AurFsPick(uint32_t k, int32_t len, int32_t gap, bool last, int prev)
+// Reactions (counted in the reference): 1 smear | 2 smear + ghost | 3 ghost + blank | 0 ghost | 5 double smear + blank
+// 6 clean | 7 smear + blank | 8 two-frame smear | 9 lands sharp, smears two frames 1-2 frames later | 12 sharp + blank
+// late = this line's style: some lines land every word sharp and smear just after (AND BECAUSE YOU DIDNT)
+static int AurFsPick(uint32_t k, int32_t len, int32_t gap, bool last, int prev, bool late)
 {
 	float r=AurFsR(k,67);
-	bool strongPrev = prev==2 || prev==5;
+	bool strongPrev = prev==2 || prev==5 || prev==8 || prev==9;
 	int t;
-	if (gap<4) t = r<0.3f?0 : r<0.75f?1 : 6;                                    // quick: one frame only
-	else if (len<=2) t = r<0.25f?3 : r<0.5f?4 : r<0.7f?0 : 1;                    // filler word: light, sometimes a punch
-	else if (last || (len>=5 && gap>=6)) t = r<0.45f?5 : r<0.85f?2 : 1;          // the big words
-	else t = (strongPrev && r<0.25f)?6 : r<0.45f?1 : r<0.7f?2 : r<0.85f?0 : 3;   // everything else
-	if (t==prev && t!=6)                                                         // never the same twice in a row
-	{
-		static const int alt[7]={1,2,1,0,3,2,1};
-		t=alt[t];
-		if (t==prev) t=0;
-	}
+	if (gap<4) t = r<0.45f?1 : r<0.65f?7 : r<0.85f?0 : 6;                        // quick: one frame only
+	else if (len<=2) t = r<0.3f?3 : r<0.55f?12 : r<0.75f?7 : r<0.85f?0 : 1;        // filler word: light, sometimes a punch
+	else if (last || (len>=5 && gap>=6)) t = r<0.35f?8 : r<0.7f?2 : r<0.85f?5 : 7; // the big words
+	else t = (strongPrev && r<0.1f)?6 : r<0.3f?2 : r<0.5f?1 : r<0.7f?7 : r<0.85f?8 : 3;
+	if (late && gap>=5 && (t==1 || t==2 || t==7 || t==8)) t=9;
+	if (t==prev && t!=6 && t!=9)                                                 // never the same twice in a row
+		t = t==1?7 : t==7?2 : t==2?1 : t==8?2 : t==3?12 : t==12?3 : t==5?8 : 1;
 	return t;
 }
 static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, uint32_t kp, bool first, float w, float* px, float* sx, float* al, int forced=-1)
 {
-	gAurFsSmear=0.0f;
+	gAurFsSmear=0.0f; gAurFsZa=0.0f;
 	if (df<0.0f || df>=8.0f) return;
 	float d=AurFsEdge(gi,n), d2=d*d;
 	float S=1.0f, st=1.0f, vis=1.0f, dx=0.0f;
 	int type;
-	if (first) type = AurFsR(k,60)<0.5f ? 10 : 11;   // a new line: sharp then a ghost frame, or a ghost frame first
+	if (first)                                        // a new line (reference: THE, LOSE, CHOP, AND, USE, WHEN)
+	{
+		float r=AurFsR(k,60);
+		type = r<0.3f?11 : r<0.47f?13 : r<0.67f?6 : r<0.82f?12 : 10;
+	}
 	else if (forced>=0) type=forced;
 	else
 	{
@@ -23353,14 +23359,26 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 		case 3: if (df<1.0f) vis=0.3f; else if (df<2.0f) vis=0.0f; break;
 		case 4: if (df<1.0f) vis = u < 0.25f+0.3f*AurFsR(k,63) ? 0.0f : 0.35f; else if (df<2.0f) vis=0.08f; break;
 		case 5: if (df<2.0f) { smear=true; if (df>=1.0f) sm*=0.8f; } else if (df<3.0f) vis=0.08f; break;
+		case 7: if (df<1.0f) smear=true; else if (df<2.0f) vis=0.0f; break;
+		case 8: if (df<2.0f) { smear=true; if (df>=1.0f) sm*=0.85f; } break;
+		case 9: { float d0=AurFsR(k,64)<0.5f?1.0f:2.0f; if (df>=d0 && df<d0+2.0f) { smear=true; if (df>=d0+1.0f) sm*=0.85f; } } break;
+		case 12: if (df>=1.0f && df<2.0f) vis=0.0f; break;
+		case 13:                                       // a mirrored white flash of the word, then a blank frame
+			if (df<1.0f) { float S=1.1f; *px+=(-bx*S-bx)*w; *sx*=1.0f+(-S-1.0f)*w; gAurFsWhite=w>0.5f; gAurFsZa=0.0f; return; }
+			if (df<2.0f) vis=0.0f;
+			break;
 		case 10: if (df>=1.0f && df<2.0f) vis=0.3f; break;
 		case 11: if (df<1.0f) vis=0.3f; break;
 		default: break;                                    // 6: lands clean
 	}
 	if (smear)
 	{
-		S=1.0f+(0.05f+0.06f*AurFsR(k,41))*sm;             // the line jumps wider...
-		st=1.03f+0.3f*sm*d2;                              // ...its ends the most
+		float za=(AurFsR(k,43)-0.5f)*1.6f;                // one end pulls harder (reference: AND smudged, the rest sharp)
+		float side=1.0f+za*(bx>=0.0f?1.0f:-1.0f);
+		if (side<0.2f) side=0.2f;
+		S=1.0f+(0.05f+0.06f*AurFsR(k,41))*sm*side;        // the line jumps wider...
+		st=1.0f+(0.03f+0.3f*sm*d2)*side;                  // ...its ends the most
+		gAurFsZa=za;
 		vis=std::min(vis,1.0f);
 		dx=lineJolt+(AurFsR(k*7U+(uint32_t)gi,42)-0.5f)*unit*0.01f*(1.0f+3.0f*d2);
 		gAurFsSmear=sm;
@@ -23378,9 +23396,9 @@ static bool AurFsIdle(int32_t F, int32_t gi, int32_t n, float unit, float bx, fl
 	// While a word holds, the reference mostly sits still, but now and then it blinks: a short burst
 	// (~8 frames) where single frames drop out completely ("AND" blinks off twice in six frames).
 	uint32_t win=(uint32_t)(F>>3)*2654435761U+17U;
-	bool burst=AurFsR(win,70)<0.2f;
+	bool burst=AurFsR(win,70)<0.07f;                       // the reference holds clean between words
 	float r=AurFsR((uint32_t)F*2246822519U+11U,71);
-	float pb=burst?0.22f:0.012f, pg=burst?0.18f:0.025f;
+	float pb=burst?0.12f:0.003f, pg=burst?0.15f:0.004f;
 	if (r<pb) { *al*=1.0f-w; return true; }                // a blank frame
 	if (r<pb+pg)                                           // a ghost frame, often with one end cut off
 	{
@@ -23416,6 +23434,11 @@ static void AurFsExit(float e, uint32_t q, int32_t gi, int32_t n, float unit, fl
 	// exit, all in plain white (from the reference): cut apart + knocked sideways -> a mirrored,
 	// blown-up copy (left-right, or upside down and stretched tall) -> sometimes bigger still -> gone
 	bool vflip=AurFsR(q,36)<0.35f;
+	if (AurFsR(q,38)<0.6f)                                // reference: 3 of 5 lines just blank on their last frame
+	{
+		if (e<1.0f) *al=0.0f;
+		*s2p=s2; return;
+	}
 	if (e>=2.0f && e<3.0f)
 	{
 		gAurFsWhite=true;
@@ -23570,12 +23593,13 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	if (dn<=1.0f)                                          // frame just before the next word
 	{
 		float r=AurFsR((uint32_t)k*131U+7U,33);
-		if (r<0.12f) { *al=0.0f; return; }
-		if (r<0.32f) { *al*=AurFsCut(gi,n,(uint32_t)k*131U+9U)?0.0f:0.3f; return; }   // AuraFX: a ghost just before the hit
+		if (r<0.18f) { *al=0.0f; return; }                                             // reference: a blank before 4 of 19 words
+		if (r<0.24f) { *al*=AurFsCut(gi,n,(uint32_t)k*131U+9U)?0.0f:0.3f; return; }   // ...and a ghost before 1
 	}
 	if (dk>=4.0f && dn>=2.0f && AurFsIdle(F, gi, n, unit, bx, 1.0f, px, &s2, al)) { *sx*=s2; return; }
 	// AuraFX: pick each word's reaction from the words themselves, in order, like an editor would
 	int typ=-1, prev=-1;
+	bool late=AurFsR(q,79)<0.3f;                           // this line lands words sharp and smears just after
 	for (int32_t i=i0+1;i<=k;i++)
 	{
 		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* cw=AurCapWordAt(c,i);
@@ -23583,7 +23607,7 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 		int32_t len=(cw&&cw->___w)?cw->___w->____stringLength:3;
 		int32_t gap=cw ? (nw ? AurFsFrame(AurFsCompT(ts,nw->___a))-AurFsFrame(AurFsCompT(ts,cw->___a))
 		                     : AurFsFrame(AurFsCompT(ts,end))-AurFsFrame(AurFsCompT(ts,cw->___a))) : 8;
-		typ=AurFsPick((uint32_t)i*2654435761U+3U, len, gap, i==i1, prev);
+		typ=AurFsPick((uint32_t)i*2654435761U+3U, len, gap, i==i1, prev, late);
 		prev=typ;
 	}
 	AurFsHit(gi, n, unit, bx, dk, (uint32_t)k*2654435761U+3U, (uint32_t)(k-1)*2654435761U+3U, k==i0, 1.0f, px, &s2, al, typ);
