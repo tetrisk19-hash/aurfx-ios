@@ -20068,6 +20068,15 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec_U3C_cctorU3Eb__50_20_mA7B30FC437
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
+// AuraFX: Flicker Stretch hit frames hand back a zoom-blurred copy of the text (see AurSmearBlit in __7)
+extern "C" RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* AurSmearBlit(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* src, float amount, float cu, float cv, void* key, float et);
+static void* AurSmearLook(void* ts, float* amt, float* cu, float* cv);
+static RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* AurSmearCur(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* tex)
+{
+	float a=0.0f, cu=0.5f, cv=0.5f;
+	if (!tex || !AurSmearLook(ts, &a, &cu, &cv) || a<=0.01f) return tex;
+	return AurSmearBlit(tex, a, cu, cv, ts, ts->___evalTime);
+}
 // Method Definition Index: 31447
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* TextSource_get_Current_mCB0AAC8406450FE7073206E5FAE15814F085B663 (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
@@ -20090,13 +20099,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4
 	}
 	{
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_2 = __this->___rt;
-		return L_2;
+		return AurSmearCur(__this, L_2);
 	}
 
 IL_0015:
 	{
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_3 = __this->___dressed;
-		return L_3;
+		return AurSmearCur(__this, L_3);
 	}
 }
 // Method Definition Index: 31448
@@ -23102,9 +23111,47 @@ static bool AurFsIs(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a)
 //  * the line leaves with a glitch: a faint / blank flicker, then a last frame with vertical bands of
 //    letters cut out and the line knocked sideways (or flipped mirrored), then gone.
 // df = frames (30 fps) since the hit, k = which hit (keeps each hit's randomness stable).
+// Per text layer: how much real zoom-blur smear this frame, and where the line sits (filled by Layout).
+struct AurSmearRec { void* ts; float amt; float minx, maxx, sumy; int cnt; float ux, uy; };
+static AurSmearRec gAurSmear[64];
+static AurSmearRec* AurSmearGet(void* ts, bool make)
+{
+	for (int i=0;i<64;i++) if (gAurSmear[i].ts==ts) return &gAurSmear[i];
+	if (!make) return NULL;
+	static int nx=0;
+	for (int i=0;i<64;i++) if (!gAurSmear[i].ts) { gAurSmear[i].ts=ts; return &gAurSmear[i]; }
+	AurSmearRec* r=&gAurSmear[nx]; nx=(nx+1)%64; memset(r,0,sizeof(*r)); r->ts=ts; return r;
+}
+static void AurSmearReset(void* ts)
+{
+	AurSmearRec* r=AurSmearGet(ts,false);
+	if (r) { r->amt=0.0f; r->cnt=0; r->sumy=0.0f; r->minx=1e9f; r->maxx=-1e9f; }
+}
+static void AurSmearGlyph(void* ts, float amt, float x, float y, float ux)
+{
+	if (amt<=0.0f) { AurSmearRec* r0=AurSmearGet(ts,false); if (!r0) return; }
+	AurSmearRec* r=AurSmearGet(ts,true);
+	if (r->cnt==0) { r->minx=1e9f; r->maxx=-1e9f; r->sumy=0.0f; }
+	if (amt>r->amt) r->amt=amt;
+	if (x<r->minx) r->minx=x;
+	if (x>r->maxx) r->maxx=x;
+	r->sumy+=y; r->cnt++; r->ux=ux; r->uy=5.0f;
+}
+static void* AurSmearLook(void* ts, float* amt, float* cu, float* cv)
+{
+	AurSmearRec* r=AurSmearGet(ts,false);
+	if (!r || r->cnt<=0 || r->amt<=0.0f) return NULL;
+	*amt=r->amt*11.0f;                                    // Radial Blur "Amount" at the strongest hit frame
+	float cx=0.5f*(r->minx+r->maxx), cy=r->sumy/(float)r->cnt;
+	*cu=0.5f+cx/(2.0f*(r->ux>0.001f?r->ux:5.0f));
+	*cv=0.5f+cy/(2.0f*r->uy);
+	return r;
+}
+static float gAurFsSmear=0.0f;   // set by AurFsHit for the glyph being laid out
 static inline float AurFsEdge(int32_t gi, int32_t n){ if (n<=1) return 0.0f; float u=2.0f*(float)gi/(float)(n-1)-1.0f; return u<0.0f?-u:u; }
 static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, bool first, float w, float* px, float* sx, float* al)
 {
+	gAurFsSmear=0.0f;
 	if (df<0.0f || df>=4.0f) return;
 	float d=AurFsEdge(gi,n), d2=d*d;
 	float S=1.0f, st=1.0f, vis=1.0f, dx=0.0f;
@@ -23117,19 +23164,21 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 	{
 		float r=AurFsR(k+(df>=1.0f?7U:0U),41);
 		S=1.10f+0.08f*r;
-		st=1.12f+(0.6f+0.7f*r)*d2;                       // ends smear the most
+		st=1.05f+(0.25f+0.3f*r)*d2;                      // ends smear the most (the zoom blur adds the rest)
 		vis=0.88f-0.3f*d2;
 		dx=(AurFsR(k*7U+(uint32_t)gi,42)-0.5f)*unit*0.012f*(1.0f+3.0f*d2);
+		gAurFsSmear=(df<1.0f?1.0f:0.8f)*(0.8f+0.4f*r);
 	}
 	else if (dbl ? df<3.0f : df<2.0f)
 	{
 		if (dbl) vis=0.1f;                                // near-blank frame after a double hit
-		else if (AurFsR(k,43)<0.6f) { S=1.06f; st=1.0f+0.3f*d2; vis=0.45f*(1.0f-0.85f*d2); }
+		else if (AurFsR(k,43)<0.6f) { S=1.06f; st=1.0f+0.3f*d2; vis=0.45f*(1.0f-0.85f*d2); gAurFsSmear=0.45f; }
 	}
 	float Sx=1.0f+(S-1.0f)*w;
 	*px+=(bx*(Sx-1.0f)+dx)*w;
 	*sx*=Sx*(1.0f+(st-1.0f)*w);
 	*al*=1.0f+(vis-1.0f)*w;
+	gAurFsSmear*=w;
 }
 // Glyphs inside 2-3 random vertical bands of the line vanish (the cut-out look on the way out).
 static bool AurFsBand(int32_t gi, int32_t n, uint32_t q)
@@ -23448,6 +23497,7 @@ IL_0062:
 
 IL_0066:
 	{
+		AurSmearReset(__this);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:227>
 		int32_t L_11 = __this->___width;
 		int32_t L_12 = __this->___height;
@@ -24856,8 +24906,10 @@ IL_09b8_1:
 
 IL_09d4:
 	{
-		float aurFsX=1.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
-		if (__this->___caps) AurCapFlickStretch(__this, V_19, V_58, V_17, V_18, V_55, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);
+		float aurFsX=1.0f; gAurFsSmear=0.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
+		float aurSm=gAurFsSmear; gAurFsSmear=0.0f;
+		if (__this->___caps) { AurCapFlickStretch(__this, V_19, V_58, V_17, V_18, V_55, V_48, V_9, V_3, &V_50, &aurFsX, &V_54); if (gAurFsSmear>aurSm) aurSm=gAurFsSmear; }
+		AurSmearGlyph(__this, aurSm, V_55, V_56, V_3);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:302>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_444 = V_49;
 		NullCheck(L_444);
