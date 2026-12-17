@@ -34354,8 +34354,10 @@ IL_00e9:
 	}
 }
 // Method Definition Index: 28748
+extern "C" int32_t g_aurTlDesel;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Select_mF3E26270AFF127881241966641F9D7A73407DF6D (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, int32_t ___0_i, const RuntimeMethod* method) 
 {
+	g_aurTlDesel = -1;
 	bool V_0 = false;
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:898>

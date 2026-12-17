@@ -23147,6 +23147,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_RegisterScrub_m0D61174D1
 	}
 }
 // Method Definition Index: 28862
+extern "C" int32_t g_aurTlDesel;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_RebuildTimeline_m79716384AAB0D854378D97E1EDC2435A0A29A540 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -23461,7 +23462,7 @@ IL_00e9:
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_34 = L_33->___row;
 		int32_t L_35 = V_1;
 		int32_t L_36 = __this->___sel;
-		if ((!(((uint32_t)L_35) == ((uint32_t)L_36))))
+		if ((!(((uint32_t)L_35) == ((uint32_t)L_36))) || L_36 == g_aurTlDesel)
 		{
 			G_B10_0 = _stringLiteralB71620C733E44991BE845B6E0C4D9177EE70446D;
 			G_B10_1 = L_34;
