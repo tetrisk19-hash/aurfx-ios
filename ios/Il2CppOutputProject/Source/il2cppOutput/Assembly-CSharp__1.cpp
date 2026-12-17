@@ -51671,8 +51671,94 @@ IL_0011:
 	}
 }
 // Method Definition Index: 28853
+// AuraFX: "Split Scenes" (layer panel): find the hard cuts in the selected video clip on a background
+// queue (AurScenesStart in AurPhone.mm), then split the clip at each one with the normal split.
+extern "C" void AurScenesStart(const char* url, double from, double to);
+extern "C" int AurScenesPoll(float* outTimes, int max);
+extern "C" float AurScenesProgress(void);
+static void* g_aurSceneCl = NULL;          // the button's closure: b__19 runs the scene split for it
+static bool g_aurSceneOn = false;
+static float g_aurSceneToastAt = 0.0f;
+static Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* g_aurSceneLayer = NULL;
+extern "C" bool AurSceneIs(void* cl) { return cl != NULL && cl == g_aurSceneCl; }
+extern "C" void AurSceneBegin(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c == NULL) return;
+	if (g_aurSceneOn) { AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Still finding scenes\xE2\x80\xA6"), NULL); return; }
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL);
+	if (l == NULL || !l->___videoSource || l->___videoUrl == NULL || l->___videoUrl->____stringLength == 0)
+	{
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Pick a video clip to split into scenes"), NULL);
+		return;
+	}
+	float sp = AurFXController_Speed_m21AFFB066595AB54F20F6FCD563C8C445912736F(c, l, NULL);
+	if (sp <= 0.01f) sp = 100.0f;
+	double from = l->___sourceOffset, to = l->___sourceOffset + (l->___outPoint - l->___inPoint) * sp / 100.0f;
+	std::string url;
+	{
+		const Il2CppChar* u = &l->___videoUrl->____firstChar; int32_t len = l->___videoUrl->____stringLength;
+		for (int32_t i = 0; i < len; i++)
+		{
+			uint32_t ch = u[i];
+			if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
+			if (ch < 0x80) url += (char)ch;
+			else if (ch < 0x800) { url += (char)(0xC0 | (ch >> 6)); url += (char)(0x80 | (ch & 0x3F)); }
+			else if (ch < 0x10000) { url += (char)(0xE0 | (ch >> 12)); url += (char)(0x80 | ((ch >> 6) & 0x3F)); url += (char)(0x80 | (ch & 0x3F)); }
+			else { url += (char)(0xF0 | (ch >> 18)); url += (char)(0x80 | ((ch >> 12) & 0x3F)); url += (char)(0x80 | ((ch >> 6) & 0x3F)); url += (char)(0x80 | (ch & 0x3F)); }
+		}
+	}
+	g_aurSceneOn = true; g_aurSceneLayer = l; g_aurSceneToastAt = 0.0f;
+	AurScenesStart(url.c_str(), from, to);
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Finding scenes\xE2\x80\xA6"), NULL);
+}
+static bool AurSceneTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (!g_aurSceneOn) return false;
+	static float cuts[2048];
+	int n = AurScenesPoll(cuts, 2048);
+	if (n == -1)
+	{
+		float now = Time_get_unscaledTime_mAF4040B858903E1325D1C65B8BF1AC61460B2503(NULL);
+		if (now > g_aurSceneToastAt) {
+			g_aurSceneToastAt = now + 2.0f;
+			char msg[64]; snprintf(msg, sizeof(msg), "Finding scenes\xE2\x80\xA6 %d%%", (int)(AurScenesProgress() * 100.0f));
+			AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(msg), NULL);
+		}
+		return false;
+	}
+	g_aurSceneOn = false;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL);
+	if (n <= 0 || l == NULL || l != g_aurSceneLayer)
+	{
+		g_aurSceneLayer = NULL;
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(n <= 0 ? "No scene cuts found in this clip" : "Select the clip again to split its scenes"), NULL);
+		return false;
+	}
+	g_aurSceneLayer = NULL;
+	float sp = AurFXController_Speed_m21AFFB066595AB54F20F6FCD563C8C445912736F(c, l, NULL);
+	if (sp <= 0.01f) sp = 100.0f;
+	float in0 = l->___inPoint, off0 = l->___sourceOffset;
+	float keepTime = c->___timeline->___time;
+	int made = 0;
+	for (int i = 0; i < n; i++)
+	{
+		float t = in0 + (cuts[i] - off0) * 100.0f / sp;
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* cur = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL);
+		if (cur == NULL) break;
+		float fps = c->___timeline->___fps > 1.0f ? c->___timeline->___fps : 30.0f;
+		if (t <= cur->___inPoint + 1.5f / fps || t >= cur->___outPoint - 1.5f / fps) continue;
+		c->___timeline->___time = t;
+		AurFXController_DuplicateAt_m2F4C9E62D7E2C38D6DD61F8272E3727B2A3B565D(c, c->___sel, (bool)1, NULL);
+		made++;
+	}
+	c->___timeline->___time = keepTime;
+	char msg[64]; snprintf(msg, sizeof(msg), made ? "Split into %d scenes \xC2\xB7 Undo takes it back" : "No scene cuts found in this clip", made + 1);
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(msg), NULL);
+	return made > 0;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_TimelinePanTick_m218AD80C8F81987157D6F562E9AE79D3402B00A9 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
+	if (AurSceneTick(__this)) return;   // AuraFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -93087,6 +93173,17 @@ IL_033e:
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_135, L_134, (intptr_t)((void*)U3CU3Ec__DisplayClass718_0_U3CPanelLayerU3Eb__19_m0923F45FD85A7D0A8AE47CA1D27428F37220CCF5_RuntimeMethod_var), NULL);
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_136;
 		L_136 = AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, L_133, _stringLiteral08708FB6268AD1D699A9BBB29BAD35FD96237A6C, L_135, (bool)0, (bool)0, (bool)0, NULL);
+		{
+			// AuraFX: Split Scenes button (b__19 checks AurSceneIs on its closure)
+			U3CU3Ec__DisplayClass718_0_t88085A42FC9D077E937602A037D0FDDFA30AA0AA* aurCl = (U3CU3Ec__DisplayClass718_0_t88085A42FC9D077E937602A037D0FDDFA30AA0AA*)il2cpp_codegen_object_new(U3CU3Ec__DisplayClass718_0_t88085A42FC9D077E937602A037D0FDDFA30AA0AA_il2cpp_TypeInfo_var);
+			U3CU3Ec__DisplayClass718_0__ctor_mB6544EF032B0719E053B41415BA54D63AF9CE7BC(aurCl, NULL);
+			aurCl->___U3CU3E4__this = __this;
+			Il2CppCodeGenWriteBarrier((void**)(&aurCl->___U3CU3E4__this), (void*)__this);
+			g_aurSceneCl = aurCl;
+			Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* aurA = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
+			Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(aurA, aurCl, (intptr_t)((void*)U3CU3Ec__DisplayClass718_0_U3CPanelLayerU3Eb__19_m0923F45FD85A7D0A8AE47CA1D27428F37220CCF5_RuntimeMethod_var), NULL);
+			AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, L_133, il2cpp_codegen_string_new_wrapper("Split Scenes"), aurA, (bool)0, (bool)0, (bool)0, NULL);
+		}
 		//<source_info:Assets/Scripts/AurFXPanels.cs:245>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_137 = V_3;
 		U3CU3Ec__DisplayClass718_0_t88085A42FC9D077E937602A037D0FDDFA30AA0AA* L_138 = V_0;

@@ -1232,3 +1232,86 @@ extern "C" void AurExportState(int on, float prog)
     if (!on && gExpOn && gExpLogF) fflush(gExpLogF);
     gExpOn = on; gExpProg = prog;
 }
+
+// ---------------------------------------------------------------- scene detection (AuraFX)
+// Finds hard cuts in a video between two source times, on a background queue. Each frame is sampled on a
+// 48x27 grid; a cut is a frame whose color histogram and pixel change both jump well above the recent
+// level. AurScenesPoll returns -1 while running, then the number of cut times (source seconds).
+static volatile int g_scState = 0;          // 0 idle, 1 running, 2 done
+static volatile float g_scProgress = 0.0f;
+static NSMutableArray<NSNumber*>* g_scCuts = nil;
+extern "C" float AurScenesProgress(void) { return g_scProgress; }
+extern "C" void AurScenesStart(const char* urlC, double from, double to)
+{
+    if (g_scState == 1 || !urlC) return;
+    NSString* s = [NSString stringWithUTF8String:urlC];
+    g_scState = 1; g_scProgress = 0; g_scCuts = [NSMutableArray array];
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        @autoreleasepool {
+            NSMutableArray<NSNumber*>* cuts = [NSMutableArray array];
+            AVURLAsset* asset = [AVURLAsset URLAssetWithURL:FileUrl(s) options:nil];
+            AVAssetTrack* tr = [[asset tracksWithMediaType:AVMediaTypeVideo] firstObject];
+            NSError* why = nil;
+            AVAssetReader* rd = tr ? [AVAssetReader assetReaderWithAsset:asset error:&why] : nil;
+            AVAssetReaderTrackOutput* out = tr ? [AVAssetReaderTrackOutput assetReaderTrackOutputWithTrack:tr
+                outputSettings:@{ (id)kCVPixelBufferPixelFormatTypeKey: @(kCVPixelFormatType_32BGRA) }] : nil;
+            double dur = CMTimeGetSeconds(asset.duration);
+            double a = MAX(0.0, from), b = (to > a && to < dur) ? to : dur;
+            if (rd && out && [rd canAddOutput:out]) {
+                out.alwaysCopiesSampleData = NO;
+                [rd addOutput:out];
+                rd.timeRange = CMTimeRangeMake(CMTimeMakeWithSeconds(a, 600000), CMTimeMakeWithSeconds(b - a, 600000));
+                if ([rd startReading]) {
+                    const int GW = 48, GH = 27, N = GW * GH;
+                    uint8_t prev[N * 3], cur[N * 3]; float hPrev[48], hCur[48];
+                    bool have = false; double lastCut = a; float recent = 0.05f;
+                    double lastT = a; float lastScore = 0;
+                    CMSampleBufferRef sb;
+                    while ((sb = [out copyNextSampleBuffer])) {
+                        double t = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sb));
+                        CVImageBufferRef pb = CMSampleBufferGetImageBuffer(sb);
+                        if (pb && CVPixelBufferLockBaseAddress(pb, kCVPixelBufferLock_ReadOnly) == kCVReturnSuccess) {
+                            const uint8_t* base = (const uint8_t*)CVPixelBufferGetBaseAddress(pb);
+                            size_t bpr = CVPixelBufferGetBytesPerRow(pb), w = CVPixelBufferGetWidth(pb), h = CVPixelBufferGetHeight(pb);
+                            memset(hCur, 0, sizeof(hCur));
+                            for (int y = 0; y < GH; y++) for (int x = 0; x < GW; x++) {
+                                const uint8_t* p = base + (size_t)((y + 0.5) * h / GH) * bpr + (size_t)((x + 0.5) * w / GW) * 4;
+                                int k = (y * GW + x) * 3;
+                                cur[k] = p[2]; cur[k + 1] = p[1]; cur[k + 2] = p[0];
+                                hCur[p[2] >> 4] += 1; hCur[16 + (p[1] >> 4)] += 1; hCur[32 + (p[0] >> 4)] += 1;
+                            }
+                            CVPixelBufferUnlockBaseAddress(pb, kCVPixelBufferLock_ReadOnly);
+                            if (have) {
+                                float hd = 0, pd = 0;
+                                for (int i = 0; i < 48; i++) hd += fabsf(hCur[i] - hPrev[i]);
+                                hd /= (float)(N * 3 * 2);            // 0..1
+                                for (int i = 0; i < N * 3; i++) pd += abs((int)cur[i] - (int)prev[i]);
+                                pd /= (float)(N * 3 * 255);          // 0..1
+                                float score = 0.6f * hd + 0.4f * pd * 2.0f;
+                                bool cut = score > 0.16f && score > recent * 4.0f && t - lastCut > 0.35;
+                                if (cut) { [cuts addObject:@(t)]; lastCut = t; }
+                                recent = recent * 0.85f + score * 0.15f;
+                                lastScore = score;
+                            }
+                            memcpy(prev, cur, sizeof(cur)); memcpy(hPrev, hCur, sizeof(hCur)); have = true;
+                        }
+                        CFRelease(sb);
+                        lastT = t;
+                        if (b > a) g_scProgress = (float)((t - a) / (b - a));
+                    }
+                    (void)lastT; (void)lastScore;
+                }
+            }
+            dispatch_async(dispatch_get_main_queue(), ^{ g_scCuts = cuts; g_scState = 2; });
+        }
+    });
+}
+extern "C" int AurScenesPoll(float* outTimes, int max)
+{
+    if (g_scState == 1) return -1;
+    if (g_scState != 2) return -2;
+    int n = 0;
+    for (NSNumber* v in g_scCuts) { if (n >= max) break; outTimes[n++] = v.floatValue; }
+    g_scState = 0; g_scCuts = nil;
+    return n;
+}

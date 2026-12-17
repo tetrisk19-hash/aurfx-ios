@@ -21911,8 +21911,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass718_0_U3CPanelLayer
 	}
 }
 // Method Definition Index: 30393
+extern "C" bool AurSceneIs(void* cl);
+extern "C" void AurSceneBegin(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass718_0_U3CPanelLayerU3Eb__19_m0923F45FD85A7D0A8AE47CA1D27428F37220CCF5 (U3CU3Ec__DisplayClass718_0_t88085A42FC9D077E937602A037D0FDDFA30AA0AA* __this, const RuntimeMethod* method) 
 {
+	if (AurSceneIs(__this)) { AurSceneBegin(__this->___U3CU3E4__this); return; }   // AuraFX: Split Scenes button
 	{
 		//<source_info:Assets/Scripts/AurFXPanels.cs:244>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
