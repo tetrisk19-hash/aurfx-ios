@@ -679,6 +679,9 @@
 		F7CD61133C0397A038C4AE09 /* AurVision.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = AurVision.mm; path = Libraries/Plugins/iOS/AurVision.mm; sourceTree = SOURCE_ROOT; };
 		F7F2599B7A76BDAC54FDCB60 /* UnityEngine.AndroidJNIModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AndroidJNIModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.AndroidJNIModule.cpp; sourceTree = SOURCE_ROOT; };
 		F828452E792C2569D9C775E5 /* Assembly-CSharp__1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp__1.cpp"; path = "Il2CppOutputProject/Source/il2cppOutput/Assembly-CSharp__1.cpp"; sourceTree = SOURCE_ROOT; };
+		AC09A7A7D225EE544140C17E /* Assembly-CSharp__1b.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp__1b.cpp"; path = "Il2CppOutputProject/Source/il2cppOutput/Assembly-CSharp__1b.cpp"; sourceTree = SOURCE_ROOT; };
+		F3378F79C3FED1EA4DA45E87 /* Assembly-CSharp__1c.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp__1c.cpp"; path = "Il2CppOutputProject/Source/il2cppOutput/Assembly-CSharp__1c.cpp"; sourceTree = SOURCE_ROOT; };
+		1FD29797F6E992114558A7B0 /* Assembly-CSharp__1d.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp__1d.cpp"; path = "Il2CppOutputProject/Source/il2cppOutput/Assembly-CSharp__1d.cpp"; sourceTree = SOURCE_ROOT; };
 		F848B392DAA96A64C479853F /* Generics__52.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__52.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__52.cpp; sourceTree = SOURCE_ROOT; };
 		F9F1230E7B00F6B2FFC7A8EB /* UnityEngine.Physics2DModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.Physics2DModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.Physics2DModule.cpp; sourceTree = SOURCE_ROOT; };
 		FA5CF3045C270E3EC6F027AB /* Il2CppCCFieldValuesTable.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppCCFieldValuesTable.c; path = Il2CppOutputProject/Source/il2cppOutput/Il2CppCCFieldValuesTable.c; sourceTree = SOURCE_ROOT; };
@@ -908,6 +911,9 @@
 				C40C9D5FB5363330524518CB /* Assembly-CSharp.cpp */,
 				359EA6DE6F0ADB889FC61B63 /* Assembly-CSharp_CodeGen.c */,
 				F828452E792C2569D9C775E5 /* Assembly-CSharp__1.cpp */,
+				AC09A7A7D225EE544140C17E /* Assembly-CSharp__1b.cpp */,
+				F3378F79C3FED1EA4DA45E87 /* Assembly-CSharp__1c.cpp */,
+				1FD29797F6E992114558A7B0 /* Assembly-CSharp__1d.cpp */,
 				E6A068D0AE38570B96122437 /* Assembly-CSharp__10.cpp */,
 				9C5F4A52C023FBEBCB9B9C51 /* Assembly-CSharp__11.cpp */,
 				DE35E560F61A1FC277AE3BDA /* Assembly-CSharp__12.cpp */,
