@@ -23155,7 +23155,10 @@ static void AurCapSplit(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 		for (size_t i = 0; i < lines.size(); i += per) g.push_back(std::make_pair(lines[i].first, lines[std::min(lines.size() - 1, i + per - 1)].second));
 		lines.swap(g);
 	}
-	float in0 = first->___inPoint, out0 = first->___outPoint;
+	// Word times are the layer's local time (TextSource.LocalTime = comp time - inPoint + sourceOffset), so a
+	// word at local w shows at comp time w + in0 - off0. Each line's layer keeps that mapping by moving its
+	// sourceOffset with its inPoint (it didn't, so lines showed the wrong words: blank, a flash, or late).
+	float in0 = first->___inPoint, out0 = first->___outPoint, off0 = first->___sourceOffset;
 	std::string base; if (baseName) AurU16ToU8(&baseName->____firstChar, baseName->____stringLength, base);
 	float fontSize = first->___text->___fontSize, posY = first->___posY ? first->___posY->___value : -0.24f;
 	CapStyle_t4B4F939892EE614293B07D3C070D742EC238EC8C* sty = ct->___style;
@@ -23164,12 +23167,14 @@ static void AurCapSplit(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 		int a = lines[k].first, b = lines[k].second;
 		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* wa = AurCapAt(ws, a); CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* wb = AurCapAt(ws, b);
 		if (wa == NULL || wb == NULL) continue;
-		float t0 = wa->___a, t1 = wb->___b;
+		float sh = in0 - off0;   // local word time -> comp time
+		float t0 = wa->___a + sh, t1 = wb->___b + sh;
 		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* wn = k + 1 < lines.size() ? AurCapAt(ws, lines[k + 1].first) : NULL;
-		float nextStart = wn ? wn->___a : out0;
+		float nextStart = wn ? wn->___a + sh : out0;
 		// shows from its first word until the next line starts (at most 0.7 s after its last word)
 		float lin = std::max(in0, t0 - 0.05f), lout = std::min(out0, std::max(t1 + 0.1f, std::min(nextStart, t1 + 0.7f)));
-		if (lout <= lin + 0.02f) lout = lin + 0.1f;
+		if (lout <= lin + 0.04f) lout = std::min(out0, lin + 0.3f);
+		if (lout <= lin) continue;
 		std::string text;
 		for (int i = a; i <= b; i++) { CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* w = AurCapAt(ws, i); if (w && w->___w) { if (!text.empty()) text += " "; AurU16ToU8(&w->___w->____firstChar, w->___w->____stringLength, text); } }
 		std::string nm = base + " " + std::to_string(k + 1) + " \xC2\xB7 " + AurU8Cut(text, 22);
@@ -23188,6 +23193,13 @@ static void AurCapSplit(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 		String_t* ln = il2cpp_codegen_string_new_wrapper(nm.c_str());
 		L->___name = ln; Il2CppCodeGenWriteBarrier((void**)(&L->___name), (void*)ln);
 		L->___inPoint = lin; L->___outPoint = lout;
+		L->___sourceOffset = lin - in0 + off0;
+		// the track hides a line 0.35 s after its last word; keep it up until the layer ends
+		if (t->___words != NULL && t->___words->____size > 0)
+		{
+			CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* lw = AurCapAt(t->___words, t->___words->____size - 1);
+			if (lw != NULL && lw->___b < lout - sh - 0.3f) lw->___b = lout - sh - 0.3f;
+		}
 	}
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AddCaptions_m7A0E3BFE313CA4768CE737E17C41CF31443A7153 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_src, List_1_t0D1A69B5B5D00D0F0CE21E964DD371128730854F* ___1_ws, String_t* ___2_name, int32_t ___3_per, int32_t ___4_anim, const RuntimeMethod* method) 
