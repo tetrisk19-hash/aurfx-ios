@@ -23158,36 +23158,77 @@ extern "C" bool AurTextPlainWhite(void* ts)
 	return r && r->white;
 }
 static inline float AurFsEdge(int32_t gi, int32_t n){ if (n<=1) return 0.0f; float u=2.0f*(float)gi/(float)(n-1)-1.0f; return u<0.0f?-u:u; }
-static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, bool first, float w, float* px, float* sx, float* al)
+// How a word reacts when it lands - picked per word at random so it never reads like a preset:
+// 0 clean pop, 1 smear frame, 2 smear then a short white run, 3 double smear + near-blank,
+// 4 lands a frame late (blank) maybe white, 5 the line goes white for a few frames.
+static int AurFsType(uint32_t k)
+{
+	float r=AurFsR(k,67);
+	return r<0.18f?0 : r<0.48f?1 : r<0.68f?2 : r<0.78f?3 : r<0.88f?4 : 5;
+}
+static void AurFsFlipFlash(float bx, float* px, float* sx);
+static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, uint32_t kp, bool first, float w, float* px, float* sx, float* al)
 {
 	gAurFsSmear=0.0f;
-	if (df<0.0f || df>=4.0f) return;
+	if (df<0.0f || df>=8.0f) return;
 	float d=AurFsEdge(gi,n), d2=d*d;
 	float S=1.0f, st=1.0f, vis=1.0f, dx=0.0f;
-	bool dbl=AurFsR(k,40)<0.3f;
-	if (first)
+	int type;
+	if (first) { float r=AurFsR(k,60); type = r<0.5f?10 : r<0.7f?11 : 12; }
+	else
 	{
-		if (df<1.0f) { S=1.04f; gAurFsWhite=true; if (AurFsR(k,44)<0.35f) gAurFsSY=-1.0f; }
+		type=AurFsType(k);
+		if (type==AurFsType(kp)) type=(type+1+(int)(AurFsR(k,61)*4.0f))%6;   // never the same reaction twice in a row
 	}
-	else if (df<1.0f || (dbl && df<2.0f))
+	float sm=0.55f+0.75f*AurFsR(k,62);                    // how hard this word hits
+	float lineJolt=(AurFsR(k,68)-0.5f)*unit*0.05f*sm;      // smear is not always centred
+	int wl=1+(int)(AurFsR(k,63)*3.0f);
+	bool smear=false, white=false;
+	switch (type)
 	{
-		float r=AurFsR(k+(df>=1.0f?7U:0U),41);
-		S=1.10f+0.08f*r;
-		st=1.05f+(0.25f+0.3f*r)*d2;                      // ends smear the most (the zoom blur adds the rest)
+		case 1: smear=df<1.0f; break;
+		case 2: if (df<1.0f) smear=true; else if (df<1.0f+(float)wl) white=true; break;
+		case 3: if (df<2.0f) { smear=true; if (df>=1.0f) sm*=0.8f; } else if (df<3.0f) vis=0.08f; break;
+		case 4: if (df<1.0f) vis=0.0f; else if (df<2.0f && AurFsR(k,64)<0.5f) white=true; break;
+		case 5: if (df<2.0f+(float)(int)(AurFsR(k,65)*5.0f)) white=true; break;
+		case 10: if (df<1.0f+(float)(int)(AurFsR(k,66)*5.0f)) white=true; break;
+		case 11: if (df<1.0f) { AurFsFlipFlash(bx, px, sx); return; } else if (df<2.0f) vis=0.0f; break;
+		default: break;
+	}
+	if (smear)
+	{
+		S=1.0f+(0.08f+0.08f*AurFsR(k,41))*sm;
+		st=1.03f+0.35f*sm*d2;                             // ends smear the most (the zoom blur adds the rest)
 		vis=0.88f-0.3f*d2;
-		dx=(AurFsR(k*7U+(uint32_t)gi,42)-0.5f)*unit*0.012f*(1.0f+3.0f*d2);
-		gAurFsSmear=(df<1.0f?1.0f:0.8f)*(0.8f+0.4f*r);
+		dx=lineJolt+(AurFsR(k*7U+(uint32_t)gi,42)-0.5f)*unit*0.012f*(1.0f+3.0f*d2);
+		gAurFsSmear=sm;
 	}
-	else if (dbl ? df<3.0f : df<2.0f)
-	{
-		if (dbl) vis=0.1f;                                // near-blank frame after a double hit
-		else if (AurFsR(k,43)<0.6f) { S=1.06f; st=1.0f+0.3f*d2; vis=1.0f-0.6f*d2; gAurFsWhite=true; gAurFsSmear=0.45f; }
-	}
+	if (white) { gAurFsWhite=true; vis*=1.0f-0.35f*d2*AurFsR(k,69); }
 	float Sx=1.0f+(S-1.0f)*w;
 	*px+=(bx*(Sx-1.0f)+dx)*w;
 	*sx*=Sx*(1.0f+(st-1.0f)*w);
 	*al*=1.0f+(vis-1.0f)*w;
 	gAurFsSmear*=w;
+}
+// Random glitches between words, not tied to any word: a blank frame, a short white run, or a light smear.
+// F = absolute frame number (30 fps) so they land at different moments in every line.
+static bool AurFsIdle(int32_t F, int32_t gi, int32_t n, float unit, float bx, float w, float* px, float* sx, float* al)
+{
+	for (int32_t j=0;j<4;j++)
+	{
+		uint32_t st0=(uint32_t)(F-j)*2246822519U+11U;
+		if (AurFsR(st0,70)>=0.045f) continue;
+		float r=AurFsR(st0,71);
+		int len = r<0.4f?1 : r<0.8f?2+(int)(AurFsR(st0,72)*3.0f) : 1;
+		if (j>=len) continue;
+		if (r<0.4f) { *al*=1.0f-w; return true; }
+		if (r<0.8f) { gAurFsWhite=true; return true; }
+		float sm=0.4f+0.4f*AurFsR(st0,73), S=1.0f+0.06f*sm;
+		*px+=bx*(S-1.0f)*w; *sx*=1.0f+(S*(1.0f+0.2f*sm*AurFsEdge(gi,n)*AurFsEdge(gi,n))-1.0f)*w;
+		gAurFsSmear=sm*w;
+		return true;
+	}
+	return false;
 }
 // The upside-down flash: the line blown up wide, flipped vertically, stretched tall, dropped down, in plain white.
 static void AurFsFlipFlash(float bx, float* px, float* sx)
@@ -23225,18 +23266,18 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	float t=TextSource_get_LocalTime_m2E429CA18BFE9A5802EE78886AFE4B7036D211B9(ts, NULL);
 	if (t<0.0f) t=0.0f;
 	float fr=t*30.0f;
-	// plain text has no word timings: faint flash on arrival, then a hit every 0.5-1.3 s
+	// plain text has no word timings: a reaction on arrival, then one every 0.25-1.3 s, plus random glitches
 	float h=0.0f; uint32_t k=0;
-	for (;;) { float nx=h+15.0f+24.0f*AurFsR(k,1); if (nx>fr) break; h=nx; k++; if (k>100000U) break; }
-	float nx=h+15.0f+24.0f*AurFsR(k,1);
+	for (;;) { float nx=h+8.0f+32.0f*AurFsR(k,1); if (nx>fr) break; h=nx; k++; if (k>100000U) break; }
+	float nx=h+8.0f+32.0f*AurFsR(k,1);
 	if (nx-fr<1.0f)                                        // frame before the next hit
 	{
 		float r=AurFsR(k+1U,20);
-		if (r<0.12f) { *al*=1.0f-w; return; }
-		if (r<0.24f) { AurFsFlipFlash(bx, px, sx); return; }
-		if (r<0.5f) { gAurFsWhite=true; *al*=1.0f-0.6f*AurFsEdge(gi,n)*w; return; }
+		if (r<0.1f) { *al*=1.0f-w; return; }
+		if (r<0.18f) { AurFsFlipFlash(bx, px, sx); return; }
 	}
-	AurFsHit(gi, n, unit, bx, fr-h, k*2654435761U+3U, k==0, w, px, sx, al);
+	if (fr-h>=4.0f && nx-fr>=2.0f && AurFsIdle((int32_t)fr, gi, n, unit, bx, w, px, sx, al)) return;
+	AurFsHit(gi, n, unit, bx, fr-h, k*2654435761U+3U, (k-1U)*2654435761U+3U, k==0, w, px, sx, al);
 }
 // Captions with the "Flicker Stretch" caption animation (anim 16): words build up one by one
 // (Word by Word timing), each new word hits the whole line, and the line glitches out at the end.
@@ -23292,10 +23333,11 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	if ((na-t)*30.0f<1.0f)                                 // frame just before the next word
 	{
 		float r=AurFsR((uint32_t)k*131U+7U,33);
-		if (r<0.15f) { *al=0.0f; return; }
-		if (r<0.45f) { gAurFsWhite=true; *al*=1.0f-0.6f*AurFsEdge(gi,n); return; }
+		if (r<0.12f) { *al=0.0f; return; }
+		if (r<0.3f) { gAurFsWhite=true; *al*=1.0f-0.6f*AurFsEdge(gi,n); return; }
 	}
-	AurFsHit(gi, n, unit, bx, (t-ka)*30.0f, (uint32_t)k*2654435761U+3U, k==i0, 1.0f, px, &s2, al);
+	if ((t-ka)*30.0f>=4.0f && (na-t)*30.0f>=2.0f && AurFsIdle((int32_t)floorf(t*30.0f), gi, n, unit, bx, 1.0f, px, &s2, al)) { *sx*=s2; return; }
+	AurFsHit(gi, n, unit, bx, (t-ka)*30.0f, (uint32_t)k*2654435761U+3U, (uint32_t)(k-1)*2654435761U+3U, k==i0, 1.0f, px, &s2, al);
 	*sx*=s2;
 }
 // Method Definition Index: 31463
