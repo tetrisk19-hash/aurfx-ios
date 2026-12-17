@@ -20621,9 +20621,11 @@ inline void AurCapSplit(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 		float t0 = wa->___a + sh, t1 = wb->___b + sh;
 		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* wn = k + 1 < lines.size() ? AurCapAt(ws, lines[k + 1].first) : NULL;
 		float nextStart = wn ? wn->___a + sh : out0;
-		// shows from its first word until the next line starts (at most 0.7 s after its last word)
+		float nextIn = wn ? std::max(in0, nextStart - 0.05f) : out0;   // when the next line's layer starts
+		// shows from its first word until the next line starts (at most 0.7 s after its last word), never past it
 		float lin = std::max(in0, t0 - 0.05f), lout = std::min(out0, std::max(t1 + 0.1f, std::min(nextStart, t1 + 0.7f)));
 		if (lout <= lin + 0.04f) lout = std::min(out0, lin + 0.3f);
+		if (lout > nextIn) lout = std::max(nextIn, lin + 0.05f);
 		if (lout <= lin) continue;
 		std::string text;
 		for (int i = a; i <= b; i++) { CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* w = AurCapAt(ws, i); if (w && w->___w) { if (!text.empty()) text += " "; AurU16ToU8(&w->___w->____firstChar, w->___w->____stringLength, text); } }
@@ -21503,6 +21505,57 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 		AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
 		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
 		AurLToast(c, "Pasted ", first != NULL ? first->___name : NULL);
+		return;
+	}
+	if (op == 'A')
+	{
+		// AuraFX: "Apply style to all captions" (like CapCut): this caption's font, look, size, colour, caption
+		// animation and position go to every caption layer, and caption layers stop overlapping in time
+		if (l == NULL || l->___text == NULL || l->___text->___caps == NULL) { AurLToast(c, "Not a caption layer", NULL); return; }
+		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+		TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* s = l->___text;
+		CapStyle_t4B4F939892EE614293B07D3C070D742EC238EC8C* ss = s->___caps->___style;
+		std::vector<Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*> caps;
+		int cnt = 0;
+		for (int i = 0; i < n; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L = AurLAt(layers, i);
+			if (L == NULL || L->___text == NULL || L->___text->___caps == NULL) continue;
+			caps.push_back(L);
+			if (L == l) continue;
+			TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* d = L->___text;
+			if (s->___look != NULL && d->___look != NULL && s->___look != d->___look)
+			{
+				memcpy((char*)d->___look + sizeof(RuntimeObject), (char*)s->___look + sizeof(RuntimeObject), sizeof(TextLook_tAD0670A9CD2BC53A72A6D4ADD618DDA83F6ABA6A) - sizeof(RuntimeObject));
+				Il2CppCodeGenWriteBarrier((void**)(&d->___look->___font), (void*)d->___look->___font);
+			}
+			d->___fontSize = s->___fontSize; d->___color = s->___color; d->___align = s->___align;
+			CapStyle_t4B4F939892EE614293B07D3C070D742EC238EC8C* ds = d->___caps->___style;
+			if (ss != NULL && ds != NULL && ss != ds) { ds->___anim = ss->___anim; ds->___per = ss->___per; ds->___upper = ss->___upper; ds->___bold = ss->___bold; ds->___hr = ss->___hr; ds->___hg = ss->___hg; ds->___hb = ss->___hb; }
+			d->___caps->___version++;
+			EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* sp[3] = { l->___posX, l->___posY, l->___scale };
+			EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* dp[3] = { L->___posX, L->___posY, L->___scale };
+			for (int j = 0; j < 3; j++)
+			{
+				if (sp[j] == NULL || dp[j] == NULL) continue;
+				if ((sp[j]->___keys != NULL && sp[j]->___keys->____size > 0) || (dp[j]->___keys != NULL && dp[j]->___keys->____size > 0)) continue;
+				dp[j]->___value = sp[j]->___value; dp[j]->___staticValue = sp[j]->___staticValue;
+			}
+			cnt++;
+		}
+		std::sort(caps.begin(), caps.end(), [](Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* a, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* b) { return a->___inPoint < b->___inPoint; });
+		int trimmed = 0;
+		for (size_t j = 0; j + 1 < caps.size(); j++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* a = caps[j]; Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* b = caps[j + 1];
+			if (a->___outPoint > b->___inPoint && b->___inPoint > a->___inPoint + 0.05f) { a->___outPoint = b->___inPoint; trimmed++; }
+		}
+		c->___inspectorDirty = (bool)1;
+		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+		char msg[96];
+		if (cnt == 0) snprintf(msg, sizeof msg, "This is the only caption layer");
+		else snprintf(msg, sizeof msg, trimmed > 0 ? "Applied to %d caption%s (overlaps fixed)" : "Applied to %d caption%s", cnt, cnt == 1 ? "" : "s");
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(msg), NULL);
 		return;
 	}
 	if (op == 'U')
@@ -25529,6 +25582,29 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_PickCaptionAnim_m0E7C561
 	}
 }
 // Method Definition Index: 28681
+// AuraFX: the reference edit's Flicker Stretch look: plain inverted Times New Roman in capitals, no outline
+// (TextSource.Layout squeezes it tall and narrow while Flicker Stretch is on)
+extern "C" void AurFsLookApply(void* p)
+{
+	TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts = (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F*)p;
+	if (ts == NULL || ts->___look == NULL) return;
+	TextLook_tAD0670A9CD2BC53A72A6D4ADD618DDA83F6ABA6A* k = ts->___look;
+	String_t* f = il2cpp_codegen_string_new_wrapper("Times New Roman");
+	k->___font = f; Il2CppCodeGenWriteBarrier((void**)(&k->___font), (void*)f);
+	k->___letterCase = 1; k->___bold = false; k->___italic = false;
+	k->___stroke = false; k->___shadow = false; k->___bg = false; k->___grad = false; k->___invert = true;
+	if (ts->___caps != NULL && ts->___caps->___style != NULL) { ts->___caps->___style->___upper = true; ts->___caps->___style->___bold = false; ts->___caps->___version++; }
+}
+// the caption animation picker (no layer at hand): give the layers using this caption track the look
+extern "C" void AurFsCapPicked(void* cp, void* ctp)
+{
+	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c = (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*)cp;
+	CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* ct = (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B*)ctp;
+	if (c == NULL || ct == NULL || ct->___style == NULL || ct->___style->___anim != 16 || c->___comp == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	int n = AurLCount(layers);
+	for (int i = 0; i < n; i++) { Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L = AurLAt(layers, i); if (L != NULL && L->___text != NULL && L->___text->___caps == ct) AurFsLookApply(L->___text); }
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_CaptionPanel_m409DAF8471BE1C1FCD61E7B52C4A74251E54E4EE (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___1_body, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -25620,6 +25696,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_CaptionPanel_m409DAF8471
 		L_4->___ct = L_8;
 		Il2CppCodeGenWriteBarrier((void**)(&L_4->___ct), (void*)L_8);
 		//<source_info:Assets/Scripts/AurFXCaptions.cs:216>
+		{   // AuraFX: CapCut-style "apply to all captions"
+			int32_t aurIdx = (__this->___comp != NULL) ? List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(__this->___comp->___layers, ___0_l, AUR_RMV(List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var)) : -1;
+			VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* aurG = AurFXController_PGrid_m50FC51E336C7DCCB4EF7F3C4F5EBD4014FEA4A9C(__this, ___1_body, NULL);
+			AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, aurG, il2cpp_codegen_string_new_wrapper("Apply style to all captions"), AurMenuAction(__this, "\x01LA", aurIdx), (bool)0, (bool)0, (bool)1, NULL);
+		}
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_9 = ___1_body;
 		AurFXController_Note_m06AFA3C7EA24B80FC838909BFB12972D9B9253A1(__this, L_9, _stringLiteral176BEFE2A0F92FE381E066080E73F6DC94069E4C, NULL);
 		//<source_info:Assets/Scripts/AurFXCaptions.cs:217>

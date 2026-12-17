@@ -20621,9 +20621,11 @@ inline void AurCapSplit(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 		float t0 = wa->___a + sh, t1 = wb->___b + sh;
 		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* wn = k + 1 < lines.size() ? AurCapAt(ws, lines[k + 1].first) : NULL;
 		float nextStart = wn ? wn->___a + sh : out0;
-		// shows from its first word until the next line starts (at most 0.7 s after its last word)
+		float nextIn = wn ? std::max(in0, nextStart - 0.05f) : out0;   // when the next line's layer starts
+		// shows from its first word until the next line starts (at most 0.7 s after its last word), never past it
 		float lin = std::max(in0, t0 - 0.05f), lout = std::min(out0, std::max(t1 + 0.1f, std::min(nextStart, t1 + 0.7f)));
 		if (lout <= lin + 0.04f) lout = std::min(out0, lin + 0.3f);
+		if (lout > nextIn) lout = std::max(nextIn, lin + 0.05f);
 		if (lout <= lin) continue;
 		std::string text;
 		for (int i = a; i <= b; i++) { CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* w = AurCapAt(ws, i); if (w && w->___w) { if (!text.empty()) text += " "; AurU16ToU8(&w->___w->____firstChar, w->___w->____stringLength, text); } }
@@ -31328,6 +31330,7 @@ IL_0287:
 	}
 }
 // Method Definition Index: 29069
+extern "C" void AurFsLookApply(void* p);   // AuraFX, Assembly-CSharp__1.cpp
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AddAnimator_m864F40C92C1058E75F890668BDC1545A95FDC618 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ___0_ts, int32_t ___1_preset, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -31393,7 +31396,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AddAnimator_m864F40C92C1
 		float L_12;
 		L_12 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_9, ((float)il2cpp_codegen_add(L_11, (1.0f))), NULL);
 		(&V_0)->___t1 = L_12;
-		if (___1_preset == 6) { (&V_0)->___a->___name = il2cpp_codegen_string_new_wrapper("Flicker Stretch"); Il2CppCodeGenWriteBarrier((void**)(&(&V_0)->___a->___name), (void*)(&V_0)->___a->___name); goto IL_01ec; }
+		if (___1_preset == 6) { AurFsLookApply(___0_ts); (&V_0)->___a->___name = il2cpp_codegen_string_new_wrapper("Flicker Stretch"); Il2CppCodeGenWriteBarrier((void**)(&(&V_0)->___a->___name), (void*)(&V_0)->___a->___name); goto IL_01ec; }
 		int32_t L_13 = ___1_preset;
 		switch (((int32_t)il2cpp_codegen_subtract(L_13, 1)))
 		{

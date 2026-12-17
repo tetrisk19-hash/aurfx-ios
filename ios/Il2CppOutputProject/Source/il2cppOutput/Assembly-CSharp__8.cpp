@@ -23305,6 +23305,19 @@ static void AurFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 	if (fr-h>=4.0f && nx-fr>=2.0f && AurFsIdle((int32_t)fr, gi, n, unit, bx, w, px, sx, al)) return;
 	AurFsHit(gi, n, unit, bx, fr-h, k*2654435761U+3U, (k-1U)*2654435761U+3U, k==0, w, px, sx, al);
 }
+// Flicker Stretch text is squeezed tall and narrow like the reference edit's captions
+static bool AurFsActive(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	if (ts->___caps && ts->___caps->___style && ts->___caps->___style->___anim==16) return true;
+	List_1_t5674606C2B0A43866799C7C108D9ADCF54E58DF7* L=ts->___animators;
+	if (!L) return false;
+	for (int32_t i=0;i<L->____size;i++)
+	{
+		TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a=*(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B**)il2cpp_array_addr_with_size((RuntimeArray*)L->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)i);
+		if (AurFsIs(a)) return true;
+	}
+	return false;
+}
 // Captions with the "Flicker Stretch" caption animation (anim 16): words build up one by one
 // (Word by Word timing), each new word hits the whole line, and the line glitches out at the end.
 static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float t, int32_t word, int32_t i0, int32_t i1, float bx, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
@@ -24975,6 +24988,7 @@ IL_09b8_1:
 
 IL_09d4:
 	{
+		float aurCx=AurFsActive(__this)?0.62f:1.0f; V_55*=aurCx;
 		float aurFsX=1.0f; gAurFsSmear=0.0f; gAurFsWhite=false; gAurFsSY=1.0f; gAurFsPY=0.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
 		float aurSm=gAurFsSmear; gAurFsSmear=0.0f;
 		if (__this->___caps) { AurCapFlickStretch(__this, V_19, V_58, V_17, V_18, V_55, V_48, V_9, V_3, &V_50, &aurFsX, &V_54); if (gAurFsSmear>aurSm) aurSm=gAurFsSmear; }
@@ -25021,7 +25035,7 @@ IL_09d4:
 		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 L_463;
 		L_463 = Vector3_op_Multiply_m87BA7C578F96C8E49BB07088DAAC4649F83B0353_inline(L_461, L_462, NULL);
 		NullCheck(L_460);
-		L_463.___x *= aurFsX; L_463.___y *= aurFsY;
+		L_463.___x *= aurFsX*aurCx; L_463.___y *= aurFsY;
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(L_460, L_463, NULL);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:305>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_464 = V_49;

@@ -20621,9 +20621,11 @@ inline void AurCapSplit(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 		float t0 = wa->___a + sh, t1 = wb->___b + sh;
 		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* wn = k + 1 < lines.size() ? AurCapAt(ws, lines[k + 1].first) : NULL;
 		float nextStart = wn ? wn->___a + sh : out0;
-		// shows from its first word until the next line starts (at most 0.7 s after its last word)
+		float nextIn = wn ? std::max(in0, nextStart - 0.05f) : out0;   // when the next line's layer starts
+		// shows from its first word until the next line starts (at most 0.7 s after its last word), never past it
 		float lin = std::max(in0, t0 - 0.05f), lout = std::min(out0, std::max(t1 + 0.1f, std::min(nextStart, t1 + 0.7f)));
 		if (lout <= lin + 0.04f) lout = std::min(out0, lin + 0.3f);
+		if (lout > nextIn) lout = std::max(nextIn, lin + 0.05f);
 		if (lout <= lin) continue;
 		std::string text;
 		for (int i = a; i <= b; i++) { CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* w = AurCapAt(ws, i); if (w && w->___w) { if (!text.empty()) text += " "; AurU16ToU8(&w->___w->____firstChar, w->___w->____stringLength, text); } }
