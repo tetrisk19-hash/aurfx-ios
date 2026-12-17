@@ -23238,7 +23238,29 @@ static int AurFsType(uint32_t k)
 	return r<0.12f?0 : r<0.30f?1 : r<0.55f?2 : r<0.67f?3 : r<0.77f?4 : 5;   // AuraFX: smears ~2/3 of words, like the reference
 }
 static void AurFsFlipFlash(float bx, float* px, float* sx);
-static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, uint32_t kp, bool first, float w, float* px, float* sx, float* al)
+// Editor-style choice for captions: the reaction a word gets depends on the word, like a hand-cut edit.
+//  len  = letters in the word, gap = frames until the next word lands (how long it holds),
+//  last = it ends the caption line, prev = the reaction the word before got.
+// Short filler words (TO, IS, MY) get a light touch; quick words only get a one-frame reaction;
+// long words that hold and the line's last word hit hardest; a big hit is sometimes followed by a clean word.
+static int AurFsPick(uint32_t k, int32_t len, int32_t gap, bool last, int prev)
+{
+	float r=AurFsR(k,67);
+	bool strongPrev = prev==2 || prev==5;
+	int t;
+	if (gap<4) t = r<0.3f?0 : r<0.75f?1 : 6;                                    // quick: one frame only
+	else if (len<=2) t = r<0.3f?3 : r<0.6f?4 : r<0.85f?0 : 1;                    // filler word: light
+	else if (last || (len>=5 && gap>=6)) t = r<0.45f?5 : r<0.85f?2 : 1;          // the big words
+	else t = (strongPrev && r<0.25f)?6 : r<0.45f?1 : r<0.7f?2 : r<0.85f?0 : 3;   // everything else
+	if (t==prev && t!=6)                                                         // never the same twice in a row
+	{
+		static const int alt[7]={1,2,1,0,3,2,1};
+		t=alt[t];
+		if (t==prev) t=0;
+	}
+	return t;
+}
+static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint32_t k, uint32_t kp, bool first, float w, float* px, float* sx, float* al, int forced=-1)
 {
 	gAurFsSmear=0.0f;
 	if (df<0.0f || df>=8.0f) return;
@@ -23246,6 +23268,7 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 	float S=1.0f, st=1.0f, vis=1.0f, dx=0.0f;
 	int type;
 	if (first) type = AurFsR(k,60)<0.5f ? 10 : 11;   // a new line: sharp then a ghost frame, or a ghost frame first
+	else if (forced>=0) type=forced;
 	else
 	{
 		type=AurFsType(k);
@@ -23265,7 +23288,7 @@ static void AurFsHit(int32_t gi, int32_t n, float unit, float bx, float df, uint
 		case 5: if (df<2.0f) { smear=true; if (df>=1.0f) sm*=0.8f; } else if (df<3.0f) vis=0.08f; break;
 		case 10: if (df>=1.0f && df<2.0f) vis=0.3f; break;
 		case 11: if (df<1.0f) vis=0.3f; break;
-		default: break;
+		default: break;                                    // 6: lands clean
 	}
 	if (smear)
 	{
@@ -23440,6 +23463,10 @@ static float AurFsRecenter(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F*
 }
 // Captions with the "Flicker Stretch" caption animation (anim 16): words build up one by one
 // (Word by Word timing), each new word hits the whole line, and the line glitches out at the end.
+static inline CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* AurCapWordAt(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c, int32_t i)
+{
+	return *(CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B**)il2cpp_array_addr_with_size((RuntimeArray*)c->___words->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)(i));
+}
 static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float t, int32_t word, int32_t i0, int32_t i1, float bx, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
 {
 	CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c=ts->___caps;
@@ -23480,7 +23507,19 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 		if (r<0.32f) { *al*=AurFsCut(gi,n,(uint32_t)k*131U+9U)?0.0f:0.3f; return; }   // AuraFX: a ghost just before the hit
 	}
 	if (dk>=4.0f && dn>=2.0f && AurFsIdle(F, gi, n, unit, bx, 1.0f, px, &s2, al)) { *sx*=s2; return; }
-	AurFsHit(gi, n, unit, bx, dk, (uint32_t)k*2654435761U+3U, (uint32_t)(k-1)*2654435761U+3U, k==i0, 1.0f, px, &s2, al);
+	// AuraFX: pick each word's reaction from the words themselves, in order, like an editor would
+	int typ=-1, prev=-1;
+	for (int32_t i=i0+1;i<=k;i++)
+	{
+		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* cw=AurCapWordAt(c,i);
+		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* nw=i<i1?AurCapWordAt(c,i+1):NULL;
+		int32_t len=(cw&&cw->___w)?cw->___w->____stringLength:3;
+		int32_t gap=cw ? (nw ? AurFsFrame(AurFsCompT(ts,nw->___a))-AurFsFrame(AurFsCompT(ts,cw->___a))
+		                     : AurFsFrame(AurFsCompT(ts,end))-AurFsFrame(AurFsCompT(ts,cw->___a))) : 8;
+		typ=AurFsPick((uint32_t)i*2654435761U+3U, len, gap, i==i1, prev);
+		prev=typ;
+	}
+	AurFsHit(gi, n, unit, bx, dk, (uint32_t)k*2654435761U+3U, (uint32_t)(k-1)*2654435761U+3U, k==i0, 1.0f, px, &s2, al, typ);
 	*sx*=s2;
 }
 // Method Definition Index: 31463
