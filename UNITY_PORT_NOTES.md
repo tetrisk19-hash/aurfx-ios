@@ -364,10 +364,11 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   the selection.
 
 ## Reference edits: Saitama CC, Saitama Pan, Thin Type / Big Flash / 3D Italic text
-- Colour: `LutEffect.Builtin` (`__10`) look 15 "Saitama" (17^3, red fastest): saturation x1.08, per-channel smoothstep
-  contrast (R .25-.74, G .27-.76, B .28-.78) so blacks crush and highlights blow out, deep blues kept in the dark
-  mids, cream highlights. Measured from the Saitama edit (about half the pixels near black, a fifth near white,
-  red-leaning dark mids). Effect Presets gets "Saitama CC" once (`AurFxPresetsSeeded`, `__1b`, flag
+- Colour: `LutEffect.Builtin` (`__10`) look 15 "Saitama" (17^3, red fastest): contrast on brightness
+  (smoothstep .22-.80 of 0.6 luma + 0.4 max channel, so saturated reds/blues stay bright), colour put back
+  mostly in the mids (skin and the yellow suit go pale cream like the edit), red-leaning dark mids, deep
+  blues, slightly warm highlights. Checked on official One Punch Man art against frames of the Saitama edit.
+  Effect Presets gets "Saitama CC" once (`AurFxPresetsSeeded`, `__1b`, flag
   `aur.saitamaCCAdded`): Apply Color LUT (Saitama) + Chromatic Aberration 1.2 + Add Grain 6/1.5.
 - Pan: `ClipAnim` loop 8 "Saitama Pan" (`AurSaitamaPan`, `__7`): scale x1.14, a steady drift over the clip
   (9% of the frame across, 3% down; less on clips under 0.5 s) plus handheld jitter (Perlin, 11 Hz, ±0.8% x,
