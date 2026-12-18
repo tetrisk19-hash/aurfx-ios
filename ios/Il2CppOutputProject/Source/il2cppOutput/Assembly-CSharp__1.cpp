@@ -47973,9 +47973,72 @@ IL_000f:
 	}
 }
 // Method Definition Index: 28816
+// AuraFX: tap guard. Every button goes through Tap's pointer-up (Assembly-CSharp__3), which calls AurTapRun.
+// Fast taps used to reach buttons whose sheet/panel had just been rebuilt, or two actions ran in one frame
+// on a half-updated UI; an error inside an action could leave the UI stuck or bring the app down.
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Time_get_frameCount_m4A42E558A71301A216BDC49EC402D62F19C79667 (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Debug_LogException_mAB3F4DC7297ED8FBB49DAA718B70E59A6B0171B0 (Exception_t* ___0_exception, const RuntimeMethod* method) ;
+static AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* g_aurCtl = NULL;   // set in Update
+static int32_t g_aurTapFrame = -1;
+static float g_aurTapT = -1.0f;
+static int g_aurTapDepth = 0;
+float g_aurLastInputT = -100.0f;   // last tap or touch (realtime), drives the frame rate
+void AurTapRun(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* a)
+{
+	if (a == NULL) return;
+	float t = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	g_aurLastInputT = t;
+	// the button was removed from the screen (its sheet closed or its panel was rebuilt): ignore
+	if (e != NULL && VisualElement_get_panel_m44AEFA3041785E57641AA3F895D11215C841BED1(e, NULL) == NULL) return;
+	// one action at a time: not inside another action, not twice in one frame, not within 60 ms
+	if (g_aurTapDepth > 0) return;
+	int32_t fr = Time_get_frameCount_m4A42E558A71301A216BDC49EC402D62F19C79667(NULL);
+	if (fr == g_aurTapFrame) return;
+	if (g_aurTapT >= 0.0f && t >= g_aurTapT && t - g_aurTapT < 0.06f) return;
+	g_aurTapFrame = fr; g_aurTapT = t;
+	g_aurTapDepth++;
+	try
+	{
+		Action_Invoke_m7126A54DACA72B845424072887B5F3A51FC3808E_inline(a, NULL);
+	}
+	catch (Il2CppExceptionWrapper& ex)
+	{
+		// keep the app alive: log it, resync the timeline/inspector with the project, tell the user
+		Debug_LogException_mAB3F4DC7297ED8FBB49DAA718B70E59A6B0171B0((Exception_t*)ex.ex, NULL);
+		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c = g_aurCtl;
+		if (c != NULL)
+		{
+			c->___timelineDirty = true;
+			c->___inspectorDirty = true;
+			AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("That didn't work, try again"), NULL);
+		}
+	}
+	g_aurTapDepth--;
+}
+
+// AuraFX: frame rate. 120 fps while you touch, scroll or tap (ProMotion phones; others stay at their max),
+// back to 60 when idle, playing or exporting. The preview itself still renders at most ~60 times a second
+// (see the cap at the render in Update), so the UI gets smoother without doubling the GPU work.
+static int32_t g_aurFps = 60;
+static float g_aurLastRenderRT = -1.0f;
+extern "C" volatile int g_aurLowMem;   // set by iOS memory warnings (Classes/UnityAppController.mm)
+extern "C" void il2cpp_gc_collect(int maxGenerations);
+static void AurFrameTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	// low on memory: a full collection now, so iOS doesn't close the app
+	if (g_aurLowMem) { g_aurLowMem = 0; il2cpp_gc_collect(2); }
+	if (s_aurInFast) return;   // the opening logo runs its own 120 fps
+	float t = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	bool touching = c->___downPtrs != NULL && HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_inline(c->___downPtrs, HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_RuntimeMethod_var) > 0;
+	if (touching) g_aurLastInputT = t;
+	bool playing = c->___timeline != NULL && c->___timeline->___playing;
+	int32_t want = (!playing && !c->___exporting && t - g_aurLastInputT < 2.5f) ? 120 : 60;
+	if (want != g_aurFps) { g_aurFps = want; Application_set_targetFrameRate_mB90EEA60DAE55CD71C38D4B7DFDBE2B34EA6B46F(want, NULL); }
+}
 extern "C" float g_aurCompFps;   // Flicker Stretch counts in the open comp's frames (Assembly-CSharp__8)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Update_m099FB334118B06C55A00B06C0A98DEC54CF5CBB2 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
+	g_aurCtl = __this;   // AuraFX: tap guard
 	AurExportWatch(__this);   // AurFX
 	AurPinTick();   // AurFX
 	static bool s_Il2CppMethodInitialized;
@@ -48019,6 +48082,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Update_m099FB334118B06C5
 		s_Il2CppMethodInitialized = true;
 	}
 	if (__this->___comp != NULL && __this->___comp->___fps >= 1.0f) g_aurCompFps = __this->___comp->___fps;   // AuraFX
+	AurFrameTick(__this);   // AuraFX: 120 fps while touching
 	float V_0 = 0.0f;
 	float V_1 = 0.0f;
 	float V_2 = 0.0f;
@@ -49994,6 +50058,15 @@ IL_09e1:
 	}
 
 IL_09f3:
+	{
+		// AuraFX: at 120 fps the preview still renders at most ~60 times a second (not while exporting)
+		if (!__this->___exporting && g_aurFps > 60)
+		{
+			float aurRT = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+			if (g_aurLastRenderRT >= 0.0f && aurRT >= g_aurLastRenderRT && aurRT - g_aurLastRenderRT < 0.0155f) goto IL_0ac1;
+			g_aurLastRenderRT = aurRT;
+		}
+	}
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:1909>
 		RuntimeObject* L_365;

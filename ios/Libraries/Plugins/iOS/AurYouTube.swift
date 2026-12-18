@@ -28,6 +28,15 @@ func AurYTFetch(_ linkC: UnsafePointer<CChar>, _ dirC: UnsafePointer<CChar>, _ c
 
 private struct AurYTFail: Error { let text: String }
 
+/// bytes finished so far and the file size, shared with the progress ticker
+private final class AurYTCount
+{
+    private let lock = NSLock()
+    private var pos: Int64 = 0, total: Int64 = -1
+    func set(_ p: Int64, _ t: Int64) { lock.lock(); pos = p; total = t; lock.unlock() }
+    func get() -> (Int64, Int64) { lock.lock(); defer { lock.unlock() }; return (pos, total) }
+}
+
 private enum AurYT
 {
     static let session: URLSession = {
@@ -100,15 +109,37 @@ private enum AurYT
     }
 
     /// YouTube slows down whole-file downloads, so fetch it in ~9 MB pieces.
-    static func download(_ u: URL, to file: URL, label: String, say: (String) -> Void) async throws
+    /// progress for the download card (AurPhone.mm): "\u{1}label\tbytes\ttotal"
+    static func prog(_ label: String, _ pos: Int64, _ total: Int64) -> String { "\u{1}\(label)\t\(pos)\t\(total)" }
+
+    /// bytes of the piece being fetched right now, so the bar moves between pieces too
+    static func liveBytes() async -> Int64
+    {
+        let tasks: [URLSessionTask] = await withCheckedContinuation { c in AurYT.session.getAllTasks { c.resume(returning: $0) } }
+        return tasks.filter { $0.state == .running }.reduce(Int64(0)) { $0 + $1.countOfBytesReceived }
+    }
+
+    static func download(_ u: URL, to file: URL, label: String, say: @escaping (String) -> Void) async throws
     {
         FileManager.default.createFile(atPath: file.path, contents: nil)
         let h = try FileHandle(forWritingTo: file)
         defer { try? h.close() }
         let chunk: Int64 = 9 * 1024 * 1024
         var pos: Int64 = 0, total: Int64 = -1
-        var lastSay = Date.distantPast
-        say(label + "…")
+        let done = AurYTCount()
+        say(prog(label, 0, -1))
+        let ticker = Task.detached {
+            while !Task.isCancelled
+            {
+                try? await Task.sleep(nanoseconds: 250_000_000)
+                if Task.isCancelled { break }
+                let (p, t) = done.get()
+                let live = await AurYT.liveBytes()
+                if Task.isCancelled { break }
+                say(AurYT.prog(label, p + live, t))
+            }
+        }
+        defer { ticker.cancel() }
         while total < 0 || pos < total
         {
             var rq = URLRequest(url: u)
@@ -137,12 +168,8 @@ private enum AurYT
             if r.statusCode == 200 { break }   // the server sent the whole file at once
             if total < 0, let cr = r.value(forHTTPHeaderField: "Content-Range"), let slash = cr.lastIndex(of: "/"),
                let t = Int64(cr[cr.index(after: slash)...]) { total = t }
+            done.set(pos, total)
             if total < 0 && Int64(d.count) < chunk { break }
-            if Date().timeIntervalSince(lastSay) > 1.5, total > 0
-            {
-                lastSay = Date()
-                say("\(label)… \(Int(Double(pos) * 100 / Double(total)))%  (\(pos / 1_048_576) of \(total / 1_048_576) MB)")
-            }
         }
         if pos == 0 { throw AurYTFail(text: "YouTube sent an empty file") }
     }

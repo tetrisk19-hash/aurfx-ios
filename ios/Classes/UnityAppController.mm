@@ -674,8 +674,11 @@ UNITY_EXPORT extern "C" void UnityCleanupTrampoline()
     _didResignActive = true;
 }
 
+extern "C" volatile int g_aurLowMem;   // AuraFX: the editor frees memory on its next frame (Assembly-CSharp__1 Update)
+volatile int g_aurLowMem = 0;
 - (void)applicationDidReceiveMemoryWarning:(UIApplication*)application
 {
+    g_aurLowMem = 1;
     UnityLowMemory();
 }
 

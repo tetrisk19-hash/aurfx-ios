@@ -64450,3 +64450,19 @@ IL2CPP_MANAGED_FORCE_INLINE IL2CPP_METHOD_ATTR void Bounds_SetMinMax_m42AF5C7723
 		return;
 	}
 }
+// AuraFX: a label whose text wraps inside its own background (toasts): normal white-space, at most 88% of
+// the screen wide, centred text, height grows with the lines. Called from Assembly-CSharp__1b (Toast).
+extern "C" void AurLabelWrap(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e)
+{
+	if (e == NULL) return;
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = (InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165*)VisualElement_get_style_mDCFF8D835BE0AFE412905E108F48B32A83734224(e, NULL);
+	if (st == NULL) return;
+	StyleEnum_1_t51D7E66C8AB4DE362954A97F01141AD6D749CAE2 ws; ws.___m_Value = 0; ws.___m_Keyword = 0;          // WhiteSpace.Normal
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_whiteSpace_mDAA1D5B80940FD98D8E1E8D7BC51CCF7991E9BAB(st, ws, NULL);
+	StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 mw; mw.___m_Value.___m_Value = 88.0f; mw.___m_Value.___m_Unit = 1; mw.___m_Keyword = 0;   // 88 %
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_maxWidth_m0C4D1BF06392C338AED7814FDB16BDDAD8312FDA(st, mw, NULL);
+	StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 h; h.___m_Value.___m_Value = 0.0f; h.___m_Value.___m_Unit = 0; h.___m_Keyword = 2;   // auto
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_height_m41FF7D029DBA3CD18A48CA727BDFBB50154A3B32(st, h, NULL);
+	StyleEnum_1_t2F8C00EB33835C80CE2797790C7B05012C4B545D ta; ta.___m_Value = 4; ta.___m_Keyword = 0;          // TextAnchor.MiddleCenter
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_unityTextAlign_mC75656758E79A1E9B83B237FE3027139899B36A3(st, ta, NULL);
+}

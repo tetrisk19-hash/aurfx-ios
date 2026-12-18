@@ -11546,6 +11546,7 @@ IL_0044:
 	}
 }
 // Method Definition Index: 29769
+void AurTapRun(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* a);   // AuraFX (Assembly-CSharp__1)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass180_0_U3CTapU3Eb__2_m2E5F2E09E5183BA47D5A7F3889ED8F4E51763508 (U3CU3Ec__DisplayClass180_0_t56CB1758E969BF17C63F5FA435D0AA810E33992D* __this, PointerUpEvent_tCE779E8B94675B6A2758B82F6A84771CB26913D9* ___0_ev, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -11612,8 +11613,7 @@ IL_0019:
 		EventBase_StopPropagation_mEFC7E5AB7164157065FF19064A6ADCBB0D8AF6FB(L_9, NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:314>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_10 = __this->___a;
-		NullCheck(L_10);
-		Action_Invoke_m7126A54DACA72B845424072887B5F3A51FC3808E_inline(L_10, NULL);
+		AurTapRun(__this->___e, L_10);   // AuraFX: guarded tap (Assembly-CSharp__1)
 	}
 
 IL_005d:

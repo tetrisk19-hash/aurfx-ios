@@ -98,6 +98,270 @@ static UIViewController* TopController()
     return vc;
 }
 
+// ---------------------------------------------------------------- download card
+// One card at the top of the screen that stays up for the whole download (YouTube, links, the speech model,
+// iCloud Photos): a title, a detail line, a live bar with percent, MB, speed and time left. The text wraps
+// inside the card (it never runs past the background). Touches pass through while it works; a failed
+// download stays a few seconds and can be tapped away. Every call is safe from any thread.
+@interface AurHudBar : UIView
+@property (nonatomic) double frac;   // < 0: still working, size unknown (a sliding segment)
+@property (nonatomic, strong) UIView* fill;
+@end
+@implementation AurHudBar
+- (instancetype)initWithFrame:(CGRect)f
+{
+    if ((self = [super initWithFrame:f]))
+    {
+        self.backgroundColor = [UIColor colorWithWhite:1 alpha:0.14];
+        self.layer.cornerRadius = 3; self.clipsToBounds = YES;
+        _fill = [UIView new]; _fill.layer.cornerRadius = 3;
+        _fill.backgroundColor = [UIColor colorWithRed:0.62 green:0.45 blue:1.0 alpha:1];
+        [self addSubview:_fill];
+        _frac = -1;
+    }
+    return self;
+}
+- (void)setFrac:(double)f
+{
+    BOOL wasRunning = _frac < 0;
+    _frac = f;
+    if (f >= 0 && wasRunning) [_fill.layer removeAnimationForKey:@"run"];
+    [self setNeedsLayout];
+    if (f >= 0 && !wasRunning) [UIView animateWithDuration:0.3 delay:0 options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionCurveEaseOut animations:^{ [self layoutIfNeeded]; } completion:nil];
+}
+- (void)layoutSubviews
+{
+    [super layoutSubviews];
+    CGSize s = self.bounds.size;
+    if (s.width <= 0) return;
+    if (_frac >= 0) { _fill.frame = CGRectMake(0, 0, s.width * MIN(1.0, MAX(0.0, _frac)), s.height); return; }
+    _fill.frame = CGRectMake(0, 0, s.width * 0.3, s.height);
+    if (![_fill.layer animationForKey:@"run"])
+    {
+        CABasicAnimation* a = [CABasicAnimation animationWithKeyPath:@"position.x"];
+        a.fromValue = @(-s.width * 0.15); a.toValue = @(s.width * 1.15);
+        a.duration = 1.15; a.repeatCount = HUGE_VALF;
+        a.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
+        [_fill.layer addAnimation:a forKey:@"run"];
+    }
+}
+@end
+
+static UIView* gHud; static UILabel *gHudTitle, *gHudDetail, *gHudPct; static AurHudBar* gHudBar;
+static UIActivityIndicatorView* gHudSpin; static UIImageView* gHudIcon;
+static NSString* gHudKey; static double gHudLastT, gHudSpeed; static long long gHudLastPos, gHudShown;
+static int gHudGen;   // bumps on every show, so an old hide timer leaves a new download alone
+
+static UIWindow* HudWindow(void)
+{
+    UIWindow* win = nil;
+    for (UIScene* sc in [UIApplication sharedApplication].connectedScenes)
+    {
+        if (![sc isKindOfClass:[UIWindowScene class]]) continue;
+        for (UIWindow* w in ((UIWindowScene*)sc).windows) if (w.isKeyWindow || !win) win = w;
+    }
+    return win;
+}
+
+static void HudBuild(void)   // main thread
+{
+    UIWindow* win = HudWindow();
+    if (!win) return;
+    if (gHud && gHud.window == win) { [win bringSubviewToFront:gHud]; return; }
+    [gHud removeFromSuperview];
+    UIView* card = [UIView new];
+    card.translatesAutoresizingMaskIntoConstraints = NO;
+    card.layer.shadowColor = UIColor.blackColor.CGColor; card.layer.shadowOpacity = 0.35;
+    card.layer.shadowRadius = 18; card.layer.shadowOffset = CGSizeMake(0, 6);
+    card.userInteractionEnabled = NO;
+    UIVisualEffectView* blur = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemChromeMaterialDark]];
+    blur.translatesAutoresizingMaskIntoConstraints = NO;
+    blur.layer.cornerRadius = 18; blur.layer.cornerCurve = kCACornerCurveContinuous; blur.clipsToBounds = YES;
+    blur.layer.borderWidth = 0.5; blur.layer.borderColor = [UIColor colorWithWhite:1 alpha:0.12].CGColor;
+    [card addSubview:blur];
+    UIView* c = blur.contentView;
+
+    gHudSpin = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
+    gHudSpin.color = UIColor.whiteColor; gHudSpin.translatesAutoresizingMaskIntoConstraints = NO;
+    gHudIcon = [UIImageView new]; gHudIcon.translatesAutoresizingMaskIntoConstraints = NO;
+    gHudIcon.contentMode = UIViewContentModeScaleAspectFit; gHudIcon.hidden = YES;
+    gHudTitle = [UILabel new]; gHudTitle.translatesAutoresizingMaskIntoConstraints = NO;
+    gHudTitle.font = [UIFont systemFontOfSize:15 weight:UIFontWeightSemibold]; gHudTitle.textColor = UIColor.whiteColor;
+    gHudTitle.numberOfLines = 2; gHudTitle.lineBreakMode = NSLineBreakByWordWrapping;
+    gHudPct = [UILabel new]; gHudPct.translatesAutoresizingMaskIntoConstraints = NO;
+    gHudPct.font = [UIFont monospacedDigitSystemFontOfSize:15 weight:UIFontWeightBold]; gHudPct.textColor = UIColor.whiteColor;
+    gHudPct.textAlignment = NSTextAlignmentRight;
+    [gHudPct setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+    [gHudPct setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+    [gHudTitle setContentCompressionResistancePriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+    gHudDetail = [UILabel new]; gHudDetail.translatesAutoresizingMaskIntoConstraints = NO;
+    gHudDetail.font = [UIFont monospacedDigitSystemFontOfSize:12.5 weight:UIFontWeightRegular];
+    gHudDetail.textColor = [UIColor colorWithWhite:1 alpha:0.72];
+    gHudDetail.numberOfLines = 4; gHudDetail.lineBreakMode = NSLineBreakByWordWrapping;
+    gHudBar = [AurHudBar new]; gHudBar.translatesAutoresizingMaskIntoConstraints = NO;
+    for (UIView* v in @[gHudSpin, gHudIcon, gHudTitle, gHudPct, gHudDetail, gHudBar]) [c addSubview:v];
+
+    UILayoutGuide* safe = win.safeAreaLayoutGuide;
+    NSLayoutConstraint* wide = [card.widthAnchor constraintEqualToAnchor:win.widthAnchor constant:-24];
+    wide.priority = UILayoutPriorityDefaultHigh;
+    [win addSubview:card];
+    [NSLayoutConstraint activateConstraints:@[
+        [card.topAnchor constraintEqualToAnchor:safe.topAnchor constant:8],
+        [card.centerXAnchor constraintEqualToAnchor:win.centerXAnchor],
+        [card.widthAnchor constraintLessThanOrEqualToConstant:440], wide,
+        [blur.topAnchor constraintEqualToAnchor:card.topAnchor], [blur.bottomAnchor constraintEqualToAnchor:card.bottomAnchor],
+        [blur.leadingAnchor constraintEqualToAnchor:card.leadingAnchor], [blur.trailingAnchor constraintEqualToAnchor:card.trailingAnchor],
+        [gHudSpin.leadingAnchor constraintEqualToAnchor:c.leadingAnchor constant:16],
+        [gHudSpin.centerYAnchor constraintEqualToAnchor:gHudTitle.firstBaselineAnchor constant:-5],
+        [gHudSpin.widthAnchor constraintEqualToConstant:22], [gHudSpin.heightAnchor constraintEqualToConstant:22],
+        [gHudIcon.centerXAnchor constraintEqualToAnchor:gHudSpin.centerXAnchor], [gHudIcon.centerYAnchor constraintEqualToAnchor:gHudSpin.centerYAnchor],
+        [gHudIcon.widthAnchor constraintEqualToConstant:22], [gHudIcon.heightAnchor constraintEqualToConstant:22],
+        [gHudTitle.topAnchor constraintEqualToAnchor:c.topAnchor constant:14],
+        [gHudTitle.leadingAnchor constraintEqualToAnchor:gHudSpin.trailingAnchor constant:12],
+        [gHudPct.leadingAnchor constraintGreaterThanOrEqualToAnchor:gHudTitle.trailingAnchor constant:10],
+        [gHudPct.trailingAnchor constraintEqualToAnchor:c.trailingAnchor constant:-16],
+        [gHudPct.firstBaselineAnchor constraintEqualToAnchor:gHudTitle.firstBaselineAnchor],
+        [gHudDetail.topAnchor constraintEqualToAnchor:gHudTitle.bottomAnchor constant:3],
+        [gHudDetail.leadingAnchor constraintEqualToAnchor:gHudTitle.leadingAnchor],
+        [gHudDetail.trailingAnchor constraintEqualToAnchor:c.trailingAnchor constant:-16],
+        [gHudBar.topAnchor constraintEqualToAnchor:gHudDetail.bottomAnchor constant:10],
+        [gHudBar.leadingAnchor constraintEqualToAnchor:gHudTitle.leadingAnchor],
+        [gHudBar.trailingAnchor constraintEqualToAnchor:c.trailingAnchor constant:-16],
+        [gHudBar.heightAnchor constraintEqualToConstant:6],
+        [gHudBar.bottomAnchor constraintEqualToAnchor:c.bottomAnchor constant:-15],
+    ]];
+    card.alpha = 0; card.transform = CGAffineTransformMakeTranslation(0, -24);
+    gHud = card;
+}
+
+@interface AurHudTap : NSObject
+- (void)tapped;
+@end
+static void HudHideNow(int gen);
+@implementation AurHudTap
+- (void)tapped { HudHideNow(gHudGen); }
+@end
+static AurHudTap* gHudTapper;
+
+static void HudShowCard(void)   // main thread
+{
+    [gHud.layer removeAllAnimations];
+    if (gHud.alpha < 1)
+        [UIView animateWithDuration:0.32 delay:0 usingSpringWithDamping:0.82 initialSpringVelocity:0.4
+            options:UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction
+            animations:^{ gHud.alpha = 1; gHud.transform = CGAffineTransformIdentity; } completion:nil];
+}
+
+static void HudHideNow(int gen)   // main thread
+{
+    if (!gHud || gen != gHudGen) return;
+    UIView* card = gHud;
+    card.userInteractionEnabled = NO;
+    [UIView animateWithDuration:0.25 delay:0 options:UIViewAnimationOptionBeginFromCurrentState animations:^{
+        card.alpha = 0; card.transform = CGAffineTransformMakeTranslation(0, -24);
+    } completion:nil];
+    gHudKey = nil;
+}
+
+static void HudSet(NSString* title, NSString* detail, double frac, NSString* pct, int state)   // main thread; state 0 working, 1 done, 2 failed
+{
+    HudBuild();
+    if (!gHud) return;
+    gHudTitle.text = title ?: @"";
+    gHudDetail.text = detail ?: @"";
+    gHudDetail.hidden = detail.length == 0;
+    gHudPct.text = pct ?: @"";
+    if (state == 0) { gHudIcon.hidden = YES; gHudSpin.hidden = NO; [gHudSpin startAnimating]; }
+    else
+    {
+        [gHudSpin stopAnimating]; gHudSpin.hidden = YES; gHudIcon.hidden = NO;
+        UIImageSymbolConfiguration* cf = [UIImageSymbolConfiguration configurationWithPointSize:20 weight:UIImageSymbolWeightSemibold];
+        gHudIcon.image = [UIImage systemImageNamed:state == 1 ? @"checkmark.circle.fill" : @"exclamationmark.triangle.fill" withConfiguration:cf];
+        gHudIcon.tintColor = state == 1 ? [UIColor systemGreenColor] : [UIColor systemOrangeColor];
+    }
+    gHudBar.fill.backgroundColor = state == 2 ? [UIColor systemOrangeColor] : state == 1 ? [UIColor systemGreenColor]
+                                             : [UIColor colorWithRed:0.62 green:0.45 blue:1.0 alpha:1];
+    gHudBar.frac = frac;
+    gHud.userInteractionEnabled = state == 2;   // a failure can be tapped away; while working, touches pass through
+    if (state == 2)
+    {
+        if (!gHudTapper) gHudTapper = [AurHudTap new];
+        for (UIGestureRecognizer* g in gHud.gestureRecognizers.copy) [gHud removeGestureRecognizer:g];
+        [gHud addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:gHudTapper action:@selector(tapped)]];
+    }
+    [gHud.superview bringSubviewToFront:gHud];
+    HudShowCard();
+}
+
+static NSString* HudMB(long long b) { return b >= (1ll << 30) ? [NSString stringWithFormat:@"%.2f GB", b / 1073741824.0] : [NSString stringWithFormat:@"%.1f MB", b / 1048576.0]; }
+
+// still working, no size known: a title and what is happening
+static void HudStatus(NSString* title, NSString* detail)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (![gHudKey isEqualToString:title]) { gHudKey = title; gHudSpeed = 0; gHudLastT = 0; gHudShown = 0; }
+        gHudGen++;
+        HudSet(title, detail, -1, @"", 0);
+    });
+}
+
+// bytes so far of total (total <= 0: unknown); works out the speed and time left
+static void HudBytes(NSString* title, long long pos, long long total, NSString* note)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        double now = CACurrentMediaTime();
+        if (![gHudKey isEqualToString:title]) { gHudKey = title; gHudSpeed = 0; gHudLastT = 0; gHudShown = 0; }
+        long long p = MAX(pos, gHudShown);   // never runs backwards
+        if (total > 0) p = MIN(p, total);
+        if (gHudLastT <= 0) { gHudLastT = now; gHudLastPos = p; }
+        else if (now - gHudLastT >= 0.5)
+        {
+            double inst = (p - gHudLastPos) / (now - gHudLastT);
+            gHudSpeed = gHudSpeed <= 0 ? inst : 0.75 * gHudSpeed + 0.25 * inst;
+            gHudLastT = now; gHudLastPos = p;
+        }
+        gHudShown = p;
+        gHudGen++;
+        NSMutableString* d = [NSMutableString string];
+        [d appendString:total > 0 ? [NSString stringWithFormat:@"%@ of %@", HudMB(p), HudMB(total)] : HudMB(p)];
+        if (gHudSpeed > 1024) [d appendFormat:@"  ·  %@/s", HudMB((long long)gHudSpeed)];
+        if (total > 0 && gHudSpeed > 1024 && p < total)
+        {
+            int left = (int)ceil((total - p) / gHudSpeed);
+            if (left < 60) [d appendFormat:@"  ·  %d s left", MAX(1, left)];
+            else if (left < 3600) [d appendFormat:@"  ·  %d min %02d s left", left / 60, left % 60];
+            else [d appendFormat:@"  ·  %d h %02d min left", left / 3600, (left / 60) % 60];
+        }
+        if (note.length) [d appendFormat:@"\n%@", note];
+        double f = total > 0 ? (double)p / total : -1;
+        HudSet(title, d, f, total > 0 ? [NSString stringWithFormat:@"%d%%", (int)floor(f * 100)] : @"", 0);
+    });
+}
+
+// a part of the work with its own percent (0..1)
+static void HudFrac(NSString* title, double f, NSString* detail)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (![gHudKey isEqualToString:title]) { gHudKey = title; gHudSpeed = 0; gHudLastT = 0; gHudShown = 0; }
+        gHudGen++;
+        HudSet(title, detail, MIN(1.0, MAX(0.0, f)), [NSString stringWithFormat:@"%d%%", (int)floor(MIN(1.0, MAX(0.0, f)) * 100)], 0);
+    });
+}
+
+static void HudFinish(NSString* title, NSString* detail, BOOL ok)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        gHudKey = nil;
+        int gen = ++gHudGen;
+        HudSet(title, detail, ok ? 1.0 : (gHudBar && gHudBar.frac > 0 ? gHudBar.frac : 1.0), @"", ok ? 1 : 2);
+        double wait = ok ? 1.6 : 5.0 + MIN(4.0, detail.length / 40.0);
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(wait * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ HudHideNow(gen); });
+    });
+}
+static void HudDone(NSString* title, NSString* detail) { HudFinish(title, detail, YES); }
+static void HudFail(NSString* title, NSString* detail) { HudFinish(title, detail, NO); }
+static void HudHide(void) { dispatch_async(dispatch_get_main_queue(), ^{ HudHideNow(gHudGen); }); }
+
 // ---------------------------------------------------------------- one exact frame of a clip, newest request first
 static double gStillBusy = 0; static int gStillSeq = 0, gStillGen = 0;   // export timing readout
 @interface AurStill : NSObject
@@ -755,13 +1019,32 @@ static NSMutableDictionary<NSNumber*, AurReel*>* gReels;
     NSItemProvider* p = results.firstObject.itemProvider;
     BOOL movie = [p hasItemConformingToTypeIdentifier:UTTypeMovie.identifier];
     NSString* name = p.suggestedName;
-    Send(self.go, @"OnPhonePick", @"Getting it from Photos…");
-    [p loadFileRepresentationForTypeIdentifier:(movie ? UTTypeMovie : UTTypeImage).identifier completionHandler:^(NSURL* url, NSError* e)
+    // the progress card only shows when it takes a moment (an iCloud download, a long video)
+    __block BOOL fin = NO, shown = NO, ok = NO;
+    NSProgress* pr = [p loadFileRepresentationForTypeIdentifier:(movie ? UTTypeMovie : UTTypeImage).identifier completionHandler:^(NSURL* url, NSError* e)
     {
         // the file is only there until this block returns
-        if (!url) { [self fail:[@"Couldn't get it from Photos: " stringByAppendingString:e.localizedDescription ?: @"unknown"]]; return; }
+        if (!url) { fin = YES; [self fail:[@"Couldn't get it from Photos: " stringByAppendingString:e.localizedDescription ?: @"unknown"]]; return; }
         @autoreleasepool { [self take:url name:name image:!movie]; }
+        ok = YES; fin = YES;
     }];
+    __block int ticks = 0;
+    __block dispatch_source_t tm = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
+    dispatch_source_set_timer(tm, dispatch_time(DISPATCH_TIME_NOW, 250 * NSEC_PER_MSEC), 250 * NSEC_PER_MSEC, 50 * NSEC_PER_MSEC);
+    dispatch_source_set_event_handler(tm, ^{
+        if (fin)
+        {
+            dispatch_source_cancel(tm); tm = nil;
+            if (shown) { if (ok) HudDone(movie ? @"Video ready" : @"Photo ready", @"Adding it to your project…"); else HudHide(); }
+            return;
+        }
+        if (++ticks < 3) return;
+        shown = YES;
+        double f = pr ? pr.fractionCompleted : -1;
+        if (f > 0 && f < 1) HudFrac(@"Getting it from Photos", f, @"Downloading from iCloud…");
+        else HudStatus(@"Getting it from Photos", movie ? @"Copying the video into AuraFX…" : @"Copying the photo into AuraFX…");
+    });
+    dispatch_resume(tm);
 }
 
 - (void)documentPicker:(UIDocumentPickerViewController*)c didPickDocumentsAtURLs:(NSArray<NSURL*>*)urls
@@ -922,21 +1205,26 @@ static NSString* WhisperEnsureModel(void (^say)(NSString*))
     NSURL* url = [NSURL URLWithString:kWhisperModelUrl];
     CFAbsoluteTime lastSay = 0;
     int fails = 0;
-    say(pos > 0 ? @"Auto Captions: continuing the one-time speech model download…" : @"Auto Captions: downloading the speech model (one time, about 190 MB)…");
+    NSString* const hudT = @"Downloading the speech model";
+    NSString* const hudN = @"For Auto Captions - only needed once";
+    (void)say;
+    HudBytes(hudT, (long long)pos, -1, pos > 0 ? @"Continuing where it stopped - only needed once" : hudN);
     while (total < 0 || (long long)pos < total)
     {
         NSMutableURLRequest* rq = [NSMutableURLRequest requestWithURL:url];
         [rq setValue:[NSString stringWithFormat:@"bytes=%llu-%llu", pos, pos + chunk - 1] forHTTPHeaderField:@"Range"];
         __block NSData* got = nil; __block NSHTTPURLResponse* resp = nil; __block NSError* err = nil;
         dispatch_semaphore_t sem = dispatch_semaphore_create(0);
-        [[ses dataTaskWithRequest:rq completionHandler:^(NSData* d, NSURLResponse* r, NSError* e) { got = d; resp = (NSHTTPURLResponse*)r; err = e; dispatch_semaphore_signal(sem); }] resume];
-        dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER);
+        NSURLSessionDataTask* tk = [ses dataTaskWithRequest:rq completionHandler:^(NSData* d, NSURLResponse* r, NSError* e) { got = d; resp = (NSHTTPURLResponse*)r; err = e; dispatch_semaphore_signal(sem); }];
+        [tk resume];
+        while (dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, 250 * NSEC_PER_MSEC)) != 0)
+            HudBytes(hudT, (long long)pos + tk.countOfBytesReceived, total, hudN);
         NSInteger code = [resp isKindOfClass:[NSHTTPURLResponse class]] ? resp.statusCode : 0;
         if (code == 416 && total < 0) break;   // the .part already holds the whole file
         if (err || !(code == 206 || code == 200) || got.length == 0)
         {
-            if (++fails > 12) { [h closeFile]; [ses invalidateAndCancel]; return [NSString stringWithFormat:@"the speech model download kept failing (%@)", err.localizedDescription ?: [NSString stringWithFormat:@"HTTP %ld", (long)code]]; }
-            say(@"Auto Captions: connection dropped, retrying the model download…");
+            if (++fails > 12) { [h closeFile]; [ses invalidateAndCancel]; HudHide(); return [NSString stringWithFormat:@"the speech model download kept failing (%@)", err.localizedDescription ?: [NSString stringWithFormat:@"HTTP %ld", (long)code]]; }
+            HudBytes(hudT, (long long)pos, total, [NSString stringWithFormat:@"Connection dropped, trying again (%d)…", fails]);
             [NSThread sleepForTimeInterval:MIN(20.0, 1.5 * fails)];
             continue;
         }
@@ -949,11 +1237,8 @@ static NSString* WhisperEnsureModel(void (^say)(NSString*))
         NSRange sl = [cr rangeOfString:@"/" options:NSBackwardsSearch];
         if (total < 0 && sl.location != NSNotFound) total = [[cr substringFromIndex:sl.location + 1] longLongValue];
         if (total <= 0 && got.length < chunk) { total = (long long)pos; break; }
-        if (CFAbsoluteTimeGetCurrent() - lastSay > 2.0 && total > 0)
-        {
-            lastSay = CFAbsoluteTimeGetCurrent();
-            say([NSString stringWithFormat:@"Auto Captions: speech model %d%%  (%llu of %lld MB, one time only)", (int)(pos * 100 / total), pos >> 20, total >> 20]);
-        }
+        (void)lastSay;
+        HudBytes(hudT, (long long)pos, total, hudN);
     }
     [h closeFile];
     [ses finishTasksAndInvalidate];
@@ -965,13 +1250,14 @@ static NSString* WhisperEnsureModel(void (^say)(NSString*))
     if (magic != 0x67676d6c || sz < (50ull << 20))
     {
         [fm removeItemAtPath:part error:nil];
+        HudHide();
         return @"the speech model download was damaged; try Auto Captions again";
     }
     [fm removeItemAtPath:path error:nil];
     if (![fm moveItemAtPath:part toPath:path error:nil]) return @"can't save the speech model";
     NSURL* u = [NSURL fileURLWithPath:path];
     [u setResourceValue:@YES forKey:NSURLIsExcludedFromBackupKey error:nil];
-    say(@"Auto Captions: speech model ready");
+    HudDone(@"Speech model ready", @"Auto Captions is making your captions now");
     return nil;
 }
 static struct whisper_context* WhisperCtx(void)
@@ -1307,7 +1593,7 @@ extern "C"
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
             NSMutableArray* words = [NSMutableArray array];
             NSString* why = WhisperEnsureModel(^(NSString* m) { Send(g, @"OnPhonePick", m); });
-            if (why) Send(g, @"OnPhonePick", [why stringByAppendingString:@" - using Apple's speech recognition this time"]);
+            if (why) HudFail(@"Speech model didn't download", [why stringByAppendingString:@". Using Apple's speech recognition this time."]);
             NSString* err = HearAll(u, w, start, dur, la, words, ^(int p) { Send(g, @"OnSpeechProg", [NSString stringWithFormat:@"%d", p]); });
             SendJson(g, @"OnSpeech", @{ @"tag": t, @"error": err ?: @"", @"words": words });
         });
@@ -1674,13 +1960,9 @@ static NSString* LinkDownload(NSURL* u, NSURL* referer, NSString* go, NSURL* dst
         resp = r; e = x; dispatch_semaphore_signal(sem);
     }];
     [t resume];
-    while (dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, 1500 * NSEC_PER_MSEC)) != 0)
-    {
-        int64_t got = t.countOfBytesReceived, all = t.countOfBytesExpectedToReceive;
-        NSString* msg = all > 0 ? [NSString stringWithFormat:@"Downloading the video… %d%%", (int)(100 * got / all)]
-                                : [NSString stringWithFormat:@"Downloading the video… %.1f MB", got / 1048576.0];
-        Send(go, @"OnPhonePick", msg);
-    }
+    HudBytes(@"Downloading the video", 0, -1, nil);
+    while (dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, 250 * NSEC_PER_MSEC)) != 0)
+        HudBytes(@"Downloading the video", t.countOfBytesReceived, t.countOfBytesExpectedToReceive, nil);
     NSInteger code = [resp isKindOfClass:[NSHTTPURLResponse class]] ? ((NSHTTPURLResponse*)resp).statusCode : 200;
     if (e || !tmp || code >= 400) { if (tmp) [[NSFileManager defaultManager] removeItemAtURL:tmp error:nil];
         return e.localizedDescription ?: (code >= 400 ? [NSString stringWithFormat:@"the site said no (%ld)", (long)code] : @"the download failed"); }
@@ -1698,7 +1980,8 @@ static NSString* LinkStream(NSURL* u, NSURL* dst)   // an HLS stream, copied int
     x.outputURL = dst; x.outputFileType = AVFileTypeMPEG4; x.shouldOptimizeForNetworkUse = YES;
     dispatch_semaphore_t sem = dispatch_semaphore_create(0);
     [x exportAsynchronouslyWithCompletionHandler:^{ dispatch_semaphore_signal(sem); }];
-    dispatch_semaphore_wait(sem, DISPATCH_TIME_FOREVER);
+    while (dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, 300 * NSEC_PER_MSEC)) != 0)
+        HudFrac(@"Saving the video stream", x.progress, @"Copying the stream into one video file");
     return x.status == AVAssetExportSessionStatusCompleted ? nil : (x.error.localizedDescription ?: @"the stream couldn't be saved");
 }
 
@@ -1726,9 +2009,20 @@ static void AurYTDone(int32_t kind, const char* textC)
     dispatch_async(dispatch_get_main_queue(), ^{
         NSString* go = gYTGo;
         if (!go) return;
-        if (kind == 0) { Send(go, @"OnPhonePick", text); return; }
+        if (kind == 0)
+        {
+            // "\x01label\tbytes\ttotal" is download progress; anything else is a step ("Finding the YouTube video…")
+            if ([text hasPrefix:@"\x01"])
+            {
+                NSArray* f = [[text substringFromIndex:1] componentsSeparatedByString:@"\t"];
+                if (f.count >= 3) { HudBytes(f[0], [f[1] longLongValue], [f[2] longLongValue], nil); return; }
+            }
+            HudStatus(@"YouTube video", text);
+            return;
+        }
         gLinkBusy = 0;
-        if (kind == 2 || text.length == 0) { Send(go, @"OnPhonePick", text.length ? text : @"Couldn't get that YouTube video"); return; }
+        if (kind == 2 || text.length == 0) { HudFail(@"Couldn't get the YouTube video", text.length ? text : @"Something went wrong, try the link again"); return; }
+        HudDone(@"YouTube video downloaded", @"Adding it to your project…");
         SendJson(go, @"OnWebFilePicked", @{ @"url": [@"file://" stringByAppendingString:text], @"name": @"YouTube video.mp4", @"type": @"video/", @"size": @0 });
     });
 }
@@ -1784,7 +2078,7 @@ extern "C" void AurPhoneLink(const char* goC, const char* dirC)
 static void AurLinkStart(NSString* go, NSString* dir, NSURL* link)
 {
     {
-        if (gLinkBusy) { Send(go, @"OnPhonePick", @"Still getting the last link…"); return; }
+        if (gLinkBusy) { HudStatus(gHudKey ?: @"Downloading", @"Still getting the last link - this one has to wait"); return; }
         NSString* h = link.host.lowercaseString ?: @"";
         if ([h hasSuffix:@"youtube.com"] || [h isEqualToString:@"youtu.be"])
         {
@@ -1796,11 +2090,12 @@ static void AurLinkStart(NSString* go, NSString* dir, NSURL* link)
             { Send(go, @"OnPhonePick", @"YouTube links don't work in this build (a part is missing). Save the video to your phone and add it with From Phone…"); return; }
             gLinkBusy = 1;
             gYTGo = go;
+            HudStatus(@"YouTube video", @"Finding the video…");
             AurYTFetch(link.absoluteString.UTF8String, dir.UTF8String, AurYTDone);
             return;
         }
         gLinkBusy = 1;
-        Send(go, @"OnPhonePick", [@"Getting the video from " stringByAppendingString:h]);
+        HudStatus(@"Video from a link", [@"Looking for the video on " stringByAppendingString:[h stringByReplacingOccurrencesOfString:@"www." withString:@""]]);
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{ @autoreleasepool {
             NSString* fail = nil; NSURL* video = nil; NSURL* page = nil; BOOL stream = NO;
             NSString* mime = nil; NSURL* fin = nil;
@@ -1835,14 +2130,15 @@ static void AurLinkStart(NSString* go, NSString* dir, NSURL* link)
                 NSString* key = [[[NSUUID UUID].UUIDString stringByReplacingOccurrencesOfString:@"-" withString:@""] lowercaseString];
                 NSString* vext = stream ? @"mp4" : ([@[@"mp4", @"mov", @"m4v"] containsObject:video.pathExtension.lowercaseString] ? video.pathExtension.lowercaseString : @"mp4");
                 dst = [NSURL fileURLWithPath:[dir stringByAppendingPathComponent:[key stringByAppendingPathExtension:vext]]];
-                if (stream) Send(go, @"OnPhonePick", @"Saving the video stream…");
+                if (stream) HudStatus(@"Video from a link", @"Saving the video stream…");
                 NSString* why = stream ? LinkStream(video, dst) : LinkDownload(video, page, go, dst);
                 if (why) { fail = [@"Couldn't download the video: " stringByAppendingString:why]; dst = nil; }
                 else if ([AVURLAsset URLAssetWithURL:dst options:nil].tracks.count == 0)
                 { fail = @"That link didn't give a video AuraFX can play"; [[NSFileManager defaultManager] removeItemAtURL:dst error:nil]; dst = nil; }
             }
             gLinkBusy = 0;
-            if (!dst) { Send(go, @"OnPhonePick", fail ?: @"Couldn't get a video from that link"); return; }
+            if (!dst) { HudFail(@"Couldn't get the video", fail ?: @"That link didn't give a video"); return; }
+            HudDone(@"Video downloaded", @"Adding it to your project…");
             NSString* name = page.host ?: link.host ?: @"Link";
             name = [[name stringByReplacingOccurrencesOfString:@"www." withString:@""] stringByAppendingString:@" video"];
             SendJson(go, @"OnWebFilePicked", @{ @"url": [@"file://" stringByAppendingString:dst.path], @"name": [name stringByAppendingPathExtension:dst.pathExtension] ?: name, @"type": @"video/", @"size": @0 });

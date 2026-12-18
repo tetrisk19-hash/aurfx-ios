@@ -28770,6 +28770,7 @@ IL_0069:
 	}
 }
 // Method Definition Index: 28890
+extern "C" void AurLabelWrap(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e);   // AuraFX (UnityEngine.UIElementsModule__10)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, String_t* ___0_msg, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -28824,6 +28825,7 @@ IL_0014:
 		String_t* L_4 = ___0_msg;
 		NullCheck(L_3);
 		VirtualActionInvoker1< String_t* >::Invoke(208, L_3, L_4);
+		AurLabelWrap((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)L_3);   // AuraFX: long messages wrap inside the toast
 		//<source_info:Assets/Scripts/AurFXController.cs:2969>
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_5 = __this->___toast;
 		NullCheck(L_5);

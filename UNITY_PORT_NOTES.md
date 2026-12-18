@@ -317,3 +317,28 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   Flash, Dip to Black, Zoom In Blur, Zoom Out Blur, Zoom Punch, Whip Left/Right/Up, Spin Blur, Shake, RGB Split,
   Glitch, Blur, Invert, Strobe, Fisheye Pop, Pixelate, Glow Flash.
 - Presets are adjustment layers with per-frame keys peaking on the cut; one undo step; duplicates on the same span are skipped.
+
+## Speed and stability: tap guard, 120 fps UI, low memory
+- **Tap guard** (`AurTapRun` in `Assembly-CSharp__1.cpp`; the Tap pointer-up lambda in `__3` calls it). It ignores a tap
+  if its button is no longer on screen (its sheet or panel was rebuilt), if another action is running, if an action
+  already ran this frame, or if the last one was under 60 ms ago. The action runs inside try/catch: on an error it is
+  logged, the timeline and inspector are re-synced (dirty flags), and a toast says "That didn't work, try again"
+  instead of the UI getting stuck or the app closing.
+- **Frame rate** (`AurFrameTick`, called at the top of `Update`): 120 fps while touching or within 2.5 s of the last
+  touch or tap; 60 fps when idle, playing or exporting. The opening logo keeps its own 120 fps. At 120 fps the
+  preview render is capped at about 60 per second (a check at `IL_09f3`), so the GPU load stays the same.
+- **Low memory**: `applicationDidReceiveMemoryWarning` (`Classes/UnityAppController.mm`) sets `g_aurLowMem`; the next
+  frame runs `il2cpp_gc_collect(2)`.
+
+## Download card (AurPhone.mm `Hud*`)
+- A native card at the top of the screen that stays up for the whole download, shown for YouTube links, other
+  video links and HLS streams, the Auto Captions speech model, and Photos/iCloud items that take more than about
+  0.75 s.
+- It has a title, a wrapping detail line (MB done of total, speed, time left), a live bar with percent (it slides
+  while the size is unknown) and a spinner. When done it shows a green check and hides after 1.6 s. On failure it
+  shows an orange warning and the reason, can be tapped away, and hides after 5–9 s. Touches pass through it while
+  it works.
+- YouTube (`AurYouTube.swift`) reports `"\x01label\tbytes\ttotal"` every 250 ms; the live bytes come from
+  `session.getAllTasks`. Steps such as "Finding the video…" show as plain status.
+- These download messages no longer go to the Unity toast. The Unity toast now wraps long text inside its background
+  (`AurLabelWrap` in `UnityEngine.UIElementsModule__10.cpp`: white-space normal, max-width 88 %, height auto, centred).
