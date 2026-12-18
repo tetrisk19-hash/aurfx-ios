@@ -43930,10 +43930,52 @@ static void AurAePresetFix(AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* p
 		keepNote = true;
 		js = "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":[[0.0,-30.0,0,0.02,1.0,0.1667,0.1667],[0.5167,0.0,0,0.1667,0.1667,0.98,0.0]],\"Shift X\":0.0,\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":2.0,\"Wrap Y\":2.0}]]}";
 	}
+	// More fixes from reading every preset:
+	// - squashed sukefx / Wom keys get real lengths taken from the same pack (sukefx x/y slide out 0.09 s, zoom out 2
+	//   0.13 s, y skew shake 0.2/0.27/0.33 s, random twitch shake 0.33 s; Wom shake scaled like the Kit Kat y shake),
+	//   instead of the generic 2/4-frame spread;
+	// - "aesthetic zoom out 3" went 100 -> 110 (a zoom in), now 110 -> 100 like the other zoom outs;
+	// - "repilus! (or your name)" was empty: it gets the bevel + shadow of its "with gradient" twin, minus the gradient.
+	struct AurPresetJs { const char* name; const char* json; bool clearNote; };
+	static const AurPresetJs kFix[] = {
+		{ "sukefx brightness fades", "{\"fx\":[[\"Brightness & Contrast\",{\"Brightness\":[[0.0,-35.0,0,0.23,0.0667,0.1667,0.1667],[0.0667,100.0,0,0.3333,-0.0,0.3333,0.0],[0.2,-35.0,0,0.1667,0.1667,0.001,0.0667]],\"Contrast\":0.0}]],\"tr\":{\"Opacity\":[[0.0,60.0,0,0.23,0.0667,0.1667,0.1667],[0.0667,100.0,0,0.3333,-0.0,0.3333,0.0],[0.2,60.0,0,0.1667,0.1667,0.001,0.0667]]}}", false },
+		{ "sukefx directional blur", "{\"fx\":[[\"Directional Blur\",{\"Blur Length\":[[0.0,100.0,0,0.05,0.3,0.1667,0.1667],[0.2,0.0,0,0.1667,0.1667,0.4825,0.0]],\"Direction\":0.0}]]}", false },
+		{ "sukefx fisheye warp", "{\"fx\":[[\"S_Fisheye\",{\"Amount\":[[0.0,0.45,0,0.3333,-0.0,0.1667,0.1667],[0.1667,-0.25,0,0.3333,0.0,0.3333,-0.0],[0.3333,0.18,0,0.3333,-0.0,0.3333,0.0],[0.5,0.0,0,0.1667,0.1667,0.3333,-0.0]]}]]}", false },
+		{ "sukefx ghost", "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":[[0.0,1.0,0,0.0191,0.2,0.1667,0.1667],[0.3,0.59,0,0.1667,0.1667,0.8247,0.0]],\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":0.0,\"Wrap Y\":0.0}]],\"tr\":{\"Opacity\":[[0.0,100.0,0,0.0178,0.1,0.1667,0.1667],[0.3,0.0,0,0.1667,0.1667,0.8225,0.2]]}}", false },
+		{ "sukefx main zoom in", "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":[[0.0,1.0,0,0.0848,0.1667,0.1667,0.1667],[0.25,0.6,0,0.1667,0.1667,0.1021,0.1667]],\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":0.0,\"Wrap Y\":0.0}]]}", false },
+		{ "sukefx main zoom out", "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":[[0.0,0.6,0,0.1021,0.5,0.1667,0.1667],[0.25,1.0,0,0.1667,0.1667,0.0848,0.5]],\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":0.0,\"Wrap Y\":0.0}]]}", false },
+		{ "sukefx random twitch shake out", "{\"fx\":[[\"Twitch\",{\"Amount\":[[0.0,0.0,0,0.6173,0.0,0.1667,0.1667],[0.3333,100.0,0,0.1667,0.1667,0.03,1]],\"Speed\":20.44,\"Random Seed\":23.0,\"Slide\":41.6,\"Scale\":0,\"Rotate\":0,\"Color\":0,\"Blur\":19.6}],[\"S_Shake\",{\"Amplitude\":[[0.0,0.0,0,1,0.0,0.1667,0.1667],[0.3333,1.0,0,0.1667,0.1667,0.0857,0.2165]],\"Frequency\":3.0,\"Phase\":0.0,\"Stillness\":0.7,\"Twitch Frequency\":2.0,\"Drift\":0.3,\"Center Bias\":0.0,\"Z Dist\":1.0,\"Motion Blur\":1.0,\"Mo Blur Length\":1.0,\"Seed\":2.72,\"Style\":0.0,\"Wrap X\":2.0,\"Wrap Y\":2.0,\"Red Amplitude\":1.0,\"Green Amplitude\":1.0,\"Blue Amplitude\":1.0,\"Red Phase\":0.0,\"Green Phase\":0.0,\"Blue Phase\":0.0,\"RGB Randomness\":0.0,\"RGB Frequency\":2.0,\"X Rand Amp\":100.0,\"X Rand Freq\":1.0,\"X Wave Amp\":0.0,\"X Wave Freq\":0.5,\"X Phase\":0.0,\"Y Rand Amp\":106.0,\"Y Rand Freq\":1.0,\"Y Wave Amp\":0.0,\"Y Wave Freq\":0.5,\"Y Phase\":0.0,\"Z Rand Amp\":0.0,\"Z Rand Freq\":1.0,\"Z Wave Amp\":0.0,\"Z Wave Freq\":0.5,\"Z Phase\":0.0,\"Tilt Rand Amp\":0.0,\"Tilt Rand Freq\":1.0,\"Tilt Wave Amp\":0.0,\"Tilt Wave Freq\":0.5,\"Tilt Phase\":0.0}]]}", false },
+		{ "sukefx skew shake", "{\"fx\":[[\"Motion Tile\",{\"Tile Center X\":0.5,\"Tile Center Y\":0.5,\"Tile Width\":100.0,\"Tile Height\":100.0,\"Output Width\":450.0,\"Output Height\":450.0,\"Mirror Edges\":1.0,\"Phase\":0.0,\"Horizontal Phase Shift\":0.0}],[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":0.0,\"Shift X\":[[0.0,-590.0,0,0.3333,0.0,0.1667,0.1667],[0.0498,75.0,0,0.3333,-0.0,0.3333,0.0],[0.1167,-15.0,0,0.3333,0.0,0.3333,-0.0],[0.2,0.0,0,0.1667,0.1667,0.3333,0.0]],\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":2.0,\"Wrap Y\":2.0}],[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":0.0,\"Shift X\":[[0.0,-200.0,0,0.3333,0.0,0.1667,0.1667],[0.0498,100.0,0,0.3333,-0.0,0.3333,0.0],[0.1167,-40.0,0,0.3333,0.0,0.3333,-0.0],[0.2,0.0,0,0.1667,0.1667,0.3333,0.0]],\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":2.0,\"Wrap Y\":2.0}],[\"Directional Blur\",{\"Blur Length\":[[0.0,350.0,0,0.03,0.7481,0.1667,0.1667],[0.267,0.0,0,0.1667,0.1667,0.8148,0.0]],\"Direction\":0.0}],[\"Transform\",{\"Anchor X\":0.0,\"Anchor Y\":0.0,\"Position X\":0.0,\"Position Y\":0.0,\"Scale Height\":100.0,\"Scale Width\":100.0,\"Skew\":[[0.0,-15.0,0,0.0075,0.0005,0.1667,0.1667],[0.333,0.0,0,0.1667,0.1667,1,-0.0176]],\"Skew Axis\":[[0.0,270.0,0,0.0143,0.215,0.1667,0.1667],[0.333,0.0,0,0.1667,0.1667,0.5549,0.0052]],\"Rotation\":0.0,\"Opacity\":100.0}]]}", false },
+		{ "sukefx wave warp", "{\"fx\":[[\"Motion Tile\",{\"Tile Center X\":0.5,\"Tile Center Y\":0.5,\"Tile Width\":100.0,\"Tile Height\":100.0,\"Output Width\":300.0,\"Output Height\":300.0,\"Mirror Edges\":1.0,\"Phase\":0.0,\"Horizontal Phase Shift\":0.0}],[\"Wave Warp\",{\"Wave Height\":[[0.0,20.0,0,0.06,0.9,0.1667,0.1667],[0.2,0.0,0,0.1667,0.1667,0.7973,0.0]],\"Wave Width\":25.0,\"Direction\":45.0,\"Phase\":[[0,0],[10.0,3600]]}]]}", false },
+		{ "sukefx x slide in 1", "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":0.0,\"Shift X\":[[0.0,700.0,0,0.0439,0.1671,0.1667,0.1667],[0.09,0.0,0,0.1667,0.1667,0.885,0.0]],\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":2.0,\"Wrap Y\":0.0}],[\"Directional Blur\",{\"Blur Length\":[[0.0,250.0,0,0.025,0.1994,0.1667,0.1667],[0.0836,0.0,0,0.1667,0.1667,0.9479,0.0]],\"Direction\":0.0}]]}", false },
+		{ "sukefx x slide in 2", "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":0.0,\"Shift X\":[[0.0,-700.0,0,0.0231,0.1671,0.1667,0.1667],[0.09,0.0,0,0.1667,0.1667,0.885,-0.0]],\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":2.0,\"Wrap Y\":0.0}],[\"Directional Blur\",{\"Blur Length\":[[0.0,250.0,0,0.025,0.1994,0.1667,0.1667],[0.0836,0.0,0,0.1667,0.1667,0.9479,0.0]],\"Direction\":0.0}]]}", false },
+		{ "sukefx y slide in 1", "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":[[0.0,-700.0,0,0.0334,0.18,0.1667,0.1667],[0.09,0.0,0,0.1667,0.1667,0.8139,-0.0]],\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":0.0,\"Wrap Y\":2.0}],[\"Directional Blur\",{\"Blur Length\":[[0.0,250.0,0,0.025,0.1994,0.1667,0.1667],[0.0836,0.0,0,0.1667,0.1667,0.9479,0.0]],\"Direction\":90.0}]]}", false },
+		{ "sukefx y slide in 2", "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":[[0.0,700.0,0,0.0251,0.1864,0.1667,0.1667],[0.09,0.0,0,0.1667,0.1667,0.8139,0.0]],\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":0.0,\"Wrap Y\":2.0}],[\"Directional Blur\",{\"Blur Length\":[[0.0,250.0,0,0.025,0.1994,0.1667,0.1667],[0.0836,0.0,0,0.1667,0.1667,0.9479,0.0]],\"Direction\":90.0}]]}", false },
+		{ "sukefx zoom in 2", "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":[[0.0,1.0,0,0.0225,0.1267,0.1667,0.1667],[0.1267,0.7,0,0.1667,0.1667,0.1979,0.1209]],\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":0.0,\"Wrap Y\":0.0}]]}", false },
+		{ "Wom aesthetic shake", "{\"fx\":[[\"Directional Blur\",{\"Blur Length\":[[0.0,300.0,0,0.0545,1,0.1667,0.1667],[0.2886,0.0,0,0.1667,0.1667,0.8031,-0.0]],\"Direction\":90.0}],[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":[[0.0,450.0,0,0.3333,-0.0,0.1667,0.1667],[0.0858,-70.0,0,0.3333,0.0,0.3333,-0.0],[0.2314,15.0,0,0.3333,-0.0,0.3333,0.0],[0.3458,0.0,0,0.1667,0.1667,0.3333,-0.0]],\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":2.0,\"Wrap Y\":2.0}],[\"Exposure\",{\"Exposure\":[[0.0,2.0,0,0.0815,1,0.1667,0.1667],[0.715,0.0,0,0.1667,0.1667,0.4063,0.0]],\"Offset\":0.0,\"Gamma Correction\":1.0}]]}", false },
+		{ "aesthetic zoom out 3 - k4nfe", "{\"tr\":{\"Scale\":[[0.0,110.0,0,0.3154,0.6943,0.1667,0.1667],[0.4167,100.0,0,0.1667,0.1667,0.2528,0.7489]]}}", false },
+		{ "repilus! (or your name)", "{\"fx\":[[\"Bevel & Emboss\",{\"Size\":5.0,\"Angle\":120.0,\"Strength\":1.0}],[\"Drop Shadow\",{\"Opacity\":75.0,\"Direction\":210.0,\"Distance\":5.0,\"Softness\":5.0}]]}", true },
+	};
+	if (js == NULL)
+	{
+		for (size_t i = 0; i < sizeof(kFix) / sizeof(kFix[0]); i++)
+		{
+			if (!AurStrIs(pr->___name, kFix[i].name)) continue;
+			js = kFix[i].json; keepNote = !kFix[i].clearNote;
+			break;
+		}
+	}
+	// "brontwix1" is a Twixtor preset that was filed under Other.
+	if (AurStrIs(pr->___name, "brontwix1"))
+	{
+		String_t* c = il2cpp_codegen_string_new_wrapper("Twixtor");
+		pr->___cat = c; Il2CppCodeGenWriteBarrier((void**)(&pr->___cat), (void*)c);
+	}
 	if (js == NULL) return;
 	String_t* j = il2cpp_codegen_string_new_wrapper(js);
 	pr->___json = j; Il2CppCodeGenWriteBarrier((void**)(&pr->___json), (void*)j);
 	if (keepNote) return;
+	if (pr->___state >= 2) pr->___state = 0; // it was marked "can't apply" only because it was empty
 	String_t* m = il2cpp_codegen_string_new_wrapper("");
 	pr->___missing = m; Il2CppCodeGenWriteBarrier((void**)(&pr->___missing), (void*)m);
 }

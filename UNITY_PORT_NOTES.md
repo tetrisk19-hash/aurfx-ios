@@ -452,6 +452,10 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - `AurAeFix` (all four `__1*` copies; the `__1c` one is used by ApplyAeNow): a negative Brightness & Contrast "Contrast" is
   halved. The shader is AE's legacy formula, where -100 gives flat gray; the presets (Cyxfilms grainy cc, Cyxfilms tvd grainy
   cc, jugg cc 1 2nd adj at -100, and a few at -5/-15) were made in AE's normal mode.
-- Left as they are (source data, not app bugs): "aesthetic zoom out 3" zooms in (Scale 100→110); "brontwix1" is a Twixtor
-  preset filed under Other; "repilus! (or your name)" has no effects (its text settings were not exportable); the other
-  squashed sukefx tracks and "Wom aesthetic shake" keep the 2/4-frame spread because they have no twin to copy timing from.
+- Also in `AurAePresetFix` (table `kFix`): "aesthetic zoom out 3" now goes 110 -> 100 (it zoomed in); "repilus! (or your
+  name)" was empty and marked unusable (state 2): it gets Bevel & Emboss + Drop Shadow from its "with gradient" twin, state 0,
+  note cleared; "brontwix1" moves from Other to Twixtor. The squashed sukefx tracks and "Wom aesthetic shake" get real lengths
+  from their own pack instead of the 2/4-frame spread: brightness fades 0.2 s, directional blur 0.2, fisheye warp 0.5, ghost 0.3,
+  main zoom in/out 0.25, random twitch shake out 0.33 (its twin), skew shake 0.2/0.27/0.33 (like y skew shake), wave warp
+  height 0.2, x/y slide in 1/2 0.09 (like the slide outs), zoom in 2 0.13 (like zoom out 2), Wom aesthetic shake x26
+  (0.29/0.35/0.72 s, like the Kit Kat y shake). Handle values that were squashed with the times are scaled the same way.
