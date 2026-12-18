@@ -21460,7 +21460,7 @@ inline void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 	Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* sh = AurFXController_EnsureFx_mAE77BD5D60EFFB91825F7832C6AAAA88B34777DC(c, adj, AurJS("S_Shake"), NULL);
 	if (sh != NULL)
 	{
-		float w = (float)(c->___timeline->___compW > 0 ? c->___timeline->___compW : 1080);
+		float w = (float)(c->___timeline != NULL && c->___timeline->___compW > 0 ? c->___timeline->___compW : 1080);
 		AurJSet(sh, "Seed", floorf(AurJRand(0.0f, 1000.999f)) / 1000.0f);   // AE-style seed 0.000-1.000
 		AurJSet(sh, "Frequency", g_aurJuggHigh ? AurJRand(7.5f, 8.5f) : AurJRand(3.0f, 4.0f));
 		AurJSet(sh, "X", AurJRand(250.0f, 350.0f) / w);   // AE pixels -> the app's frame-width units (0.28 = ~300 px at 1080)
@@ -22728,6 +22728,7 @@ inline void AurWordNext(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 		a = (TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B*)il2cpp_codegen_object_new(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B_il2cpp_TypeInfo_var);
 		TextAnimator__ctor_m927C6AAB3ADBC1B6A08CCC6A2A9ACC0A3AF3590E(a, il2cpp_codegen_string_new_wrapper("Word Reveal"), NULL);
 		a->___opacity->___value = 0.0f; a->___opacity->___staticValue = 0.0f;
+		if (al == NULL) { AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("This text layer can't take animations yet"), NULL); return; }   // AuraFX: old projects
 		List_1_Add_mB950EF06E238E819AB61B5C4500FFB698839C7BF_inline(al, a, List_1_Add_mB950EF06E238E819AB61B5C4500FFB698839C7BF_RuntimeMethod_var);
 		fresh = true;
 	}
