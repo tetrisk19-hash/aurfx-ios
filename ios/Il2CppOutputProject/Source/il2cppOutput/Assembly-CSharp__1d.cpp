@@ -20430,6 +20430,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AurFXController_AurExpBusy_m0D3043DDE
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AurExpStop_mD40745934C1D93EACFCC087D6DF218C5834DCA7F (int32_t ___0_cancel, const RuntimeMethod* method);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t AurFXController_AurExpState_m828D01170965822C48BDC7D5292D4E8D58595DBD (const RuntimeMethod* method);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AurFXController_iOSExportRoutine_mA5279886A89CAFC10B1C5EF048D499421F36A1F8 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method);
+extern "C" bool g_aurRP;   // Assembly-CSharp__1.cpp: Render preview mode
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_FinishIOSExport_mC2F1EFCBF905BD266885081D829ECB5EC2CC510F (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, float ___0_savedTime, String_t* ___1_result, const RuntimeMethod* method);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* AurFXController_ExpTrouble_mA7AF7BB3930AAA5EAB10022414D219426E78F1D1 (String_t* ___0_s, const RuntimeMethod* method);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController__ctor_mA01D4EA33F7AF404A468101141EF888B23D17E84 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method);
@@ -41619,6 +41620,7 @@ IL_00ca:
 		il2cpp_codegen_runtime_class_init_inline(Debug_t8394C7EEAECA3689C2C9B9DE9C7166D73596276F_il2cpp_TypeInfo_var);
 		Debug_Log_m87A9A3C761FF5C43ED8A53B16190A53D08F818BB(L_21, NULL);
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:165>
+		g_aurRP = false;   // AuraFX: Render preview mode ends with the export
 		return;
 	}
 }
@@ -47212,6 +47214,7 @@ IL_001f:
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:433>
 		RuntimeObject* L_2;
+		g_aurRP = false;   // AuraFX: a real export, not a Render preview
 		L_2 = AurFXController_iOSExportRoutine_mA5279886A89CAFC10B1C5EF048D499421F36A1F8(__this, NULL);
 		Coroutine_t85EA685566A254C23F3FD77AB5BDFFFF8799596B* L_3;
 		L_3 = MonoBehaviour_StartCoroutine_m4CAFF732AA28CD3BDC5363B44A863575530EC812(__this, L_2, NULL);

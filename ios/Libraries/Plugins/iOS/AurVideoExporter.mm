@@ -37,10 +37,14 @@ extern "C"
 static const int kIdle = 0, kRunning = 1, kDone = 2, kError = -1;
 static const int kPartFrames = 240;   // a part is closed this often, so a crash loses at most this many frames
 
+// Render preview (an output file named aurfx_rpreview*) keeps its parts in a folder of its own, so it never
+// touches the parts of a real export that is paused or was left unfinished; it never resumes either.
+static BOOL g_expPreview = NO;
+
 static NSString* AurExpDir()
 {
     NSString* lib = NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, YES).firstObject;
-    NSString* d = [lib stringByAppendingPathComponent:@"AuraFXExport"];
+    NSString* d = [lib stringByAppendingPathComponent:g_expPreview ? @"AuraFXExport/Preview" : @"AuraFXExport"];
     [[NSFileManager defaultManager] createDirectoryAtPath:d withIntermediateDirectories:YES attributes:nil error:nil];
     return d;
 }
@@ -104,7 +108,7 @@ static NSString* AurExpProjectSig(NSString* stem)
     // an unfinished export of the same project with the same settings: offer its parts
     NSDictionary* r = [NSJSONSerialization JSONObjectWithData:[NSData dataWithContentsOfFile:AurExpResumeFile()] ?: [NSData data] options:0 error:nil];
     BOOL keep = NO;
-    if ([r isKindOfClass:[NSDictionary class]] && [r[@"key"] isEqual:_key] && [r[@"parts"] isKindOfClass:[NSArray class]])
+    if (!g_expPreview && [r isKindOfClass:[NSDictionary class]] && [r[@"key"] isEqual:_key] && [r[@"parts"] isKindOfClass:[NSArray class]])
     {
         keep = YES;
         for (NSDictionary* p in r[@"parts"])
@@ -374,6 +378,7 @@ extern "C"
         if (!outPath) return -1;
         NSString* path = [NSString stringWithUTF8String:outPath];
         if (!path) return -1;
+        g_expPreview = [path.lastPathComponent hasPrefix:@"aurfx_rpreview"];
         @autoreleasepool { g = [[AurSegExporter alloc] initW:(w & ~1) h:(h & ~1) fps:fps hevc:hevc bitrate:bitrateBps out:path]; }
         return g.state == kRunning ? 0 : -1;
     }

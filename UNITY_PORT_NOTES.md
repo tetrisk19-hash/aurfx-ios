@@ -414,3 +414,17 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - `AurVidTick` only closed players outside a protected window (~4 s ahead, 2 s behind the playhead while playing), and opened every clip within 2.5 s ahead. In a fast-cut edit (many short clips) that kept 20-30 `VideoPlayer`s open with their decoders and frame textures, and iOS killed the app during playback or editing.
 - `AurVidTickCapped` (`__1`, replaces the `AurVidTick` call in `Update`): at most `kAurVidMax` = 8 players are open, 4 for 20 s after a memory warning (`AurVidLowMem`, called from `AurFrameTick`). Clips are ranked by `AurVidDist`: 0 while on screen, seconds until the clip starts, and twice the seconds since it ended. It opens the nearest wanted clips first (two a tick). At the cap, it swaps out the furthest open player only if the new clip is nearer. It never closes a clip that is on screen or selected. The old "over 6 and outside the window" trim still runs.
 - `AurVidSkip` (non-fresh `AttachVideo`, e.g. project load) refuses past 8 open players unless the clip is on screen.
+
+## Render preview + quick preview resolution (editor menu → Preview)
+
+- **Render preview** (`AurRenderPreview`, Assembly-CSharp__1.cpp; op `\x01Lr`): like AE's RAM preview. It sets
+  `g_aurRP` with a range of 6 s from the playhead (the last 6 s when the playhead is at the end), opens the export
+  screen and starts `iOSExportRoutine`. While `g_aurRP` is set the routine uses that range, the preview resolution
+  (short side at most 720 px), 8 Mbps H.264, no AI upscale or AI frame rate, and writes `temporaryCachePath/aurfx_rpreview.mp4`.
+  `FinishPhoneVideo` still muxes the project's audio for the range, then skips the AI pass and the Photos save.
+  The export screen's player (`SeeExport`) plays the result; `lastExportPath` is not changed. `FinishIOSExport`
+  clears `g_aurRP`; the real Export button and clip export also clear it. Refused while an export is running or paused.
+- `AurVideoExporter.mm`: an output named `aurfx_rpreview*` keeps its parts in `AuraFXExport/Preview` and never resumes,
+  so it can't delete the parts of a paused or unfinished real export.
+- **Preview resolution** (op `\x01Lq`): cycles `previewScale` Full → Half → Quarter, `SavePrefs`, toast. This is the same
+  setting as Preferences → Preview → Resolution (playback already renders at half of it).

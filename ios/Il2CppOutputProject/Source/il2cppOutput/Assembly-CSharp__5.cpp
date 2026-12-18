@@ -5469,6 +5469,7 @@ struct ObjectU5BU5D_t8061030B0A12A55D5AD8652A20C922FE99450918  : public RuntimeA
 };
 
 
+extern "C" bool g_aurRP;   // Assembly-CSharp__1.cpp: Render preview mode
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Action_1__ctor_m2E1DFA67718FC1A0B6E5DFEB78831FFE9C059EB4_gshared (Action_1_t6F9EB113EB3F16226AEF811A2744F4111C116C87* __this, RuntimeObject* ___0_object, intptr_t ___1_method, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool HashSet_1_Contains_m9BACE52BFA0BD83C601529D3629118453E459BBB_gshared (HashSet_1_t2F33BEB06EEA4A872E2FAF464382422AA39AE885* __this, RuntimeObject* ___0_item, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* UQueryExtensions_Q_TisRuntimeObject_mE41C425481646FE357E4650A7CB20F7C3F2CCA40_gshared (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___0_e, String_t* ___1_name, String_t* ___2_className, const RuntimeMethod* method) ;
@@ -17176,6 +17177,7 @@ IL_02e0:
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_114 = V_1;
 		NullCheck(L_114);
 		RuntimeObject* L_115;
+		g_aurRP = false;   // AuraFX: a real export
 		L_115 = AurFXController_iOSExportRoutine_mA5279886A89CAFC10B1C5EF048D499421F36A1F8(L_114, NULL);
 		__this->___U3CU3E2__current = L_115;
 		Il2CppCodeGenWriteBarrier((void**)(&__this->___U3CU3E2__current), (void*)L_115);
@@ -20830,6 +20832,13 @@ IL_0157:
 	}
 
 IL_015e:
+	if (g_aurRP)
+	{
+		// AuraFX: Render preview: the muxed file is the result; no AI pass, nothing saved to Photos
+		__this->___U3CU3E1__state = (-1);
+		Action_2_Invoke_m8FA30194997244EC0072D6B437818A22B65F2854_inline(__this->___done, __this->___U3CU3E8__1->___video, _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709, NULL);
+		return (bool)0;
+	}
 	{
 		//<source_info:Assets/Scripts/AurFXPhone.cs:65>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_42 = V_1;

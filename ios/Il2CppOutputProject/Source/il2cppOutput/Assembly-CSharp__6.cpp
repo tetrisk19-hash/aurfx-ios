@@ -12585,6 +12585,20 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CiOSExportRoutineU3Ed__1123_System_IDi
 extern "C" bool AurVidOffscreen(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l);
 extern "C" bool AurVidExportGate(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int frame);
 extern "C" bool g_aurExportPaused;
+extern "C" bool g_aurRP;   // Assembly-CSharp__1.cpp: Render preview mode (short, small, not saved)
+extern "C" float g_aurRPT0, g_aurRPT1;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* Application_get_temporaryCachePath_mE4483A939988E69570C19F8B31AB9FB17B0FD97D (const RuntimeMethod* method) ;
+// preview size: the preview resolution setting, short side at most 720 px, even numbers
+static void AurRPSize(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t* w, int32_t* h)
+{
+	float s = c->___previewScale > 0.05f ? c->___previewScale : 1.0f;
+	if (s > 1.0f) s = 1.0f;
+	float cw = (float)(c->___compW > 0 ? c->___compW : 1080), ch = (float)(c->___compH > 0 ? c->___compH : 1920);
+	float mn = cw < ch ? cw : ch;
+	if (mn * s > 720.0f) s = 720.0f / mn;
+	int ow = ((int)(cw * s + 0.5f)) & ~1, oh = ((int)(ch * s + 0.5f)) & ~1;
+	*w = ow < 16 ? 16 : ow; *h = oh < 16 ? 16 : oh;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CiOSExportRoutineU3Ed__1123_MoveNext_mC539D300B29813711655D09477598A711524D6AF (U3CiOSExportRoutineU3Ed__1123_t2B1ACFFD51CF1408B186435EDAA25A07EC7B4FC9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12912,6 +12926,7 @@ IL_0052:
 		ValueTuple_2_t9700044DDBCB472B3F3F6E8691934C35DCD8E798 L_30 = V_9;
 		float L_31 = L_30.___Item2;
 		__this->___U3Ct1U3E5__4 = L_31;
+		if (g_aurRP) { __this->___U3Ct0U3E5__3 = g_aurRPT0; __this->___U3Ct1U3E5__4 = g_aurRPT1; }   // AuraFX: Render preview range
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:38>
 		float L_32 = __this->___U3Ct1U3E5__4;
 		float L_33 = __this->___U3Ct0U3E5__3;
@@ -12937,6 +12952,7 @@ IL_0052:
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:39>
 		int32_t L_43 = V_3;
 		V_3 = ((int32_t)(L_43&((int32_t)-2)));
+		if (g_aurRP) AurRPSize(V_1, &V_2, &V_3);   // AuraFX: Render preview size
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:40>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_44 = V_1;
 		NullCheck(L_44);
@@ -12983,12 +12999,20 @@ IL_0052:
 		NullCheck(L_57);
 		L_57->___outPath = L_61;
 		Il2CppCodeGenWriteBarrier((void**)(&L_57->___outPath), (void*)L_61);
+		if (g_aurRP)
+		{
+			// AuraFX: Render preview goes to a temp file ("aurfx_rpreview" also gives the encoder its own parts folder)
+			String_t* aurTmp = Path_Combine_m1ADAC05CDA2D1D61B172DF65A81E86592696BEAE(Application_get_temporaryCachePath_mE4483A939988E69570C19F8B31AB9FB17B0FD97D(NULL), il2cpp_codegen_string_new_wrapper("aurfx_rpreview.mp4"), NULL);
+			L_57->___outPath = aurTmp;
+			Il2CppCodeGenWriteBarrier((void**)(&L_57->___outPath), (void*)aurTmp);
+		}
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:46>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_62 = V_1;
 		NullCheck(L_62);
 		float L_63;
 		L_63 = AurFXController_Mbps_m6911706A05743DB2578C23DBFA0D03544B0FA710(L_62, NULL);
 		V_6 = il2cpp_codegen_cast_double_to_int<int64_t>(((float)il2cpp_codegen_multiply(L_63, (1000000.0f))));
+		if (g_aurRP) V_6 = 8000000;   // AuraFX: Render preview bitrate
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:47>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_64 = V_1;
 		NullCheck(L_64);
@@ -13010,14 +13034,14 @@ IL_01fd:
 
 IL_01fe:
 	{
-		V_7 = G_B5_0;
+		V_7 = g_aurRP ? 0 : G_B5_0;   // AuraFX: Render preview is H.264
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:50>
 		U3CU3Ec__DisplayClass1123_0_t9C458BC35BE7F09C4CE87505949C6262EA3A41F8* L_66 = __this->___U3CU3E8__1;
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_67 = V_1;
 		NullCheck(L_67);
 		int32_t L_68 = L_67->___phoneAi;
 		NullCheck(L_66);
-		L_66->___up = L_68;
+		L_66->___up = g_aurRP ? 1 : L_68;   // AuraFX: no AI upscale in Render preview
 		goto IL_022b;
 	}
 
@@ -13173,7 +13197,7 @@ IL_02c6:
 IL_02cc:
 	{
 		NullCheck(G_B20_1);
-		G_B20_1->___U3CoutFpsU3E5__7 = G_B20_0;
+		G_B20_1->___U3CoutFpsU3E5__7 = g_aurRP ? __this->___U3CfpsU3E5__2 : G_B20_0;   // AuraFX: no AI frame rate in Render preview
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:53>
 		U3CU3Ec__DisplayClass1123_0_t9C458BC35BE7F09C4CE87505949C6262EA3A41F8* L_98 = __this->___U3CU3E8__1;
 		int32_t L_99 = V_2;
@@ -14858,8 +14882,11 @@ IL_0d7d:
 		NullCheck(L_440);
 		String_t* L_441 = L_440->___outPath;
 		NullCheck(L_439);
+		if (!g_aurRP)   // AuraFX: a Render preview is not the last export
+		{
 		L_439->___lastExportPath = L_441;
 		Il2CppCodeGenWriteBarrier((void**)(&L_439->___lastExportPath), (void*)L_441);
+		}
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:151>
 		V_8 = _stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709;
 	}
@@ -14904,6 +14931,7 @@ CATCH_0dd9:
 
 IL_0ddc:
 	{
+		bool aurRP = g_aurRP;   // FinishIOSExport ends Render preview mode
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:153>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_449 = V_1;
 		float L_450 = __this->___U3CsavedTimeU3E5__6;
@@ -14924,6 +14952,12 @@ IL_0ddc:
 		float L_459 = __this->___U3Ct0U3E5__3;
 		NullCheck(L_455);
 		AurFXController_SeeExport_m50D19BCE2985532033637E4C6F1784A640A8ECAB(L_455, L_457, ((float)il2cpp_codegen_subtract(L_458, L_459)), NULL);
+		if (aurRP && L_455->___exportStatusLabel != NULL)
+		{
+			char aurT[96];
+			snprintf(aurT, sizeof aurT, "Preview ready \xC2\xB7 %.1f s from %.1f s", (double)(L_458 - L_459), (double)L_459);
+			VirtualActionInvoker1< String_t* >::Invoke(208, L_455->___exportStatusLabel, il2cpp_codegen_string_new_wrapper(aurT));
+		}
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:155>
 		return (bool)0;
 	}

@@ -23718,6 +23718,7 @@ IL_0055:
 		return L_13;
 	}
 }
+extern "C" void AurEditorMenuExtras(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c);   // Assembly-CSharp__1.cpp
 // Method Definition Index: 29037
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OpenEditorMenu_m1D831177DA2DF1AD1675DA96BB5C1FAF9BA9E8FB (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
@@ -23956,6 +23957,7 @@ IL_014a:
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_36, __this, (intptr_t)((void*)AurFXController_OpenPreferences_mEAD41ED60DD561E994F435AEC535CA5ED0919AE7_RuntimeMethod_var), NULL);
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, _stringLiteral597FA2A48552B2B506131F02B23BA8C443790F03, _stringLiteral02C31032B7C40D2845DBE4BD2EFF9B4FA95EFED0, L_36, (bool)0, (bool)0, (bool)1, NULL);
 		//<source_info:Assets/Scripts/AurFXMenu.cs:84>
+		AurEditorMenuExtras(__this);   // AuraFX: Render preview + Preview resolution
 		return;
 	}
 }

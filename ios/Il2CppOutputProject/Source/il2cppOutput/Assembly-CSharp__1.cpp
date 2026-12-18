@@ -22061,6 +22061,55 @@ static void AurExportResume(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D
 	else AurExportLabel(c, "Pause");
 }
 
+// AuraFX: Render preview (like AE's RAM preview). The export pipeline renders a short range from the
+// playhead, small and fast, into a temp file (with the project's audio), and the export screen's player
+// plays it back at full speed. g_aurRP switches the export routine into this mode (AurFXiOSExport.cs).
+extern "C" bool g_aurRP = false;
+extern "C" float g_aurRPT0 = 0.0f, g_aurRPT1 = 0.0f;
+static const float kAurRPLen = 6.0f;
+static const char* AurPrevResName(float s) { return s >= 0.99f ? "Full" : (s >= 0.49f ? "Half" : "Quarter"); }
+static void AurRenderPreview(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c == NULL || c->___timeline == NULL) return;
+	if (c->___exporting)
+	{
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS("An export is running \xC2\xB7 finish or cancel it first"), NULL);
+		return;
+	}
+	float dur = c->___timeline->___duration, t0 = c->___timeline->___time;
+	if (!(dur > 0.05f)) return;
+	if (t0 < 0.0f) t0 = 0.0f;
+	if (dur - t0 < 1.0f) t0 = dur - kAurRPLen > 0.0f ? dur - kAurRPLen : 0.0f;   // at the end: the last seconds
+	float t1 = t0 + kAurRPLen < dur ? t0 + kAurRPLen : dur;
+	if (t1 - t0 < 0.05f) return;
+	g_aurRPT0 = t0; g_aurRPT1 = t1; g_aurRP = true;
+	AurFXController_OpenExport_mE8E8690267028964E682ACC0996EEE43B2F84B61(c, NULL);
+	RuntimeObject* r = AurFXController_iOSExportRoutine_mA5279886A89CAFC10B1C5EF048D499421F36A1F8(c, NULL);
+	MonoBehaviour_StartCoroutine_m4CAFF732AA28CD3BDC5363B44A863575530EC812((MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71*)c, r, NULL);
+}
+static void AurPrevResCycle(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c == NULL) return;
+	float s = c->___previewScale;
+	s = s >= 0.99f ? 0.5f : (s >= 0.49f ? 0.25f : 1.0f);
+	c->___previewScale = s;
+	AurFXController_SavePrefs_m42884795D4F18CB444164BDA4140F0B125E01AA8(c, NULL);
+	char t[96];
+	snprintf(t, sizeof t, "Preview resolution: %s%s", AurPrevResName(s), s < 0.99f ? " \xC2\xB7 smoother playback" : "");
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(t), NULL);
+}
+// called at the end of OpenEditorMenu (Settings section)
+extern "C" void AurEditorMenuExtras(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c == NULL) return;
+	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS("Preview"), NULL);
+	char sub[96];
+	snprintf(sub, sizeof sub, "renders %d s from the playhead, then plays it smooth with sound", (int)kAurRPLen);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Render preview"), AurJS(sub), AurMenuAction(c, "\x01Lr", 0), (bool)0, (bool)0, (bool)0, NULL);
+	snprintf(sub, sizeof sub, "now %s \xC2\xB7 tap to switch (Full \xC2\xB7 Half \xC2\xB7 Quarter)", AurPrevResName(c->___previewScale));
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Preview resolution"), AurJS(sub), AurMenuAction(c, "\x01Lq", 0), (bool)0, (bool)0, (bool)0, NULL);
+}
+
 void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx)
 {
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
@@ -22074,6 +22123,8 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569_RuntimeMethod_var);
 	if (op == 'e' || op == 'k') { AurExportResume(c, op == 'k'); return; }
+	if (op == 'r') { AurRenderPreview(c); return; }
+	if (op == 'q') { AurPrevResCycle(c); return; }
 	if (c == NULL || c->___comp == NULL || c->___timeline == NULL) return;
 	// AuraFX: Transitions on cuts: t = open the panel, u = a length/where option, v = add a transition
 	if (op == 't') { AurTrShow(c, idx); return; }
