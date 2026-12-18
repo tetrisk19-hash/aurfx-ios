@@ -1715,11 +1715,14 @@ static void AurExpObserve()
 static FILE* gExpLogF = NULL; static long gExpLogN = 0;
 static void AurExpLogOpen()
 {
-    if (gExpLogF) { fclose(gExpLogF); gExpLogF = NULL; }
     NSString* dir = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
-    gExpLogF = fopen([[dir stringByAppendingPathComponent:@"AuraFX_export_log.txt"] fileSystemRepresentation], "w");
-    gExpLogN = 0;
-    if (gExpLogF) fprintf(gExpLogF, "AuraFX export log, %s\n", [[NSDate date].description UTF8String]);
+    @synchronized ([NSFileManager class])   // the same lock as AurExpLog: a video thread may be writing
+    {
+        if (gExpLogF) { fclose(gExpLogF); gExpLogF = NULL; }
+        gExpLogF = fopen([[dir stringByAppendingPathComponent:@"AuraFX_export_log.txt"] fileSystemRepresentation], "w");
+        gExpLogN = 0;
+        if (gExpLogF) fprintf(gExpLogF, "AuraFX export log, %s\n", [[NSDate date].description UTF8String]);
+    }
 }
 extern "C" void AurExpLog(const char* fmt, ...)
 {

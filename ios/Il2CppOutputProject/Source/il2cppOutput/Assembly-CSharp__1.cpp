@@ -20668,7 +20668,7 @@ inline std::string AurBkU8(String_t* s)
 	for (int32_t i = 0; i < len; i++)
 	{
 		uint32_t ch = u[i];
-		if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
+		if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len && u[i + 1] >= 0xDC00 && u[i + 1] < 0xE000) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
 		if (ch < 0x80) o += (char)ch;
 		else if (ch < 0x800) { o += (char)(0xC0 | (ch >> 6)); o += (char)(0x80 | (ch & 0x3F)); }
 		else if (ch < 0x10000) { o += (char)(0xE0 | (ch >> 12)); o += (char)(0x80 | ((ch >> 6) & 0x3F)); o += (char)(0x80 | (ch & 0x3F)); }
@@ -21183,7 +21183,7 @@ extern "C" void AurSceneBegin(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 		for (int32_t i = 0; i < len; i++)
 		{
 			uint32_t ch = u[i];
-			if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
+			if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len && u[i + 1] >= 0xDC00 && u[i + 1] < 0xE000) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
 			if (ch < 0x80) url += (char)ch;
 			else if (ch < 0x800) { url += (char)(0xC0 | (ch >> 6)); url += (char)(0x80 | (ch & 0x3F)); }
 			else if (ch < 0x10000) { url += (char)(0xE0 | (ch >> 12)); url += (char)(0x80 | ((ch >> 6) & 0x3F)); url += (char)(0x80 | (ch & 0x3F)); }
@@ -22253,8 +22253,9 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 		bool remap = AurFXController_RemapP_mBE202FBFABA81401478343F1BD140DC291D7C6E7(c, l, NULL) != NULL;
 		// inner time at the precomp's start vs outer time: shift the layers so they play at the same moments
 		float delta = Layer_InnerTime_mF9C7CF0D980C6D3AF6FB56BEF0836EE59354883D(l, l->___inPoint, (bool)0, NULL) - l->___inPoint;
-		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* moved[256]; int m = 0;
-		for (int i = 0; i < k && m < 256; i++) moved[m++] = AurLAt(inner, i);
+		std::vector<Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*> moved; moved.reserve(k);
+		for (int i = 0; i < k; i++) moved.push_back(AurLAt(inner, i));
+		int m = (int)moved.size();
 		List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569(layers, idx, List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569_RuntimeMethod_var);
 		for (int i = 0; i < m; i++)
 		{

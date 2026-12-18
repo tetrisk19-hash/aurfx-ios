@@ -430,3 +430,16 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   so it can't delete the parts of a paused or unfinished real export.
 - **Preview resolution** (op `\x01Lq`): cycles `previewScale` Full → Half → Quarter, `SavePrefs`, toast. This is the same
   setting as Preferences → Preview → Resolution (playback already renders at half of it).
+
+## sukefx ripple presets: AE-style Ripple (no keyframes)
+- `AurAePresetFix` (`__1c`, called from LoadAePresets) swaps the JSON of "sukefx ripple 1" / "sukefx ripple 2" for the
+  Ripple effect alone (Radius 1, Wave Width 50/85, Wave Height 25/20, Wave Speed 1). Ripple moves by itself on the comp
+  clock like AE's, so the presets need no keyframes. The "missing" note is cleared.
+
+## Code scan fixes (Dec 2026)
+- UTF-16 to UTF-8 (`AurBkU8`, the scene-name copy in `AurSceneBegin` in `__1`, `AurCapU8` in `__7`): a high surrogate is only
+  joined with the next char when that one really is a low surrogate (a stray one no longer eats the next letter).
+- Un-precompose (`AurLayerCmd` 'U'): no longer limited to 256 layers (the rest were dropped with the precomp).
+- `AurYouTube.swift` download: when the server ignores the byte range and sends the whole file (HTTP 200) after
+  pieces were written, the file starts over instead of getting the whole file appended.
+- `AurPhone.mm` `AurExpLogOpen`: reopens the export log under the same lock the writers use.

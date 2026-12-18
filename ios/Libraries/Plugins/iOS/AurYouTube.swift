@@ -163,6 +163,8 @@ private enum AurYT
             if r.statusCode == 416 { break }
             guard r.statusCode == 200 || r.statusCode == 206 else { throw AurYTFail(text: "YouTube refused the download (HTTP \(r.statusCode))") }
             if d.isEmpty { break }
+            // the server ignored the range and sent the whole file: start the file over, don't append it
+            if r.statusCode == 200 && pos > 0 { try h.truncate(atOffset: 0); pos = 0 }
             try h.write(contentsOf: d)
             pos += Int64(d.count)
             if r.statusCode == 200 { break }   // the server sent the whole file at once

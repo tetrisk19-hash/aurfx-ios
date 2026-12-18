@@ -10275,7 +10275,7 @@ static std::string AurCapU8(const Il2CppChar* u, int32_t len)
 	for (int32_t i = 0; i < len; i++)
 	{
 		uint32_t ch = u[i];
-		if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
+		if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len && u[i + 1] >= 0xDC00 && u[i + 1] < 0xE000) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
 		if (ch < 0x80) o += (char)ch;
 		else if (ch < 0x800) { o += (char)(0xC0 | (ch >> 6)); o += (char)(0x80 | (ch & 0x3F)); }
 		else if (ch < 0x10000) { o += (char)(0xE0 | (ch >> 12)); o += (char)(0x80 | ((ch >> 6) & 0x3F)); o += (char)(0x80 | (ch & 0x3F)); }
