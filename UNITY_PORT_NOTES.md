@@ -511,3 +511,9 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - Crumbs from the app: AurLayerCmd ops (__1), Toast / ShowSheet / OnWebFilePicked (__1b), and
   `AurCrashStat` once a second from Update (__1) for play/pause, export, open video players.
 - The build uploads a `symbols` artifact (nm of UnityFramework) to turn crash addresses into function names.
+
+## Bottom bar spam guard (OnChip, Assembly-CSharp__1c.cpp)
+- `OnChip` (every bottom-bar chip: Effects, Presets, Comp, Add, Duplicate, Delete, Text, ...) ignores a tap within
+  0.25 s of the previous chip tap and logs "bottom bar: <chip>" to the crash log. Spamming the chips rebuilt
+  panels / switched tools / added layers (each with a fresh video player) many times a second and closed the app.
+  C# port: a 0.25 s realtime check at the top of `OnChip`.

@@ -25618,8 +25618,19 @@ IL_0218:
 	}
 }
 // Method Definition Index: 29050
+extern "C" void AurCrumb(const char* s);   // AurCrashLog.mm
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OnChip_m3A193DBE7E2CE4959562E14536CFD0455D360EDD (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, String_t* ___0_k, const RuntimeMethod* method) 
 {
+	{   // AuraFX: bottom bar spam guard. Each chip rebuilds the panel / switches tools / adds layers (new video
+		// players); tapping them many times a second piled that work up until the app closed. One chip per 0.25 s.
+		static float s_aurChipT = -10.0f;
+		float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+		if (now >= s_aurChipT && now - s_aurChipT < 0.25f) return;
+		s_aurChipT = now;
+		char cb[96]; int cn = snprintf(cb, sizeof cb, "bottom bar: ");
+		if (___0_k != NULL) for (int i = 0; i < ___0_k->____stringLength && cn < 90; i++) { Il2CppChar ch = (&___0_k->____firstChar)[i]; cb[cn++] = (ch >= 32 && ch < 127) ? (char)ch : '?'; }
+		cb[cn] = 0; AurCrumb(cb);
+	}
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
