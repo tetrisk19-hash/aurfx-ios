@@ -21951,6 +21951,36 @@ static void AurMsDelete(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 	char t[64]; snprintf(t, sizeof t, done == 1 ? "Deleted 1 layer" : "Deleted %d layers", done);
 	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(t), NULL);
 }
+// AuraFX: the export button pauses instead of cancelling. Tap while exporting = pause (label "Resume");
+// tap while paused = a sheet with Resume and a red Cancel, so an accidental tap can never throw an export away.
+extern "C" bool g_aurExportPaused = false;
+static void AurExportLabel(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* t)
+{
+	if (c != NULL && c->___exportGoBtn != NULL) VirtualActionInvoker1< String_t* >::Invoke(208, c->___exportGoBtn, AurJS(t));
+}
+extern "C" void AurExportTap(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c == NULL) return;
+	if (!c->___exporting) { g_aurExportPaused = false; return; }
+	if (!g_aurExportPaused)
+	{
+		g_aurExportPaused = true;
+		AurExportLabel(c, "Resume");
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS("Export paused \xC2\xB7 tap Resume to keep going"), NULL);
+		return;
+	}
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Export paused"), (bool)0, AurJS(""), NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Resume export"), AurJS("carry on from where it stopped"), AurMenuAction(c, "\x01Le", 0), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Cancel export"), AurJS("throws away everything rendered so far"), AurMenuAction(c, "\x01Lk", 0), (bool)0, (bool)1, (bool)0, NULL);
+}
+static void AurExportResume(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, bool cancel)
+{
+	g_aurExportPaused = false;
+	if (c == NULL || !c->___exporting) return;
+	if (cancel) { c->___cancelExport = (bool)1; AurExportLabel(c, "Canceling\xE2\x80\xA6"); }
+	else AurExportLabel(c, "Pause");
+}
+
 void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx)
 {
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
@@ -21963,6 +21993,7 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Clear_m094A9AC5460FA8AC77D117E7DB6E2A7BA4D5E2E1_RuntimeMethod_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569_RuntimeMethod_var);
+	if (op == 'e' || op == 'k') { AurExportResume(c, op == 'k'); return; }
 	if (c == NULL || c->___comp == NULL || c->___timeline == NULL) return;
 	// AuraFX: Transitions on cuts: t = open the panel, u = a length/where option, v = add a transition
 	if (op == 't') { AurTrShow(c, idx); return; }

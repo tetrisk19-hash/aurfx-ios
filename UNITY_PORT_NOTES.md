@@ -387,3 +387,11 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
     MAE/Glyph shader is in the Transparent queue, so they draw behind the letter).
   - `AurTxOSFont` (`TextLook.Load`) loads these three names through `Font.CreateDynamicFontFromOSFont(string[])`
     with fallbacks (exact face, lighter/near faces, then the family).
+
+## Export: Pause instead of Cancel
+
+- The export button now says **Pause** while exporting (both export coroutines, `__5` ExportRoutine and `__6` iOSExportRoutine, set it at start).
+- Tap handler `b__183_19` (`__1d`) calls `AurExportTap` (`__1`) instead of setting `cancelExport`:
+  - exporting → `g_aurExportPaused = true`, label "Resume", toast;
+  - paused → sheet "Export paused": **Resume export** (`\x01Le`) and a red **Cancel export** (`\x01Lk`), handled at the top of `AurLayerCmd` by `AurExportResume`.
+- Both export `MoveNext`s start with a check: while `g_aurExportPaused` and still exporting, they yield `null` without advancing a frame. The flag clears itself when the export ends or is cancelled.

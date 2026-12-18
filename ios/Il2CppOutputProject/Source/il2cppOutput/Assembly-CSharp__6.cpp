@@ -12584,6 +12584,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CiOSExportRoutineU3Ed__1123_System_IDi
 // Method Definition Index: 30933
 extern "C" bool AurVidOffscreen(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l);
 extern "C" bool AurVidExportGate(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int frame);
+extern "C" bool g_aurExportPaused;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CiOSExportRoutineU3Ed__1123_MoveNext_mC539D300B29813711655D09477598A711524D6AF (U3CiOSExportRoutineU3Ed__1123_t2B1ACFFD51CF1408B186435EDAA25A07EC7B4FC9* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -12652,6 +12653,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CiOSExportRoutineU3Ed__1123_MoveNext_m
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralF1BBC4AA408BDEF9AD588E869939002F94F4E364);
 		s_Il2CppMethodInitialized = true;
+	}
+	// AuraFX: export paused: yield a frame without rendering anything, so nothing advances until Resume
+	if (g_aurExportPaused)
+	{
+		if (__this->___U3CU3E4__this != NULL && __this->___U3CU3E4__this->___exporting && !__this->___U3CU3E4__this->___cancelExport)
+		{ __this->___U3CU3E2__current = NULL; return true; }
+		g_aurExportPaused = false;
 	}
 	int32_t V_0 = 0;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* V_1 = NULL;
@@ -12848,7 +12856,7 @@ IL_0052:
 		NullCheck(L_9);
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_10 = L_9->___exportGoBtn;
 		NullCheck(L_10);
-		VirtualActionInvoker1< String_t* >::Invoke(208, L_10, _stringLiteral93717CD8FCD45BAB4F15D3BACC989A6A93BA2674);
+		g_aurExportPaused = false; VirtualActionInvoker1< String_t* >::Invoke(208, L_10, il2cpp_codegen_string_new_wrapper("Pause"));   // AuraFX: Pause, not Cancel
 		//<source_info:Assets/Scripts/AurFXiOSExport.cs:32>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_11 = V_1;
 		NullCheck(L_11);

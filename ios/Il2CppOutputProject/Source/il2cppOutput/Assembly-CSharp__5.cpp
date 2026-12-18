@@ -18562,6 +18562,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CExportRoutineU3Ed__450_System_IDispos
 	}
 }
 // Method Definition Index: 30749
+extern "C" bool g_aurExportPaused;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CExportRoutineU3Ed__450_MoveNext_m23C029FDD80E6E9DB876160F96EB361029212AFE (U3CExportRoutineU3Ed__450_t15745E48C82E6603FF1B6F721104F7E959527C74* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -18630,6 +18631,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CExportRoutineU3Ed__450_MoveNext_m23C0
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralDA39A3EE5E6B4B0D3255BFEF95601890AFD80709);
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralF1BBC4AA408BDEF9AD588E869939002F94F4E364);
 		s_Il2CppMethodInitialized = true;
+	}
+	// AuraFX: export paused: yield a frame without rendering anything, so nothing advances until Resume
+	if (g_aurExportPaused)
+	{
+		if (__this->___U3CU3E4__this != NULL && __this->___U3CU3E4__this->___exporting && !__this->___U3CU3E4__this->___cancelExport)
+		{ __this->___U3CU3E2__current = NULL; return true; }
+		g_aurExportPaused = false;
 	}
 	int32_t V_0 = 0;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* V_1 = NULL;
@@ -18765,7 +18773,7 @@ IL_003e:
 		NullCheck(L_6);
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_7 = L_6->___exportGoBtn;
 		NullCheck(L_7);
-		VirtualActionInvoker1< String_t* >::Invoke(208, L_7, _stringLiteral93717CD8FCD45BAB4F15D3BACC989A6A93BA2674);
+		g_aurExportPaused = false; VirtualActionInvoker1< String_t* >::Invoke(208, L_7, il2cpp_codegen_string_new_wrapper("Pause"));   // AuraFX: Pause, not Cancel
 		//<source_info:Assets/Scripts/AurFXController.cs:3043>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_8 = V_1;
 		NullCheck(L_8);
