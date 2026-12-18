@@ -27746,8 +27746,16 @@ IL_00f0:
 	}
 }
 // Method Definition Index: 28880
+extern "C" void AurCrumb(const char* s);   // AurCrashLog.mm
+static void AurCrumbStr(const char* pre, String_t* s)
+{
+	char b[168]; int n = snprintf(b, sizeof b, "%s", pre);
+	if (s != NULL) for (int i = 0; i < s->____stringLength && n < 160; i++) { Il2CppChar ch = (&s->____firstChar)[i]; b[n++] = (ch >= 32 && ch < 127) ? (char)ch : (ch == 10 ? ' ' : '?'); }
+	b[n] = 0; AurCrumb(b);
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, String_t* ___0_title, bool ___1_field, String_t* ___2_fieldValue, const RuntimeMethod* method) 
 {
+	AurCrumbStr("panel: ", ___0_title);
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -28797,6 +28805,7 @@ IL_0069:
 extern "C" void AurLabelWrap(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e);   // AuraFX (UnityEngine.UIElementsModule__10)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, String_t* ___0_msg, const RuntimeMethod* method) 
 {
+	AurCrumbStr("toast: ", ___0_msg);
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -41791,6 +41800,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ImportFromPhone_m234261E
 // Method Definition Index: 28962
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_OnWebFilePicked_mE3359CE610BF901A3A174E18D30B076D850FF2AC (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, String_t* ___0_json, const RuntimeMethod* method) 
 {
+	AurCrumbStr("picked file: ", ___0_json);
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{

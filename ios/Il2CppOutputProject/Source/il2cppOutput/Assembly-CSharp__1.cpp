@@ -21094,6 +21094,7 @@ static float AurVidDist(float t, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55
 extern "C" void AurAmpPlaceBegin(void);
 extern "C" void AurAmpPlace(const void* src, float in, float out, float offset, float volume);
 // AuraFX: where each audio layer sits in the comp, for the "audio" expression. Muted / hidden layers don't count.
+extern "C" void AurCrashStat(int videos, int layers, int playing, int exporting);   // AurCrashLog.mm
 static void AurAmpTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
 	AurAmpPlaceBegin();
@@ -22281,8 +22282,10 @@ extern "C" bool AurReplTake(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D
 	AurReplShow(c);
 	return true;
 }
+extern "C" void AurCrumb(const char* s);
 void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx)
 {
+	{ char cb[48]; snprintf(cb, sizeof cb, "menu action %c (%d)", (char)op, idx); AurCrumb(cb); }
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71_il2cpp_TypeInfo_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Func_1_tED595B1F53147754E2D4C32830724898BCDBB8BD_il2cpp_TypeInfo_var);
@@ -55223,6 +55226,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_TimelinePanTick_m218AD80
 	AurTlHold(__this);   // AuraFX
 	AurVidTickCapped(__this);   // AuraFX: video player budget (hard cap)
 	AurAmpTick(__this);         // AuraFX: audio layer placement for the "audio" expression
+	{   // AuraFX: crash/memory log stats, once a second
+		static float s_aurCsT = -10.0f;
+		float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+		if (now - s_aurCsT > 1.0f)
+		{
+			s_aurCsT = now;
+			int nv = __this->___layerRemap != NULL ? Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED(__this->___layerRemap, AUR_RMV(Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED_RuntimeMethod_var)) : 0;
+			int nl = (__this->___comp != NULL && __this->___comp->___layers != NULL) ? __this->___comp->___layers->____size : 0;
+			AurCrashStat(nv, nl, (__this->___timeline != NULL && __this->___timeline->___playing) ? 1 : 0, __this->___exporting ? 1 : 0);
+		}
+	}
 	if (AurSceneTick(__this)) return;   // AuraFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)

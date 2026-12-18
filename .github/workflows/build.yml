@@ -111,6 +111,20 @@ jobs:
           ls -la Payload Payload/*.app
           zip -qry AuraFX.ipa Payload
           ls -la AuraFX.ipa
+      - name: Symbol map for crash reports
+        if: success()
+        continue-on-error: true
+        run: |
+          F=$(find dd/Build/Products/Release-iphoneos -path '*UnityFramework.framework/UnityFramework' -type f | head -1)
+          echo "UnityFramework: ${F:-NOT FOUND}"
+          if [ -n "$F" ]; then nm -n "$F" | grep -E ' [tT] ' | gzip -9 > UnityFramework.symbols.txt.gz; ls -la UnityFramework.symbols.txt.gz; fi
+      - uses: actions/upload-artifact@v4
+        if: success()
+        continue-on-error: true
+        with:
+          name: symbols
+          path: UnityFramework.symbols.txt.gz
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: success()
         with:

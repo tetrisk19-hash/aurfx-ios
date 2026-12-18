@@ -500,3 +500,14 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   (`U3CU3Ec__DisplayClass972_0` b__0/b__1/b__2, Assembly-CSharp__5.cpp) check `AurReplIsP(p)` first and then
   read/write the layer's `sourceOffset` (`AurReplApply`: clamp, ScrubVideo for a live frame). Reopening from
   the layer menu pushes one undo step.
+
+## Crash + memory log (AurCrashLog.mm, new; added to the Xcode project with -fobjc-arc)
+- Ring of the last 80 actions ("crumbs"); every 2 s a background timer writes Documents/CrashLogs/state.txt
+  (memory footprint + peak, video players, layers, playing/exporting, main-thread freeze time, crumbs).
+- Signal (SEGV/BUS/ABRT/ILL/FPE/TRAP) and uncaught NSException handlers write crash.txt (addresses, image
+  base/slide, crumbs) and then chain to the previous handlers.
+- A "running" flag file is removed when the app goes to the background; if it is still there at launch, the
+  last session died on screen (crash, memory kill or watchdog) and an alert offers to share the report.
+- Crumbs from the app: AurLayerCmd ops (__1), Toast / ShowSheet / OnWebFilePicked (__1b), and
+  `AurCrashStat` once a second from Update (__1) for play/pause, export, open video players.
+- The build uploads a `symbols` artifact (nm of UnityFramework) to turn crash addresses into function names.

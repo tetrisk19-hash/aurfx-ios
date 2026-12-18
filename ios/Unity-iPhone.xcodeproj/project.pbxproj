@@ -50,6 +50,7 @@
 		465A60CC6D272037004F5B90 /* LifeCycleListener.h in Headers */ = {isa = PBXBuildFile; fileRef = 56B2C85ECAA415E3EE6D28C2 /* LifeCycleListener.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		475B26F38A3A652C6174529D /* IUnityInterface.h in Headers */ = {isa = PBXBuildFile; fileRef = 679ACDCF6D14CA6FE6F81479 /* IUnityInterface.h */; };
 		4A4BE9532DDD3BA9A064B13C /* UnityAppController.h in Headers */ = {isa = PBXBuildFile; fileRef = 7F83B23D496299923A2010A3 /* UnityAppController.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		A1C0FFEE00000000000000A1 /* AurCrashLog.mm in Sources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE00000000000000A2 /* AurCrashLog.mm */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		4C58D8A355BEC1D0283AF255 /* AurVision.mm in Sources */ = {isa = PBXBuildFile; fileRef = F7CD61133C0397A038C4AE09 /* AurVision.mm */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		4DC8D302BE7CC8F1438DD4B4 /* UnityAppController+ViewHandling.mm in Sources */ = {isa = PBXBuildFile; fileRef = 05F2FCF5D8AF780A2BE2CF95 /* UnityAppController+ViewHandling.mm */; };
 		4F5A16F099B10B63253FD72A /* UnityViewControllerBase+iOS.mm in Sources */ = {isa = PBXBuildFile; fileRef = A2CED23EF972B06324B644C0 /* UnityViewControllerBase+iOS.mm */; };
@@ -676,6 +677,7 @@
 		F5C0D9C036EFC8EF66FE06C4 /* mscorlib__15.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib__15.cpp; path = Il2CppOutputProject/Source/il2cppOutput/mscorlib__15.cpp; sourceTree = SOURCE_ROOT; };
 		F65A67A3FBB30063208A869F /* UnityEngine.HierarchyCoreModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.HierarchyCoreModule_CodeGen.c; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.HierarchyCoreModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		F6CDB022FB8DC8CFB499BE10 /* Generics__3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__3.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__3.cpp; sourceTree = SOURCE_ROOT; };
+		A1C0FFEE00000000000000A2 /* AurCrashLog.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = AurCrashLog.mm; path = Libraries/Plugins/iOS/AurCrashLog.mm; sourceTree = SOURCE_ROOT; };
 		F7CD61133C0397A038C4AE09 /* AurVision.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = AurVision.mm; path = Libraries/Plugins/iOS/AurVision.mm; sourceTree = SOURCE_ROOT; };
 		F7F2599B7A76BDAC54FDCB60 /* UnityEngine.AndroidJNIModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AndroidJNIModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.AndroidJNIModule.cpp; sourceTree = SOURCE_ROOT; };
 		F828452E792C2569D9C775E5 /* Assembly-CSharp__1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp__1.cpp"; path = "Il2CppOutputProject/Source/il2cppOutput/Assembly-CSharp__1.cpp"; sourceTree = SOURCE_ROOT; };
@@ -1239,6 +1241,7 @@
 				2C39382813F2DCF7E2B9F716 /* AurPhone.mm */,
 				A0F1E2D3C4B5A69788990012 /* AurYouTube.swift */,
 				2CB5A6F573499858CFDE8F23 /* AurVideoExporter.mm */,
+				A1C0FFEE00000000000000A2 /* AurCrashLog.mm */,
 				F7CD61133C0397A038C4AE09 /* AurVision.mm */,
 			);
 			path = iOS;
@@ -1716,6 +1719,7 @@
 				9C3AE3B544576CC77A224BDC /* AurVideoExporter.mm in Sources */,
 				52D96CB83A54E940C6D137FB /* AurPhone.mm in Sources */,
 				A0F1E2D3C4B5A69788990011 /* AurYouTube.swift in Sources */,
+				A1C0FFEE00000000000000A1 /* AurCrashLog.mm in Sources */,
 				4C58D8A355BEC1D0283AF255 /* AurVision.mm in Sources */,
 				75A9F7D5CC9A96E3960B6458 /* iOSStepCounter.mm in Sources */,
 				D68A2D92E86446856C4F6FF9 /* InternalProfiler.cpp in Sources */,
