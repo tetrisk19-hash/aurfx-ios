@@ -12456,6 +12456,52 @@ IL_002d:
 		return L_10;
 	}
 }
+// AuraFX: lossless text zoom. A scaled-up text layer is drawn by its own camera already zoomed in on the part
+// that shows (see AurTxZoomUpdate in __8), so placement must undo that zoom: content' = z*(content - C) + 0.5.
+extern "C" float AurTxCamZoom(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float* cx, float* cy);
+// How far the text of layer l at time t should be pre-zoomed (1 = not at all), and the content point C to centre on.
+extern "C" float AurTxLayerZoom(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float t, float aspect, float* cx, float* cy)
+{
+	*cx = 0.5f; *cy = 0.5f;
+	if (l == NULL || !(aspect > 0.0f)) return 1.0f;
+	// layer effects, masks and layer styles work in the layer's own pixels: leave those layers as they were
+	if (l->___stack != NULL && l->___stack->___effects != NULL)
+	{
+		List_1_t29854A4C0EA60FCC590D8F5FE63570AF13CE56FC* fx = l->___stack->___effects;
+		if (fx->____items != NULL)
+			for (int32_t i = 0; i < fx->____size; i++)
+			{
+				Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* e = *(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331**)il2cpp_array_addr_with_size(fx->____items, i, sizeof(void*));
+				if (e != NULL && e->___enabled) return 1.0f;
+			}
+	}
+	if (l->___mask != NULL && l->___mask->___enabled) return 1.0f;
+	if (l->___styles != NULL && LayerStyles_get_Any_m11AA8C40F477F59998B1EB01FAC6599924F4BEE5(l->___styles, NULL)) return 1.0f;
+	Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A m = Composition_MapAt_mE5766DB6863EB75BB3DF9C01141DD43DB87B4B06(l, t, aspect, NULL);
+	// how much one content pixel is blown up on screen (largest stretch of the map, in pixels)
+	float A = m.___a, B = m.___b * aspect, C = m.___c / aspect, D = m.___d;
+	float S = A*A + B*B + C*C + D*D, det = fabsf(A*D - B*C);
+	float disc = S*S - 4.0f*det*det; if (disc < 0.0f) disc = 0.0f;
+	float smin2 = (S - sqrtf(disc)) * 0.5f;
+	if (!(smin2 > 1e-12f)) return 1.0f;
+	float zmag = 1.0f / sqrtf(smin2);
+	// the part of the content that shows must fit in the zoomed window
+	float ex = fabsf(m.___a) + fabsf(m.___b), ey = fabsf(m.___c) + fabsf(m.___d);
+	float f = fmaxf(ex, ey);
+	float zfit = f > 1e-6f ? 1.0f / f : 1e6f;
+	float zt = fminf(zmag, zfit) * 0.8f;               // slack: small moves need no re-render, a lagging frame still fits
+	if (!(zt >= 1.15f)) return 1.0f;
+	if (zt > 8.0f) zt = 8.0f;
+	float z = exp2f(floorf(log2f(zt) * 8.0f) / 8.0f);   // steps of ~9%
+	if (z < 1.15f) return 1.0f;
+	float vx = (m.___a + m.___b) * 0.5f + m.___x, vy = (m.___c + m.___d) * 0.5f + m.___y;   // content point at the frame centre
+	float g = 0.1f / z;
+	vx = roundf(vx / g) * g; vy = roundf(vy / g) * g;
+	float h = 0.5f / z;
+	vx = fminf(fmaxf(vx, h), 1.0f - h); vy = fminf(fmaxf(vy, h), 1.0f - h);
+	*cx = vx; *cy = vy;
+	return z;
+}
 // Method Definition Index: 31035
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_PlaceAt_m225F8E24E91B82B8FE0C12C57F30C469404C50F3 (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___0_content, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___1_l, float ___2_t, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___3_outRT, const RuntimeMethod* method) 
 {
@@ -12492,6 +12538,16 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_PlaceAt_m225F8E24E91B82B8FE0
 		Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A L_8;
 		L_8 = Composition_MapAt_mE5766DB6863EB75BB3DF9C01141DD43DB87B4B06(L_1, L_2, ((float)(((float)L_4)/L_7)), NULL);
 		V_0 = L_8;
+		{   // AuraFX: undo the text camera's zoom (lossless text zoom)
+			float aurCx = 0.5f, aurCy = 0.5f;
+			float aurZ = AurTxCamZoom(___1_l != NULL ? ___1_l->___text : NULL, &aurCx, &aurCy);
+			if (aurZ != 1.0f)
+			{
+				V_0.___a *= aurZ; V_0.___b *= aurZ; V_0.___c *= aurZ; V_0.___d *= aurZ;
+				V_0.___x = aurZ * (V_0.___x - aurCx) + 0.5f;
+				V_0.___y = aurZ * (V_0.___y - aurCy) + 0.5f;
+			}
+		}
 		//<source_info:Assets/Scripts/Core/Composition.cs:117>
 		Material_t18053F08F347D0DCA5E1140EC7EC4533DD8A14E3* L_9 = __this->___place;
 		Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A L_10 = V_0;

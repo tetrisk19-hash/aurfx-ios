@@ -401,3 +401,10 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - `TextSource_SetFont` (`__8`): when Bold is on (the text panel's **B**, or the caption style's bold) and the font has a bundled bold cut (`kAurBoldPairs`: Times New Roman, Montserrat, Poppins, Cinzel, Lemon Milk), it loads the bold font instead (e.g. Times New Roman Bold = bundled Tinos-Bold).
 - `TextSource_get_Face` drops the faux-bold bit when the font was swapped, so the letters are not doubled up.
 - Flicker Stretch ignores faux bold, so before this its **B** did nothing; now it switches to the bold cut, which matches the reference's heavy caption letters.
+
+## Text: crisp + lossless zoom
+
+- `AurTxFilmRender` (`__8`, used by `TextSource_Film`): the glyph camera renders into a pooled 2x texture, then that is blitted down into the text's own RT (2x2 average), which smooths the stair-steps on squeezed (Flicker Stretch) glyphs. Comps over 2048 px on a side skip the 2x.
+- `AurCS` (`__8`) replaces the four `TextMesh.characterSize` sites. It picks the glyph atlas size (`fontSize` 128 / 256 / 512) from how many on-screen pixels an em covers (`g_aurCsPx`), and divides characterSize by the same factor so the world size stays the same. Metrics still use 128.
+- Lossless zoom: `AurTxZoomUpdate` (called in `TextSource_Update` before Layout) asks `AurTxLayerZoom` (`__7`) how much the layer is blown up on screen: the largest stretch of `Composition_MapAt`, limited so the visible part fits, times 0.8 slack, in ~9% steps, max 8x. It then zooms the text camera (ortho 5/z), centred on the content point at the frame centre. A camera change forces a re-render. `Composition_PlaceAt` reads the camera back (`AurTxCamZoom`) and undoes it: `M *= z`, `t = z*(t - C) + 0.5`.
+- Skipped (z = 1) on layers with enabled effects, a mask or layer styles, since those work in layer pixels. Text-look stroke and shadow sizes are scaled by z in Film (`V_0`).

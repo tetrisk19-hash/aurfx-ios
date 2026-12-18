@@ -20303,6 +20303,99 @@ IL_007b:
 		return;
 	}
 }
+// AuraFX: crisp text. Each text layer is drawn at 2x and averaged down (smooth edges, no stair-steps on squeezed
+// glyphs), glyphs are rasterised at a size that matches how big they show, and a scaled-up layer is drawn by its
+// camera already zoomed in on the part that shows (Composition_PlaceAt undoes the zoom), so zooming stays sharp.
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* RenderTexture_GetTemporary_mDAD0D2A673F07BEC3B1A9555863E24A479E9BB11 (int32_t ___0_width, int32_t ___1_height, int32_t ___2_depthBuffer, int32_t ___3_format, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Camera_get_orthographicSize_m7950C5627086253E02992A43ADFE59039DB473F8 (Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_get_localPosition_mA9C86B990DF0685EA1061A120218993FDCC60A95 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
+extern "C" float AurTxLayerZoom(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float t, float aspect, float* cx, float* cy);
+static float g_aurCsPx = 0.0f;          // on-screen pixels per characterSize unit of the text being laid out (0 = unknown)
+static bool g_aurTxZoomMoved = false;   // the text camera moved this Update: render again
+static int AurTxSS(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	int m = ts->___width > ts->___height ? ts->___width : ts->___height;
+	return (m > 0 && m * 2 <= 4096) ? 2 : 1;
+}
+static bool AurTxCamOk(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	return ts != NULL && ts->___cam != NULL && ts->___height > 0 && ts->___width > 0
+		&& Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602((Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)ts->___cam, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL);
+}
+// characterSize with the glyph atlas size picked from how many pixels an em covers (same size in the world)
+extern "C" void AurCS(TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* g, float size)
+{
+	int32_t n = 128;
+	if (g_aurCsPx > 0.0f) { float em = fabsf(size) * g_aurCsPx; n = em > 300.0f ? 512 : (em > 150.0f ? 256 : 128); }
+	TextMesh_set_fontSize_mAB9F7FFC0E4DB759B786F6A9357B18C86015498B(g, n, NULL);
+	TextMesh_set_characterSize_mAEAE87C4648EF49409BDA93E5F504356B68D6052(g, size * (128.0f / (float)n), NULL);
+}
+// zoom the camera for this frame's scale; true if it moved
+static bool AurTxZoomUpdate(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	if (!AurTxCamOk(ts)) { g_aurCsPx = 0.0f; return false; }
+	float a = (float)ts->___width / (float)ts->___height;
+	float z = 1.0f, cx = 0.5f, cy = 0.5f;
+	if (ts->___owner != NULL) z = AurTxLayerZoom(ts->___owner, ts->___evalTime, a, &cx, &cy);
+	if (!(z >= 1.0f)) { z = 1.0f; cx = 0.5f; cy = 0.5f; }
+	g_aurCsPx = 1.28f * (float)ts->___height * (float)AurTxSS(ts) * z;
+	float os = 5.0f / z, px = (cx - 0.5f) * 10.0f * a, py = (cy - 0.5f) * 10.0f;
+	Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* cam = ts->___cam;
+	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tr = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)cam, NULL);
+	if (tr == NULL) return false;
+	float cur = Camera_get_orthographicSize_m7950C5627086253E02992A43ADFE59039DB473F8(cam, NULL);
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 p = Transform_get_localPosition_mA9C86B990DF0685EA1061A120218993FDCC60A95(tr, NULL);
+	if (fabsf(cur - os) < 1e-4f && fabsf(p.___x - px) < 1e-4f && fabsf(p.___y - py) < 1e-4f) return false;
+	Camera_set_orthographicSize_m76DD021032ACB3DDBD052B75EC66DCE3A7295A5C(cam, os, NULL);
+	p.___x = px; p.___y = py; p.___z = -10.0f;
+	Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(tr, p, NULL);
+	return true;
+}
+// the zoom the text was last drawn with, and the content point it centred on (for placement)
+extern "C" float AurTxCamZoom(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float* cx, float* cy)
+{
+	*cx = 0.5f; *cy = 0.5f;
+	if (!AurTxCamOk(ts)) return 1.0f;
+	float os = Camera_get_orthographicSize_m7950C5627086253E02992A43ADFE59039DB473F8(ts->___cam, NULL);
+	if (!(os > 0.0f)) return 1.0f;
+	float z = 5.0f / os;
+	if (fabsf(z - 1.0f) < 1e-3f) return 1.0f;
+	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tr = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)ts->___cam, NULL);
+	if (tr == NULL) return 1.0f;
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 p = Transform_get_localPosition_mA9C86B990DF0685EA1061A120218993FDCC60A95(tr, NULL);
+	float a = (float)ts->___width / (float)ts->___height;
+	*cx = 0.5f + p.___x / (10.0f * a);
+	*cy = 0.5f + p.___y / 10.0f;
+	return z;
+}
+static float AurTxZoomNow(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	float cx, cy; return AurTxCamZoom(ts, &cx, &cy);
+}
+// render the glyph camera at 2x into a pooled texture and average it down into the text's own texture
+static void AurTxFilmRender(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* cam)
+{
+	RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* rt = ts->___rt;
+	if (rt != NULL && AurTxSS(ts) > 1)
+	{
+		int32_t w = VirtualFuncInvoker0< int32_t >::Invoke(4, rt);
+		int32_t h = VirtualFuncInvoker0< int32_t >::Invoke(6, rt);
+		if (w > 0 && h > 0 && w * 2 <= 4096 && h * 2 <= 4096)
+		{
+			RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* big = RenderTexture_GetTemporary_mDAD0D2A673F07BEC3B1A9555863E24A479E9BB11(w * 2, h * 2, 0, 0, NULL);
+			if (big != NULL)
+			{
+				Camera_set_targetTexture_mE6C740F21A72DA47FB5B1D31D208710738A836C4(cam, big, NULL);
+				Camera_Render_m6089001EB6710DA9A21C87185D65922F13A24509(cam, NULL);
+				Camera_set_targetTexture_mE6C740F21A72DA47FB5B1D31D208710738A836C4(cam, rt, NULL);
+				Graphics_Blit_m8D99E16B74C7D3C8F79F4F142C59DB6B38114504((Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700*)big, rt, NULL);
+				RenderTexture_ReleaseTemporary_mEEF2C1990196FF06FDD0DC190928AD3A023EBDD2(big, NULL);
+				return;
+			}
+		}
+	}
+	Camera_Render_m6089001EB6710DA9A21C87185D65922F13A24509(cam, NULL);
+}
 // Method Definition Index: 31449
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_Film_m7EB69955DDE720D58CCE91D449DD8E5BF3D1E509 (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
@@ -20452,7 +20545,7 @@ IL_0037:
 		//<source_info:Assets/Scripts/Core/TextSource.cs:48>
 		Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* L_8 = __this->___cam;
 		NullCheck(L_8);
-		Camera_Render_m6089001EB6710DA9A21C87185D65922F13A24509(L_8, NULL);
+		AurTxFilmRender(__this, L_8);   // AuraFX: 2x supersampled
 		//<source_info:Assets/Scripts/Core/TextSource.cs:49>
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_9 = __this->___dressed;
 		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
@@ -20559,7 +20652,7 @@ IL_00eb:
 	{
 		//<source_info:Assets/Scripts/Core/TextSource.cs:55>
 		float L_33 = __this->___fontSize;
-		V_0 = L_33;
+		V_0 = L_33 * AurTxZoomNow(__this);   // AuraFX: stroke / shadow sizes follow the text camera's zoom
 		//<source_info:Assets/Scripts/Core/TextSource.cs:55>
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_34 = __this->___rt;
 		NullCheck(L_34);
@@ -22439,7 +22532,7 @@ static void AurFsCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts
 			Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(tr, p, NULL);
 			Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(tr, rot, NULL);
 			Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(tr, scl, NULL);
-			TextMesh_set_characterSize_mAEAE87C4648EF49409BDA93E5F504356B68D6052(g, size, NULL);
+			AurCS(g, size);
 			TextMesh_set_color_mF08F30C3CD797C16289225B567724B9F07DC641E(g, col, NULL);
 		}
 	}
@@ -22459,7 +22552,7 @@ static void AurFsCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts
 		Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(tr, p, NULL);
 		Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(tr, rot, NULL);
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(tr, sc, NULL);
-		TextMesh_set_characterSize_mAEAE87C4648EF49409BDA93E5F504356B68D6052(g, size, NULL);
+		AurCS(g, size);
 		TextMesh_set_color_mF08F30C3CD797C16289225B567724B9F07DC641E(g, cc, NULL);
 	}
 }
@@ -23047,6 +23140,7 @@ IL_0098_1:
 IL_00b1:
 	{
 		//<source_info:Assets/Scripts/Core/TextSource.cs:212>
+		g_aurTxZoomMoved = AurTxZoomUpdate(__this);   // AuraFX: lossless text zoom
 		AurSkewSet(__this, AurFsActive(__this) ? AUR_FS_LEAN : 0.0f, AurTxStyle(__this)==4 ? 5.0f : 0.0f);   // AuraFX: 3D Italic lines tilt up ~5 degrees   // AuraFX: Flicker Stretch leans like the reference
 		TextSource_Layout_m51ABA239DF5A5F5B02B5CDF15DC357940A52B1FA(__this, NULL);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:214>
@@ -23225,7 +23319,7 @@ IL_01d9:
 	{
 		//<source_info:Assets/Scripts/Core/TextSource.cs:217>
 		bool L_55 = __this->___needRender;
-		if (L_55)
+		if (L_55 || g_aurTxZoomMoved)
 		{
 			goto IL_01fd;
 		}
@@ -23858,7 +23952,7 @@ static void AurTxExtrude(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* t
 		Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(tr, p, NULL);
 		Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(tr, rot, NULL);
 		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(tr, scl, NULL);
-		TextMesh_set_characterSize_mAEAE87C4648EF49409BDA93E5F504356B68D6052(g, size, NULL);
+		AurCS(g, size);
 		TextMesh_set_color_mF08F30C3CD797C16289225B567724B9F07DC641E(g, cc, NULL);
 	}
 }
@@ -25550,7 +25644,7 @@ IL_09d4:
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_464 = V_49;
 		float L_465 = V_7;
 		NullCheck(L_464);
-		TextMesh_set_characterSize_mAEAE87C4648EF49409BDA93E5F504356B68D6052(L_464, L_465, NULL);
+		AurCS(L_464, L_465);   // AuraFX: glyph atlas size follows the on-screen size
 		//<source_info:Assets/Scripts/Core/TextSource.cs:306>
 		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* L_466 = V_49;
 		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F L_467 = V_57;
