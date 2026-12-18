@@ -2224,3 +2224,19 @@ extern "C" float AurAmpAt(float t)
 	}
 	return best;
 }
+
+// AuraFX: Replace Clip - length in seconds of a local video file ("file://..." or a path), 0 if unknown
+#import <AVFoundation/AVFoundation.h>
+extern "C" double AurClipDuration(const char* url)
+{
+    if (url == NULL || !*url) return 0.0;
+    @autoreleasepool {
+        NSString* s = [NSString stringWithUTF8String:url];
+        if (s == nil) return 0.0;
+        NSURL* u = [s hasPrefix:@"file://"] ? [NSURL URLWithString:s] : [NSURL fileURLWithPath:s];
+        if (u == nil) u = [NSURL fileURLWithPath:[s hasPrefix:@"file://"] ? [s substringFromIndex:7] : s];
+        AVURLAsset* a = [AVURLAsset URLAssetWithURL:u options:nil];
+        double d = CMTimeGetSeconds(a.duration);
+        return (isfinite(d) && d > 0.0) ? d : 0.0;
+    }
+}

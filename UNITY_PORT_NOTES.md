@@ -485,3 +485,13 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - `AurLayerCmd` op 'B' cycles Off -> Frame Mix (adds Twixtor at Speed 100%, In FPS is Out FPS, Frame Interp 1)
   -> Pixel Motion (Frame Interp 2) -> Off (disables the effect). An existing Twixtor keeps its other settings.
   C# port: a `frameBlend` layer option that adds/updates the same Twixtor effect.
+
+## Replace Clip + Pick the part (layer menu, Assembly-CSharp__1*.cpp, AurPhone.mm)
+- Layer menu on video clips: "Replace Clip" (op 'R') and "Pick the part" (op 'y').
+- 'R' remembers the layer (`g_aurRepl`, GC handle), arms `g_aurReplArm` and opens the video picker (`ImportVideo`).
+  `WebPick` calls `AurReplWebPick()` first (drops a stale request when the pick isn't ours).
+- `OnWebFilePicked` (video branch, __1b) calls `AurReplTake(c, url)` before making a new layer: PushUndo,
+  `AurVidRelease`, new `videoUrl`, `sourceOffset = 0`, `AurVidOpen`; in/out, effects, keys and name stay.
+- "Pick the part" sheet (op 'Y'): start / end, +-1 s, +-5 frames, +-1 frame, jump 25/50/75%; sets `sourceOffset`
+  clamped to 0..(clip length - layer span*speed), seeks to the layer's in point. Clip length from
+  `AurClipDuration` (AVURLAsset, AurPhone.mm).

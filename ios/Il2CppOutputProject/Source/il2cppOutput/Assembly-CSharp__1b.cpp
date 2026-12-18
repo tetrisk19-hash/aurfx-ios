@@ -21318,6 +21318,11 @@ inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Paste Layer"), il2cpp_codegen_string_new_wrapper("above this one"), AurMenuAction(c, "\x01LP", idx), (bool)0, (bool)0, (bool)0, NULL);
 	if (l != NULL && l->___precomp != NULL)
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Un-precompose"), il2cpp_codegen_string_new_wrapper("puts its layers back here"), AurMenuAction(c, "\x01LU", idx), (bool)0, (bool)0, (bool)0, NULL);
+	if (l != NULL && l->___videoSource && l->___precomp == NULL)
+	{
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Replace Clip"), il2cpp_codegen_string_new_wrapper("keeps its spot, length, effects and keyframes"), AurMenuAction(c, "\x01LR", idx), (bool)0, (bool)0, (bool)0, NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Pick the part"), il2cpp_codegen_string_new_wrapper("choose which section of the clip plays"), AurMenuAction(c, "\x01Ly", idx), (bool)0, (bool)0, (bool)0, NULL);
+	}
 	if (AurJMedia(l))
 	{
 		int fb = AurFrameBlendMode(c, l);
@@ -41756,8 +41761,11 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AurFXController_HitThumbs_m359
 	}
 }
 // Method Definition Index: 28960
+extern "C" void AurReplWebPick(void);
+extern "C" bool AurReplTake(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, String_t* url);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_WebPick_m2E12EDF27147084ED80437773A9D6D1DD7F83E51 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, String_t* ___0_accept, const RuntimeMethod* method) 
 {
+	AurReplWebPick();   // AuraFX: Replace Clip
 	{
 		//<source_info:Assets/Scripts/AurFXImport.cs:27>
 		AurFXController_PhonePick_m7038E461A19AC95B21C70F50C5381647C173F7E5(__this, NULL);
@@ -42422,6 +42430,7 @@ IL_028f:
 		}
 	}
 	{
+		if (V_0 != NULL && V_0->___f != NULL && AurReplTake(__this, V_0->___f->___url)) return;   // AuraFX: Replace Clip
 		//<source_info:Assets/Scripts/AurFXImport.cs:52>
 		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(__this, NULL);
 		//<source_info:Assets/Scripts/AurFXImport.cs:53>

@@ -22148,6 +22148,119 @@ extern "C" void AurEditorMenuExtras(AurFXController_t24A8E415D31F1488830AD46EFF2
 	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Preview resolution"), AurJS(sub), AurMenuAction(c, "\x01Lq", 0), (bool)0, (bool)0, (bool)0, NULL);
 }
 
+// AuraFX: Replace Clip (like CapCut): the layer keeps its place, length, effects and keyframes; only its video changes.
+// Then "Pick the part" slides which section of the new clip plays (sourceOffset).
+extern "C" double AurClipDuration(const char* url);   // AurPhone.mm
+inline Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* g_aurRepl = NULL;
+inline void* g_aurReplH = NULL;
+inline bool g_aurReplArm = false;
+inline float g_aurReplLen = 0.0f;
+inline void AurReplSet(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	if (g_aurReplH) { il2cpp_gchandle_free(g_aurReplH); g_aurReplH = NULL; }
+	g_aurRepl = l;
+	if (l != NULL) g_aurReplH = il2cpp_gchandle_new((Il2CppObject*)l, false);
+}
+inline std::string AurReplUtf8(String_t* s)
+{
+	std::string out;
+	if (s == NULL) return out;
+	const Il2CppChar* u = &s->____firstChar; int32_t len = s->____stringLength;
+	for (int32_t i = 0; i < len; i++)
+	{
+		uint32_t ch = u[i];
+		if (ch >= 0xD800 && ch < 0xDC00 && i + 1 < len && u[i + 1] >= 0xDC00 && u[i + 1] < 0xE000) { ch = 0x10000 + ((ch - 0xD800) << 10) + (u[i + 1] - 0xDC00); i++; }
+		if (ch < 0x80) out += (char)ch;
+		else if (ch < 0x800) { out += (char)(0xC0 | (ch >> 6)); out += (char)(0x80 | (ch & 0x3F)); }
+		else if (ch < 0x10000) { out += (char)(0xE0 | (ch >> 12)); out += (char)(0x80 | ((ch >> 6) & 0x3F)); out += (char)(0x80 | (ch & 0x3F)); }
+		else { out += (char)(0xF0 | (ch >> 18)); out += (char)(0x80 | ((ch >> 12) & 0x3F)); out += (char)(0x80 | ((ch >> 6) & 0x3F)); out += (char)(0x80 | (ch & 0x3F)); }
+	}
+	return out;
+}
+inline float AurReplSpan(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	float sp = AurFXController_Speed_m21AFFB066595AB54F20F6FCD563C8C445912736F(c, l, NULL);
+	if (sp <= 0.01f) sp = 100.0f;
+	return (l->___outPoint - l->___inPoint) * sp / 100.0f;
+}
+inline bool AurReplLive(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var);
+	return c != NULL && c->___comp != NULL && c->___comp->___layers != NULL && g_aurRepl != NULL
+		&& List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(c->___comp->___layers, g_aurRepl, List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var) >= 0;
+}
+inline void AurReplShow(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (!AurReplLive(c)) return;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	float span = AurReplSpan(c, l), off = l->___sourceOffset;
+	char head[128];
+	if (g_aurReplLen > 0.0f) snprintf(head, sizeof head, "Using %.2f s \xE2\x80\x93 %.2f s of %.2f s", off, off + span, g_aurReplLen);
+	else snprintf(head, sizeof head, "Using %.2f s \xE2\x80\x93 %.2f s of the clip", off, off + span);
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Pick the part"), (bool)0, AurJS(""), NULL);
+	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS(head), NULL);
+	static const char* kLab[] = { "Start of the clip", "1 s earlier", "5 frames earlier", "1 frame earlier", "1 frame later", "5 frames later", "1 s later", "End of the clip" };
+	for (int i = 0; i < 8; i++)
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS(kLab[i]), AurJS(""), AurMenuAction(c, "\x01LY", i), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS("Jump to"), NULL);
+	static const char* kJmp[] = { "25% in", "Middle", "75% in" };
+	for (int i = 0; i < 3; i++)
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS(kJmp[i]), AurJS(""), AurMenuAction(c, "\x01LY", 20 + i), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Done"), AurJS("you can reopen this from the layer menu"), AurMenuAction(c, "\x01LY", 99), (bool)0, (bool)0, (bool)0, NULL);
+}
+inline void AurReplNudge(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int k)
+{
+	if (!AurReplLive(c)) return;
+	if (k == 99) return;   // Done
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	float fps = c->___timeline->___fps; if (fps < 1.0f) fps = 30.0f;
+	float f = 1.0f / fps, span = AurReplSpan(c, l);
+	float maxOff = g_aurReplLen > 0.0f ? g_aurReplLen - span : 1e6f; if (maxOff < 0.0f) maxOff = 0.0f;
+	float off = l->___sourceOffset;
+	switch (k)
+	{
+		case 0: off = 0.0f; break;
+		case 1: off -= 1.0f; break;
+		case 2: off -= 5.0f * f; break;
+		case 3: off -= f; break;
+		case 4: off += f; break;
+		case 5: off += 5.0f * f; break;
+		case 6: off += 1.0f; break;
+		case 7: off = maxOff; break;
+		case 20: case 21: case 22: off = maxOff * (0.25f * (float)(k - 19)); break;
+	}
+	if (off > maxOff) off = maxOff;
+	if (off < 0.0f) off = 0.0f;
+	l->___sourceOffset = off;
+	AurFXController_SeekTo_mE7FDC9C48B1EFC2950C0FFF1902F758B29E21764(c, l->___inPoint, NULL);   // show the part's first frame
+	c->___timelineDirty = (bool)1; c->___inspectorDirty = (bool)1;
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+	AurReplShow(c);
+}
+// called at the start of WebPick: a pick that isn't ours drops a stale Replace request
+extern "C" void AurReplWebPick(void) { if (!g_aurReplArm) AurReplSet(NULL); g_aurReplArm = false; }
+// OnWebFilePicked, video branch: true when the pick replaced a clip (no new layer)
+extern "C" bool AurReplTake(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, String_t* url)
+{
+	if (g_aurRepl == NULL || url == NULL) return false;
+	if (!AurReplLive(c)) { AurReplSet(NULL); return false; }
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+	AurVidRelease(c, l);
+	l->___videoUrl = url;
+	Il2CppCodeGenWriteBarrier((void**)(&l->___videoUrl), (void*)url);
+	l->___videoSource = (bool)1;
+	l->___sourceOffset = 0.0f;
+	g_aurReplLen = (float)AurClipDuration(AurReplUtf8(url).c_str());
+	AurVidOpen(c, l);
+	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+	AurFXController_SeekTo_mE7FDC9C48B1EFC2950C0FFF1902F758B29E21764(c, l->___inPoint, NULL);
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+	if (g_aurReplLen > 0.0f && g_aurReplLen + 0.01f < AurReplSpan(c, l))
+		AurLToast(c, "The new clip is shorter than this layer, so its end will freeze", NULL);
+	AurReplShow(c);
+	return true;
+}
 void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx)
 {
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
@@ -22179,6 +22292,24 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
 	int n = AurLCount(layers);
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (idx >= 0 && idx < n) ? AurLAt(layers, idx) : NULL;
+	// AuraFX: Replace Clip: R = pick a new video for this layer, Y = "Pick the part" panel buttons, y = reopen the panel
+	if (op == 'R')
+	{
+		if (l == NULL || !l->___videoSource || l->___precomp != NULL) { AurLToast(c, "Replace works on video clips", NULL); return; }
+		AurReplSet(l);
+		g_aurReplArm = true;
+		AurFXController_ImportVideo_mF7130D3B2776C608360ED4185DDBD6431B1C94B0(c, NULL);
+		return;
+	}
+	if (op == 'Y') { AurReplNudge(c, idx); return; }
+	if (op == 'y')
+	{
+		if (l == NULL || !l->___videoSource) return;
+		AurReplSet(l);
+		g_aurReplLen = (float)AurClipDuration(AurReplUtf8(l->___videoUrl).c_str());
+		AurReplShow(c);
+		return;
+	}
 	// AuraFX: Frame Blending (like AE's layer switch): B = cycle Off -> Frame Mix -> Pixel Motion -> Off.
 	// Uses the Twixtor engine at 100% speed, so slowed or time-remapped clips blend their in-between frames.
 	if (op == 'B')
@@ -22343,6 +22474,11 @@ inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Paste Layer"), il2cpp_codegen_string_new_wrapper("above this one"), AurMenuAction(c, "\x01LP", idx), (bool)0, (bool)0, (bool)0, NULL);
 	if (l != NULL && l->___precomp != NULL)
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Un-precompose"), il2cpp_codegen_string_new_wrapper("puts its layers back here"), AurMenuAction(c, "\x01LU", idx), (bool)0, (bool)0, (bool)0, NULL);
+	if (l != NULL && l->___videoSource && l->___precomp == NULL)
+	{
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Replace Clip"), il2cpp_codegen_string_new_wrapper("keeps its spot, length, effects and keyframes"), AurMenuAction(c, "\x01LR", idx), (bool)0, (bool)0, (bool)0, NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Pick the part"), il2cpp_codegen_string_new_wrapper("choose which section of the clip plays"), AurMenuAction(c, "\x01Ly", idx), (bool)0, (bool)0, (bool)0, NULL);
+	}
 	if (AurJMedia(l))
 	{
 		int fb = AurFrameBlendMode(c, l);
