@@ -11793,8 +11793,10 @@ IL_0071:
 	}
 }
 // Method Definition Index: 29774
+extern "C" bool AurMultiBusy(void);   // AuraFX: two-finger layer selection (Assembly-CSharp__1)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass182_0_U3CTapHoldU3Eb__5_m28AE68FBD64B3FED1720B037AF85A2F557C76A33 (U3CU3Ec__DisplayClass182_0_tF5D6996A0DAB69DF8F0E5C5F8D9F7365FBE08B1C* __this, const RuntimeMethod* method) 
 {
+	if (AurMultiBusy()) { __this->___down = (bool)0; return; }   // AuraFX: no long press while two fingers pick layers
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -12051,6 +12053,7 @@ IL_0040:
 		NullCheck(L_13);
 		EventBase_StopPropagation_mEFC7E5AB7164157065FF19064A6ADCBB0D8AF6FB(L_13, NULL);
 		//<source_info:Assets/Scripts/AurFXController.cs:337>
+		if (AurMultiBusy()) return;   // AuraFX
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_14 = __this->___tap;
 		NullCheck(L_14);
 		Action_Invoke_m7126A54DACA72B845424072887B5F3A51FC3808E_inline(L_14, NULL);

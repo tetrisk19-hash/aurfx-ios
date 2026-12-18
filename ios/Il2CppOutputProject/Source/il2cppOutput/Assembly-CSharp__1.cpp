@@ -21767,6 +21767,190 @@ void AurTrApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, in
 	AurLToast(c, msg, NULL);
 }
 // ===== end Transitions on cuts =====
+// AuraFX: two-finger layer selection. Hold two fingers on the layer names for 0.35 s, then drag up or down: every
+// layer row between where you started and where your fingers are gets picked (purple). Let go and a sheet offers
+// "Delete N layers" (one undo step) or Cancel. While this runs, the list doesn't scroll under the fingers (it
+// scrolls by itself near the top/bottom edge) and the one-finger long press / taps stay quiet.
+extern "C" void AurRowMark(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, bool on);   // UnityEngine.UIElementsModule__10
+static int g_msState = 0;          // 0 idle, 1 two fingers holding, 2 dragging, 3 sheet open
+static float g_msT0 = 0.0f, g_msEndT = -100.0f;
+static float g_msP0[4];             // the two fingers where the hold started (panel points)
+static int g_msAnchor = -1, g_msCur = -1;   // row positions (timeline order)
+static std::vector<int> g_msSel;    // picked layer indices
+static int g_msLayerN = -1;
+static void* g_msComp = NULL;
+static Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7 g_msScroll;
+static bool g_msMarked = false;
+extern "C" bool AurMultiBusy(void)
+{
+	if (g_msState == 1 || g_msState == 2) return true;
+	return Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL) - g_msEndT < 0.4f;
+}
+struct AurMsRow { VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* row; int idx; Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D rb, nb; };
+static int AurMsRows(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, AurMsRow* out, int max)
+{
+	List_1_tA0F6FF2C36CA2CC9F7536A81FCCB07B4FECB34CD* rows = c->___reorderRows;
+	if (rows == NULL) return 0;
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralAFCDC6216EA521255D9E971B18C53CCD4C0CDA7F);
+	int n = 0;
+	Enumerator_t09FA404BEDD712DA36EEB1BF479DBAFCEC06F081 en = List_1_GetEnumerator_mC70F8CB519B790F3ED4D7B39A39D5A65F7F44F19(rows, AUR_RMV(List_1_GetEnumerator_mC70F8CB519B790F3ED4D7B39A39D5A65F7F44F19_RuntimeMethod_var));
+	while (n < max && Enumerator_MoveNext_m173500F40C2526156739CF5B4C1460B41FBE4BE3(&en, AUR_RMV(Enumerator_MoveNext_m173500F40C2526156739CF5B4C1460B41FBE4BE3_RuntimeMethod_var)))
+	{
+		ValueTuple_2_tFD6BAEDEBA63E0E8EA805C0C876457C72067ED13 it = Enumerator_get_Current_m67415220D0F42F72F111AB8EBD43B96296B84B56_inline(&en, AUR_RMV(Enumerator_get_Current_m67415220D0F42F72F111AB8EBD43B96296B84B56_RuntimeMethod_var));
+		if (it.___Item1 == NULL || VisualElement_get_panel_m44AEFA3041785E57641AA3F895D11215C841BED1(it.___Item1, NULL) == NULL) continue;
+		AurMsRow& r = out[n];
+		r.row = it.___Item1; r.idx = it.___Item2;
+		r.rb = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(r.row, NULL);
+		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* nm = UQueryExtensions_Q_m95306617BF08AC2853EABB5299786D2095BE631E(r.row, _stringLiteralAFCDC6216EA521255D9E971B18C53CCD4C0CDA7F, NULL, NULL);
+		r.nb = nm != NULL ? VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(nm, NULL) : r.rb;
+		if (nm == NULL) r.nb.___m_Width *= 0.4f;
+		if (r.rb.___m_Height <= 0.5f) continue;
+		n++;
+	}
+	Enumerator_Dispose_mAF80CF444B90FE842F511DE292DF73F05D49DAB0(&en, AUR_RMV(Enumerator_Dispose_mAF80CF444B90FE842F511DE292DF73F05D49DAB0_RuntimeMethod_var));
+	return n;
+}
+static void AurMsPaint(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	static AurMsRow rows[512];
+	int n = AurMsRows(c, rows, 512);
+	for (int i = 0; i < n; i++)
+	{
+		bool on = false;
+		for (size_t k = 0; k < g_msSel.size(); k++) if (g_msSel[k] == rows[i].idx) { on = true; break; }
+		AurRowMark(rows[i].row, on);
+	}
+	g_msMarked = !g_msSel.empty();
+}
+static void AurMsClear(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	g_msSel.clear();
+	if (g_msMarked && c != NULL) AurMsPaint(c);
+	g_msMarked = false;
+	if (g_msState != 0) g_msEndT = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	g_msState = 0; g_msAnchor = g_msCur = -1;
+}
+static bool AurMsHidden(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e)
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteral0E62D1EEC1CF40EEC3E55E672939594A78C717D9);
+	return e == NULL || VisualElement_ClassListContains_m202159CA74B09E919CBF4497AA5FAD6AD9B1666F(e, _stringLiteral0E62D1EEC1CF40EEC3E55E672939594A78C717D9, NULL);
+}
+void AurMultiTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c == NULL || c->___root == NULL || c->___tracks == NULL) return;
+	int ln = (c->___comp != NULL && c->___comp->___layers != NULL) ? c->___comp->___layers->____size : -1;
+	bool editorOn = c->___comp != NULL && !AurMsHidden(c->___editor) && VisualElement_get_panel_m44AEFA3041785E57641AA3F895D11215C841BED1((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)c->___tracks, NULL) != NULL;
+	if (!editorOn || (void*)c->___comp != g_msComp || (g_msState != 0 && ln != g_msLayerN))
+	{
+		if (g_msState != 0 || g_msMarked) AurMsClear(editorOn ? c : NULL);
+		g_msComp = c->___comp;
+		if (!editorOn) return;
+	}
+	float tb[9] = { 0 };
+	AurTouchPoll(tb);
+	int fingers = (int)tb[4];
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D root = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(c->___root, NULL);
+	float p[4] = { root.___m_XMin + tb[1] * root.___m_Width, root.___m_YMin + tb[2] * root.___m_Height,
+	               root.___m_XMin + tb[5] * root.___m_Width, root.___m_YMin + tb[6] * root.___m_Height };
+	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	static AurMsRow rows[512];
+	if (g_msState == 3)
+	{
+		if (AurMsHidden(c->___sheet)) AurMsClear(c);    // the sheet was closed without picking
+		else if (g_msMarked) AurMsPaint(c);              // keep the rows lit if the timeline was rebuilt
+		return;
+	}
+	if (g_msState == 0)
+	{
+		if (fingers != 2 || !AurMsHidden(c->___sheet)) return;
+		int n = AurMsRows(c, rows, 512);
+		if (n == 0) return;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D tr = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)c->___tracks, NULL);
+		float x0 = 1e9f, x1 = -1e9f;
+		for (int i = 0; i < n; i++) { x0 = fminf(x0, rows[i].nb.___m_XMin); x1 = fmaxf(x1, rows[i].nb.___m_XMin + rows[i].nb.___m_Width); }
+		for (int f = 0; f < 2; f++)
+		{
+			float x = p[f * 2], y = p[f * 2 + 1];
+			if (x < x0 - 8 || x > x1 + 8 || y < tr.___m_YMin || y > tr.___m_YMin + tr.___m_Height) return;
+		}
+		memcpy(g_msP0, p, sizeof p); g_msT0 = now; g_msState = 1; g_msLayerN = ln;
+		return;
+	}
+	if (g_msState == 1)
+	{
+		if (fingers != 2) { g_msState = 0; return; }
+		for (int f = 0; f < 2; f++)
+			if (fabsf(p[f * 2] - g_msP0[f * 2]) > 14.0f || fabsf(p[f * 2 + 1] - g_msP0[f * 2 + 1]) > 14.0f) { g_msState = 0; return; }   // a pinch or scroll
+		if (now - g_msT0 < 0.35f) return;
+		g_msState = 2; g_msAnchor = -1;
+		g_msScroll = ScrollView_get_scrollOffset_m487978FA69DE7783183FA219CA9642AEB93EC511(c->___tracks, NULL);
+	}
+	// dragging (2): keep the list still, pick from the anchor row to the row under the fingers
+	if (fingers == 0)
+	{
+		if (g_msSel.empty()) { AurMsClear(c); return; }
+		g_msState = 3; g_msEndT = now;
+		char t[64]; snprintf(t, sizeof t, g_msSel.size() == 1 ? "1 layer selected" : "%d layers selected", (int)g_msSel.size());
+		char d[64]; snprintf(d, sizeof d, g_msSel.size() == 1 ? "Delete 1 layer" : "Delete %d layers", (int)g_msSel.size());
+		AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS(t), (bool)0, AurJS(""), NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS(d), AurJS("One undo brings them all back"), AurMenuAction(c, "\x01LM", 0), (bool)0, (bool)1, (bool)0, NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Cancel"), AurJS(""), AurMenuAction(c, "\x01Lm", 0), (bool)0, (bool)0, (bool)0, NULL);
+		return;
+	}
+	float y = fingers >= 2 ? 0.5f * (p[1] + p[3]) : p[1];
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D tr = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)c->___tracks, NULL);
+	// near the top/bottom edge the list scrolls by itself; otherwise it stays where it was
+	float edge = 44.0f;
+	if (y < tr.___m_YMin + edge) g_msScroll.___y -= 9.0f * (1.0f - fmaxf(0.0f, y - tr.___m_YMin) / edge);
+	else if (y > tr.___m_YMin + tr.___m_Height - edge) g_msScroll.___y += 9.0f * (1.0f - fmaxf(0.0f, tr.___m_YMin + tr.___m_Height - y) / edge);
+	if (g_msScroll.___y < 0.0f) g_msScroll.___y = 0.0f;
+	ScrollView_set_scrollOffset_m220AFAC09FA2E3784CBB76EB53D6AD71C056A1D5(c->___tracks, g_msScroll, NULL);
+	g_msScroll = ScrollView_get_scrollOffset_m487978FA69DE7783183FA219CA9642AEB93EC511(c->___tracks, NULL);   // clamped by the list
+	int n = AurMsRows(c, rows, 512);
+	if (n == 0) return;
+	int at = -1; float best = 1e9f;
+	for (int i = 0; i < n; i++)
+	{
+		float top = rows[i].rb.___m_YMin, bot = top + rows[i].rb.___m_Height;
+		float dd = y < top ? top - y : y > bot ? y - bot : 0.0f;
+		if (dd < best) { best = dd; at = i; }
+	}
+	if (at < 0) return;
+	if (g_msAnchor < 0) g_msAnchor = at;
+	if (g_msAnchor >= n) g_msAnchor = n - 1;
+	if (at == g_msCur && !g_msSel.empty()) return;
+	g_msCur = at;
+	g_msSel.clear();
+	int a = g_msAnchor < at ? g_msAnchor : at, b = g_msAnchor < at ? at : g_msAnchor;
+	for (int i = a; i <= b; i++) g_msSel.push_back(rows[i].idx);
+	AurMsPaint(c);
+}
+// delete every picked layer: one undo step, top index first so the others keep their place
+static void AurMsDelete(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	std::vector<int> sel = g_msSel;
+	AurMsClear(c);
+	if (c->___comp == NULL || c->___comp->___layers == NULL || sel.empty()) return;
+	std::sort(sel.begin(), sel.end());
+	sel.erase(std::unique(sel.begin(), sel.end()), sel.end());
+	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+	g_aurUndoMute = true;
+	int done = 0;
+	for (int k = (int)sel.size() - 1; k >= 0; k--)
+	{
+		int i = sel[k];
+		int n = c->___comp->___layers->____size;
+		if (i < 0 || i >= n) continue;
+		c->___sel = i;
+		AurFXController_DeleteSelected_m2700D32610E929AF6EF0977FBE686CB56EBA6714(c, NULL);
+		if (c->___comp->___layers->____size < n) done++;
+	}
+	g_aurUndoMute = false;
+	c->___sel = -1;
+	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+	char t[64]; snprintf(t, sizeof t, done == 1 ? "Deleted 1 layer" : "Deleted %d layers", done);
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(t), NULL);
+}
 void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx)
 {
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
@@ -21790,6 +21974,8 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 		return;
 	}
 	if (op == 'v') { AurTrApply(c, idx); return; }
+	if (op == 'M') { AurMsDelete(c); return; }   // two-finger selection: delete them all
+	if (op == 'm') { AurMsClear(c); return; }
 	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
 	int n = AurLCount(layers);
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (idx >= 0 && idx < n) ? AurLAt(layers, idx) : NULL;
@@ -47990,6 +48176,7 @@ void AurTapRun(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, Actio
 	g_aurLastInputT = t;
 	// the button was removed from the screen (its sheet closed or its panel was rebuilt): ignore
 	if (e != NULL && VisualElement_get_panel_m44AEFA3041785E57641AA3F895D11215C841BED1(e, NULL) == NULL) return;
+	if (AurMultiBusy()) return;   // two-finger layer selection is running
 	// one action at a time: not inside another action, not twice in one frame, not within 60 ms
 	if (g_aurTapDepth > 0) return;
 	int32_t fr = Time_get_frameCount_m4A42E558A71301A216BDC49EC402D62F19C79667(NULL);
@@ -48059,6 +48246,7 @@ static void AurFrameTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FA
 	bool lowMem = g_aurLowMem != 0;
 	AurPoolTrim(c, lowMem ? 0 : 2);
 	if (lowMem) { g_aurLowMem = 0; il2cpp_gc_collect(2); }
+	AurMultiTick(c);   // two-finger layer selection
 	if (s_aurInFast) return;   // the opening logo runs its own 120 fps
 	float t = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
 	bool touching = c->___downPtrs != NULL && HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_inline(c->___downPtrs, HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_RuntimeMethod_var) > 0;

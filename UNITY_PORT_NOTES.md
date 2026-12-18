@@ -351,3 +351,14 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - Fix: `AurPoolTrim` (`Assembly-CSharp__1.cpp`, run every frame from `AurFrameTick`) keeps the 2 newest parked
   players (and 4 sounds) and destroys older ones (oldest first). On a memory warning it keeps none. Undo of
   an older delete just opens a new player.
+
+## Two-finger layer selection (delete many layers at once)
+- `AurMultiTick` (`Assembly-CSharp__1.cpp`, run every frame from `AurFrameTick`) reads the native touches
+  (`AurTouchPoll`). Two fingers held still (within 14 pt) on the layer-name column for 0.35 s start a selection.
+  Dragging up or down picks every row between the start row and the row under the fingers (`reorderRows` gives the
+  row → layer index map). Picked rows get a purple inline background (`AurRowMark` in `UIElementsModule__10`).
+- While dragging, the tracks ScrollView is held at its offset and auto-scrolls within 44 pt of the top or bottom
+  edge. Taps (`AurTapRun`) and the TapHold long press/tap (`__3` b__5 and b__2) are ignored (`AurMultiBusy`).
+- When the fingers lift, a sheet titled "N layers selected" offers "Delete N layers" (op `M`: one `PushUndo`, then
+  `DeleteSelected` for each, highest index first, with `g_aurUndoMute`) or Cancel (op `m`). Closing the sheet clears
+  the selection.

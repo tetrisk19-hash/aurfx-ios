@@ -64466,3 +64466,14 @@ extern "C" void AurLabelWrap(VisualElement_t2667F9D19E62C7A315927506C06F223AB923
 	StyleEnum_1_t2F8C00EB33835C80CE2797790C7B05012C4B545D ta; ta.___m_Value = 4; ta.___m_Keyword = 0;          // TextAnchor.MiddleCenter
 	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_unityTextAlign_mC75656758E79A1E9B83B237FE3027139899B36A3(st, ta, NULL);
 }
+// AuraFX: highlight a timeline row picked by the two-finger layer selection (purple tint), or clear it.
+extern "C" void AurRowMark(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, bool on)
+{
+	if (e == NULL) return;
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = (InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165*)VisualElement_get_style_mDCFF8D835BE0AFE412905E108F48B32A83734224(e, NULL);
+	if (st == NULL) return;
+	StyleColor_tFC32BA34A15742AC48D6AACF8A137A6F71F04910 c;
+	c.___m_Value.___r = 0.62f; c.___m_Value.___g = 0.45f; c.___m_Value.___b = 1.0f; c.___m_Value.___a = 0.38f;
+	c.___m_Keyword = on ? 0 : 1;   // 1 = StyleKeyword.Null: back to the stylesheet colour
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_backgroundColor_m36194E4920BA69D22800F92775B8DC231CADE104(st, c, NULL);
+}
