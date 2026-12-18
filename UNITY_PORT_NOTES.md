@@ -308,3 +308,12 @@ Overall Amplitude start key is 2–3 instead of 1–2.
 - `OpeningLogo` b__0 (`__3`) only calls `AurIntroTick`; the scheduler runs every frame (was every 16 ms).
   `Application.targetFrameRate` is 120 during the intro and back to 60 after; Info.plist
   `CADisableMinimumFrameDurationOnPhone` = true so ProMotion iPhones can run at 120.
+
+## Transitions on cuts (layer menu → "Transitions on cuts", layer panel → "Transitions")
+CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t`/`u`/`v` in `AurLayerCmd`).
+- Length: 2 / 4 / 6 / 8 / 12 frames, centred on the cut (half before, half after).
+- Apply to: every cut (every clip in/out point, de-duplicated, excluding comp start/end) or only the cuts between the markers around the playhead.
+- Transition: the selected adjustment layer (copied onto each cut), an empty adjustment layer, or one of 18 keyed presets:
+  Flash, Dip to Black, Zoom In Blur, Zoom Out Blur, Zoom Punch, Whip Left/Right/Up, Spin Blur, Shake, RGB Split,
+  Glitch, Blur, Invert, Strobe, Fisheye Pop, Pixelate, Glow Flash.
+- Presets are adjustment layers with per-frame keys peaking on the cut; one undo step; duplicates on the same span are skipped.

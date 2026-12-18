@@ -21308,6 +21308,7 @@ inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Paste Layer"), il2cpp_codegen_string_new_wrapper("above this one"), AurMenuAction(c, "\x01LP", idx), (bool)0, (bool)0, (bool)0, NULL);
 	if (l != NULL && l->___precomp != NULL)
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Un-precompose"), il2cpp_codegen_string_new_wrapper("puts its layers back here"), AurMenuAction(c, "\x01LU", idx), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Transitions on cuts"), il2cpp_codegen_string_new_wrapper(l != NULL && l->___isAdjustment ? "put this layer, or a preset, on every cut" : "flash, whip, zoom, shake... on every cut"), AurMenuAction(c, "\x01Lt", idx), (bool)0, (bool)0, (bool)0, NULL);
 }
 extern "C" String_t* AurCapJoin(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c);
 inline bool AurTextEditTap(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t idx)
@@ -30041,6 +30042,7 @@ IL_033e:
 			Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* aurA = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 			Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(aurA, aurCl, (intptr_t)((void*)U3CU3Ec__DisplayClass718_0_U3CPanelLayerU3Eb__19_m0923F45FD85A7D0A8AE47CA1D27428F37220CCF5_RuntimeMethod_var), NULL);
 			AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, L_133, il2cpp_codegen_string_new_wrapper("Split Scenes"), aurA, (bool)0, (bool)0, (bool)0, NULL);
+			AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, L_133, il2cpp_codegen_string_new_wrapper("Transitions"), AurMenuAction(__this, "\x01Lt", __this->___sel), (bool)0, (bool)0, (bool)0, NULL);   // AuraFX: Transitions on cuts
 		}
 		//<source_info:Assets/Scripts/AurFXPanels.cs:245>
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_137 = V_3;

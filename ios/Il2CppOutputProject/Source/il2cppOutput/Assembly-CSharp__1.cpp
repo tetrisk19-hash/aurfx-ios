@@ -21451,6 +21451,322 @@ inline bool AurLCopy(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* 
 	g_aurClip = json; g_aurClipH = il2cpp_gchandle_new((Il2CppObject*)json, false);
 	return true;
 }
+// ===== AuraFX: Transitions on cuts (like CapCut's transitions panel) =====
+// Layer menu "Transitions on cuts..." / the layer panel's "Transitions" button open a sheet: pick a length
+// (2-12 frames), where (every cut, or only the cuts between the markers either side of the playhead) and a
+// transition. Each cut gets its own adjustment layer centred on the cut (half the frames before, half after)
+// with the transition's effects keyed frame by frame. "Your adjustment layer" copies the adjustment layer the
+// panel was opened on (effects and keys, centred the same way); "Empty adjustment layer" adds blank ones.
+// Cuts = every point where a video/image/precomp clip starts or ends inside the comp. One undo step.
+inline int g_aurTrLen = 2, g_aurTrScope = 0, g_aurTrIdx = -1;
+inline Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* g_aurTrSrc = NULL;
+static const int kAurTrLens[5] = { 2, 4, 6, 8, 12 };
+struct AurTrDef { const char* name; const char* sub; };
+static const AurTrDef kAurTr[] = {
+	{ "Flash", "white flash on the cut" },
+	{ "Dip to Black", "a quick black frame" },
+	{ "Zoom In Blur", "zoom blur punching in" },
+	{ "Zoom Out Blur", "zoom blur pulling out" },
+	{ "Zoom Punch", "scale bump with motion blur" },
+	{ "Whip Left", "fast pan with directional blur" },
+	{ "Whip Right", "fast pan the other way" },
+	{ "Whip Up", "vertical whip" },
+	{ "Spin Blur", "spin blur with a twist" },
+	{ "Shake", "hard camera shake hit" },
+	{ "RGB Split", "chromatic aberration hit" },
+	{ "Glitch", "twitch jitter + colour split" },
+	{ "Blur", "soft blur through the cut" },
+	{ "Invert", "negative flash" },
+	{ "Strobe", "flashing frames" },
+	{ "Fisheye Pop", "lens bulge on the cut" },
+	{ "Pixelate", "mosaic blocks through the cut" },
+	{ "Glow Flash", "bloom burst on the cut" },
+};
+static const int kAurTrN = (int)(sizeof(kAurTr) / sizeof(kAurTr[0]));
+inline bool AurTrClip(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	return l != NULL && l->___visible && !l->___isAdjustment && !l->___isNull && !l->___isSolid && l->___text == NULL && l->___shape == NULL
+		&& (l->___videoSource || l->___precomp != NULL || l->___imageUrl != NULL);
+}
+inline float AurTrOut(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	float in = l->___inPoint, out = l->___outPoint;
+	if (l->___precomp != NULL && l->___precomp->___layers != NULL)   // a precomp runs "forever": it really ends where its clips end
+	{
+		float innerEnd = 0.0f;
+		int ni = AurLCount(l->___precomp->___layers);
+		for (int i = 0; i < ni; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* v = AurLAt(l->___precomp->___layers, i);
+			if (v != NULL && v->___outPoint < 100000.0f && v->___outPoint > innerEnd) innerEnd = v->___outPoint;
+		}
+		if (innerEnd > 0.0f && in + innerEnd < out) out = in + innerEnd;
+	}
+	float dur = c->___timeline->___duration;
+	return out > dur ? dur : out;
+}
+inline void AurTrCuts(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, float lo, float hi, std::vector<float>& cuts)
+{
+	cuts.clear();
+	float fps = c->___timeline->___fps; if (fps < 1.0f) fps = 30.0f;
+	float f = 1.0f / fps, dur = c->___timeline->___duration;
+	std::vector<float> t;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	int n = AurLCount(layers);
+	for (int i = 0; i < n; i++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = AurLAt(layers, i);
+		if (!AurTrClip(l)) continue;
+		float in = l->___inPoint, out = AurTrOut(c, l);
+		if (out <= in) continue;
+		t.push_back(in); t.push_back(out);
+	}
+	for (size_t i = 0; i < t.size(); i++) t[i] = roundf(t[i] * fps) / fps;   // on the frame grid
+	std::sort(t.begin(), t.end());
+	for (size_t i = 0; i < t.size(); i++)
+	{
+		float x = t[i];
+		if (x < f - 0.001f || x > dur - f + 0.001f) continue;              // not the very start/end of the comp
+		if (x < lo - 0.5f * f || x > hi + 0.5f * f) continue;
+		if (!cuts.empty() && x - cuts.back() < 1.5f * f) continue;          // the same cut seen from both clips
+		cuts.push_back(x);
+	}
+}
+// the markers either side of the playhead; false when there are none
+inline bool AurTrRange(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, float* lo, float* hi)
+{
+	Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* tl = c->___timeline;
+	float fps = tl->___fps < 1.0f ? 30.0f : tl->___fps, T = tl->___time + 0.5f / fps;
+	*lo = 0.0f; *hi = tl->___duration;
+	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* mk = tl->___markers;
+	if (mk == NULL || mk->____size <= 0 || mk->____items == NULL) return false;
+	for (int i = 0; i < mk->____size; i++)
+	{
+		float m = mk->____items->m_Items[i];
+		if (m <= T) { if (m > *lo) *lo = m; }
+		else if (m < *hi) *hi = m;
+	}
+	return true;
+}
+inline void AurTrKey(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* fx, const char* name, float t, float v)
+{
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p = AurJParam(fx, name);
+	if (p != NULL) EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(p, t, v, NULL);
+}
+// adds transition p's effects to adj; frames a, a+f, ... (D of them), nb of them before the cut
+inline void AurTrBuild(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* adj, int p, float a, float f, int D, int nb)
+{
+	float e[16], pr[16], sp[16], mx = 0.0f;
+	float ctr = (float)nb - 0.3f, sg = fmaxf(0.9f, 0.35f * (float)D);
+	for (int k = 0; k < D; k++)
+	{
+		float d = ((float)k - ctr) / sg;
+		e[k] = expf(-d * d); if (e[k] > mx) mx = e[k];               // strength: peaks on the cut
+		pr[k] = ((float)k + 0.5f) / (float)D;                         // progress through the transition
+		sp[k] = pr[k] * pr[k] * (3.0f - 2.0f * pr[k]);
+	}
+	for (int k = 0; k < D; k++) e[k] /= mx;
+	float w = (float)(c->___timeline->___compW > 0 ? c->___timeline->___compW : 1080);
+	float h = (float)(c->___timeline->___compH > 0 ? c->___timeline->___compH : 1920);
+	float px = w / 1080.0f;   // blur lengths are in pixels: keep them the same look at any comp size
+	#define AUR_FX(n) Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* fx = AurFXController_EnsureFx_mAE77BD5D60EFFB91825F7832C6AAAA88B34777DC(c, adj, AurJS(n), NULL); if (fx == NULL) break
+	#define AUR_FOR for (int k = 0; k < D; k++)
+	#define TK (a + (float)k * f)
+	switch (p)
+	{
+	case 0: { AUR_FX("Exposure"); AUR_FOR AurTrKey(fx, "Exposure", TK, 3.2f * e[k]); } break;
+	case 1: { AUR_FX("Exposure"); AUR_FOR AurTrKey(fx, "Exposure", TK, -8.0f * e[k]); } break;
+	case 2: case 3: {
+		{ AUR_FX("Radial Blur"); AurJSet(fx, "Type", 1.0f); AUR_FOR AurTrKey(fx, "Amount", TK, 70.0f * e[k]); }
+		{ AUR_FX("Transform"); AurJSet(fx, "Shutter Angle", 180.0f);
+		  AUR_FOR { float s = p == 2 ? 100.0f + 25.0f * e[k] : 100.0f + 30.0f * (1.0f - sp[k]);
+		            AurTrKey(fx, "Scale Width", TK, s); AurTrKey(fx, "Scale Height", TK, s); } }
+	} break;
+	case 4: { AUR_FX("Transform"); AurJSet(fx, "Shutter Angle", 180.0f);
+		AUR_FOR { float s = 100.0f + 22.0f * e[k]; AurTrKey(fx, "Scale Width", TK, s); AurTrKey(fx, "Scale Height", TK, s); } } break;
+	case 5: case 6: case 7: {
+		bool vert = p == 7; float dir = p == 6 ? -1.0f : 1.0f;
+		{ AUR_FX("Offset"); AUR_FOR AurTrKey(fx, vert ? "Shift Y" : "Shift X", TK, dir * sp[k]); }   // a full frame across, wrapping
+		{ AUR_FX("Directional Blur"); AurJSet(fx, "Direction", vert ? 0.0f : 90.0f);
+		  AUR_FOR AurTrKey(fx, "Blur Length", TK, (vert ? 260.0f * h / w : 320.0f) * px * fmaxf(0.35f, e[k])); }
+	} break;
+	case 8: {
+		{ AUR_FX("Radial Blur"); AurJSet(fx, "Type", 0.0f); AUR_FOR AurTrKey(fx, "Amount", TK, 55.0f * e[k]); }
+		{ AUR_FX("Transform"); AurJSet(fx, "Shutter Angle", 180.0f);
+		  AUR_FOR { AurTrKey(fx, "Rotation", TK, 14.0f * (2.0f * sp[k] - 1.0f)); float s = 100.0f + 26.0f * e[k]; AurTrKey(fx, "Scale Width", TK, s); AurTrKey(fx, "Scale Height", TK, s); } }
+	} break;
+	case 9: { AUR_FX("S_Shake");
+		AurJSet(fx, "Seed", floorf(AurJRand(0.0f, 1000.999f)) / 1000.0f); AurJSet(fx, "Frequency", AurJRand(7.5f, 9.0f));
+		AurJSet(fx, "X", AurJRand(250.0f, 350.0f) / w); AurJSet(fx, "Y", AurJRand(250.0f, 350.0f) / w); AurJSet(fx, "Z", AurJRand(50.0f, 100.0f) / w);
+		AUR_FOR AurTrKey(fx, "Amplitude", TK, 2.5f * e[k]); } break;
+	case 10: { AUR_FX("Chromatic Aberration"); AUR_FOR AurTrKey(fx, "Amount", TK, 7.0f * e[k]); } break;
+	case 11: {
+		{ AUR_FX("Twitch"); AurJSet(fx, "Random Seed", floorf(AurJRand(0.0f, 999.0f))); AUR_FOR AurTrKey(fx, "Amount", TK, 100.0f * fmaxf(0.4f, e[k])); }
+		{ AUR_FX("Chromatic Aberration"); AUR_FOR AurTrKey(fx, "Amount", TK, 5.0f * e[k]); }
+		{ AUR_FX("Offset"); AUR_FOR AurTrKey(fx, "Shift X", TK, (k & 1 ? -1.0f : 1.0f) * AurJRand(0.01f, 0.04f) * e[k]); }
+	} break;
+	case 12: { AUR_FX("Gaussian Blur"); AUR_FOR AurTrKey(fx, "Blurriness", TK, 60.0f * px * e[k]); } break;
+	case 13: { AUR_FX("Invert"); if (D > 2) AUR_FOR AurTrKey(fx, "Blend With Original", TK, e[k] > 0.6f ? 0.0f : 100.0f * (1.0f - e[k])); } break;
+	case 14: { AUR_FX("Exposure"); AUR_FOR AurTrKey(fx, "Exposure", TK, ((k - nb) & 1) == 0 ? 3.5f : -0.5f); } break;
+	case 15: {
+		{ AUR_FX("S_Fisheye"); AUR_FOR AurTrKey(fx, "Amount", TK, 0.8f * e[k]); }
+		{ AUR_FX("Transform"); AUR_FOR { float s = 100.0f + 8.0f * e[k]; AurTrKey(fx, "Scale Width", TK, s); AurTrKey(fx, "Scale Height", TK, s); } }
+	} break;
+	case 16: { AUR_FX("Mosaic"); AUR_FOR { float bh = 400.0f + (16.0f - 400.0f) * e[k]; AurTrKey(fx, "Horizontal Blocks", TK, bh); AurTrKey(fx, "Vertical Blocks", TK, fmaxf(1.0f, bh * h / w)); } } break;
+	case 17: {
+		{ AUR_FX("Deep Glow"); AurJSet(fx, "Radius", 40.0f); AUR_FOR AurTrKey(fx, "Exposure", TK, 2.5f * e[k]); }
+		{ AUR_FX("Exposure"); AUR_FOR AurTrKey(fx, "Exposure", TK, 0.8f * e[k]); }
+	} break;
+	default: break;
+	}
+	#undef AUR_FX
+	#undef AUR_FOR
+	#undef TK
+}
+void AurTrShow(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int idx)
+{
+	if (c == NULL || c->___comp == NULL || c->___timeline == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	int n = AurLCount(layers);
+	g_aurTrIdx = idx;
+	g_aurTrSrc = (idx >= 0 && idx < n) ? AurLAt(layers, idx) : NULL;
+	if (g_aurTrSrc != NULL && !g_aurTrSrc->___isAdjustment) g_aurTrSrc = NULL;
+	std::vector<float> cuts;
+	float lo = 0.0f, hi = 1e9f;
+	AurTrCuts(c, lo, hi, cuts); int nAll = (int)cuts.size();
+	bool hasMk = AurTrRange(c, &lo, &hi);
+	int nMk = 0; if (hasMk) { AurTrCuts(c, lo, hi, cuts); nMk = (int)cuts.size(); }
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Transitions on cuts"), (bool)0, AurJS(""), NULL);
+	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS("Length"), NULL);
+	for (int i = 0; i < 5; i++)
+	{
+		char lab[32]; snprintf(lab, sizeof lab, "%d frames", kAurTrLens[i]);
+		const char* sub = kAurTrLens[i] == 2 ? "1 before the cut, 1 after" : "half before the cut, half after";
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS(lab), AurJS(sub), AurMenuAction(c, "\x01Lu", 100 + i), (bool)(g_aurTrLen == kAurTrLens[i]), (bool)0, (bool)0, NULL);
+	}
+	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS("Apply to"), NULL);
+	char s1[64]; snprintf(s1, sizeof s1, nAll == 1 ? "1 cut in this comp" : "%d cuts in this comp", nAll);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Every cut"), AurJS(s1), AurMenuAction(c, "\x01Lu", 200), (bool)(g_aurTrScope == 0), (bool)0, (bool)0, NULL);
+	char s2[96];
+	if (hasMk) snprintf(s2, sizeof s2, nMk == 1 ? "1 cut between the markers around the playhead" : "%d cuts between the markers around the playhead", nMk);
+	else snprintf(s2, sizeof s2, "add markers on both sides of a part first");
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Cuts between markers"), AurJS(s2), AurMenuAction(c, "\x01Lu", 201), (bool)(g_aurTrScope == 1), (bool)0, (bool)0, NULL);
+	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS("Transition"), NULL);
+	if (g_aurTrSrc != NULL)
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Your adjustment layer"), g_aurTrSrc->___name != NULL ? g_aurTrSrc->___name : AurJS("copies it, effects and keys"), AurMenuAction(c, "\x01Lv", 900), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Empty adjustment layer"), AurJS("add your own effects to it"), AurMenuAction(c, "\x01Lv", 901), (bool)0, (bool)0, (bool)0, NULL);
+	for (int i = 0; i < kAurTrN; i++)
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS(kAurTr[i].name), AurJS(kAurTr[i].sub), AurMenuAction(c, "\x01Lv", i), (bool)0, (bool)0, (bool)0, NULL);
+}
+void AurTrApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int p)
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Layer_t210FA1FF31C224DF301265492971AB3B2D439F55_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Func_1_tED595B1F53147754E2D4C32830724898BCDBB8BD_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AurFXController_U3CRestoreU3Eb__287_0_mDB01590A6FBADF709C6B0E091A36C9103EBED126_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Clear_m094A9AC5460FA8AC77D117E7DB6E2A7BA4D5E2E1_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Count_m5F57A9098B1A209CB097A2D389B079297F5A4919_RuntimeMethod_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_get_Item_m29079FAC1DD441AB75E4F4EAD67993B3B5564D6D_RuntimeMethod_var);
+	if (c == NULL || c->___comp == NULL || c->___timeline == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	float fps = c->___timeline->___fps; if (fps < 1.0f) fps = 30.0f;
+	float f = 1.0f / fps;
+	int D = g_aurTrLen < 1 ? 2 : g_aurTrLen, nb = D / 2;
+	// the adjustment layer to copy must still be in this comp
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* src = NULL;
+	if (p == 900)
+	{
+		int si = g_aurTrSrc != NULL ? List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(layers, g_aurTrSrc, List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var) : -1;
+		if (si < 0) { AurLToast(c, "That adjustment layer is gone", NULL); return; }
+		src = g_aurTrSrc;
+	}
+	float lo = -1e9f, hi = 1e9f;
+	if (g_aurTrScope == 1 && !AurTrRange(c, &lo, &hi)) { AurLToast(c, "Add markers on both sides of the part first, then put the playhead between them", NULL); return; }
+	std::vector<float> cuts;
+	AurTrCuts(c, lo, hi, cuts);
+	if (cuts.empty()) { AurLToast(c, g_aurTrScope == 1 ? "No cuts between those markers" : "No cuts between clips in this comp", NULL); return; }
+	// name of the new layers
+	char nm[96];
+	if (p == 901) snprintf(nm, sizeof nm, "Cut adjustment");
+	else if (p >= 0 && p < kAurTrN) snprintf(nm, sizeof nm, "%s (transition)", kAurTr[p].name);
+	else nm[0] = 0;
+	String_t* name = src != NULL ? src->___name : AurJS(nm);
+	// copies of the user's layer: snapshot it once, load a fresh copy per cut
+	String_t* json = NULL;
+	if (src != NULL)
+	{
+		Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* tmp = (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A*)il2cpp_codegen_object_new(Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
+		Composition__ctor_m56D2450F6AF8DCC0FD20352BC97E8E8C355D4127(tmp, NULL);
+		List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_inline(tmp->___layers, src, List_1_Add_m74FF8A901E49212CB19F3ED1BB5CA9CCAC555802_RuntimeMethod_var);
+		json = ProjectIO_Snapshot_m639BD15A8AB76FFCD034B32F2DD4263683821D81(tmp, c->___timeline, NULL);
+		List_1_Clear_m094A9AC5460FA8AC77D117E7DB6E2A7BA4D5E2E1_inline(tmp->___layers, List_1_Clear_m094A9AC5460FA8AC77D117E7DB6E2A7BA4D5E2E1_RuntimeMethod_var);
+		if (json == NULL) { AurLToast(c, "Couldn't copy that layer", NULL); return; }
+	}
+	// where they go: right above the copied layer, or above the top clip (captions/text above stay clean)
+	int n = AurLCount(layers), pos = n;
+	if (src != NULL) pos = List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(layers, src, List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var) + 1;
+	else { int top = -1; for (int i = 0; i < n; i++) if (AurTrClip(AurLAt(layers, i))) top = i; pos = top + 1; }
+	bool pushed = false; int added = 0, skipped = 0;
+	for (size_t ci = 0; ci < cuts.size(); ci++)
+	{
+		float cut = cuts[ci], a = cut - (float)nb * f, b = a + (float)D * f;
+		if (a < 0.0f) { a = 0.0f; }
+		// already there (same name, same span): don't stack another
+		bool dup = false;
+		int nn = AurLCount(layers);
+		for (int i = 0; i < nn && !dup; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* o = AurLAt(layers, i);
+			if (o != NULL && o != src && o->___isAdjustment && o->___name != NULL && name != NULL && String_op_Equality_m030E1B219352228970A076136E455C4E568C02C1(o->___name, name, NULL)
+				&& fabsf(o->___inPoint - a) < 0.5f * f && fabsf(o->___outPoint - b) < 0.5f * f) dup = true;
+		}
+		if (dup) { skipped++; continue; }
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* adj = NULL;
+		if (src != NULL)
+		{
+			Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* tl = (Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71*)il2cpp_codegen_object_new(Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71_il2cpp_TypeInfo_var);
+			Timeline__ctor_mBC2C9B0303AD8AB86B4F4C133C8CA211327D1EA7(tl, NULL);
+			Func_1_tED595B1F53147754E2D4C32830724898BCDBB8BD* prov = (Func_1_tED595B1F53147754E2D4C32830724898BCDBB8BD*)il2cpp_codegen_object_new(Func_1_tED595B1F53147754E2D4C32830724898BCDBB8BD_il2cpp_TypeInfo_var);
+			Func_1__ctor_mD23ACB8CE7D323867F05AECB9E43C228F97D692B(prov, c, (intptr_t)((void*)AurFXController_U3CRestoreU3Eb__287_0_mDB01590A6FBADF709C6B0E091A36C9103EBED126_RuntimeMethod_var), NULL);
+			Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* got = ProjectIO_FromSnapshot_m29E0573A07781447529E66FD7B5350AFC77F1407(json, prov, (TextureU5BU5D_t0C3F884241E8243E791A31B920CAA89212888E46*)NULL, tl, NULL);
+			if (got == NULL || got->___layers == NULL || AurLCount(got->___layers) == 0) continue;
+			adj = AurLAt(got->___layers, 0);
+			if (adj == NULL) continue;
+			// centre the copy on the cut like the original sits on its own span
+			float mid = 0.5f * (src->___inPoint + (src->___outPoint < 100000.0f ? src->___outPoint : src->___inPoint + (float)D * f));
+			float dt = (a + 0.5f * (float)D * f) - mid;
+			if (!pushed) { AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL); pushed = true; }
+			if (fabsf(dt) > 0.0001f) AurFXController_ShiftLayer_mF3564B4ACA1FCB4EF77AD13015759F75C6A777B4(c, adj, dt, NULL);
+			adj->___parent = NULL;
+		}
+		else
+		{
+			if (!pushed) { AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL); pushed = true; }
+			adj = (Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*)il2cpp_codegen_object_new(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55_il2cpp_TypeInfo_var);
+			Layer__ctor_mF552C887E7F3ABEE94A276D2F2E6B50D93D20422(adj, name, NULL);
+			Layer_MakeAdjustment_mEF2641530410CBE3DFD13872D8211F90EBB6F487(adj, NULL);
+			if (p >= 0 && p < kAurTrN) AurTrBuild(c, adj, p, a, f, D, nb);
+		}
+		adj->___inPoint = a;
+		adj->___outPoint = b;
+		List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF(layers, pos, adj, List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
+		added++;
+	}
+	if (added == 0) { AurLToast(c, skipped > 0 ? "Those cuts already have it" : "Couldn't add the transition", NULL); return; }
+	if (src != NULL) { int si = List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(layers, src, List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var); if (si >= 0) c->___sel = si; }
+	c->___inspectorDirty = (bool)1; c->___timelineDirty = (bool)1;
+	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+	char msg[96]; snprintf(msg, sizeof msg, added == 1 ? "Added on 1 cut" : "Added on %d cuts", added);
+	AurLToast(c, msg, NULL);
+}
+// ===== end Transitions on cuts =====
 void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx)
 {
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A_il2cpp_TypeInfo_var);
@@ -21464,6 +21780,16 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569_RuntimeMethod_var);
 	if (c == NULL || c->___comp == NULL || c->___timeline == NULL) return;
+	// AuraFX: Transitions on cuts: t = open the panel, u = a length/where option, v = add a transition
+	if (op == 't') { AurTrShow(c, idx); return; }
+	if (op == 'u')
+	{
+		if (idx >= 100 && idx < 105) g_aurTrLen = kAurTrLens[idx - 100];
+		else if (idx == 200 || idx == 201) g_aurTrScope = idx - 200;
+		AurTrShow(c, g_aurTrIdx);
+		return;
+	}
+	if (op == 'v') { AurTrApply(c, idx); return; }
 	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
 	int n = AurLCount(layers);
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (idx >= 0 && idx < n) ? AurLAt(layers, idx) : NULL;
@@ -21598,6 +21924,7 @@ inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Paste Layer"), il2cpp_codegen_string_new_wrapper("above this one"), AurMenuAction(c, "\x01LP", idx), (bool)0, (bool)0, (bool)0, NULL);
 	if (l != NULL && l->___precomp != NULL)
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Un-precompose"), il2cpp_codegen_string_new_wrapper("puts its layers back here"), AurMenuAction(c, "\x01LU", idx), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Transitions on cuts"), il2cpp_codegen_string_new_wrapper(l != NULL && l->___isAdjustment ? "put this layer, or a preset, on every cut" : "flash, whip, zoom, shake... on every cut"), AurMenuAction(c, "\x01Lt", idx), (bool)0, (bool)0, (bool)0, NULL);
 }
 extern "C" String_t* AurCapJoin(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c);
 inline bool AurTextEditTap(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t idx)
