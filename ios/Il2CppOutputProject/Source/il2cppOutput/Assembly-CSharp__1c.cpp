@@ -43901,6 +43901,23 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* AurFXController_FinishPhoneVid
 	}
 }
 // Method Definition Index: 29146
+// AuraFX: presets that were imported onto the wrong effect. The sukefx ripples are AE's Ripple, which moves
+// by itself (Wave Speed turns the phase every second), so they need no keyframes. They had been put on the
+// BCC Ripple Dissolve stand-in with a fixed "Percent Done", which never moves.
+static void AurAePresetFix(AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* pr)
+{
+	if (pr == NULL || pr->___name == NULL) return;
+	const char* js = NULL;
+	if (AurStrIs(pr->___name, "sukefx ripple 1"))
+		js = "{\"fx\":[[\"Ripple\",{\"Radius\":1.0,\"Wave Width\":50.0,\"Wave Height\":25.0,\"Phase\":0.0,\"Wave Speed\":1.0}]]}";
+	else if (AurStrIs(pr->___name, "sukefx ripple 2"))
+		js = "{\"fx\":[[\"Ripple\",{\"Radius\":1.0,\"Wave Width\":85.0,\"Wave Height\":20.0,\"Phase\":0.0,\"Wave Speed\":1.0}]]}";
+	if (js == NULL) return;
+	String_t* j = il2cpp_codegen_string_new_wrapper(js);
+	pr->___json = j; Il2CppCodeGenWriteBarrier((void**)(&pr->___json), (void*)j);
+	String_t* m = il2cpp_codegen_string_new_wrapper("");
+	pr->___missing = m; Il2CppCodeGenWriteBarrier((void**)(&pr->___missing), (void*)m);
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_LoadAePresets_m41C0BB885F209DDEA82F8138DDA38F632299F3C6 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -44126,6 +44143,7 @@ IL_009d:
 		NullCheck(L_38);
 		L_38->___json = L_41;
 		Il2CppCodeGenWriteBarrier((void**)(&L_38->___json), (void*)L_41);
+		AurAePresetFix(L_38);
 		NullCheck(G_B10_3);
 		List_1_Add_m5907D8ABD3397B5102B89CBC7E8A79B9A4499A36_inline(G_B10_3, L_38, List_1_Add_m5907D8ABD3397B5102B89CBC7E8A79B9A4499A36_RuntimeMethod_var);
 		//<source_info:Assets/Scripts/AurFXPresets.cs:28>
