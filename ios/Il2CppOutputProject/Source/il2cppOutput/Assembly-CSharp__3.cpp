@@ -19259,7 +19259,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass40_0_U3CPickCaption
 		int32_t L_3 = ___0_i;
 		NullCheck(L_2);
 		L_2->___anim = L_3;
-		if (L_3 == 16) AurFsCapPicked(__this->___U3CU3E4__this, __this->___ct);   // AuraFX: Flicker Stretch look
+		if (L_3 >= 16 && L_3 <= 19) AurFsCapPicked(__this->___U3CU3E4__this, __this->___ct);   // AuraFX: Flicker Stretch look
 		//<source_info:Assets/Scripts/AurFXCaptions.cs:209>
 		CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* L_4 = __this->___ct;
 		CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* L_5 = L_4;
@@ -21178,7 +21178,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass41_1_U3CCaptionPane
 		int32_t L_5 = __this->___k;
 		NullCheck(L_4);
 		L_4->___anim = L_5;
-		if (L_5 == 16) AurFsCapPicked(__this->___CSU24U3CU3E8__locals1->___U3CU3E4__this, __this->___CSU24U3CU3E8__locals1->___ct);   // AuraFX: Flicker Stretch look
+		if (L_5 >= 16 && L_5 <= 19) AurFsCapPicked(__this->___CSU24U3CU3E8__locals1->___U3CU3E4__this, __this->___CSU24U3CU3E8__locals1->___ct);   // AuraFX: Flicker Stretch look
 		//<source_info:Assets/Scripts/AurFXCaptions.cs:220>
 		U3CU3Ec__DisplayClass41_0_tFCB6914265756E6A2EE4416364D5F21617327839* L_6 = __this->___CSU24U3CU3E8__locals1;
 		NullCheck(L_6);

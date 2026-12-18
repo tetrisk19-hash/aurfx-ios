@@ -17823,6 +17823,35 @@ IL_0029:
 	}
 }
 // Method Definition Index: 31414
+// AuraFX: fonts for the reference text looks that the font list doesn't offer: try iOS's exact faces first,
+// then near ones, then the family (Unity takes the first name it finds installed)
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Font_tC95270EA3198038970422D78B74A7F2E218A96B6* Font_CreateDynamicFontFromOSFont_m3A62128B393F57EE1C15A100A96F591FBFFCAFE6 (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* ___0_fontnames, int32_t ___1_size, const RuntimeMethod* method) ;
+static Font_tC95270EA3198038970422D78B74A7F2E218A96B6* AurTxOSFont(String_t* name)
+{
+	static const char* kSets[3][6] = {
+		{ "Helvetica Neue Thin Italic", "HelveticaNeue-ThinItalic", "Helvetica Neue UltraLight Italic", "Helvetica Neue Light Italic", "Helvetica Neue Italic", "Helvetica Neue" },
+		{ "Helvetica Neue Thin", "HelveticaNeue-Thin", "Helvetica Neue UltraLight", "Helvetica Neue Light", "Helvetica Neue", NULL },
+		{ "Avenir Next Condensed", "AvenirNextCondensed-Medium", "Avenir Next Condensed Medium", "Avenir Next", "Futura", NULL } };
+	if (!name) return NULL;
+	int set=-1;
+	for (int i=0;i<3 && set<0;i++)
+	{
+		const char* k=kSets[i][0]; int n=(int)strlen(k);
+		if (name->____stringLength!=n) continue;
+		const Il2CppChar* c=&name->____firstChar; bool eq=true;
+		for (int j=0;j<n;j++) if (c[j]!=(Il2CppChar)k[j]) { eq=false; break; }
+		if (eq) set=i;
+	}
+	if (set<0) return NULL;
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var);
+	int cnt=0; while (cnt<6 && kSets[set][cnt]) cnt++;
+	StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* arr=(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)cnt);
+	for (int i=0;i<cnt;i++) arr->SetAt(static_cast<il2cpp_array_size_t>(i), il2cpp_codegen_string_new_wrapper(kSets[set][i]));
+	Font_tC95270EA3198038970422D78B74A7F2E218A96B6* f=NULL;
+	try { f=Font_CreateDynamicFontFromOSFont_m3A62128B393F57EE1C15A100A96F591FBFFCAFE6(arr, 128, NULL); }
+	catch (Il2CppExceptionWrapper&) { f=NULL; }
+	return f;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Font_tC95270EA3198038970422D78B74A7F2E218A96B6* TextLook_Load_mB9FC02B471390C4E7B8E1DE41D6F460B88E7405E (String_t* ___0_name, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -17956,6 +17985,7 @@ IL_0058:
 
 IL_0075:
 	{
+		{ Font_tC95270EA3198038970422D78B74A7F2E218A96B6* aurF=AurTxOSFont(___0_name); if (aurF) { V_0=aurF; goto IL_00a4; } }   // AuraFX
 		//<source_info:Assets/Scripts/Core/TextLook.cs:96>
 		String_t* L_19 = ___0_name;
 		bool L_20;
@@ -22215,6 +22245,7 @@ IL_026b:
 }
 // Method Definition Index: 31458
 static bool AurFsActive(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts);
+static int AurTxStyle(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts);   // AuraFX: 1 Flicker Stretch, 2 Thin Type, 3 Big Flash, 4 3D Italic
 // AuraFX: slanted (oblique) text. Unity can't skew a transform, but a non-uniformly scaled parent with
 // rotated children gives a true shear: glyphRoot sits inside two holders, A (rotate phi, scale sx/sy) and
 // B (rotate theta), so A*B = [1 s; 0 1] (tops of the letters lean right by s per unit of height).
@@ -22239,7 +22270,7 @@ static inline Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 AurQz(float r
 {
 	Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 q; q.___x=0.0f; q.___y=0.0f; q.___z=sinf(rad*0.5f); q.___w=cosf(rad*0.5f); return q;
 }
-static void AurSkewSet(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float sh)
+static void AurSkewSet(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float sh, float rotDeg=0.0f)
 {
 	if (!ts->___glyphRoot) return;
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* top=Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)ts, NULL);
@@ -22255,7 +22286,7 @@ static void AurSkewSet(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts,
 	float th=(a2-a1)*0.5f, ph=(a2+a1)*0.5f;
 	if (sh==0.0f) { th=0.0f; ph=0.0f; sx=1.0f; sy=1.0f; }
 	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 sc; sc.___x=sx; sc.___y=sy; sc.___z=1.0f;
-	Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(ta, AurQz(ph), NULL);
+	Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(ta, AurQz(ph+rotDeg*0.0174532924f), NULL);   // AuraFX: + whole-text tilt (3D Italic)
 	Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(ta, sc, NULL);
 	Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(tb, AurQz(th), NULL);
 }
@@ -22344,7 +22375,8 @@ IL_003c:
 // look (middle sharp, ends dragged out into doubled, streaky letters).
 static float gAurFsZa=0.0f;      // smear lopsidedness, -0.8..0.8: >0 the right end of the line pulls harder
 enum { AUR_FS_COPIES = 5 };   // 4 zoom-streak copies + 1 weight copy (slot 5)
-static inline int32_t AurFsGlyphCount(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t len) { return AurFsActive(ts) ? len*(1+AUR_FS_COPIES) : len; }
+static inline bool AurFsWantCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts) { return AurFsActive(ts) || AurTxStyle(ts)==4; }   // 3D Italic: extrusion copies
+static inline int32_t AurFsGlyphCount(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t len) { return AurFsWantCopies(ts) ? len*(1+AUR_FS_COPIES) : len; }
 static inline TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* AurFsGlyphAt(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t i)
 {
 	List_1_t32CCFF13113DCEF594E35706966E2F153D513750* L=ts->___glyphs;
@@ -22410,7 +22442,7 @@ static void AurFsCopies(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts
 // glyphs need rebuilding when Flicker Stretch was switched on after they were built
 static bool AurFsCopiesStale(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, String_t* s)
 {
-	if (!s || !ts->___glyphs || !AurFsActive(ts)) return false;
+	if (!s || !ts->___glyphs || !AurFsWantCopies(ts)) return false;
 	return ts->___glyphs->____size < s->____stringLength*(1+AUR_FS_COPIES);
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_RebuildGlyphs_m18D152558BAFF64EC0853D9B1D778DC755F7D448 (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, String_t* ___0_s, const RuntimeMethod* method) 
@@ -22991,7 +23023,7 @@ IL_0098_1:
 IL_00b1:
 	{
 		//<source_info:Assets/Scripts/Core/TextSource.cs:212>
-		AurSkewSet(__this, AurFsActive(__this) ? AUR_FS_LEAN : 0.0f);   // AuraFX: Flicker Stretch leans like the reference
+		AurSkewSet(__this, AurFsActive(__this) ? AUR_FS_LEAN : 0.0f, AurTxStyle(__this)==4 ? 5.0f : 0.0f);   // AuraFX: 3D Italic lines tilt up ~5 degrees   // AuraFX: Flicker Stretch leans like the reference
 		TextSource_Layout_m51ABA239DF5A5F5B02B5CDF15DC357940A52B1FA(__this, NULL);
 		//<source_info:Assets/Scripts/Core/TextSource.cs:214>
 		float L_21 = __this->___fontSize;
@@ -23516,7 +23548,7 @@ static bool AurFsActive(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts
 static float AurFsRecenter(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, String_t* s, float t, int32_t i0, int32_t i1, int32_t gi)
 {
 	CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c=ts->___caps;
-	if (!c || !c->___style || c->___style->___anim!=16 || !c->___words || !s || !ts->___capOf || !ts->___bx || !ts->___by) return 0.0f;
+	if (!c || !c->___style || (c->___style->___anim!=16 && c->___style->___anim!=17 && c->___style->___anim!=19) || !c->___words || !s || !ts->___capOf || !ts->___bx || !ts->___by) return 0.0f;   // AuraFX: + Thin Type, 3D Italic
 	int32_t cnt=c->___words->____size;
 	if (i0<0) i0=0;
 	if (i1>=cnt) i1=cnt-1;
@@ -23612,6 +23644,199 @@ static void AurCapFlickStretch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369
 	}
 	AurFsHit(gi, n, unit, bx, dk, (uint32_t)k*2654435761U+3U, (uint32_t)(k-1)*2654435761U+3U, k==i0, 1.0f, px, &s2, al, typ);
 	*sx*=s2;
+}
+// ---- AuraFX: the reference edits' other text looks: 2 Thin Type, 3 Big Flash, 4 3D Italic (1 = Flicker Stretch) ----
+static bool AurTxNameIs(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a, const char* k)
+{
+	int n=(int)strlen(k);
+	if (!a || !a->___name || a->___name->____stringLength!=n) return false;
+	const Il2CppChar* c=&a->___name->____firstChar;
+	for (int i=0;i<n;i++) if (c[i]!=(Il2CppChar)k[i]) return false;
+	return true;
+}
+static int AurTxStyle(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	if (!ts) return 0;
+	if (ts->___caps && ts->___caps->___style) { int32_t an=ts->___caps->___style->___anim; if (an>=16 && an<=19) return an-15; }
+	List_1_t5674606C2B0A43866799C7C108D9ADCF54E58DF7* L=ts->___animators;
+	if (!L) return 0;
+	for (int32_t i=0;i<L->____size;i++)
+	{
+		TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B* a=*(TextAnimator_t1B171B52681FFB1A0DB5DB352EC6FCA0A3A5DC6B**)il2cpp_array_addr_with_size((RuntimeArray*)L->____items, (int32_t)sizeof(void*), (il2cpp_array_size_t)i);
+		if (AurFsIs(a)) return 1;
+		if (AurTxNameIs(a,"Thin Type")) return 2;
+		if (AurTxNameIs(a,"Big Flash")) return 3;
+		if (AurTxNameIs(a,"3D Italic")) return 4;
+	}
+	return 0;
+}
+// letter width: Flicker Stretch 47% (plain Times squeezed), Big Flash 75% (and 2.4x tall), 3D Italic 90% (condensed)
+static float AurTxCx(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	switch (AurTxStyle(ts)) { case 1: return 0.47f; case 3: return 0.75f; case 4: return 0.9f; default: return 1.0f; }
+}
+static const float AUR_TX_TALL=2.4f;   // Big Flash letters: measured ~3.5x taller than wide in the Saitama edit
+// plain text (no captions): which word the character at ci is in, and how many words there are
+static int32_t AurTxWordOf(String_t* s, int32_t ci, int32_t* count)
+{
+	int32_t w=0, cur=-1, n=s?s->____stringLength:0; bool in=false;
+	const Il2CppChar* c=s?&s->____firstChar:NULL;
+	for (int32_t i=0;i<n;i++)
+	{
+		bool sp=c[i]==(Il2CppChar)' '||c[i]==(Il2CppChar)10||c[i]==(Il2CppChar)13;
+		if (!sp && !in) { in=true; w++; }
+		if (sp) in=false;
+		if (i==ci) cur=sp?-1:w-1;
+	}
+	if (count) *count=w;
+	return cur;
+}
+// captions: x shift (layout units) that centres word k of the line on the line's centre (Big Flash shows one word at a time)
+static float AurTxWordShift(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, String_t* s, int32_t k, int32_t i0, int32_t i1, int32_t gi)
+{
+	if (!s || !ts->___capOf || !ts->___bx || !ts->___by || k<0) return 0.0f;
+	int32_t m=s->____stringLength;
+	if (ts->___capOf->____size<m) m=ts->___capOf->____size;
+	if ((int32_t)ts->___bx->max_length<m) m=(int32_t)ts->___bx->max_length;
+	if ((int32_t)ts->___by->max_length<m) m=(int32_t)ts->___by->max_length;
+	if (gi<0 || gi>=m) return 0.0f;
+	const Il2CppChar* ch=&s->____firstChar;
+	const int32_t* wo=(const int32_t*)il2cpp_array_addr_with_size((RuntimeArray*)ts->___capOf->____items, (int32_t)sizeof(int32_t), 0);
+	float rowY=ts->___by->m_Items[gi];
+	float aMin=1e9f,aMax=-1e9f,vMin=1e9f,vMax=-1e9f;
+	for (int32_t j=0;j<m;j++)
+	{
+		if (ch[j]==(Il2CppChar)' ' || ch[j]==(Il2CppChar)10) continue;
+		int32_t w=wo[j];
+		if (w<i0 || w>i1) continue;
+		float y=ts->___by->m_Items[j]; if (y-rowY>0.001f || rowY-y>0.001f) continue;
+		float x=ts->___bx->m_Items[j];
+		if (x<aMin) aMin=x; if (x>aMax) aMax=x;
+		if (w==k) { if (x<vMin) vMin=x; if (x>vMax) vMax=x; }
+	}
+	if (vMax<vMin || aMax<aMin) return 0.0f;
+	return 0.5f*(aMin+aMax)-0.5f*(vMin+vMax);
+}
+// the caption word on screen at t (the last one that has started), its start and the next start / line end
+static int32_t AurTxCapWord(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c, float t, int32_t i0, int32_t i1, float* a, float* b, float* lineEnd)
+{
+	if (!c || !c->___words) return -1;
+	int32_t cnt=c->___words->____size;
+	if (i0<0) i0=0;
+	if (i1>=cnt) i1=cnt-1;
+	if (i1<i0) return -1;
+	int32_t k=-1; *a=0.0f; *b=1e9f;
+	for (int32_t i=i0;i<=i1;i++)
+	{
+		CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* cw=AurCapWordAt(c,i);
+		if (!cw) continue;
+		if (cw->___a<=t) { k=i; *a=cw->___a; *b=cw->___b; } else { *b=cw->___a; break; }
+	}
+	CapWord_tC65B6061311BE642D93E523CC38AA054D9ADB33B* last=AurCapWordAt(c,i1);
+	*lineEnd=last?last->___b:1e9f;
+	return k;
+}
+// One glyph of a Thin Type / Big Flash / 3D Italic text. t = layer time, ci = character index, word = the caption
+// word of this character (captions), i0..i1 = the caption line's words, bx = the letter's x from the text centre.
+static void AurTxGlyph(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int style, bool cap, String_t* s, int32_t ci, float t,
+	int32_t word, int32_t i0, int32_t i1, float bx, int32_t gi, int32_t n, float unit, float* px, float* sx, float* al)
+{
+	if (style<2 || style>4 || gi<0) return;
+	int32_t F=AurFsFrame(AurFsCompT(ts,t));
+	int32_t k=-1, w=-1, df=0, len=8, toEnd=1000000;
+	if (cap)
+	{
+		float a=0.0f, b=1e9f, le=1e9f;
+		k=AurTxCapWord(ts->___caps, t, i0, i1, &a, &b, &le);
+		if (k<0) return;
+		w=word;
+		df=F-AurFsFrame(AurFsCompT(ts,a));
+		len=b<1e8f ? AurFsFrame(AurFsCompT(ts,b))-AurFsFrame(AurFsCompT(ts,a)) : 8;
+		toEnd=le<1e8f ? AurFsFrame(AurFsCompT(ts,le))-F-1 : 1000000;
+	}
+	else
+	{
+		// plain text: words land one after another every 4 frames from the layer's start (Big Flash: all at once)
+		int32_t cnt=0; w=AurTxWordOf(s, ci, &cnt);
+		if (w<0) return;
+		int32_t F0=AurFsFrame(AurFsCompT(ts,0.0f));
+		float lt=ts->___owner ? ts->___owner->___outPoint-ts->___owner->___inPoint : 1e9f;
+		toEnd=lt<1e8f ? AurFsFrame(AurFsCompT(ts,lt))-F-1 : 1000000;
+		if (style==3) { k=w; df=F-F0; len=lt<1e8f ? AurFsFrame(AurFsCompT(ts,lt))-F0 : 30; }
+		else
+		{
+			int32_t step=4;
+			if (F-F0 < w*step) { *al=0.0f; return; }
+			k=(F-F0)/step; if (k>cnt-1) k=cnt-1;
+			df=(F-F0)-w*step; len=step;
+		}
+	}
+	if (len<1) len=1;
+	uint32_t q=(uint32_t)(cap?k:w)*2654435761U+(uint32_t)style*97U;
+	if (style==2)
+	{
+		// Thin Type: each word lands with a one-frame sideways glitch (faint, knocked over), then sits still;
+		// the line flickers out on its last two frames
+		int32_t dw=cap ? (w==k ? df : 99) : df;
+		if (dw==0) { *px+=unit*(AurFsR(q,3)<0.5f?-0.09f:0.09f); *al*=0.55f; }
+		else if (dw==1 && AurFsR(q,5)<0.4f) *px+=unit*(AurFsR(q,6)<0.5f?-0.03f:0.03f);
+		if (toEnd==1) *al*=0.35f;
+		else if (toEnd==0 && AurFsR(q,7)<0.5f) *al=0.0f;
+		return;
+	}
+	if (style==3)
+	{
+		// Big Flash: one word at a time, filling the frame, inverted against the video. Solid for the first ~45%,
+		// then on/off every frame; it creeps ~10% bigger while it is up and is gone on its last frame.
+		if (cap && w!=k) { *al=0.0f; return; }
+		int32_t solid=(int32_t)(len*0.45f); if (solid<3) solid=3;
+		bool on = df<solid ? true : ((df-solid)&1)==0;
+		if (df>=len-1 && len>3) on=false;
+		if (!on) { *al=0.0f; return; }
+		float u=(float)df/(float)(len>1?len:1); if (u>1.0f) u=1.0f;
+		float g=1.0f+0.10f*u;
+		*px+=bx*(g-1.0f);
+		*sx*=g; gAurFsSY*=AUR_TX_TALL*g;
+		return;
+	}
+	// 3D Italic: a word lands stretched sideways across the frame for one frame (streak), snaps in, and now and
+	// then the whole line blinks off for a frame; it leaves on a blank frame
+	int32_t dw=cap ? (w==k ? df : 99) : df;
+	if (dw==0)
+	{
+		float st=2.2f+1.6f*AurFsR(q,11);
+		*px+=bx*(st-1.0f)+unit*0.6f*(AurFsR(q,12)-0.5f);
+		*sx*=st; gAurFsSY*=0.55f; *al*=0.85f;
+	}
+	else if (dw==1 && AurFsR(q,13)<0.5f) { *px+=bx*0.12f; *sx*=1.12f; }
+	if (toEnd==0) { *al=0.0f; return; }
+	if (dw>=3 && AurFsR((uint32_t)F*31U+(uint32_t)i1,17)<0.06f) *al=0.0f;
+}
+// 3D Italic extrusion: the letter's five copies are stacked behind it, stepping down-right in a dark navy, which
+// reads as the solid 3D side of the Attack on Titan captions (the glyph shader draws back to front, so the
+// copies pushed further away in z land behind the white letter)
+static void AurTxExtrude(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, int32_t i, int32_t len,
+	Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 pos, Quaternion_tDA59F214EF07D7700B26E40E562F267AF7306974 rot, Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 scl, float size, Color_tD001788D726C3A7F1379BEED0260B9591F440C1F col)
+{
+	List_1_t32CCFF13113DCEF594E35706966E2F153D513750* L=ts->___glyphs;
+	if (col.___a<=0.01f || !L || len<=0 || L->____size<len*(1+AUR_FS_COPIES)) return;
+	float em=size*12.8f*fabsf(scl.___y);              // one em in layout units (characterSize = em / 12.8)
+	for (int32_t c=1;c<=AUR_FS_COPIES;c++)
+	{
+		TextMesh_t7E1981C7B03E50D5CA5A3AD5B0D9BB0AB6EE91F8* g=AurFsGlyphAt(ts,i+c*len);
+		if (!g) continue;
+		float d=0.016f*em*(float)c;                       // 5 steps: ~8% of an em deep, like the reference
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 p=pos; p.___x+=d*0.55f; p.___y-=d; p.___z+=0.02f*(float)c;
+		float sh=0.55f-0.07f*(float)c;                    // the side darkens away from the face
+		Color_tD001788D726C3A7F1379BEED0260B9591F440C1F cc; cc.___r=0.06f+0.10f*sh; cc.___g=0.07f+0.10f*sh; cc.___b=0.16f+0.16f*sh; cc.___a=col.___a;
+		AurFsCopyShow(g, true);
+		Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tr=Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)g, NULL);
+		Transform_set_localPosition_mDE1C997F7D79C0885210B7732B4BA50EE7D73134(tr, p, NULL);
+		Transform_set_localRotation_mAB4A011D134BA58AB780BECC0025CA65F16185FA(tr, rot, NULL);
+		Transform_set_localScale_mBA79E811BAF6C47B80FF76414C12B47B3CD03633(tr, scl, NULL);
+		TextMesh_set_characterSize_mAEAE87C4648EF49409BDA93E5F504356B68D6052(g, size, NULL);
+		TextMesh_set_color_mF08F30C3CD797C16289225B567724B9F07DC641E(g, cc, NULL);
+	}
 }
 // Method Definition Index: 31463
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_Layout_m51ABA239DF5A5F5B02B5CDF15DC357940A52B1FA (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
@@ -25244,11 +25469,14 @@ IL_09b8_1:
 
 IL_09d4:
 	{
-		float aurCx=AurFsActive(__this)?0.47f:1.0f; V_55*=aurCx;   // AuraFX: measured from the reference: plain Times New Roman at ~47% width
+		int aurTx=AurTxStyle(__this);
+		float aurCx=AurTxCx(__this); V_55*=aurCx;   // AuraFX: measured from the references: Flicker Stretch ~47% width, Big Flash 75%, 3D Italic 90%
 		if (V_16 && __this->___caps) V_55 += AurFsRecenter(__this, V_0, V_19, V_17, V_18, V_47)*V_61.___lineScale*aurCx;
+		if (V_16 && __this->___caps && aurTx==3) { float aa=0.0f, bb=0.0f, le=0.0f; int32_t kk=AurTxCapWord(__this->___caps, V_19, V_17, V_18, &aa, &bb, &le); V_55 += AurTxWordShift(__this, V_0, kk, V_17, V_18, V_47)*V_61.___lineScale*aurCx; }
 		float aurFsX=1.0f; gAurFsSmear=0.0f; gAurFsWhite=false; gAurFsSY=1.0f; gAurFsPY=0.0f; AurFlickStretch(__this, V_48, V_9, V_3, V_55, &V_50, &aurFsX, &V_54);
 		float aurSm=gAurFsSmear; gAurFsSmear=0.0f;
 		if (__this->___caps) { AurCapFlickStretch(__this, V_19, V_58, V_17, V_18, V_55, V_48, V_9, V_3, &V_50, &aurFsX, &V_54); if (gAurFsSmear>aurSm) aurSm=gAurFsSmear; }
+		if (aurTx>=2) AurTxGlyph(__this, aurTx, V_16 && __this->___caps, V_0, V_47, V_19, V_58, V_17, V_18, V_55, V_48, V_9, V_3, &V_50, &aurFsX, &V_54);   // AuraFX: Thin Type / Big Flash / 3D Italic
 		AurSmearGlyph(__this, aurSm, V_55, V_56, V_3);
 		float aurFsY=gAurFsSY; V_51 += gAurFsPY*V_5;
 		if (gAurFsWhite) { V_57.___r=1.0f; V_57.___g=1.0f; V_57.___b=1.0f; AurSmearRec* aurR=AurSmearGet(__this,true); aurR->white=true; }
@@ -25317,7 +25545,8 @@ IL_09d4:
 		Color__ctor_m3786F0D6E510D9CFA544523A955870BD2A514C8C_inline((&L_477), L_468, L_470, L_472, ((float)il2cpp_codegen_multiply(L_474, L_476)), NULL);
 		NullCheck(L_466);
 		TextMesh_set_color_mF08F30C3CD797C16289225B567724B9F07DC641E(L_466, L_477, NULL);
-		AurFsCopies(__this, V_47, V_1, aurSm, V_55, L_450, L_458, L_463, L_465, L_477);   // AuraFX: zoom streaks
+		if (aurTx==4) AurTxExtrude(__this, V_47, V_1, L_450, L_458, L_463, L_465, L_477);   // AuraFX: 3D Italic extruded side
+		else AurFsCopies(__this, V_47, V_1, aurSm, V_55, L_450, L_458, L_463, L_465, L_477);   // AuraFX: zoom streaks
 	}
 
 IL_0a6c:

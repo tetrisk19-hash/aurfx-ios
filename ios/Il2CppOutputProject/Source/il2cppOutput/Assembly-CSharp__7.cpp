@@ -9632,7 +9632,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Look_t7C2EFD8193C9B32AD838EE6CF48C3B615A5BE36
 		CapStyle_t4B4F939892EE614293B07D3C070D742EC238EC8C* L_15 = __this->___style;
 		NullCheck(L_15);
 		int32_t L_16 = L_15->___anim;
-		V_6 = (L_16 == 16) ? 6 : L_16;   // AuraFX: Flicker Stretch = Word by Word timing + flicker/stretch (TextSource.Layout)
+		V_6 = (L_16 >= 16 && L_16 <= 19) ? 6 : L_16;   // AuraFX: Flicker Stretch / Thin Type / Big Flash / 3D Italic = Word by Word timing + their own look (TextSource.Layout)
 		int32_t L_17 = V_6;
 		switch (((int32_t)il2cpp_codegen_subtract(L_17, 1)))
 		{
@@ -10204,7 +10204,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack__cctor_m0EA175C9DBE1B0AB6EA
 	}
 	{
 		//<source_info:Assets/Scripts/Core/Captions.cs:15>
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_0 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)((int32_t)17));
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_0 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)((int32_t)20));   // AuraFX: + Thin Type, Big Flash, 3D Italic
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_1 = L_0;
 		NullCheck(L_1);
 		(L_1)->SetAt(static_cast<il2cpp_array_size_t>(0), (String_t*)_stringLiteral548D93DDB2AC6B24373148B19D9A625571AB2318);
@@ -10254,6 +10254,9 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void CaptionTrack__cctor_m0EA175C9DBE1B0AB6EA
 		NullCheck(L_16);
 		(L_16)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)15)), (String_t*)_stringLiteral3646933A39DEE105F20D239F1D5C5A4468A869FA);
 		(L_16)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)16)), (String_t*)il2cpp_codegen_string_new_wrapper("Flicker Stretch"));
+		(L_16)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)17)), (String_t*)il2cpp_codegen_string_new_wrapper("Thin Type"));
+		(L_16)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)18)), (String_t*)il2cpp_codegen_string_new_wrapper("Big Flash"));
+		(L_16)->SetAt(static_cast<il2cpp_array_size_t>(((int32_t)19)), (String_t*)il2cpp_codegen_string_new_wrapper("3D Italic"));
 		((CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_StaticFields*)il2cpp_codegen_static_fields_for(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_il2cpp_TypeInfo_var))->___ANIMS = L_16;
 		Il2CppCodeGenWriteBarrier((void**)(&((CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_StaticFields*)il2cpp_codegen_static_fields_for(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B_il2cpp_TypeInfo_var))->___ANIMS), (void*)L_16);
 		return;
@@ -11032,8 +11035,25 @@ IL_016e:
 	}
 }
 // Method Definition Index: 31025
+// AuraFX: "Saitama Pan" loop, copied from the Saitama edit: each clip is pushed in ~14%, drifts steadily across
+// the whole clip (measured ~4-5 px a frame at 768 px wide: ~9% of the frame over a short clip, a little downward)
+// and shakes like a handheld camera (about +-3 px a frame, ~11 Hz, a fraction of a degree of roll).
+static void AurSaitamaPan(ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6* a, float t, float len)
+{
+	if (!(len > 0.05f)) len = 0.05f;
+	float u = t / len; if (u < 0.0f) u = 0.0f; if (u > 1.0f) u = 1.0f;
+	float sec = len < 0.5f ? len / 0.5f : 1.0f;          // short clips drift less so it never jumps
+	a->___s *= 1.14f;
+	a->___x += (u - 0.5f) * 0.09f * sec;
+	a->___y += (u - 0.5f) * 0.03f * sec;
+	float f = t * 11.0f;
+	a->___x += (Mathf_PerlinNoise_mAB0E53C29FE95469CF303364910AD0D8662A9A6A(f, 1.7f, NULL) - 0.5f) * 0.016f;
+	a->___y += (Mathf_PerlinNoise_mAB0E53C29FE95469CF303364910AD0D8662A9A6A(4.3f, f, NULL) - 0.5f) * 0.012f;
+	a->___r += (Mathf_PerlinNoise_mAB0E53C29FE95469CF303364910AD0D8662A9A6A(f * 0.7f, 9.1f, NULL) - 0.5f) * 0.8f;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ClipAnim_Loop_mE4B64177776678C3247B9E23E65D787AF7D58146 (ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6* ___0_a, int32_t ___1_kind, float ___2_t, float ___3_d, float ___4_len, const RuntimeMethod* method) 
 {
+	if (___1_kind == 8) { AurSaitamaPan(___0_a, ___2_t, ___4_len); return; }
 	float V_0 = 0.0f;
 	float V_1 = 0.0f;
 	{
@@ -11289,7 +11309,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ClipAnim__cctor_mD15B6FCA1609EA8C26536C5
 		((ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6_StaticFields*)il2cpp_codegen_static_fields_for(ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6_il2cpp_TypeInfo_var))->___INOUT = L_13;
 		Il2CppCodeGenWriteBarrier((void**)(&((ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6_StaticFields*)il2cpp_codegen_static_fields_for(ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6_il2cpp_TypeInfo_var))->___INOUT), (void*)L_13);
 		//<source_info:Assets/Scripts/Core/ClipAnim.cs:12>
-		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_14 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)8);
+		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_14 = (StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248*)SZArrayNew(StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248_il2cpp_TypeInfo_var, (uint32_t)9);   // AuraFX: + "Saitama Pan"
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_15 = L_14;
 		NullCheck(L_15);
 		(L_15)->SetAt(static_cast<il2cpp_array_size_t>(0), (String_t*)_stringLiteral548D93DDB2AC6B24373148B19D9A625571AB2318);
@@ -11314,6 +11334,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void ClipAnim__cctor_mD15B6FCA1609EA8C26536C5
 		StringU5BU5D_t7674CD946EC0CE7B3AE0BE70E6EE85F2ECD9F248* L_22 = L_21;
 		NullCheck(L_22);
 		(L_22)->SetAt(static_cast<il2cpp_array_size_t>(7), (String_t*)_stringLiteralCA57572AD9BFE86541ECE3CECF28A543872186BF);
+		(L_22)->SetAt(static_cast<il2cpp_array_size_t>(8), (String_t*)il2cpp_codegen_string_new_wrapper("Saitama Pan"));
 		((ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6_StaticFields*)il2cpp_codegen_static_fields_for(ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6_il2cpp_TypeInfo_var))->___LOOP = L_22;
 		Il2CppCodeGenWriteBarrier((void**)(&((ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6_StaticFields*)il2cpp_codegen_static_fields_for(ClipAnim_tDED8F2C18846B33DB09FF0A9E0F1EA41C9D68BD6_il2cpp_TypeInfo_var))->___LOOP), (void*)L_22);
 		return;

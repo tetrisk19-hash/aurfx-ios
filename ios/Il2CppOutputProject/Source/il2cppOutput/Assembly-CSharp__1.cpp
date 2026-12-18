@@ -26095,28 +26095,49 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_PickCaptionAnim_m0E7C561
 	}
 }
 // Method Definition Index: 28681
-// AuraFX: the reference edit's Flicker Stretch look: plain inverted Times New Roman in capitals, no outline
-// (TextSource.Layout squeezes it tall and narrow while Flicker Stretch is on)
-extern "C" void AurFsLookApply(void* p)
+// AuraFX: the reference edits' text looks. style: 1 Flicker Stretch, 2 Thin Type, 3 Big Flash, 4 3D Italic
+//  1 Flicker Stretch: plain inverted Times New Roman in capitals, no outline (TextSource.Layout squeezes it tall and narrow)
+//  2 Thin Type (Saitama "DO NOT HOLD BACK."): small thin italic white capitals, typed on word by word
+//  3 Big Flash (Saitama "ICE" / "WATER"): huge thin condensed capitals, inverted against the video, flashing
+//  4 3D Italic (Attack on Titan captions): white condensed italic with a dark extruded side, tilted up ~5 degrees
+static void AurTxSetFont(TextLook_tAD0670A9CD2BC53A72A6D4ADD618DDA83F6ABA6A* k, const char* name)
+{
+	String_t* f = il2cpp_codegen_string_new_wrapper(name);
+	k->___font = f; Il2CppCodeGenWriteBarrier((void**)(&k->___font), (void*)f);
+}
+extern "C" void AurTxLookApply(void* p, int style)
 {
 	TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts = (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F*)p;
 	if (ts == NULL || ts->___look == NULL) return;
 	TextLook_tAD0670A9CD2BC53A72A6D4ADD618DDA83F6ABA6A* k = ts->___look;
-	String_t* f = il2cpp_codegen_string_new_wrapper("Times New Roman");
-	k->___font = f; Il2CppCodeGenWriteBarrier((void**)(&k->___font), (void*)f);
-	k->___letterCase = 1; k->___bold = false; k->___italic = false;
-	k->___stroke = false; k->___shadow = false; k->___bg = false; k->___grad = false; k->___invert = true;
-	if (ts->___caps != NULL && ts->___caps->___style != NULL) { ts->___caps->___style->___upper = true; ts->___caps->___style->___bold = false; ts->___caps->___version++; }
+	float big = (float)(ts->___width > ts->___height ? ts->___width : ts->___height); if (big < 100.0f) big = 1920.0f;
+	k->___letterCase = 1; k->___bold = false; k->___italic = false; k->___under = false;
+	k->___stroke = false; k->___shadow = false; k->___bg = false; k->___grad = false; k->___invert = false;
+	k->___fillOp = 100.0f; k->___spacing = 0.0f;
+	bool upper = true;
+	switch (style)
+	{
+	case 1: AurTxSetFont(k, "Times New Roman"); k->___invert = true; break;
+	case 2: AurTxSetFont(k, "Helvetica Neue Thin Italic"); ts->___fontSize = big * 0.035f; break;
+	case 3: AurTxSetFont(k, "Helvetica Neue Thin"); k->___invert = true; ts->___fontSize = big * 0.16f; break;
+	case 4: AurTxSetFont(k, "Avenir Next Condensed"); k->___italic = true; k->___letterCase = 0; upper = false; ts->___fontSize = big * 0.06f; break;
+	default: return;
+	}
+	if (style != 1) { ts->___color.___r = 1.0f; ts->___color.___g = 1.0f; ts->___color.___b = 1.0f; ts->___color.___a = 1.0f; }
+	if (ts->___caps != NULL && ts->___caps->___style != NULL) { ts->___caps->___style->___upper = upper; ts->___caps->___style->___bold = false; ts->___caps->___version++; }
+	ts->___lookVer++;
 }
+extern "C" void AurFsLookApply(void* p) { AurTxLookApply(p, 1); }
 // the caption animation picker (no layer at hand): give the layers using this caption track the look
 extern "C" void AurFsCapPicked(void* cp, void* ctp)
 {
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c = (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*)cp;
 	CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* ct = (CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B*)ctp;
-	if (c == NULL || ct == NULL || ct->___style == NULL || ct->___style->___anim != 16 || c->___comp == NULL) return;
+	if (c == NULL || ct == NULL || ct->___style == NULL || ct->___style->___anim < 16 || ct->___style->___anim > 19 || c->___comp == NULL) return;
+	int style = ct->___style->___anim - 15;
 	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
 	int n = AurLCount(layers);
-	for (int i = 0; i < n; i++) { Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L = AurLAt(layers, i); if (L != NULL && L->___text != NULL && L->___text->___caps == ct) AurFsLookApply(L->___text); }
+	for (int i = 0; i < n; i++) { Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* L = AurLAt(layers, i); if (L != NULL && L->___text != NULL && L->___text->___caps == ct) AurTxLookApply(L->___text, style); }
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_CaptionPanel_m409DAF8471BE1C1FCD61E7B52C4A74251E54E4EE (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ___1_body, const RuntimeMethod* method) 
 {

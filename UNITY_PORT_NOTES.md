@@ -362,3 +362,27 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - When the fingers lift, a sheet titled "N layers selected" offers "Delete N layers" (op `M`: one `PushUndo`, then
   `DeleteSelected` for each, highest index first, with `g_aurUndoMute`) or Cancel (op `m`). Closing the sheet clears
   the selection.
+
+## Reference edits: Saitama CC, Saitama Pan, Thin Type / Big Flash / 3D Italic text
+- Colour: `LutEffect.Builtin` (`__10`) look 15 "Saitama" (17^3, red fastest): saturation x1.08, per-channel smoothstep
+  contrast (R .25-.74, G .27-.76, B .28-.78) so blacks crush and highlights blow out, deep blues kept in the dark
+  mids, cream highlights. Measured from the Saitama edit (about half the pixels near black, a fifth near white,
+  red-leaning dark mids). Effect Presets gets "Saitama CC" once (`AurFxPresetsSeeded`, `__1b`, flag
+  `aur.saitamaCCAdded`): Apply Color LUT (Saitama) + Chromatic Aberration 1.2 + Add Grain 6/1.5.
+- Pan: `ClipAnim` loop 8 "Saitama Pan" (`AurSaitamaPan`, `__7`): scale x1.14, a steady drift over the clip
+  (9% of the frame across, 3% down; less on clips under 0.5 s) plus handheld jitter (Perlin, 11 Hz, ±0.8% x,
+  ±0.6% y, ±0.4° roll). Measured with phase correlation: ~4-5 px a frame of drift and ±3 px jitter at 768 px.
+- Text: caption animations 17-19 and Add Text Animator presets 7-9 (animator names "Thin Type", "Big Flash",
+  "3D Italic"). Captions use Word by Word timing (`CaptionTrack.At` maps 16-19 to 6). `AurTxStyle` (`__8`)
+  tells which style a text uses. `AurTxLookApply` (`__1`) sets the look when picked.
+  - Thin Type: "Helvetica Neue Thin Italic", white capitals, 3.5% of the frame; each word lands with a
+    one-frame sideways glitch; the line flickers out.
+  - Big Flash: "Helvetica Neue Thin", inverted (difference) capitals, 75% width x 2.4 tall, 16% of the frame;
+    captions show one word at a time, centred (`AurTxWordShift`). Solid for ~45% of the word, then on/off
+    each frame, growing 10%, gone on its last frame.
+  - 3D Italic: "Avenir Next Condensed" italic, 90% width, tilted +5° (`AurSkewSet` rotation), 6% of the frame.
+    A word lands stretched 2.2-3.8x sideways for one frame; random one-frame blinks; blank last frame. The extruded
+    side is the five glyph copies (`AurTxExtrude`), stepped down-right in dark navy and pushed back in z (the
+    MAE/Glyph shader is in the Transparent queue, so they draw behind the letter).
+  - `AurTxOSFont` (`TextLook.Load`) loads these three names through `Font.CreateDynamicFontFromOSFont(string[])`
+    with fallbacks (exact face, lighter/near faces, then the family).

@@ -51418,30 +51418,43 @@ IL_009f:
 	}
 }
 // Method Definition Index: 29006
-// AuraFX: put the "Reference Look" preset (the reference edit's colour grade + its moving grain) into
-// Effect Presets once; deleting it afterwards keeps it deleted
+static std::string AurFxPresetInsert(const std::string& cur, const char* kP)
+{
+	size_t at = cur.find("\"items\":[");
+	if (cur.empty() || at == std::string::npos) return std::string("{\"items\":[") + kP + "]}";
+	size_t ins = at + 9;
+	size_t q = cur.find_first_not_of(" \t\r\n", ins);
+	bool empty = q != std::string::npos && cur[q] == ']';
+	return cur.substr(0, ins) + kP + (empty ? "" : ",") + cur.substr(ins);
+}
+// AuraFX: built-in Effect Presets, each put in once (deleting one afterwards keeps it deleted):
+// "Reference Look" (the reference edit's grade + its moving grain) and "Saitama CC" (the Saitama edit's grade)
 static String_t* AurFxPresetsSeeded(String_t* key, String_t* def)
 {
 	String_t* js = PlayerPrefs_GetString_mE80FED64ACC3134149C8202FDDDE774C29CB0AF2(key, def, NULL);
-	String_t* flag = il2cpp_codegen_string_new_wrapper("aur.refLookAdded");
-	if (PlayerPrefs_GetInt_m8AD1FA8BA54CC6CE2B2AEEE36B6D75587BB1692D(flag, 0, NULL) != 0) return js;
-	static const char* kP = "{\"name\":\"Reference Look\",\"fx\":["
+	static const char* kFlags[2] = { "aur.refLookAdded", "aur.saitamaCCAdded" };
+	static const char* kPs[2] = {
+		"{\"name\":\"Reference Look\",\"fx\":["
 		"{\"name\":\"Apply Color LUT\",\"enabled\":true,\"ps\":[{\"name\":\"Look\",\"value\":14.0,\"expression\":\"\",\"keys\":[]},{\"name\":\"Intensity\",\"value\":100.0,\"expression\":\"\",\"keys\":[]}]},"
-		"{\"name\":\"Add Grain\",\"enabled\":true,\"ps\":[{\"name\":\"Intensity\",\"value\":9.0,\"expression\":\"\",\"keys\":[]},{\"name\":\"Size\",\"value\":2.0,\"expression\":\"\",\"keys\":[]}]}]}";
+		"{\"name\":\"Add Grain\",\"enabled\":true,\"ps\":[{\"name\":\"Intensity\",\"value\":9.0,\"expression\":\"\",\"keys\":[]},{\"name\":\"Size\",\"value\":2.0,\"expression\":\"\",\"keys\":[]}]}]}",
+		"{\"name\":\"Saitama CC\",\"fx\":["
+		"{\"name\":\"Apply Color LUT\",\"enabled\":true,\"ps\":[{\"name\":\"Look\",\"value\":15.0,\"expression\":\"\",\"keys\":[]},{\"name\":\"Intensity\",\"value\":100.0,\"expression\":\"\",\"keys\":[]}]},"
+		"{\"name\":\"Chromatic Aberration\",\"enabled\":true,\"ps\":[{\"name\":\"Amount\",\"value\":1.2,\"expression\":\"\",\"keys\":[]}]},"
+		"{\"name\":\"Add Grain\",\"enabled\":true,\"ps\":[{\"name\":\"Intensity\",\"value\":6.0,\"expression\":\"\",\"keys\":[]},{\"name\":\"Size\",\"value\":1.5,\"expression\":\"\",\"keys\":[]}]}]}"
+	};
 	std::string cur; if (js != NULL) AurU16ToU8(&js->____firstChar, js->____stringLength, cur);
-	std::string out;
-	size_t at = cur.find("\"items\":[");
-	if (cur.empty() || at == std::string::npos) out = std::string("{\"items\":[") + kP + "]}";
-	else
+	bool changed = false;
+	for (int i = 0; i < 2; i++)
 	{
-		size_t ins = at + 9;
-		size_t q = cur.find_first_not_of(" \t\r\n", ins);
-		bool empty = q != std::string::npos && cur[q] == ']';
-		out = cur.substr(0, ins) + kP + (empty ? "" : ",") + cur.substr(ins);
+		String_t* flag = il2cpp_codegen_string_new_wrapper(kFlags[i]);
+		if (PlayerPrefs_GetInt_m8AD1FA8BA54CC6CE2B2AEEE36B6D75587BB1692D(flag, 0, NULL) != 0) continue;
+		cur = AurFxPresetInsert(cur, kPs[i]);
+		PlayerPrefs_SetInt_m956D3E2DB966F20CF42F842880DDF9E2BE94D948(flag, 1, NULL);
+		changed = true;
 	}
-	String_t* ns = il2cpp_codegen_string_new_wrapper(out.c_str());
+	if (!changed) return js;
+	String_t* ns = il2cpp_codegen_string_new_wrapper(cur.c_str());
 	PlayerPrefs_SetString_mF4F457C81BB75F0213547C6287BA36E15E1F0256(key, ns, NULL);
-	PlayerPrefs_SetInt_m956D3E2DB966F20CF42F842880DDF9E2BE94D948(flag, 1, NULL);
 	PlayerPrefs_Save_m82567E045D69C838112EA204B60C144D4C1EA3AE(NULL);
 	return ns;
 }

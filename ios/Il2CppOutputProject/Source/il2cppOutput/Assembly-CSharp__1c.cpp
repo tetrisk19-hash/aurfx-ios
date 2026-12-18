@@ -31333,6 +31333,7 @@ IL_0287:
 }
 // Method Definition Index: 29069
 extern "C" void AurFsLookApply(void* p);   // AuraFX, Assembly-CSharp__1.cpp
+extern "C" void AurTxLookApply(void* p, int style);   // AuraFX, Assembly-CSharp__1.cpp
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AddAnimator_m864F40C92C1058E75F890668BDC1545A95FDC618 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ___0_ts, int32_t ___1_preset, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -31398,6 +31399,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_AddAnimator_m864F40C92C1
 		float L_12;
 		L_12 = Mathf_Min_m747CA71A9483CDB394B13BD0AD048EE17E48FFE4_inline(L_9, ((float)il2cpp_codegen_add(L_11, (1.0f))), NULL);
 		(&V_0)->___t1 = L_12;
+		if (___1_preset >= 7 && ___1_preset <= 9)   // AuraFX: Thin Type / Big Flash / 3D Italic (the reference edits' text looks)
+		{
+			static const char* kAurTx[3] = { "Thin Type", "Big Flash", "3D Italic" };
+			AurTxLookApply(___0_ts, ___1_preset - 5);
+			(&V_0)->___a->___name = il2cpp_codegen_string_new_wrapper(kAurTx[___1_preset - 7]); Il2CppCodeGenWriteBarrier((void**)(&(&V_0)->___a->___name), (void*)(&V_0)->___a->___name);
+			goto IL_01ec;
+		}
 		if (___1_preset == 6) { AurFsLookApply(___0_ts); (&V_0)->___a->___name = il2cpp_codegen_string_new_wrapper("Flicker Stretch"); Il2CppCodeGenWriteBarrier((void**)(&(&V_0)->___a->___name), (void*)(&V_0)->___a->___name); goto IL_01ec; }
 		int32_t L_13 = ___1_preset;
 		switch (((int32_t)il2cpp_codegen_subtract(L_13, 1)))
