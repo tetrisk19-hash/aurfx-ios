@@ -26078,6 +26078,111 @@ IL_005d:
 	}
 }
 // Method Definition Index: 31267
+// AuraFX: more AE expression functions and names, tried before the built-in ones.
+static bool AurExNameIs(String_t* s, const char* a)
+{
+	if (s == NULL) return false;
+	int n = s->____stringLength; const Il2CppChar* c = &s->____firstChar;
+	for (int i = 0; i < n; i++) { if (a[i] == 0 || (Il2CppChar)(unsigned char)a[i] != c[i]) return false; }
+	return a[n] == 0;
+}
+static float AurExFps()
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var);
+	il2cpp_codegen_runtime_class_init_inline(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var);
+	float f = ((CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_StaticFields*)il2cpp_codegen_static_fields_for(CompClock_tCC13F4761434D9076ECD42DA1F6998A5B3A1B81A_il2cpp_TypeInfo_var))->___Fps;
+	return (f > 1.0f && f < 1000.0f) ? f : 30.0f;
+}
+// The parameter's own value at time t, without its expression (so valueAtTime can't loop forever).
+static float AurExRaw(Parser_tD753A91A82E5DA11BDF6884409F72A8609D0FD93* p, float t)
+{
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* e = p->___param;
+	if (e == NULL) return p->___value;
+	if (e->___keys != NULL && List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_inline(e->___keys, List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_RuntimeMethod_var) > 0)
+		return EffectParam_Evaluate_mA5E6213035EC620C2545B0F708D0398E5CC7D248(e, t, NULL);
+	return e->___staticValue;
+}
+static float AurExEaseCurve(float x, int kind) // 0 both, 1 easeIn (slow start), 2 easeOut (slow end)
+{
+	if (kind == 1) return x * x * x;
+	if (kind == 2) { float y = 1.0f - x; return 1.0f - y * y * y; }
+	return x * x * (3.0f - 2.0f * x);
+}
+static bool AurExFunc(Parser_tD753A91A82E5DA11BDF6884409F72A8609D0FD93* p, String_t* n, List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* a, float* out)
+{
+	int c = a != NULL ? List_1_get_Count_m545762F67009314D9C63DD209B42FFF950569B05_inline(a, List_1_get_Count_m545762F67009314D9C63DD209B42FFF950569B05_RuntimeMethod_var) : 0;
+	#define AX(i, d) Parser_Arg_m3B2059FBEE5C393B57ADC9E304A7CC7CFA7FD0E3(p, a, i, d, NULL)
+	if (AurExNameIs(n, "valueAtTime")) { *out = AurExRaw(p, AX(0, p->___time)); return true; }
+	if (AurExNameIs(n, "velocity") || AurExNameIs(n, "speed"))
+	{
+		float t = AX(0, p->___time), h = 0.5f / AurExFps();
+		float v = (AurExRaw(p, t + h) - AurExRaw(p, t - h)) / (2.0f * h);
+		*out = AurExNameIs(n, "speed") ? fabsf(v) : v; return true;
+	}
+	if (AurExNameIs(n, "easeIn") || AurExNameIs(n, "easeOut"))
+	{
+		int kind = AurExNameIs(n, "easeIn") ? 1 : 2;
+		float t, t0, t1, v0, v1;
+		if (c >= 5) { t = AX(0, 0); t0 = AX(1, 0); t1 = AX(2, 1); v0 = AX(3, 0); v1 = AX(4, 1); }
+		else { t = AX(0, 0); t0 = 0; t1 = 1; v0 = AX(1, 0); v1 = AX(2, 1); }
+		float x = t1 != t0 ? (t - t0) / (t1 - t0) : 1.0f;
+		x = x < 0 ? 0 : (x > 1 ? 1 : x);
+		*out = v0 + (v1 - v0) * AurExEaseCurve(x, kind); return true;
+	}
+	if (AurExNameIs(n, "smoothstep"))
+	{
+		float e0 = AX(0, 0), e1 = AX(1, 1), x = AX(2, 0);
+		float k = e1 != e0 ? (x - e0) / (e1 - e0) : 1.0f; k = k < 0 ? 0 : (k > 1 ? 1 : k);
+		*out = AurExEaseCurve(k, 0); return true;
+	}
+	if (AurExNameIs(n, "noise"))
+	{
+		*out = Parser_Noise_m81475964F417A888185997B480539335E52379C3(p, AX(0, p->___time), Parser_Seed_m2127C58DF619FC810AF8A5C40A27BDA7945AF0B6(p, NULL), NULL);
+		return true;
+	}
+	if (AurExNameIs(n, "atan2")) { *out = atan2f(AX(0, 0), AX(1, 1)); return true; }
+	if (AurExNameIs(n, "atan")) { *out = atanf(AX(0, 0)); return true; }
+	if (AurExNameIs(n, "asin")) { float v = AX(0, 0); *out = asinf(v < -1 ? -1 : (v > 1 ? 1 : v)); return true; }
+	if (AurExNameIs(n, "acos")) { float v = AX(0, 0); *out = acosf(v < -1 ? -1 : (v > 1 ? 1 : v)); return true; }
+	if (AurExNameIs(n, "exp")) { float v = AX(0, 0); *out = expf(v > 80 ? 80 : v); return true; }
+	if (AurExNameIs(n, "log")) { float v = AX(0, 1); *out = v > 0 ? logf(v) : 0.0f; return true; }
+	if (AurExNameIs(n, "sign")) { float v = AX(0, 0); *out = v > 0 ? 1.0f : (v < 0 ? -1.0f : 0.0f); return true; }
+	if (AurExNameIs(n, "mod")) { float b = AX(1, 1); *out = b != 0 ? fmodf(AX(0, 0), b) : 0.0f; return true; }
+	if (AurExNameIs(n, "fract")) { float v = AX(0, 0); *out = v - floorf(v); return true; }
+	if (AurExNameIs(n, "lerp")) { float x = AX(0, 0), y = AX(1, 1), k = AX(2, 0.5f); *out = x + (y - x) * k; return true; }
+	if (AurExNameIs(n, "timeToFrames")) { *out = floorf(AX(0, p->___time) * AurExFps() + 0.0001f); return true; }
+	if (AurExNameIs(n, "framesToTime")) { *out = AX(0, 0) / AurExFps(); return true; }
+	if (AurExNameIs(n, "gaussRandom"))
+	{
+		// AE-style: a fixed random number per parameter (like random()), but bell-shaped around the middle.
+		float lo = c >= 2 ? AX(0, 0) : 0.0f, hi = c >= 2 ? AX(1, 1) : (c == 1 ? AX(0, 1) : 1.0f);
+		int sd = Parser_Seed_m2127C58DF619FC810AF8A5C40A27BDA7945AF0B6(p, NULL);
+		float u = 0; for (int i = 0; i < 4; i++) u += Parser_Hash_m39EA1F96FBF80E5C5318F5B2EBAA50F0F0DAA755(p, 17 + i * 31, sd, NULL);
+		*out = lo + (hi - lo) * (0.5f + u * 0.125f); return true; // Hash gives -1..1
+	}
+	#undef AX
+	return false;
+}
+static bool AurExIdent(Parser_tD753A91A82E5DA11BDF6884409F72A8609D0FD93* p, String_t* n, float* out)
+{
+	if (AurExNameIs(n, "fps") || AurExNameIs(n, "frameRate")) { *out = AurExFps(); return true; }
+	if (AurExNameIs(n, "frame")) { *out = floorf(p->___time * AurExFps() + 0.0001f); return true; }
+	if (AurExNameIs(n, "frameDuration")) { *out = 1.0f / AurExFps(); return true; }
+	if (AurExNameIs(n, "numKeys"))
+	{
+		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* e = p->___param;
+		*out = (e != NULL && e->___keys != NULL) ? (float)List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_inline(e->___keys, List_1_get_Count_m1BEF82F101266FF6D5C59D9192BDA42AEEA84ACD_RuntimeMethod_var) : 0.0f;
+		return true;
+	}
+	if (AurExNameIs(n, "velocity") || AurExNameIs(n, "speed"))
+	{
+		float t = p->___time, h = 0.5f / AurExFps();
+		float v = (AurExRaw(p, t + h) - AurExRaw(p, t - h)) / (2.0f * h);
+		*out = AurExNameIs(n, "speed") ? fabsf(v) : v; return true;
+	}
+	if (AurExNameIs(n, "false")) { *out = 0.0f; return true; }
+	return false;
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Parser_ParseIdent_m40B9A2BC780C759336F4450C6BC76F599B6508A6 (Parser_tD753A91A82E5DA11BDF6884409F72A8609D0FD93* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -26363,6 +26468,7 @@ IL_01a3:
 		String_t* L_58 = V_1;
 		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L_59 = V_3;
 		float L_60;
+		if (AurExFunc(__this, L_58, L_59, &L_60)) return L_60;
 		L_60 = Parser_CallFunc_m6084E0474C8583F00DBE895FBDAB9208A46C0F27(__this, L_58, L_59, NULL);
 		return L_60;
 	}
@@ -26370,6 +26476,7 @@ IL_01a3:
 IL_01ac:
 	{
 		String_t* L_61 = V_1;
+		{ float aurV; if (AurExIdent(__this, L_61, &aurV)) return aurV; }
 		uint32_t L_62;
 		L_62 = U3CPrivateImplementationDetailsU3E_ComputeStringHash_m6EA1F233618497AEFF8902A5EDFA24C74E2F2876(L_61, NULL);
 		V_4 = L_62;

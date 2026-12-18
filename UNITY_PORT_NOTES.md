@@ -459,3 +459,12 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   main zoom in/out 0.25, random twitch shake out 0.33 (its twin), skew shake 0.2/0.27/0.33 (like y skew shake), wave warp
   height 0.2, x/y slide in 1/2 0.09 (like the slide outs), zoom in 2 0.13 (like zoom out 2), Wom aesthetic shake x26
   (0.29/0.35/0.72 s, like the Kit Kat y shake). Handle values that were squashed with the times are scaled the same way.
+
+## Expressions: more AE functions (`__7`, before `Parser_ParseIdent`)
+- `AurExFunc` runs before the built-in `CallFunc`, `AurExIdent` before the built-in name switch. Added functions:
+  `valueAtTime(t)` (the property's own keys/static value at t, without the expression), `velocity()`/`speed()`,
+  `easeIn`/`easeOut` (AE's 3- and 5-argument forms), `smoothstep(e0,e1,x)`, `noise(x)`, `atan`, `atan2`, `asin`, `acos`,
+  `exp`, `log`, `sign`, `mod`, `fract`, `lerp(a,b,k)`, `timeToFrames(t)`, `framesToTime(f)`, `gaussRandom(...)`.
+  Names: `fps`/`frameRate`, `frame`, `frameDuration`, `numKeys`, `velocity`, `speed`, `false`. Built-ins still cover
+  time, value, wiggle, loopIn/loopOut (cycle/pingpong/offset/continue), linear, ease, random, seedRandom, clamp, min/max,
+  sin/cos/tan, sqrt, pow, abs, floor/ceil/round, posterizeTime, degreesToRadians/radiansToDegrees, thisComp.duration, PI, e.
