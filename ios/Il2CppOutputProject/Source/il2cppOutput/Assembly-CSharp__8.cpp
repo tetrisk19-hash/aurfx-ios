@@ -20309,13 +20309,33 @@ IL_007b:
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* RenderTexture_GetTemporary_mDAD0D2A673F07BEC3B1A9555863E24A479E9BB11 (int32_t ___0_width, int32_t ___1_height, int32_t ___2_depthBuffer, int32_t ___3_format, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Camera_get_orthographicSize_m7950C5627086253E02992A43ADFE59039DB473F8 (Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 Transform_get_localPosition_mA9C86B990DF0685EA1061A120218993FDCC60A95 (Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* __this, const RuntimeMethod* method) ;
-extern "C" float AurTxLayerZoom(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float t, float aspect, float* cx, float* cy);
+extern "C" float AurTxLayerZoom(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float t, float aspect, float* cx, float* cy, float* hires);
 static float g_aurCsPx = 0.0f;          // on-screen pixels per characterSize unit of the text being laid out (0 = unknown)
 static bool g_aurTxZoomMoved = false;   // the text camera moved this Update: render again
 static int AurTxSS(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
 {
 	int m = ts->___width > ts->___height ? ts->___width : ts->___height;
+	if (ts->___rt != NULL)
+	{
+		int32_t w = VirtualFuncInvoker0< int32_t >::Invoke(4, ts->___rt), h = VirtualFuncInvoker0< int32_t >::Invoke(6, ts->___rt);
+		m = w > h ? w : h;
+	}
 	return (m > 0 && m * 2 <= 4096) ? 2 : 1;
+}
+// how many times the comp size the text's own texture is (hi-res text layers with effects)
+static float AurTxRes(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	if (ts == NULL || ts->___rt == NULL || ts->___height <= 0) return 1.0f;
+	float r = (float)VirtualFuncInvoker0< int32_t >::Invoke(6, ts->___rt) / (float)ts->___height;
+	return r > 1.01f ? r : 1.0f;
+}
+// EnsureTarget keeps a texture that is the comp size or a hi-res copy of it (same shape)
+static bool AurTxRtFits(int32_t rw, int32_t rh, int32_t w, int32_t h)
+{
+	if (rw == w && rh == h) return true;
+	if (rw < w || rh < h || w <= 0 || h <= 0) return false;
+	int64_t d = (int64_t)rw * h - (int64_t)rh * w; if (d < 0) d = -d;
+	return d <= (int64_t)(w > h ? w : h) * 2;
 }
 static bool AurTxCamOk(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
 {
@@ -20335,10 +20355,34 @@ static bool AurTxZoomUpdate(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F
 {
 	if (!AurTxCamOk(ts)) { g_aurCsPx = 0.0f; return false; }
 	float a = (float)ts->___width / (float)ts->___height;
-	float z = 1.0f, cx = 0.5f, cy = 0.5f;
-	if (ts->___owner != NULL) z = AurTxLayerZoom(ts->___owner, ts->___evalTime, a, &cx, &cy);
+	float z = 1.0f, cx = 0.5f, cy = 0.5f, k = 1.0f;
+	if (ts->___owner != NULL) z = AurTxLayerZoom(ts->___owner, ts->___evalTime, a, &cx, &cy, &k);
 	if (!(z >= 1.0f)) { z = 1.0f; cx = 0.5f; cy = 0.5f; }
-	g_aurCsPx = 1.28f * (float)ts->___height * (float)AurTxSS(ts) * z;
+	// hi-res text texture for layers with effects (capped at 4096 a side)
+	{
+		int32_t m = ts->___width > ts->___height ? ts->___width : ts->___height;
+		if (!(k >= 1.25f) || m <= 0) k = 1.0f;
+		else if (k * (float)m > 4096.0f) k = floorf(4096.0f / (float)m * 4.0f) / 4.0f;
+		if (k < 1.25f) k = 1.0f;
+		int32_t dw = k > 1.0f ? (int32_t)roundf((float)ts->___width * k) : ts->___width;
+		int32_t dh = k > 1.0f ? (int32_t)roundf((float)ts->___height * k) : ts->___height;
+		if (dw < 16) dw = 16; if (dh < 16) dh = 16;
+		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* rt = ts->___rt;
+		if (rt != NULL && (VirtualFuncInvoker0< int32_t >::Invoke(4, rt) != dw || VirtualFuncInvoker0< int32_t >::Invoke(6, rt) != dh))
+		{
+			Camera_set_targetTexture_mE6C740F21A72DA47FB5B1D31D208710738A836C4(ts->___cam, (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27*)NULL, NULL);
+			RenderTexture_Release_mE7399D6187A0E38945D2913D0FFB41247143AB1E(rt, NULL);
+			il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27_il2cpp_TypeInfo_var);
+			RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* nrt = (RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27*)il2cpp_codegen_object_new(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27_il2cpp_TypeInfo_var);
+			RenderTexture__ctor_m53215A8EDDE262932758186108347685F6A512C4(nrt, dw, dh, 0, 0, NULL);
+			ts->___rt = nrt;
+			Il2CppCodeGenWriteBarrier((void**)(&ts->___rt), (void*)nrt);
+			RenderTexture_Create_mA6E4D3CCC84AC3F68E85AA0D6609E1692C672AD2(nrt, NULL);
+			Camera_set_targetTexture_mE6C740F21A72DA47FB5B1D31D208710738A836C4(ts->___cam, nrt, NULL);
+			ts->___needRender = true;
+		}
+	}
+	g_aurCsPx = 1.28f * (float)ts->___height * AurTxRes(ts) * (float)AurTxSS(ts) * z;
 	float os = 5.0f / z, px = (cx - 0.5f) * 10.0f * a, py = (cy - 0.5f) * 10.0f;
 	Camera_tA92CC927D7439999BC82DBEDC0AA45B470F9E184* cam = ts->___cam;
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* tr = Component_get_transform_m2919A1D81931E6932C7F06D4C2F0AB8DDA9A5371((Component_t39FBE53E5EFCF4409111FB22C15FF73717632EC3*)cam, NULL);
@@ -20652,7 +20696,7 @@ IL_00eb:
 	{
 		//<source_info:Assets/Scripts/Core/TextSource.cs:55>
 		float L_33 = __this->___fontSize;
-		V_0 = L_33 * AurTxZoomNow(__this);   // AuraFX: stroke / shadow sizes follow the text camera's zoom
+		V_0 = L_33 * AurTxZoomNow(__this) * AurTxRes(__this);   // AuraFX: stroke / shadow sizes follow the text camera's zoom
 		//<source_info:Assets/Scripts/Core/TextSource.cs:55>
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_34 = __this->___rt;
 		NullCheck(L_34);
@@ -22842,6 +22886,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_EnsureTarget_m03158F595A938AC
 		int32_t L_3;
 		L_3 = VirtualFuncInvoker0< int32_t >::Invoke(4, L_2);
 		int32_t L_4 = __this->___width;
+		if (AurTxRtFits(L_3, VirtualFuncInvoker0< int32_t >::Invoke(6, __this->___rt), L_4, __this->___height)) return;   // AuraFX: hi-res copy is fine
 		if ((!(((uint32_t)L_3) == ((uint32_t)L_4))))
 		{
 			goto IL_0035;

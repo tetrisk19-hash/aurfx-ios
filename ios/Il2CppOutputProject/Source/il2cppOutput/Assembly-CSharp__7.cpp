@@ -12460,11 +12460,13 @@ IL_002d:
 // that shows (see AurTxZoomUpdate in __8), so placement must undo that zoom: content' = z*(content - C) + 0.5.
 extern "C" float AurTxCamZoom(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, float* cx, float* cy);
 // How far the text of layer l at time t should be pre-zoomed (1 = not at all), and the content point C to centre on.
-extern "C" float AurTxLayerZoom(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float t, float aspect, float* cx, float* cy)
+// *hires: for layers with effects / a mask / layer styles (those work on the whole layer, so no zoom window):
+// how many times the comp size the text and the layer's effect buffers should be (effects scale by Effect.Px).
+extern "C" float AurTxLayerZoom(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float t, float aspect, float* cx, float* cy, float* hires)
 {
-	*cx = 0.5f; *cy = 0.5f;
+	*cx = 0.5f; *cy = 0.5f; *hires = 1.0f;
 	if (l == NULL || !(aspect > 0.0f)) return 1.0f;
-	// layer effects, masks and layer styles work in the layer's own pixels: leave those layers as they were
+	bool aurWhole = false;
 	if (l->___stack != NULL && l->___stack->___effects != NULL)
 	{
 		List_1_t29854A4C0EA60FCC590D8F5FE63570AF13CE56FC* fx = l->___stack->___effects;
@@ -12472,11 +12474,11 @@ extern "C" float AurTxLayerZoom(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*
 			for (int32_t i = 0; i < fx->____size; i++)
 			{
 				Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* e = *(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331**)il2cpp_array_addr_with_size(fx->____items, i, sizeof(void*));
-				if (e != NULL && e->___enabled) return 1.0f;
+				if (e != NULL && e->___enabled) { aurWhole = true; break; }
 			}
 	}
-	if (l->___mask != NULL && l->___mask->___enabled) return 1.0f;
-	if (l->___styles != NULL && LayerStyles_get_Any_m11AA8C40F477F59998B1EB01FAC6599924F4BEE5(l->___styles, NULL)) return 1.0f;
+	if (l->___mask != NULL && l->___mask->___enabled) aurWhole = true;
+	if (l->___styles != NULL && LayerStyles_get_Any_m11AA8C40F477F59998B1EB01FAC6599924F4BEE5(l->___styles, NULL)) aurWhole = true;
 	Map_tEFA07DAB823DC98A0B8AC76430159A3717791C7A m = Composition_MapAt_mE5766DB6863EB75BB3DF9C01141DD43DB87B4B06(l, t, aspect, NULL);
 	// how much one content pixel is blown up on screen (largest stretch of the map, in pixels)
 	float A = m.___a, B = m.___b * aspect, C = m.___c / aspect, D = m.___d;
@@ -12485,6 +12487,12 @@ extern "C" float AurTxLayerZoom(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*
 	float smin2 = (S - sqrtf(disc)) * 0.5f;
 	if (!(smin2 > 1e-12f)) return 1.0f;
 	float zmag = 1.0f / sqrtf(smin2);
+	if (aurWhole)
+	{
+		float k = floorf(fminf(zmag, 8.0f) * 4.0f) / 4.0f;   // quarter steps
+		*hires = k >= 1.25f ? k : 1.0f;                      // the 4096 cap is applied by the text side
+		return 1.0f;
+	}
 	// the part of the content that shows must fit in the zoomed window
 	float ex = fabsf(m.___a) + fabsf(m.___b), ey = fabsf(m.___c) + fabsf(m.___d);
 	float f = fmaxf(ex, ey);
@@ -13164,6 +13172,20 @@ IL_00f4:
 		return;
 	}
 }
+// AuraFX: a text layer drawn at more than comp size (see AurTxLayerZoom) gets its layer buffers at that size too
+static void AurTxLayerDesc(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, RenderTextureDescriptor_t69845881CE6437E4E61F92074F2F84079F23FA46* d)
+{
+	if (l == NULL || l->___text == NULL || l->___precomp != NULL) return;
+	TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts = l->___text;
+	if (!Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602((Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)ts, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL)) return;
+	RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* rt = ts->___rt;
+	if (rt == NULL || ts->___width <= 0 || ts->___height <= 0) return;
+	if (!Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602((Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)rt, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL)) return;
+	int32_t w = VirtualFuncInvoker0< int32_t >::Invoke(4, rt), h = VirtualFuncInvoker0< int32_t >::Invoke(6, rt);
+	if (w <= ts->___width + 1 || h <= 1 || w > 4096 || h > 4096) return;
+	if (w <= d->___U3CwidthU3Ek__BackingField) return;
+	d->___U3CwidthU3Ek__BackingField = w; d->___U3CheightU3Ek__BackingField = h;
+}
 // Method Definition Index: 31040
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_RenderLayer_m8F0F77C5A3D341AC569FFF4DAE2B0ECC86A662A2 (Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* __this, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* ___0_l, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___1_acc, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* ___2_placed, bool ___3_coverage, const RuntimeMethod* method) 
 {
@@ -13228,6 +13250,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_RenderLayer_m8F0F77C5A3D341A
 		NullCheck(L_0);
 		RenderTextureDescriptor_t69845881CE6437E4E61F92074F2F84079F23FA46 L_1;
 		L_1 = RenderTexture_get_descriptor_m2FABD5CF6CCF410D1311FCBC7C9D9ECDEE9C7CC2(L_0, NULL);
+		AurTxLayerDesc(___0_l, &L_1);   // AuraFX: hi-res text layer
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_2;
 		L_2 = RenderTexture_GetTemporary_mA8C827B80D3C07D0B8CDF7F5270FB5D3E53DD235(L_1, NULL);
 		V_0 = L_2;
@@ -13236,6 +13259,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_RenderLayer_m8F0F77C5A3D341A
 		NullCheck(L_3);
 		RenderTextureDescriptor_t69845881CE6437E4E61F92074F2F84079F23FA46 L_4;
 		L_4 = RenderTexture_get_descriptor_m2FABD5CF6CCF410D1311FCBC7C9D9ECDEE9C7CC2(L_3, NULL);
+		AurTxLayerDesc(___0_l, &L_4);   // AuraFX: hi-res text layer
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_5;
 		L_5 = RenderTexture_GetTemporary_mA8C827B80D3C07D0B8CDF7F5270FB5D3E53DD235(L_4, NULL);
 		V_1 = L_5;
@@ -13244,6 +13268,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void Composition_RenderLayer_m8F0F77C5A3D341A
 		NullCheck(L_6);
 		RenderTextureDescriptor_t69845881CE6437E4E61F92074F2F84079F23FA46 L_7;
 		L_7 = RenderTexture_get_descriptor_m2FABD5CF6CCF410D1311FCBC7C9D9ECDEE9C7CC2(L_6, NULL);
+		AurTxLayerDesc(___0_l, &L_7);   // AuraFX: hi-res text layer
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_8;
 		L_8 = RenderTexture_GetTemporary_mA8C827B80D3C07D0B8CDF7F5270FB5D3E53DD235(L_7, NULL);
 		V_2 = L_8;
