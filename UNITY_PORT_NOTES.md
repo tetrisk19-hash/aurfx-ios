@@ -342,3 +342,12 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   `session.getAllTasks`. Steps such as "Finding the video…" show as plain status.
 - These download messages no longer go to the Unity toast. The Unity toast now wraps long text inside its background
   (`AurLabelWrap` in `UnityEngine.UIElementsModule__10.cpp`: white-space normal, max-width 88 %, height auto, centred).
+
+## Crash after deleting clips again and again (video player pool)
+- `DeleteSelected` pauses the deleted clip's VideoLayerSource and parks it in `videoPool` (its sound in `audioPool`)
+  so Undo can reuse it. Only `Restore` (undo/redo) and `DisposeFootage` (closing the project) ever emptied the pools,
+  so every deleted clip kept a video decoder and its frame textures. Repeating "Move to playhead, then Delete" made
+  iOS run out of decoders and memory, and the app was closed.
+- Fix: `AurPoolTrim` (`Assembly-CSharp__1.cpp`, run every frame from `AurFrameTick`) keeps the 2 newest parked
+  players (and 4 sounds) and destroys older ones (oldest first). On a memory warning it keeps none. Undo of
+  an older delete just opens a new player.

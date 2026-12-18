@@ -48023,10 +48023,42 @@ static int32_t g_aurFps = 60;
 static float g_aurLastRenderRT = -1.0f;
 extern "C" volatile int g_aurLowMem;   // set by iOS memory warnings (Classes/UnityAppController.mm)
 extern "C" void il2cpp_gc_collect(int maxGenerations);
+// AuraFX: deleting a clip parks its video player (and sound) in videoPool/audioPool so Undo can bring it back
+// instantly. Nothing emptied the pools until an undo or closing the project, so every deleted clip kept a video
+// decoder and its frame textures alive: delete a few clips (e.g. Move to Playhead, Delete, again and again) and
+// iOS ran out of decoders/memory and closed the app. Keep only the newest few, destroy the rest.
+static void AurPoolTrim(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int keep)
+{
+	List_1_t026DFFE043A2C29A76D5F97029D4483EF8A013F1* vp = c->___videoPool;
+	while (vp != NULL && vp->____size > keep)
+	{
+		ValueTuple_2_t147709F7313C09FDCEE935D8A8785151F93E210D it = List_1_get_Item_mDE29E75CC35C5BDB15E806758C85713696A27EE3(vp, 0, AUR_RMV(List_1_get_Item_mDE29E75CC35C5BDB15E806758C85713696A27EE3_RuntimeMethod_var));
+		List_1_RemoveAt_m8DBC3464CB44F32E664C17C707F3D2EAEDABD806(vp, 0, AUR_RMV(List_1_RemoveAt_m8DBC3464CB44F32E664C17C707F3D2EAEDABD806_RuntimeMethod_var));
+		VideoLayerSource_t491B2221C70AFBEB1D3C44F6DA0C0B2F78E2E5F7* v = it.___Item2;
+		if (v == NULL) continue;
+		for (int i = 0; i < g_aurVidFreshN; i++) if (g_aurVidFresh[i] == v) { g_aurVidFresh[i] = g_aurVidFresh[--g_aurVidFreshN]; break; }
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		if (Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(v, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL))
+			Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(v, NULL), NULL);
+	}
+	List_1_t232BCBC2EA6DADF529B33D90F61AF0871547E321* ap = c->___audioPool;
+	int keepA = keep * 2;
+	while (ap != NULL && ap->____size > keepA)
+	{
+		AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* a = List_1_get_Item_m6ABABF903BF7D8E58C27AF274A233BE178597DCB(ap, 0, AUR_RMV(List_1_get_Item_m6ABABF903BF7D8E58C27AF274A233BE178597DCB_RuntimeMethod_var));
+		List_1_RemoveAt_m343A744FEC8A9B569331B14FB3054ECF51E62C4F(ap, 0, AUR_RMV(List_1_RemoveAt_m343A744FEC8A9B569331B14FB3054ECF51E62C4F_RuntimeMethod_var));
+		if (a == NULL) continue;
+		il2cpp_codegen_runtime_class_init_inline(Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C_il2cpp_TypeInfo_var);
+		if (Object_op_Inequality_mD0BE578448EAA61948F25C32F8DD55AB1F778602(a, (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)NULL, NULL))
+			Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(Component_get_gameObject_m57AEFBB14DB39EC476F740BA000E170355DE691B(a, NULL), NULL);
+	}
+}
 static void AurFrameTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
-	// low on memory: a full collection now, so iOS doesn't close the app
-	if (g_aurLowMem) { g_aurLowMem = 0; il2cpp_gc_collect(2); }
+	// low on memory: drop every parked player and do a full collection now, so iOS doesn't close the app
+	bool lowMem = g_aurLowMem != 0;
+	AurPoolTrim(c, lowMem ? 0 : 2);
+	if (lowMem) { g_aurLowMem = 0; il2cpp_gc_collect(2); }
 	if (s_aurInFast) return;   // the opening logo runs its own 120 fps
 	float t = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
 	bool touching = c->___downPtrs != NULL && HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_inline(c->___downPtrs, HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_RuntimeMethod_var) > 0;
