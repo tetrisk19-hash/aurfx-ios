@@ -20943,6 +20943,11 @@ extern "C" bool AurVidSkip(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7
 	if (Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED(c->___layerRemap, AUR_RMV(Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED_RuntimeMethod_var)) < kAurVidKeep) return false;
 	if (List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(comp->___layers, l, AUR_RMV(List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var)) < 0) return false;   // inside a precomp: its own clock
 	if (l == AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL)) return false;
+	{   // AuraFX: never past the hard cap (8) unless the clip is on screen now; AurVidTickCapped opens the rest in order
+		float t = c->___timeline->___time;
+		bool onNow = t >= l->___inPoint - 0.02f && t <= l->___outPoint + 0.02f;
+		if (!onNow && Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED(c->___layerRemap, AUR_RMV(Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED_RuntimeMethod_var)) >= 8) return true;
+	}
 	return !AurVidNear(c, l, AurVidAhead(c), 0.5f);
 }
 inline void AurVidRelease(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
@@ -21061,6 +21066,81 @@ inline void AurVidTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 		AurVidRelease(c, far);
 		live--;
 	}
+}
+// AuraFX: hard cap on open video players. AurVidTick kept every clip within ~4 s ahead / 2 s behind the playhead
+// open; in a fast-cut edit that is 20-30 decoders with their frame textures, and iOS closed the app (out of memory).
+// Now at most kAurVidMax players are open, nearest clips first (showing now = 0, coming up = seconds until it
+// starts, already passed counts double). Clips on screen and the selected clip are never closed.
+static const int kAurVidMax = 8;
+static float g_aurVidLowUntil = 0.0f;   // after a memory warning: a smaller cap for a while
+extern "C" void AurVidLowMem(void) { g_aurVidLowUntil = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL) + 20.0f; g_aurVidNext = 0.0f; }
+static float AurVidDist(float t, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	if (t >= l->___inPoint - 0.02f && t <= l->___outPoint + 0.02f) return 0.0f;
+	if (t < l->___inPoint) return l->___inPoint - t;
+	return (t - l->___outPoint) * 2.0f;
+}
+static void AurVidTickCapped(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c == NULL || c->___timeline == NULL || c->___layerRemap == NULL) return;
+	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	if (now < g_aurVidNext) return;
+	g_aurVidNext = now + (c->___exporting ? 0.05f : 0.12f);
+	Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* comp = AurVidComp(c);
+	if (comp == NULL || comp->___layers == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = comp->___layers;
+	int n = List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(layers, AUR_RMV(List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var));
+	float ahead = AurVidAhead(c);
+	float t = c->___timeline->___time;
+	int cap = now < g_aurVidLowUntil ? 4 : kAurVidMax;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* sel = AurFXController_get_SelLayer_m012643174658DBDBCA29F24932E10EDBCD3D2260(c, NULL);
+	int live = Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED(c->___layerRemap, AUR_RMV(Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED_RuntimeMethod_var));
+	// the open player furthest from the playhead that may be closed (not on screen, not selected)
+	#define AUR_VID_FURTHEST(outL, outD) do { outL = NULL; outD = -1.0f; \
+		for (int i_ = 0; i_ < n; i_++) { \
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l_ = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i_, AUR_RMV(List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var)); \
+			if (!AurVidIsClip(l_) || l_ == sel) continue; \
+			float d_ = AurVidDist(t, l_); if (d_ <= 0.0f) continue; \
+			if (!Dictionary_2_ContainsKey_mCDF4A80D597A234A609F3F19F45CAEA5AEA9B6CC(c->___layerRemap, l_, AUR_RMV(Dictionary_2_ContainsKey_mCDF4A80D597A234A609F3F19F45CAEA5AEA9B6CC_RuntimeMethod_var))) continue; \
+			if (d_ > outD) { outL = l_; outD = d_; } } } while (0)
+	// open the nearest clips the playhead is coming up to (two a tick, so a jump doesn't open many at once)
+	for (int k = 0; k < 2; k++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* best = NULL; float bestD = 1e9f;
+		for (int i = 0; i < n; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, AUR_RMV(List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var));
+			if (!AurVidIsClip(l)) continue;
+			if (!AurVidNear(c, l, ahead, 0.5f) && l != sel) continue;
+			if (Dictionary_2_ContainsKey_mCDF4A80D597A234A609F3F19F45CAEA5AEA9B6CC(c->___layerRemap, l, AUR_RMV(Dictionary_2_ContainsKey_mCDF4A80D597A234A609F3F19F45CAEA5AEA9B6CC_RuntimeMethod_var))) continue;
+			if (AurFXController_MediaMissing_m4AB0B8DC12417DBA846E9FE7DE790FF566BC0C41(l->___videoUrl, NULL)) continue;
+			float d = l == sel ? 0.0f : AurVidDist(t, l);
+			if (d < bestD) { best = l; bestD = d; }
+		}
+		if (best == NULL) break;
+		if (live >= cap && bestD > 0.0f)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* far; float farD;
+			AUR_VID_FURTHEST(far, farD);
+			if (far == NULL || farD <= bestD) break;   // everything open is nearer: wait
+			AurVidRelease(c, far); live--;
+		}
+		AurVidOpen(c, best);
+		live = Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED(c->___layerRemap, AUR_RMV(Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED_RuntimeMethod_var));
+	}
+	// close far-away players: anything over the cap, and (as before) clips well outside the window once over 6
+	while (live > 0)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* far; float farD;
+		AUR_VID_FURTHEST(far, farD);
+		if (far == NULL) break;
+		bool over = live > cap;
+		bool idleFar = live > kAurVidKeep && !AurVidNear(c, far, ahead + 1.5f, 2.0f);
+		if (!over && !idleFar) break;
+		AurVidRelease(c, far);
+		live--;
+	}
+	#undef AUR_VID_FURTHEST
 }
 inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int idx);   // AurFX, defined further down
 extern bool g_aurUndoMute;
@@ -48297,7 +48377,7 @@ static void AurFrameTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FA
 	// low on memory: drop every parked player and do a full collection now, so iOS doesn't close the app
 	bool lowMem = g_aurLowMem != 0;
 	AurPoolTrim(c, lowMem ? 0 : 2);
-	if (lowMem) { g_aurLowMem = 0; il2cpp_gc_collect(2); }
+	if (lowMem) { g_aurLowMem = 0; AurVidLowMem(); il2cpp_gc_collect(2); }
 	AurMultiTick(c);   // two-finger layer selection
 	if (s_aurInFast) return;   // the opening logo runs its own 120 fps
 	float t = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
@@ -54853,7 +54933,7 @@ static void AurTlHold(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_TimelinePanTick_m218AD80C8F81987157D6F562E9AE79D3402B00A9 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
 	AurTlHold(__this);   // AuraFX
-	AurVidTick(__this);   // AuraFX: video player budget
+	AurVidTickCapped(__this);   // AuraFX: video player budget (hard cap)
 	if (AurSceneTick(__this)) return;   // AuraFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
