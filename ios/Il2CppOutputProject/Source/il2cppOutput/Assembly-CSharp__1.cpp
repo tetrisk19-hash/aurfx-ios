@@ -21370,6 +21370,16 @@ inline void AurJTwixtor(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 	EffectParam_AddKeyAt_mAA0BDF7E1DD917A2DCE45BC1E9F31F472D146237(fn, last, (last - v->___inPoint) * 20.0f, NULL);   // the clip's last frame (20 fps frames)
 }
 inline bool AurJMedia(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l) { return l != NULL && (l->___videoSource || l->___precomp != NULL); }
+// AuraFX: frame blending state of a layer: 0 off, 1 Frame Mix, 2 Pixel Motion (an enabled Twixtor effect)
+inline int AurFrameBlendMode(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	if (c == NULL || l == NULL) return 0;
+	Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* fx = AurFXController_FindFx_mD74E7E4A0597B9F340F09CAA6B8E90A7355F11FE(c, l, AurJS("Twixtor (Flow Smoothing)"), NULL);
+	if (fx == NULL || !fx->___enabled) return 0;
+	EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p = AurJParam(fx, "Frame Interp");
+	float v = p != NULL ? p->___staticValue : 2.0f;
+	return v < 1.5f ? 1 : 2;
+}
 inline bool g_aurJuggHigh = false;   // "high freq" Auto Jugg: Frequency around 8 instead of 3-4
 inline void AurJuggOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
 {
@@ -22169,6 +22179,38 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
 	int n = AurLCount(layers);
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (idx >= 0 && idx < n) ? AurLAt(layers, idx) : NULL;
+	// AuraFX: Frame Blending (like AE's layer switch): B = cycle Off -> Frame Mix -> Pixel Motion -> Off.
+	// Uses the Twixtor engine at 100% speed, so slowed or time-remapped clips blend their in-between frames.
+	if (op == 'B')
+	{
+		if (!AurJMedia(l)) { AurLToast(c, "Frame blending works on video and precomp layers", NULL); return; }
+		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+		Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* fx = AurFXController_FindFx_mD74E7E4A0597B9F340F09CAA6B8E90A7355F11FE(c, l, AurJS("Twixtor (Flow Smoothing)"), NULL);
+		int mode = AurFrameBlendMode(c, l);
+		const char* msg;
+		if (mode == 0)
+		{
+			bool fresh = fx == NULL;
+			fx = AurFXController_EnsureFx_mAE77BD5D60EFFB91825F7832C6AAAA88B34777DC(c, l, AurJS("Twixtor (Flow Smoothing)"), NULL);
+			if (fx == NULL) { AurLToast(c, "Couldn't add frame blending", NULL); return; }
+			fx->___enabled = (bool)1;
+			if (fresh)
+			{
+				AurJSet(fx, "Time Remap Mode", 0.0f);   // Speed
+				AurJSet(fx, "Speed %", 100.0f);
+				AurJSet(fx, "In FPS is Out FPS", 1.0f);
+				AurJSet(fx, "Image Prep", 0.0f);
+				AurJSet(fx, "Warping", 0.0f);
+			}
+			AurJSet(fx, "Frame Interp", 1.0f);         // Blend = Frame Mix
+			msg = "Frame blending: Frame Mix";
+		}
+		else if (mode == 1) { AurJSet(fx, "Frame Interp", 2.0f); msg = "Frame blending: Pixel Motion"; }
+		else { fx->___enabled = (bool)0; msg = "Frame blending off"; }
+		AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+		AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(msg), NULL);
+		return;
+	}
 	if (op == 'C' || op == 'X')
 	{
 		if (l == NULL || !AurLCopy(c, l)) { AurLToast(c, "Couldn't copy the layer", NULL); return; }
@@ -22301,6 +22343,11 @@ inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Paste Layer"), il2cpp_codegen_string_new_wrapper("above this one"), AurMenuAction(c, "\x01LP", idx), (bool)0, (bool)0, (bool)0, NULL);
 	if (l != NULL && l->___precomp != NULL)
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Un-precompose"), il2cpp_codegen_string_new_wrapper("puts its layers back here"), AurMenuAction(c, "\x01LU", idx), (bool)0, (bool)0, (bool)0, NULL);
+	if (AurJMedia(l))
+	{
+		int fb = AurFrameBlendMode(c, l);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper(fb == 0 ? "Frame Blending: Off" : (fb == 1 ? "Frame Blending: Frame Mix" : "Frame Blending: Pixel Motion")), il2cpp_codegen_string_new_wrapper("smooth slow motion \xC2\xB7 tap: Off \xE2\x86\x92 Frame Mix \xE2\x86\x92 Pixel Motion"), AurMenuAction(c, "\x01LB", idx), (bool)(fb != 0), (bool)0, (bool)0, NULL);
+	}
 	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Transitions on cuts"), il2cpp_codegen_string_new_wrapper(l != NULL && l->___isAdjustment ? "put this layer, or a preset, on every cut" : "flash, whip, zoom, shake... on every cut"), AurMenuAction(c, "\x01Lt", idx), (bool)0, (bool)0, (bool)0, NULL);
 }
 extern "C" String_t* AurCapJoin(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c);

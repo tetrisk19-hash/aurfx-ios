@@ -477,3 +477,11 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - Expressions (`__7`): `audio` / `audioAmp` = loudness at the current time (the loudest audible layer, 0..1);
   `audioAt(t)` / `audio(t)` at another time. E.g. Scale `value + audio*30`, Exposure `audio*2`,
   S_Shake Amplitude `audioAt(time-0.05)*1.5`. Precomp-inner audio layers are not counted (only the open comp's).
+
+## Frame Blending (layer menu, Assembly-CSharp__1*.cpp)
+- `AurFrameBlendMode(c, layer)` (all four `__1*` copies): 0 off, 1 Frame Mix, 2 Pixel Motion, read from an enabled
+  "Twixtor (Flow Smoothing)" effect's "Frame Interp".
+- Layer menu (`AurLayerMenuItems`, video/precomp layers): "Frame Blending: <mode>" item, op `\x01LB`.
+- `AurLayerCmd` op 'B' cycles Off -> Frame Mix (adds Twixtor at Speed 100%, In FPS is Out FPS, Frame Interp 1)
+  -> Pixel Motion (Frame Interp 2) -> Off (disables the effect). An existing Twixtor keeps its other settings.
+  C# port: a `frameBlend` layer option that adds/updates the same Twixtor effect.
