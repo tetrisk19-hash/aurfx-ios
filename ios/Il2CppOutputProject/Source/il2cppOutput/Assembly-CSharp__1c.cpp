@@ -21328,7 +21328,7 @@ inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 		int fb = AurFrameBlendMode(c, l);
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper(fb == 0 ? "Frame Blending: Off" : (fb == 1 ? "Frame Blending: Frame Mix" : "Frame Blending: Pixel Motion")), il2cpp_codegen_string_new_wrapper("smooth slow motion \xC2\xB7 tap: Off \xE2\x86\x92 Frame Mix \xE2\x86\x92 Pixel Motion"), AurMenuAction(c, "\x01LB", idx), (bool)(fb != 0), (bool)0, (bool)0, NULL);
 	}
-	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Transitions on cuts"), il2cpp_codegen_string_new_wrapper(l != NULL && l->___isAdjustment ? "put this layer, or a preset, on every cut" : "flash, whip, zoom, shake... on every cut"), AurMenuAction(c, "\x01Lt", idx), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Transitions on cuts & beats"), il2cpp_codegen_string_new_wrapper(l != NULL && l->___isAdjustment ? "put this layer, or a preset, on every cut or beat" : "flash, whip, zoom, shake... on every cut or beat"), AurMenuAction(c, "\x01Lt", idx), (bool)0, (bool)0, (bool)0, NULL);
 }
 extern "C" String_t* AurCapJoin(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c);
 inline bool AurTextEditTap(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t idx)

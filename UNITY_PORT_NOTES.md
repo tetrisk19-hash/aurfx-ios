@@ -517,3 +517,12 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   0.25 s of the previous chip tap and logs "bottom bar: <chip>" to the crash log. Spamming the chips rebuilt
   panels / switched tools / added layers (each with a fresh video player) many times a second and closed the app.
   C# port: a 0.25 s realtime check at the top of `OnChip`.
+
+## Beat sync + Sequence Layers (Assembly-CSharp__1*.cpp)
+- Transitions panel ("Transitions on cuts & beats"): new scope "Every beat" (`g_aurTrScope == 2`, op u idx 202):
+  `AurTrBeats` takes every timeline marker (Mark Beats writes them there), sorted, de-duplicated within 1.5 frames,
+  at most 400, as the "cut" times, so every transition preset (flash, zoom, shake, glitch, Deep Glow...) lands on
+  every beat. Layer menu label updated in all four `AurLayerMenuItems` copies.
+- Two-finger selection panel: "Sequence layers" / "Sequence with 5-frame overlap" (op 'S', idx = overlap frames):
+  `AurMsSequence` orders the picked layers by start time, keeps the first, and `ShiftLayer`s (moves with keys) each
+  next one to start at the previous end minus the overlap, on a frame. One undo step.

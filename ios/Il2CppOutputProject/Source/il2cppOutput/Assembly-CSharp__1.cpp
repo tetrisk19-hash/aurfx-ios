@@ -21651,6 +21651,26 @@ inline void AurTrCuts(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*
 		cuts.push_back(x);
 	}
 }
+// AuraFX: beat sync - every timeline marker (beats from Mark Beats, or your own) as a "cut" time, sorted, inside the comp
+inline void AurTrBeats(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, std::vector<float>& out)
+{
+	out.clear();
+	Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* tl = c->___timeline;
+	if (tl == NULL) return;
+	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* mk = tl->___markers;
+	if (mk == NULL || mk->____size <= 0 || mk->____items == NULL) return;
+	float fps = tl->___fps < 1.0f ? 30.0f : tl->___fps;
+	for (int i = 0; i < mk->____size; i++)
+	{
+		float m = mk->____items->m_Items[i];
+		if (m > 0.5f / fps && m < tl->___duration - 0.5f / fps) out.push_back(m);
+	}
+	std::sort(out.begin(), out.end());
+	std::vector<float> d;
+	for (float m : out) if (d.empty() || m - d.back() > 1.5f / fps) d.push_back(m);
+	if (d.size() > 400) d.resize(400);   // keeps the layer count sane
+	out.swap(d);
+}
 // the markers either side of the playhead; false when there are none
 inline bool AurTrRange(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, float* lo, float* hi)
 {
@@ -21755,7 +21775,7 @@ void AurTrShow(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int
 	AurTrCuts(c, lo, hi, cuts); int nAll = (int)cuts.size();
 	bool hasMk = AurTrRange(c, &lo, &hi);
 	int nMk = 0; if (hasMk) { AurTrCuts(c, lo, hi, cuts); nMk = (int)cuts.size(); }
-	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Transitions on cuts"), (bool)0, AurJS(""), NULL);
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Transitions on cuts & beats"), (bool)0, AurJS(""), NULL);
 	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS("Length"), NULL);
 	for (int i = 0; i < 5; i++)
 	{
@@ -21770,6 +21790,13 @@ void AurTrShow(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int
 	if (hasMk) snprintf(s2, sizeof s2, nMk == 1 ? "1 cut between the markers around the playhead" : "%d cuts between the markers around the playhead", nMk);
 	else snprintf(s2, sizeof s2, "add markers on both sides of a part first");
 	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Cuts between markers"), AurJS(s2), AurMenuAction(c, "\x01Lu", 201), (bool)(g_aurTrScope == 1), (bool)0, (bool)0, NULL);
+	{
+		std::vector<float> bt; AurTrBeats(c, bt);
+		char s3[96];
+		if (bt.empty()) snprintf(s3, sizeof s3, "mark the beats first (tap the song layer: Mark beats)");
+		else snprintf(s3, sizeof s3, bt.size() == 1 ? "1 beat marker" : "%d beat markers \xC2\xB7 zoom, shake, flash... on every beat", (int)bt.size());
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Every beat"), AurJS(s3), AurMenuAction(c, "\x01Lu", 202), (bool)(g_aurTrScope == 2), (bool)0, (bool)0, NULL);
+	}
 	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS("Transition"), NULL);
 	if (g_aurTrSrc != NULL)
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Your adjustment layer"), g_aurTrSrc->___name != NULL ? g_aurTrSrc->___name : AurJS("copies it, effects and keys"), AurMenuAction(c, "\x01Lv", 900), (bool)0, (bool)0, (bool)0, NULL);
@@ -21808,8 +21835,8 @@ void AurTrApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, in
 	float lo = -1e9f, hi = 1e9f;
 	if (g_aurTrScope == 1 && !AurTrRange(c, &lo, &hi)) { AurLToast(c, "Add markers on both sides of the part first, then put the playhead between them", NULL); return; }
 	std::vector<float> cuts;
-	AurTrCuts(c, lo, hi, cuts);
-	if (cuts.empty()) { AurLToast(c, g_aurTrScope == 1 ? "No cuts between those markers" : "No cuts between clips in this comp", NULL); return; }
+	if (g_aurTrScope == 2) AurTrBeats(c, cuts); else AurTrCuts(c, lo, hi, cuts);
+	if (cuts.empty()) { AurLToast(c, g_aurTrScope == 2 ? "No beat markers yet: tap the song layer and Mark beats first" : (g_aurTrScope == 1 ? "No cuts between those markers" : "No cuts between clips in this comp"), NULL); return; }
 	// name of the new layers
 	char nm[96];
 	if (p == 901) snprintf(nm, sizeof nm, "Cut adjustment");
@@ -22013,6 +22040,11 @@ void AurMultiTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 		char d[64]; snprintf(d, sizeof d, g_msSel.size() == 1 ? "Delete 1 layer" : "Delete %d layers", (int)g_msSel.size());
 		AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS(t), (bool)0, AurJS(""), NULL);
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS(d), AurJS("One undo brings them all back"), AurMenuAction(c, "\x01LM", 0), (bool)0, (bool)1, (bool)0, NULL);
+		if (g_msSel.size() >= 2)
+		{
+			AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Sequence layers"), AurJS("one after another, in their current order (like AE)"), AurMenuAction(c, "\x01LS", 0), (bool)0, (bool)0, (bool)0, NULL);
+			AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Sequence with 5-frame overlap"), AurJS("each starts 5 frames before the last one ends"), AurMenuAction(c, "\x01LS", 5), (bool)0, (bool)0, (bool)0, NULL);
+		}
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Cancel"), AurJS(""), AurMenuAction(c, "\x01Lm", 0), (bool)0, (bool)0, (bool)0, NULL);
 		return;
 	}
@@ -22068,6 +22100,49 @@ static void AurMsDelete(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 	c->___sel = -1;
 	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
 	char t[64]; snprintf(t, sizeof t, done == 1 ? "Deleted 1 layer" : "Deleted %d layers", done);
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(t), NULL);
+}
+// AuraFX: Sequence Layers (AE keyframe assistant): the picked layers play one after another. Order = their current
+// start times (then stacking order); the first keeps its start; each next starts where the last ends minus the overlap.
+// ShiftLayer moves a layer with its keyframes.
+static void AurMsSequence(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int overlapFrames)
+{
+	std::vector<int> sel = g_msSel;
+	AurMsClear(c);
+	if (c->___comp == NULL || c->___comp->___layers == NULL || c->___timeline == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	int n = AurLCount(layers);
+	std::vector<Layer_t210FA1FF31C224DF301265492971AB3B2D439F55*> ls;
+	std::sort(sel.begin(), sel.end());
+	sel.erase(std::unique(sel.begin(), sel.end()), sel.end());
+	for (int i : sel)
+	{
+		if (i < 0 || i >= n) continue;
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = AurLAt(layers, i);
+		if (l != NULL && l->___outPoint < 100000.0f && l->___outPoint > l->___inPoint) ls.push_back(l);
+	}
+	if (ls.size() < 2) { AurLToast(c, "Pick 2 or more layers with a set length", NULL); return; }
+	std::stable_sort(ls.begin(), ls.end(), [](Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* a, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* b) { return a->___inPoint < b->___inPoint; });
+	float fps = c->___timeline->___fps < 1.0f ? 30.0f : c->___timeline->___fps;
+	float ov = (float)overlapFrames / fps;
+	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+	g_aurUndoMute = true;
+	float at = ls[0]->___outPoint;
+	for (size_t k = 1; k < ls.size(); k++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = ls[k];
+		float len = l->___outPoint - l->___inPoint;
+		float start = at - ov; if (start < 0.0f) start = 0.0f;
+		start = roundf(start * fps) / fps;   // on a frame
+		float dt = start - l->___inPoint;
+		if (fabsf(dt) > 0.0001f) AurFXController_ShiftLayer_mF3564B4ACA1FCB4EF77AD13015759F75C6A777B4(c, l, dt, NULL);
+		at = l->___inPoint + len;
+	}
+	g_aurUndoMute = false;
+	c->___timelineDirty = (bool)1; c->___inspectorDirty = (bool)1;
+	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+	char t[80]; snprintf(t, sizeof t, overlapFrames > 0 ? "Sequenced %d layers (%d-frame overlap)" : "Sequenced %d layers", (int)ls.size(), overlapFrames);
 	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, AurJS(t), NULL);
 }
 // AuraFX: the export button pauses instead of cancelling. Tap while exporting = pause (label "Resume");
@@ -22305,12 +22380,13 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	if (op == 'u')
 	{
 		if (idx >= 100 && idx < 105) g_aurTrLen = kAurTrLens[idx - 100];
-		else if (idx == 200 || idx == 201) g_aurTrScope = idx - 200;
+		else if (idx >= 200 && idx <= 202) g_aurTrScope = idx - 200;
 		AurTrShow(c, g_aurTrIdx);
 		return;
 	}
 	if (op == 'v') { AurTrApply(c, idx); return; }
-	if (op == 'M') { AurMsDelete(c); return; }   // two-finger selection: delete them all
+	if (op == 'M') { AurMsDelete(c); return; }
+	if (op == 'S') { AurMsSequence(c, idx); return; }   // AuraFX: Sequence Layers   // two-finger selection: delete them all
 	if (op == 'm') { AurMsClear(c); return; }
 	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
 	int n = AurLCount(layers);
@@ -22508,7 +22584,7 @@ inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 		int fb = AurFrameBlendMode(c, l);
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper(fb == 0 ? "Frame Blending: Off" : (fb == 1 ? "Frame Blending: Frame Mix" : "Frame Blending: Pixel Motion")), il2cpp_codegen_string_new_wrapper("smooth slow motion \xC2\xB7 tap: Off \xE2\x86\x92 Frame Mix \xE2\x86\x92 Pixel Motion"), AurMenuAction(c, "\x01LB", idx), (bool)(fb != 0), (bool)0, (bool)0, NULL);
 	}
-	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Transitions on cuts"), il2cpp_codegen_string_new_wrapper(l != NULL && l->___isAdjustment ? "put this layer, or a preset, on every cut" : "flash, whip, zoom, shake... on every cut"), AurMenuAction(c, "\x01Lt", idx), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Transitions on cuts & beats"), il2cpp_codegen_string_new_wrapper(l != NULL && l->___isAdjustment ? "put this layer, or a preset, on every cut or beat" : "flash, whip, zoom, shake... on every cut or beat"), AurMenuAction(c, "\x01Lt", idx), (bool)0, (bool)0, (bool)0, NULL);
 }
 extern "C" String_t* AurCapJoin(CaptionTrack_tAB5AD1E4E79A7AFDA28D6AEA8DA6B50725C73A8B* c);
 inline bool AurTextEditTap(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t idx)
