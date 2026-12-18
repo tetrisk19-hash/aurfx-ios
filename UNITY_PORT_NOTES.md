@@ -443,3 +443,15 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - `AurYouTube.swift` download: when the server ignores the byte range and sends the whole file (HTTP 200) after
   pieces were written, the file starts over instead of getting the whole file appended.
 - `AurPhone.mm` `AurExpLogOpen`: reopens the export log under the same lock the writers use.
+
+## Preset read-through fixes (all 1002 presets read one by one)
+- `AurAePresetFix` (`__1c`): "all in one twitch edit main zoom in" and "Slide 6 - k4nfe" were exported with key times
+  (and the small handle values that go with them) 1000x too small, so the zoom / slide happened in the first frames.
+  Their JSON is replaced with the same keys at the timing of their twins ("...main zoom out": 0.25/0.55/0.92 s, twitch
+  0.28 s; "Slide 7": 0.52 s). The "missing" note is kept.
+- `AurAeFix` (all four `__1*` copies; the `__1c` one is used by ApplyAeNow): a negative Brightness & Contrast "Contrast" is
+  halved. The shader is AE's legacy formula, where -100 gives flat gray; the presets (Cyxfilms grainy cc, Cyxfilms tvd grainy
+  cc, jugg cc 1 2nd adj at -100, and a few at -5/-15) were made in AE's normal mode.
+- Left as they are (source data, not app bugs): "aesthetic zoom out 3" zooms in (Scale 100→110); "brontwix1" is a Twixtor
+  preset filed under Other; "repilus! (or your name)" has no effects (its text settings were not exportable); the other
+  squashed sukefx tracks and "Wom aesthetic shake" keep the 2/4-frame spread because they have no twin to copy timing from.

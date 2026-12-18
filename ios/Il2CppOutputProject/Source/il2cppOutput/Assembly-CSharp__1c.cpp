@@ -21363,6 +21363,10 @@ inline float AurAeFix(AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* pr, St
 		v += 90.0f;
 		if (v > 180.0f) v -= 360.0f;
 	}
+	// This Brightness & Contrast works like AE's "Use Legacy" mode, where Contrast -100 flattens the picture to
+	// plain gray. The presets were made with AE's normal mode, which only lowers contrast at -100, so a lowered
+	// contrast is halved to come out close to what AE shows (Cyxfilms grainy cc, tvd grainy cc, jugg cc 1).
+	if (AurStrIs(fx, "Brightness & Contrast") && AurStrIs(key, "Contrast") && v < 0.0f) v *= 0.5f;
 	return v;
 }
 extern "C" EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* AurLayerScaleWH(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, int which);
@@ -43912,9 +43916,24 @@ static void AurAePresetFix(AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* p
 		js = "{\"fx\":[[\"Ripple\",{\"Radius\":1.0,\"Wave Width\":50.0,\"Wave Height\":25.0,\"Phase\":0.0,\"Wave Speed\":1.0}]]}";
 	else if (AurStrIs(pr->___name, "sukefx ripple 2"))
 		js = "{\"fx\":[[\"Ripple\",{\"Radius\":1.0,\"Wave Width\":85.0,\"Wave Height\":20.0,\"Phase\":0.0,\"Wave Speed\":1.0}]]}";
+	// Two presets were exported with every key time (and the matching handle speeds) 1000x too small, so the
+	// whole move collapsed into the first frames. Their twins ("...main zoom out", "Slide 7") show the real
+	// timing, which is used here: the zoom lasts 0.92 s and the slide 0.52 s again.
+	bool keepNote = false;
+	if (AurStrIs(pr->___name, "all in one twitch edit main zoom in"))
+	{
+		keepNote = true;
+		js = "{\"fx\":[[\"Twixtor (Flow Smoothing)\",{\"In FPS is Out FPS\":1.0,\"Input Frame Rate\":29.97,\"Image Prep\":0.0,\"Speed %\":[[0.0,175.0,0,0.3333,-0.0,0.1667,0.1667],[0.2465,35.0,0,0.1667,0.1667,0.3333,-0.0],[0.55,35.0,0,0.3333,0.0,0.1667,0.1667],[0.9167,250.0,0,0.1667,0.1667,0.3333,0.0]],\"Frame Interp\":1.0,\"Warping\":0.0,\"Motion Sensitivity\":70.0}],[\"Twitch\",{\"Amount\":[[0.0,285.0,0,0.001,0.3,0.1667,0.1667],[0.2767,0.0,0,0.1667,0.1667,1,0.0]],\"Speed\":25.2,\"Random Seed\":0.0,\"Slide\":48.75,\"Scale\":0,\"Rotate\":0,\"Color\":40.0,\"Blur\":20.0}],[\"S_Flicker\",{\"Amplitude\":0.6,\"Rand Luma Amp\":0.4,\"Rand Color Amp\":0.0,\"Rand Freq\":30.0,\"Wave Amp\":0.0,\"Wave Freq\":5.0,\"Brightness\":1.0,\"Seed\":0.123}],[\"S_Shake\",{\"Amplitude\":[[0.0,1.0,0,0.3333,-0.0,0.1667,0.1667],[0.9167,0.0,0,0.1667,0.1667,0.3333,-0.0]],\"Frequency\":8.0,\"Phase\":0.0,\"Stillness\":0.7,\"Twitch Frequency\":2.0,\"Drift\":0.3,\"Center Bias\":0.0,\"Z Dist\":1.0,\"Motion Blur\":1.0,\"Mo Blur Length\":1.0,\"Seed\":0.0,\"Style\":0.0,\"Wrap X\":2.0,\"Wrap Y\":2.0,\"Red Amplitude\":1.0,\"Green Amplitude\":1.0,\"Blue Amplitude\":1.0,\"Red Phase\":0.0,\"Green Phase\":0.0,\"Blue Phase\":0.0,\"RGB Randomness\":0.0,\"RGB Frequency\":2.0,\"X Rand Amp\":50.0,\"X Rand Freq\":1.0,\"X Wave Amp\":0.0,\"X Wave Freq\":0.5,\"X Phase\":-2.0,\"Y Rand Amp\":50.0,\"Y Rand Freq\":1.0,\"Y Wave Amp\":0.0,\"Y Wave Freq\":0.5,\"Y Phase\":-2.0,\"Z Rand Amp\":0.0,\"Z Rand Freq\":1.0,\"Z Wave Amp\":0.0,\"Z Wave Freq\":0.5,\"Z Phase\":0.0,\"Tilt Rand Amp\":0.0,\"Tilt Rand Freq\":1.0,\"Tilt Wave Amp\":0.0,\"Tilt Wave Freq\":0.5,\"Tilt Phase\":0.0}],[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":0.0,\"Wrap Y\":0.0}],[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":0.0,\"Wrap Y\":0.0}],[\"S_BlurMoCurves\",{\"Z Dist\":[[0.0,1.0,0,0.17,0.5,0.1667,0.1667],[0.9167,0.51,0,0.1667,0.1667,0.261,0.6]],\"Rotate\":0.0,\"Shift X\":0.0,\"Shift Y\":0.0,\"Shutter Duration\":0.0,\"Shutter Shift\":0.0,\"Wrap X\":0.0,\"Wrap Y\":0.0}]]}";
+	}
+	else if (AurStrIs(pr->___name, "Slide 6 - k4nfe"))
+	{
+		keepNote = true;
+		js = "{\"fx\":[[\"S_BlurMoCurves\",{\"Z Dist\":1.0,\"Rotate\":[[0.0,-30.0,0,0.02,1.0,0.1667,0.1667],[0.5167,0.0,0,0.1667,0.1667,0.98,0.0]],\"Shift X\":0.0,\"Shift Y\":0.0,\"Shutter Duration\":1.0,\"Shutter Shift\":0.0,\"Wrap X\":2.0,\"Wrap Y\":2.0}]]}";
+	}
 	if (js == NULL) return;
 	String_t* j = il2cpp_codegen_string_new_wrapper(js);
 	pr->___json = j; Il2CppCodeGenWriteBarrier((void**)(&pr->___json), (void*)j);
+	if (keepNote) return;
 	String_t* m = il2cpp_codegen_string_new_wrapper("");
 	pr->___missing = m; Il2CppCodeGenWriteBarrier((void**)(&pr->___missing), (void*)m);
 }

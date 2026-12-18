@@ -21365,6 +21365,10 @@ inline float AurAeFix(AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* pr, St
 		v += 90.0f;
 		if (v > 180.0f) v -= 360.0f;
 	}
+	// This Brightness & Contrast works like AE's "Use Legacy" mode, where Contrast -100 flattens the picture to
+	// plain gray. The presets were made with AE's normal mode, which only lowers contrast at -100, so a lowered
+	// contrast is halved to come out close to what AE shows (Cyxfilms grainy cc, tvd grainy cc, jugg cc 1).
+	if (AurStrIs(fx, "Brightness & Contrast") && AurStrIs(key, "Contrast") && v < 0.0f) v *= 0.5f;
 	return v;
 }
 extern "C" EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* AurLayerScaleWH(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, int which);
