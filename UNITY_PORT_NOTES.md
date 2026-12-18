@@ -495,3 +495,8 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - "Pick the part" sheet (op 'Y'): start / end, +-1 s, +-5 frames, +-1 frame, jump 25/50/75%; sets `sourceOffset`
   clamped to 0..(clip length - layer span*speed), seeks to the layer's in point. Clip length from
   `AurClipDuration` (AVURLAsset, AurPhone.mm).
+- "Pick the part" now uses a drag slider ("Starts at", 0..clip length - span, shown in seconds) plus +-1 frame and Done.
+  The slider is the Quick panel's `QSlider` on a stand-in EffectParam `g_aurReplP`; its closures
+  (`U3CU3Ec__DisplayClass972_0` b__0/b__1/b__2, Assembly-CSharp__5.cpp) check `AurReplIsP(p)` first and then
+  read/write the layer's `sourceOffset` (`AurReplApply`: clamp, ScrubVideo for a live frame). Reopening from
+  the layer menu pushes one undo step.

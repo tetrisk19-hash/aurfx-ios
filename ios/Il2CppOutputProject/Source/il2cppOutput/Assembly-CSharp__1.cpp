@@ -22189,52 +22189,72 @@ inline bool AurReplLive(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 	return c != NULL && c->___comp != NULL && c->___comp->___layers != NULL && g_aurRepl != NULL
 		&& List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C(c->___comp->___layers, g_aurRepl, List_1_IndexOf_m82621F67E386D858C2B40C88553835E96E78DC0C_RuntimeMethod_var) >= 0;
 }
-inline void AurReplShow(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+inline EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* g_aurReplP = NULL;   // the slider's stand-in param
+inline void* g_aurReplPH = NULL;
+inline float AurReplMax(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
 {
-	if (!AurReplLive(c)) return;
-	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
-	float span = AurReplSpan(c, l), off = l->___sourceOffset;
-	char head[128];
-	if (g_aurReplLen > 0.0f) snprintf(head, sizeof head, "Using %.2f s \xE2\x80\x93 %.2f s of %.2f s", off, off + span, g_aurReplLen);
-	else snprintf(head, sizeof head, "Using %.2f s \xE2\x80\x93 %.2f s of the clip", off, off + span);
-	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Pick the part"), (bool)0, AurJS(""), NULL);
-	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS(head), NULL);
-	static const char* kLab[] = { "Start of the clip", "1 s earlier", "5 frames earlier", "1 frame earlier", "1 frame later", "5 frames later", "1 s later", "End of the clip" };
-	for (int i = 0; i < 8; i++)
-		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS(kLab[i]), AurJS(""), AurMenuAction(c, "\x01LY", i), (bool)0, (bool)0, (bool)0, NULL);
-	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS("Jump to"), NULL);
-	static const char* kJmp[] = { "25% in", "Middle", "75% in" };
-	for (int i = 0; i < 3; i++)
-		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS(kJmp[i]), AurJS(""), AurMenuAction(c, "\x01LY", 20 + i), (bool)0, (bool)0, (bool)0, NULL);
-	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Done"), AurJS("you can reopen this from the layer menu"), AurMenuAction(c, "\x01LY", 99), (bool)0, (bool)0, (bool)0, NULL);
+	float m = g_aurReplLen > 0.0f ? g_aurReplLen - AurReplSpan(c, l) : 0.0f;
+	return m > 0.0f ? m : 0.0f;
 }
-inline void AurReplNudge(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int k)
+inline void AurReplApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, float off)
 {
 	if (!AurReplLive(c)) return;
-	if (k == 99) return;   // Done
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
-	float fps = c->___timeline->___fps; if (fps < 1.0f) fps = 30.0f;
-	float f = 1.0f / fps, span = AurReplSpan(c, l);
-	float maxOff = g_aurReplLen > 0.0f ? g_aurReplLen - span : 1e6f; if (maxOff < 0.0f) maxOff = 0.0f;
-	float off = l->___sourceOffset;
-	switch (k)
-	{
-		case 0: off = 0.0f; break;
-		case 1: off -= 1.0f; break;
-		case 2: off -= 5.0f * f; break;
-		case 3: off -= f; break;
-		case 4: off += f; break;
-		case 5: off += 5.0f * f; break;
-		case 6: off += 1.0f; break;
-		case 7: off = maxOff; break;
-		case 20: case 21: case 22: off = maxOff * (0.25f * (float)(k - 19)); break;
-	}
+	float maxOff = AurReplMax(c, l);
 	if (off > maxOff) off = maxOff;
 	if (off < 0.0f) off = 0.0f;
 	l->___sourceOffset = off;
-	AurFXController_SeekTo_mE7FDC9C48B1EFC2950C0FFF1902F758B29E21764(c, l->___inPoint, NULL);   // show the part's first frame
-	c->___timelineDirty = (bool)1; c->___inspectorDirty = (bool)1;
+	float t = c->___timeline->___time;
+	if (t < l->___inPoint || t >= l->___outPoint) AurFXController_SeekTo_mE7FDC9C48B1EFC2950C0FFF1902F758B29E21764(c, l->___inPoint, NULL);
+	TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293* tr = NULL;
+	if (c->___layerRemap != NULL && Dictionary_2_TryGetValue_mAA5F32F75AEF4F5A34762A5F5DE671109D868B6F(c->___layerRemap, l, &tr, AUR_RMV(Dictionary_2_TryGetValue_mAA5F32F75AEF4F5A34762A5F5DE671109D868B6F_RuntimeMethod_var)) && tr != NULL)
+		AurFXController_ScrubVideo_m71B497D938FBF63AB4EB11334C271D660E31964F(c, l, tr, NULL);   // show the new frame now
+	c->___timelineDirty = (bool)1;
 	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+}
+// the Quick-panel slider closures (Assembly-CSharp__5.cpp) ask these first: is it our stand-in param?
+extern "C" bool AurReplIsP(void* p) { return p != NULL && p == (void*)g_aurReplP; }
+extern "C" float AurReplGet(void) { return g_aurRepl != NULL ? g_aurRepl->___sourceOffset : 0.0f; }
+extern "C" void AurReplSlide(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, float v) { AurReplApply(c, v); }
+extern "C" String_t* AurReplFmt(float v)
+{
+	char b[48];
+	int m = (int)(v / 60.0f); float sec = v - 60.0f * (float)m;
+	if (m > 0) snprintf(b, sizeof b, "%d:%05.2f", m, sec); else snprintf(b, sizeof b, "%.2f s", v);
+	return AurJS(b);
+}
+inline void AurReplShow(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (!AurReplLive(c)) return;
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416_il2cpp_TypeInfo_var);
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	float span = AurReplSpan(c, l), maxOff = AurReplMax(c, l);
+	char head[128];
+	if (g_aurReplLen > 0.0f) snprintf(head, sizeof head, "Plays %.2f s of the %.2f s clip \xC2\xB7 drag to choose where it starts", span, g_aurReplLen);
+	else snprintf(head, sizeof head, "Plays %.2f s of the clip", span);
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Pick the part"), (bool)0, AurJS(""), NULL);
+	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS(head), NULL);
+	if (maxOff > 0.0f && c->___sheetBody != NULL)
+	{
+		if (g_aurReplPH) { il2cpp_gchandle_free(g_aurReplPH); g_aurReplPH = NULL; }
+		g_aurReplP = (EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416*)il2cpp_codegen_object_new(EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416_il2cpp_TypeInfo_var);
+		EffectParam__ctor_m333DF5A80E256AC6DBD27AE74EBC1091D6C78BED(g_aurReplP, AurJS("Start"), l->___sourceOffset, 0.0f, maxOff, NULL);
+		g_aurReplPH = il2cpp_gchandle_new((Il2CppObject*)g_aurReplP, false);
+		AurFXController_QSlider_m824B56721AF97A68D094E54C05ECF3AB5077FB19(c, (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)c->___sheetBody, AurJS("Starts at"), g_aurReplP, 0.0f, maxOff, NULL);
+	}
+	else AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS(g_aurReplLen > 0.0f ? "The clip is no longer than the layer, so it plays from the start" : "Couldn't read the clip's length"), NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("1 frame earlier"), AurJS(""), AurMenuAction(c, "\x01LY", 3), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("1 frame later"), AurJS(""), AurMenuAction(c, "\x01LY", 4), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Done"), AurJS("reopen it from the layer menu: Pick the part"), AurMenuAction(c, "\x01LY", 99), (bool)0, (bool)0, (bool)0, NULL);
+}
+inline void AurReplNudge(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int k)
+{
+	if (!AurReplLive(c) || k == 99) return;   // 99 = Done
+	float fps = c->___timeline->___fps; if (fps < 1.0f) fps = 30.0f;
+	float off = g_aurRepl->___sourceOffset;
+	if (k == 3) off -= 1.0f / fps;
+	else if (k == 4) off += 1.0f / fps;
+	AurReplApply(c, off);
 	AurReplShow(c);
 }
 // called at the start of WebPick: a pick that isn't ours drops a stale Replace request
@@ -22305,6 +22325,7 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	if (op == 'y')
 	{
 		if (l == NULL || !l->___videoSource) return;
+		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
 		AurReplSet(l);
 		g_aurReplLen = (float)AurClipDuration(AurReplUtf8(l->___videoUrl).c_str());
 		AurReplShow(c);

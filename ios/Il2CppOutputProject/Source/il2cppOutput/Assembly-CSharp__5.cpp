@@ -12565,8 +12565,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass972_0__ctor_m8D06C9
 	}
 }
 // Method Definition Index: 30648
+extern "C" bool AurReplIsP(void* p);
+extern "C" float AurReplGet(void);
+extern "C" void AurReplSlide(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, float v);
+extern "C" String_t* AurReplFmt(float v);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass972_0_U3CQSliderU3Eb__0_m6A616D3DA6F851275AD34FD547D00331CBCC75BC (U3CU3Ec__DisplayClass972_0_t413C435DE712C727E1EE66C8DFF71D195FA1C696* __this, const RuntimeMethod* method) 
 {
+	if (AurReplIsP(__this->___p)) return AurReplGet();   // AuraFX: Pick the part slider
 	{
 		//<source_info:Assets/Scripts/AurFXQuick.cs:127>
 		EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* L_0 = __this->___p;
@@ -12584,6 +12589,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float U3CU3Ec__DisplayClass972_0_U3CQSliderU3
 // Method Definition Index: 30649
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CU3Ec__DisplayClass972_0_U3CQSliderU3Eb__1_m335750220D8A1DE6EAB198C17282B8870EBC4612 (U3CU3Ec__DisplayClass972_0_t413C435DE712C727E1EE66C8DFF71D195FA1C696* __this, float ___0_v, const RuntimeMethod* method) 
 {
+	if (AurReplIsP(__this->___p)) { AurReplSlide(__this->___U3CU3E4__this, ___0_v); return; }
 	{
 		//<source_info:Assets/Scripts/AurFXQuick.cs:127>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_0 = __this->___U3CU3E4__this;
@@ -12599,6 +12605,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR String_t* U3CU3Ec__DisplayClass972_0_U3CQSlid
 {
 	int32_t V_0 = 0;
 	float G_B3_0 = 0.0f;
+	if (AurReplIsP(__this->___p)) return AurReplFmt(___0_v);
 	{
 		//<source_info:Assets/Scripts/AurFXQuick.cs:128>
 		bool L_0 = __this->___both;
