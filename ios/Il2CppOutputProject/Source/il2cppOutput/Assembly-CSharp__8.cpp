@@ -20138,6 +20138,28 @@ IL_0015:
 		return AurSmearCur(__this, L_3);
 	}
 }
+// AuraFX: Bold for fonts that ship a real bold cut. With Bold on (the text panel's B, or a caption style's bold),
+// "Times New Roman" draws with the bundled Times New Roman Bold instead of a faux bold, and Flicker Stretch
+// (which ignores faux bold) gets heavy letters too - the thick, dark look of the reference's captions.
+static const char* const kAurBoldPairs[][2] = {
+	{"Times New Roman","Times New Roman Bold"}, {"Montserrat","Montserrat Bold"}, {"Poppins","Poppins Bold"},
+	{"Cinzel","Cinzel Bold"}, {"Lemon Milk","Lemon Milk Bold"} };
+static bool AurStrIs(String_t* s, const char* a)
+{
+	if (s == NULL) return false;
+	int n = (int)strlen(a); if (s->____stringLength != n) return false;
+	const Il2CppChar* c = &s->____firstChar;
+	for (int i = 0; i < n; i++) if (c[i] != (Il2CppChar)(unsigned char)a[i]) return false;
+	return true;
+}
+static int AurTxBoldIdx(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts, String_t* name)
+{
+	if (ts == NULL || ts->___look == NULL) return -1;
+	bool b = ts->___look->___bold || (ts->___caps != NULL && ts->___caps->___style != NULL && ts->___caps->___style->___bold);
+	if (!b) return -1;
+	for (int i = 0; i < (int)(sizeof(kAurBoldPairs) / sizeof(kAurBoldPairs[0])); i++) if (AurStrIs(name, kAurBoldPairs[i][0])) return i;
+	return -1;
+}
 // Method Definition Index: 31448
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_SetFont_mCC9EC9DAE27611A65B8F1FCE3DCBB8934C9785DD (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
@@ -20179,6 +20201,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_SetFont_mCC9EC9DAE27611A65B8F
 IL_0014:
 	{
 		V_0 = G_B2_0;
+		{ int aurBi = AurTxBoldIdx(__this, V_0); if (aurBi >= 0) V_0 = il2cpp_codegen_string_new_wrapper(kAurBoldPairs[aurBi][1]); }   // AuraFX: real bold cut
 		//<source_info:Assets/Scripts/Core/TextSource.cs:40>
 		String_t* L_3 = V_0;
 		String_t* L_4 = __this->___fontName;
@@ -22294,6 +22317,7 @@ static const float AUR_FS_LEAN=0.0875f;   // tan(5 deg): the reference's letters
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t TextSource_get_Face_m7185417F0950A3F3E167E5CF5929DE9C421A1DC4 (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
 	if (AurFsActive(__this)) return 0;   // AuraFX: Flicker Stretch is plain Times New Roman (the reference is not bold)
+	if (__this->___look != NULL && AurTxBoldIdx(__this, __this->___look->___font) >= 0) return __this->___look->___italic ? 2 : 0;   // AuraFX: already a bold font, no faux bold on top
 	int32_t G_B5_0 = 0;
 	int32_t G_B7_0 = 0;
 	int32_t G_B6_0 = 0;

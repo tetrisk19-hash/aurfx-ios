@@ -395,3 +395,9 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   - exporting → `g_aurExportPaused = true`, label "Resume", toast;
   - paused → sheet "Export paused": **Resume export** (`\x01Le`) and a red **Cancel export** (`\x01Lk`), handled at the top of `AurLayerCmd` by `AurExportResume`.
 - Both export `MoveNext`s start with a check: while `g_aurExportPaused` and still exporting, they yield `null` without advancing a frame. The flag clears itself when the export ends or is cancelled.
+
+## Text: real Bold cut (Times New Roman Bold etc.)
+
+- `TextSource_SetFont` (`__8`): when Bold is on (the text panel's **B**, or the caption style's bold) and the font has a bundled bold cut (`kAurBoldPairs`: Times New Roman, Montserrat, Poppins, Cinzel, Lemon Milk), it loads the bold font instead (e.g. Times New Roman Bold = bundled Tinos-Bold).
+- `TextSource_get_Face` drops the faux-bold bit when the font was swapped, so the letters are not doubled up.
+- Flicker Stretch ignores faux bold, so before this its **B** did nothing; now it switches to the bold cut, which matches the reference's heavy caption letters.
