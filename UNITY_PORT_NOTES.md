@@ -526,3 +526,15 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - Two-finger selection panel: "Sequence layers" / "Sequence with 5-frame overlap" (op 'S', idx = overlap frames):
   `AurMsSequence` orders the picked layers by start time, keeps the first, and `ShiftLayer`s (moves with keys) each
   next one to start at the previous end minus the overlap, on a frame. One undo step.
+
+## Hits detector (Mark Beats > Every hit)
+- `ios/Libraries/Plugins/iOS/AurHits.h`, called through `AurHits()` in `AurPhone.mm`, from `AurHitsApply` in
+  `BeatDetector_Run` (Assembly-CSharp__7.cpp) right after the AI beats. It replaces `BeatResult.hits`.
+- Tuned on a real edit (every flash in the gojo/toji edit matched against its song): editors cut to new bass notes
+  (808s starting) with an attack, not to every drum hit and not to the beat grid. Bass rise (40-160 Hz, per bin, any
+  key) + attack rises (200-800, 800-3000, 3000-9000 Hz); only the loud part of the song; the drop is put on its
+  first attack (a crash before the bass); at least 0.15 s apart; gaps of 1-2.5 s get one hit (not for Fewer).
+- On that edit: Normal finds 27 of the 30 cuts within 2 frames with 3 extra, ~20 ms timing error.
+- Three amounts (fewer / normal / more) are kept in `g_aurHitSets` (__7). The beat sheet (BeatSheet, __1) has a
+  "Hit amount" section: op 'H' in AurLayerCmd sets `g_aurHitDensity` and re-marks Every hit (way 4) on the layer
+  and result the sheet was opened with (kept with GC handles, `AurBsSave`).

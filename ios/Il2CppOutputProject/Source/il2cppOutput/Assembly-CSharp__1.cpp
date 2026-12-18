@@ -22358,6 +22358,30 @@ extern "C" bool AurReplTake(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D
 	return true;
 }
 extern "C" void AurCrumb(const char* s);
+// AuraFX hits amount (Mark Beats > Every hit): the fewer / normal / more lists come from BeatDetector_Run
+// (Assembly-CSharp__7.cpp). The beat sheet remembers its layer and result so the amount buttons can re-mark.
+extern std::vector<float> g_aurHitSets[3];
+extern int g_aurHitDensity;
+static Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* g_aurBsL = NULL;
+static BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* g_aurBsRes = NULL;
+static void* g_aurBsH[2] = { NULL, NULL };
+static void AurBsSave(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* res)
+{
+	for (int i = 0; i < 2; i++) if (g_aurBsH[i]) { il2cpp_gchandle_free(g_aurBsH[i]); g_aurBsH[i] = NULL; }
+	g_aurBsL = l; g_aurBsRes = res;
+	if (l) g_aurBsH[0] = il2cpp_gchandle_new((Il2CppObject*)l, false);
+	if (res) g_aurBsH[1] = il2cpp_gchandle_new((Il2CppObject*)res, false);
+}
+// res->hits = the chosen amount (when the new detector ran)
+static void AurHitsFill(BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* res)
+{
+	if (res == NULL || res->___hits == NULL) return;
+	int d = std::max(0, std::min(2, g_aurHitDensity));
+	if (g_aurHitSets[d].empty()) return;
+	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L = res->___hits;
+	L->____size = 0; L->____version++;
+	for (float t : g_aurHitSets[d]) List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L, t, List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+}
 void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx)
 {
 	{ char cb[48]; snprintf(cb, sizeof cb, "menu action %c (%d)", (char)op, idx); AurCrumb(cb); }
@@ -22388,6 +22412,15 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	if (op == 'M') { AurMsDelete(c); return; }
 	if (op == 'S') { AurMsSequence(c, idx); return; }   // AuraFX: Sequence Layers   // two-finger selection: delete them all
 	if (op == 'm') { AurMsClear(c); return; }
+	if (op == 'H')   // AuraFX: Every hit amount (0 fewer, 1 normal, 2 more): re-mark with it
+	{
+		g_aurHitDensity = std::max(0, std::min(2, idx));
+		bool live = false;
+		{ List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* ls = c->___comp->___layers; int nl = AurLCount(ls); for (int i = 0; i < nl; i++) if (AurLAt(ls, i) == g_aurBsL) live = true; }
+		if (!live || g_aurBsRes == NULL) { AurLToast(c, "Run Mark Beats on the song again", NULL); return; }
+		AurFXController_MarkBeats_m2CEEB8DC34451CC04FB9D085567E2B46D17EB621(c, g_aurBsL, g_aurBsRes, 4, NULL);
+		return;
+	}
 	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
 	int n = AurLCount(layers);
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (idx >= 0 && idx < n) ? AurLAt(layers, idx) : NULL;
@@ -23077,6 +23110,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_BeatSheet_mE139790441665
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralE5807514F0D11173326E972E900BCF9C2DA08486);
 		s_Il2CppMethodInitialized = true;
 	}
+	AurBsSave(___0_l, ___1_res);   // AuraFX: for the Every hit amount buttons
 	U3CU3Ec__DisplayClass8_0_tEB039E8FCD74194E6541B13ECD1D85FE8222A678* V_0 = NULL;
 	int32_t V_1 = 0;
 	int32_t V_2 = 0;
@@ -23198,6 +23232,18 @@ IL_0099:
 		}
 	}
 	{
+		// AuraFX: how many hits "Every hit" marks (tuned on a real edit: new bass notes with an attack, the drop)
+		if (!g_aurHitSets[1].empty())
+		{
+			static const char* kLab[3] = { "Every hit: Fewer", "Every hit: Normal", "Every hit: More" };
+			static const char* kSub[3] = { "only the biggest hits", "the hits an edit is cut to", "more of the smaller hits too" };
+			AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(__this, AurJS("Hit amount"), NULL);
+			for (int d = 0; d < 3; d++)
+			{
+				char sub[64]; snprintf(sub, sizeof sub, "%s (%d)", kSub[d], (int)g_aurHitSets[d].size());
+				AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(__this, AurJS(kLab[d]), AurJS(sub), AurMenuAction(__this, "\x01LH", d), (bool)(___2_way == 4 && g_aurHitDensity == d), (bool)0, (bool)0, NULL);
+			}
+		}
 		//<source_info:Assets/Scripts/AurFXBeats.cs:87>
 		Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* L_29 = (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)il2cpp_codegen_object_new(Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07_il2cpp_TypeInfo_var);
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_29, __this, (intptr_t)((void*)AurFXController_SnapClipsToBeats_mAD88A83E2D7231A9B6E5E71D7EC7E46FDE573FD9_RuntimeMethod_var), NULL);
@@ -23238,6 +23284,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_MarkBeats_m2CEEB8DC34451
 		il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&_stringLiteralA969B896F020F9C589A4FBFAF5BA9BC3FD66D522);
 		s_Il2CppMethodInitialized = true;
 	}
+	if (___2_way == 4) AurHitsFill(___1_res);   // AuraFX: Every hit = the chosen amount of the new hits
 	U3CU3Ec__DisplayClass9_0_tD46A5A4EE6B105319259ABFDE70A7996EAF118F5* V_0 = NULL;
 	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_1 = NULL;
 	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* V_2 = NULL;

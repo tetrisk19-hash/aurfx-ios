@@ -4617,6 +4617,26 @@ static void AurBeatAIApply(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87
 		if (votes[best] > 0) res->___bar = best;
 	}
 }
+// AuraFX hits for Mark Beats > Every hit (AurHits.h via AurPhone.mm): fewer / normal / more, kept for the beat
+// sheet's amount buttons (Assembly-CSharp__1.cpp); res->hits gets the chosen amount.
+extern "C" int AurHits(const float* y, int n, float* out, int maxOut, int* counts);
+std::vector<float> g_aurHitSets[3];
+int g_aurHitDensity = 1;
+static void AurHitsApply(SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* x, BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* res)
+{
+	if (x == NULL || res == NULL || res->___hits == NULL) return;
+	int n = (int)((RuntimeArray*)x)->max_length;
+	const int MX = 3 * 8192;
+	std::vector<float> h(MX); int cnt[3] = { 0, 0, 0 };
+	int tot = AurHits((const float*)il2cpp_array_addr_with_size((RuntimeArray*)x, sizeof(float), 0), n, h.data(), MX, cnt);
+	if (tot <= 0 || cnt[1] < 2) return;   // too little found: keep the classic onset hits
+	int w = 0;
+	for (int d = 0; d < 3; d++) { g_aurHitSets[d].assign(h.begin() + w, h.begin() + w + cnt[d]); w += cnt[d]; }
+	int d = std::max(0, std::min(2, g_aurHitDensity));
+	List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* L = res->___hits;
+	L->____size = 0; L->____version++;
+	for (float t : g_aurHitSets[d]) List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L, t, List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* BeatDetector_Run_m4BFD2177213CFF37E6F98FF51D9211144A4E91CA (SingleU5BU5D_t89DEFE97BCEDB5857010E79ECE0F52CF6E93B87C* ___0_x, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -4657,6 +4677,7 @@ IL_000e:
 		//<source_info:Assets/Scripts/Core/BeatDetector.cs:40>
 		BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* L_6 = V_0;
 		AurBeatAIApply(___0_x, L_6);   // AuraFX: AI beats and downbeats replace the classic ones when the model runs
+		AurHitsApply(___0_x, L_6);     // AuraFX: the hits an edit is cut to replace the classic onset hits
 		return L_6;
 	}
 }

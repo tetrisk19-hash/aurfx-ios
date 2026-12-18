@@ -1870,6 +1870,28 @@ extern "C" int AurBeatAI(const float* y, int n, float* beats, int maxBeats, floa
     return nb;
 }
 
+// ---------------------------------------------------------------- hits (Mark Beats > Every hit)
+// AurHits.h: the hits an edit is cut to (new bass notes with an attack, the drop, gaps filled), tuned on a real edit.
+// Fills out with the fewer, normal and more lists one after another; counts[0..2] = their sizes. Returns the total.
+#include "AurHits.h"
+extern "C" int AurHits(const float* y, int n, float* out, int maxOut, int* counts)
+{
+    counts[0] = counts[1] = counts[2] = 0;
+    if (y == nullptr || n < 22050 * 2 || out == nullptr || maxOut <= 0) return 0;
+    double t0 = CFAbsoluteTimeGetCurrent();
+    aurhits::Rises R = aurhits::rises(y, n, 22050);
+    int w = 0;
+    for (int d = 0; d < 3; d++)
+    {
+        std::vector<float> h = aurhits::pick(R, y, n, 22050, d);
+        int c = std::min((int)h.size(), maxOut - w);
+        for (int i = 0; i < c; i++) out[w + i] = h[i];
+        counts[d] = c; w += c;
+    }
+    NSLog(@"AuraFX: hits %d / %d / %d for %.1f s of audio in %.2f s", counts[0], counts[1], counts[2], n / 22050.0, CFAbsoluteTimeGetCurrent() - t0);
+    return w;
+}
+
 // ---------------------------------------------------------------- import from a link
 // "From a link…" in Add Layer: takes the link on the clipboard. A link straight to a video file (mp4, mov,
 // m4v, webm, or an HLS .m3u8 stream) is downloaded as it is. For a web page, the video the page itself
