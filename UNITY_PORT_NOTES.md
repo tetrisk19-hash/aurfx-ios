@@ -468,3 +468,12 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   Names: `fps`/`frameRate`, `frame`, `frameDuration`, `numKeys`, `velocity`, `speed`, `false`. Built-ins still cover
   time, value, wiggle, loopIn/loopOut (cycle/pingpong/offset/continue), linear, ease, random, seedRandom, clamp, min/max,
   sin/cos/tan, sqrt, pow, abs, floor/ceil/round, posterizeTime, degreesToRadians/radiansToDegrees, thisComp.duration, PI, e.
+
+## Audio to keyframes: the `audio` expression
+- `AudioLayerSource.BuildPeaks` (`__6`, at IL_0065, where the clip's samples are already read) calls `AurAmpBuild`
+  (`AurPhone.mm`): an RMS envelope at 60 values/s, 0.15 s release, scaled so the clip's loudest moment is 1.
+- `AurAmpTick` (`__1`, called from `Update` next to `AurVidTickCapped`) re-lists every visible, unmuted audio layer of
+  the open comp (in/out point, source offset, volume 0..1) with `AurAmpPlace`.
+- Expressions (`__7`): `audio` / `audioAmp` = loudness at the current time (the loudest audible layer, 0..1);
+  `audioAt(t)` / `audio(t)` at another time. E.g. Scale `value + audio*30`, Exposure `audio*2`,
+  S_Shake Amplitude `audioAt(time-0.05)*1.5`. Precomp-inner audio layers are not counted (only the open comp's).

@@ -26079,6 +26079,7 @@ IL_005d:
 }
 // Method Definition Index: 31267
 // AuraFX: more AE expression functions and names, tried before the built-in ones.
+extern "C" float AurAmpAt(float compTime);
 static bool AurExNameIs(String_t* s, const char* a)
 {
 	if (s == NULL) return false;
@@ -26112,6 +26113,7 @@ static bool AurExFunc(Parser_tD753A91A82E5DA11BDF6884409F72A8609D0FD93* p, Strin
 {
 	int c = a != NULL ? List_1_get_Count_m545762F67009314D9C63DD209B42FFF950569B05_inline(a, List_1_get_Count_m545762F67009314D9C63DD209B42FFF950569B05_RuntimeMethod_var) : 0;
 	#define AX(i, d) Parser_Arg_m3B2059FBEE5C393B57ADC9E304A7CC7CFA7FD0E3(p, a, i, d, NULL)
+	if (AurExNameIs(n, "audio") || AurExNameIs(n, "audioAmp") || AurExNameIs(n, "audioAt")) { *out = AurAmpAt(AX(0, p->___time)); return true; }
 	if (AurExNameIs(n, "valueAtTime")) { *out = AurExRaw(p, AX(0, p->___time)); return true; }
 	if (AurExNameIs(n, "velocity") || AurExNameIs(n, "speed"))
 	{
@@ -26181,6 +26183,7 @@ static bool AurExIdent(Parser_tD753A91A82E5DA11BDF6884409F72A8609D0FD93* p, Stri
 		*out = AurExNameIs(n, "speed") ? fabsf(v) : v; return true;
 	}
 	if (AurExNameIs(n, "false")) { *out = 0.0f; return true; }
+	if (AurExNameIs(n, "audio") || AurExNameIs(n, "audioAmp")) { *out = AurAmpAt(p->___time); return true; }
 	return false;
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Parser_ParseIdent_m40B9A2BC780C759336F4450C6BC76F599B6508A6 (Parser_tD753A91A82E5DA11BDF6884409F72A8609D0FD93* __this, const RuntimeMethod* method) 

@@ -21172,6 +21172,7 @@ IL_0033:
 	}
 }
 // Method Definition Index: 30968
+extern "C" void AurAmpBuild(const void* src, const float* pcm, int frames, int channels, int freq);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AudioLayerSource_BuildPeaks_mF6E98016632F791C68740FC5C28C010E7FE5297A (AudioLayerSource_t68A8DD7DBD8E71DF491F588D98CBE2EC33C36DF6* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -21288,6 +21289,14 @@ CATCH_005f:
 
 IL_0065:
 	{
+		// AuraFX: loudness per 1/60 s for the "audio" expression (AE's Convert Audio to Keyframes)
+		if (V_1 != NULL && __this->___clip != NULL)
+		{
+			int aurCh = V_0 > 0 ? V_0 : 1;
+			int aurFreq = AudioClip_get_frequency_m6647E10F4B2B1335187B0066E82468CCCF19647B(__this->___clip, NULL);
+			int aurLen = (int)V_1->max_length / aurCh;
+			AurAmpBuild((void*)__this, (const float*)il2cpp_array_addr_with_size((RuntimeArray*)V_1, sizeof(float), 0), aurLen, aurCh, aurFreq);
+		}
 		//<source_info:Assets/Scripts/Core/AudioLayerSource.cs:53>
 		AudioClip_t5D272C4EB4F2D3ED49F1C346DEA373CF6D585F20* L_15 = __this->___clip;
 		NullCheck(L_15);

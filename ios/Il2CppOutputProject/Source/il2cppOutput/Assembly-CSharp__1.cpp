@@ -21091,6 +21091,23 @@ static float AurVidDist(float t, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55
 	if (t < l->___inPoint) return l->___inPoint - t;
 	return (t - l->___outPoint) * 2.0f;
 }
+extern "C" void AurAmpPlaceBegin(void);
+extern "C" void AurAmpPlace(const void* src, float in, float out, float offset, float volume);
+// AuraFX: where each audio layer sits in the comp, for the "audio" expression. Muted / hidden layers don't count.
+static void AurAmpTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	AurAmpPlaceBegin();
+	if (c == NULL || c->___comp == NULL || c->___comp->___layers == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	int n = List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_inline(layers, List_1_get_Count_mA508CF5C767120FC824EE41FBDF42E93AD9BBFEC_RuntimeMethod_var);
+	for (int i = 0; i < n; i++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26(layers, i, List_1_get_Item_mDDB338F75AC7525448EEA81AB441F00E4FE17A26_RuntimeMethod_var);
+		if (l == NULL || l->___audio == NULL || l->___audioMute || !l->___visible) continue;
+		float vol = l->___audioVolume; if (!(vol >= 0.0f)) vol = 1.0f;
+		AurAmpPlace((const void*)l->___audio, l->___inPoint, l->___outPoint, l->___sourceOffset, vol);
+	}
+}
 static void AurVidTickCapped(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
 	if (c == NULL || c->___timeline == NULL || c->___layerRemap == NULL) return;
@@ -55001,6 +55018,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_TimelinePanTick_m218AD80
 {
 	AurTlHold(__this);   // AuraFX
 	AurVidTickCapped(__this);   // AuraFX: video player budget (hard cap)
+	AurAmpTick(__this);         // AuraFX: audio layer placement for the "audio" expression
 	if (AurSceneTick(__this)) return;   // AuraFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)

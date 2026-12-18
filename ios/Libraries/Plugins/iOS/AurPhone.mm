@@ -2148,3 +2148,79 @@ static void AurLinkStart(NSString* go, NSString* dir, NSURL* link)
         } });
     }
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// AuraFX: audio loudness for expressions ("audio", audioAt(t)), like AE's Convert Audio to Keyframes.
+// AurAmpBuild runs when an audio layer's clip is read (AudioLayerSource.BuildPeaks) and keeps an RMS envelope at
+// 60 values a second, scaled so the loudest moment of the clip is 1. AurAmpTick (C#, every frame) places the
+// layers in the comp; AurAmpAt(t) returns the loudest audible layer at comp time t, with a short release so a hit
+// falls off smoothly like AE's keyframes.
+#include <map>
+#include <mutex>
+#include <vector>
+namespace {
+	struct AurAmpEnv { std::vector<float> v; };
+	struct AurAmpPlaceRec { const void* src; float in, out, off, vol; };
+	std::mutex g_ampLock;
+	std::map<const void*, AurAmpEnv> g_ampEnv;
+	std::vector<AurAmpPlaceRec> g_ampPlace;
+	const float kAmpRate = 60.0f;
+}
+extern "C" void AurAmpBuild(const void* src, const float* pcm, int frames, int channels, int freq)
+{
+	if (src == NULL || pcm == NULL || frames <= 0 || channels <= 0 || freq <= 0) return;
+	int win = (int)(freq / kAmpRate); if (win < 1) win = 1;
+	int n = frames / win + 1;
+	std::vector<float> env((size_t)n, 0.0f);
+	float top = 0.0f;
+	for (int i = 0; i < n; i++)
+	{
+		long a = (long)i * win, b = a + win; if (b > frames) b = frames;
+		double sum = 0.0; long cnt = 0;
+		for (long k = a; k < b; k++)
+		{
+			float m = 0.0f;
+			for (int ch = 0; ch < channels; ch++) m += pcm[k * channels + ch];
+			m /= (float)channels;
+			sum += (double)m * m; cnt++;
+		}
+		float r = cnt > 0 ? (float)sqrt(sum / (double)cnt) : 0.0f;
+		env[(size_t)i] = r; if (r > top) top = r;
+	}
+	// release: let a hit fall off over ~0.15 s instead of dropping in one frame
+	float rel = expf(-1.0f / (0.15f * kAmpRate)), hold = 0.0f;
+	for (int i = 0; i < n; i++) { hold = env[(size_t)i] > hold * rel ? env[(size_t)i] : hold * rel; env[(size_t)i] = hold; }
+	if (top > 1e-6f) for (auto& x : env) x = x / top > 1.0f ? 1.0f : x / top;
+	std::lock_guard<std::mutex> g(g_ampLock);
+	g_ampEnv[src].v.swap(env);
+}
+extern "C" void AurAmpPlaceBegin(void)
+{
+	std::lock_guard<std::mutex> g(g_ampLock);
+	g_ampPlace.clear();
+}
+extern "C" void AurAmpPlace(const void* src, float in, float out, float offset, float volume)
+{
+	std::lock_guard<std::mutex> g(g_ampLock);
+	g_ampPlace.push_back({ src, in, out, offset, volume });
+}
+extern "C" float AurAmpAt(float t)
+{
+	std::lock_guard<std::mutex> g(g_ampLock);
+	float best = 0.0f;
+	for (const auto& p : g_ampPlace)
+	{
+		if (t < p.in || (p.out > p.in && t > p.out)) continue;
+		auto it = g_ampEnv.find(p.src);
+		if (it == g_ampEnv.end() || it->second.v.empty()) continue;
+		const std::vector<float>& v = it->second.v;
+		float x = (t - p.in + p.off) * kAmpRate;
+		if (x < 0.0f) continue;
+		size_t i0 = (size_t)x; if (i0 >= v.size()) continue;
+		size_t i1 = i0 + 1 < v.size() ? i0 + 1 : i0;
+		float f = x - (float)i0;
+		float a = (v[i0] + (v[i1] - v[i0]) * f) * (p.vol > 0.0f ? (p.vol < 1.0f ? p.vol : 1.0f) : 0.0f);
+		if (a > best) best = a;
+	}
+	return best;
+}
