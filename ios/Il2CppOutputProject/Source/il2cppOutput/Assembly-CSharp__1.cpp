@@ -20908,7 +20908,18 @@ inline void AurAutoFitComp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7
 	if (endMedia <= 0.05f) return;   // no clips: leave the comp alone
 	float fps = tl->___fps >= 1.0f ? tl->___fps : 30.0f;
 	if (fabsf(endMedia - tl->___duration) < 0.5f / fps) return;
+	// SetDuration resets the timeline zoom (viewSpan = -1 = fit all); an automatic fit keeps the user's zoom and scroll
+	float aurSpan = __this->___viewSpan, aurStart = __this->___viewStart;
 	AurFXController_SetDuration_m4C4400D330838FEFBA5A2BE03DEAB896816BDE9B(__this, endMedia, NULL);
+	if (aurSpan > 0.0f && aurSpan < tl->___duration)
+	{
+		float aurMax = tl->___duration - aurSpan;
+		__this->___viewSpan = aurSpan;
+		__this->___viewStart = aurStart < 0.0f ? 0.0f : (aurStart > aurMax ? aurMax : aurStart);
+		AurFXController_BuildRuler_mCC9B850E9E65A15E50473AF153122FDF9335BBBA(__this, NULL);
+		__this->___timelineDirty = (bool)1;
+		AurFXController_UpdateZoomUI_mF3AFA2A86B4C1699A16A53972BE99C7D4E5A458B(__this, NULL);
+	}
 	s_aurFitSeen = __this->___lastChangeT;   // SetDuration marks the project changed; don't loop
 }
 inline const int kAurVidKeep = 6;
