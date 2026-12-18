@@ -48,6 +48,8 @@ These were made while the Unity project was out of reach, by editing the IL2CPP 
   the root comp (`compStack.Count == 0`): take the largest `outPoint` (< 1e8) of the media
   layers (videoSource, precomp, audio, or a non-empty imageUrl). If it differs from the comp
   duration by more than half a frame, call `SetDuration(thatValue)`. Run once per `lastChangeT`.
+- The automatic fit keeps the timeline zoom: it saves `viewSpan`/`viewStart` before `SetDuration` (which resets them
+  to fit-all) and puts them back (start clamped to the new length), then `BuildRuler` + `UpdateZoomUI`.
 
 ## 9. AurFXPanels.cs `Gate` (~line 968): export preview scrub bar
 - The direction check `|dx| > |dy| * 1.2` gave diagonal drags to the page scroll. Skip that
