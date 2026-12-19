@@ -36,3 +36,4 @@ for o in out:
     if k in keys: continue
     keys.add(k); films.append(o)
 print(json.dumps(films[:8]))
+# rerun

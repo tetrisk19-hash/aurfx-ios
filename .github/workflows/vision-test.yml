@@ -25,10 +25,13 @@ jobs:
         film: ${{ fromJSON(needs.list.outputs.films) }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Tools
         run: |
           brew install ffmpeg
-          python3 -m venv "$HOME/v"
+          python -m venv "$HOME/v"
           "$HOME/v/bin/pip" install -q onnxruntime numpy pillow
           echo "$HOME/v/bin" >> "$GITHUB_PATH"
       - name: Run
