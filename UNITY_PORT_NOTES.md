@@ -561,3 +561,12 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - Two buttons after "Trim to content" in PanelComp (`Assembly-CSharp__1c.cpp`), op `\x01LT` idx 0/1 → `AurCompTrim`
   (`Assembly-CSharp__1.cpp`). Start: ShiftLayer(-t) on every layer of the open comp, markers move (ones before 0 removed),
   SetDuration(dur - t), playhead to 0. End: SetDuration(t). Playhead snapped to a frame. One undo.
+
+## Text layers sleep when not drawn (memory)
+- A memory-kill report: 3.3 GB, 131 layers, the main thread freezing 1-4 s per frame during export. Every TextSource kept
+  `rt` + `dressed` (comp size or larger) and ran its full Update (layout, glyph camera render) every frame, drawn or not.
+- `Assembly-CSharp__8.cpp`: `AurTxNapTouch` (top of `get_Current`, which every text layer's sourceProvider calls when the comp
+  draws it) records the frame/time and, if the text was asleep, runs its Update right there so it is drawn before use.
+  `AurTxNapCheck` (top of `Update`): not drawn for 60 frames and 1.5 s → Release() both RTs (they re-create on use),
+  `drawnLook` invalidated, `needRender` set, and Update is skipped while asleep. `OnDestroy` drops the entry.
+- `AurTxStats` → `AurCrashStat2` → the crash report's state shows "text layers drawn A of B".

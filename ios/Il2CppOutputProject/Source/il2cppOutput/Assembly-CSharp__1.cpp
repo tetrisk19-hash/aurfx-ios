@@ -21095,6 +21095,8 @@ extern "C" void AurAmpPlaceBegin(void);
 extern "C" void AurAmpPlace(const void* src, float in, float out, float offset, float volume);
 // AuraFX: where each audio layer sits in the comp, for the "audio" expression. Muted / hidden layers don't count.
 extern "C" void AurCrashStat(int videos, int layers, int playing, int exporting);   // AurCrashLog.mm
+extern "C" void AurCrashStat2(int textAwake, int textTotal);   // AurCrashLog.mm
+extern "C" void AurTxStats(int* awake, int* total);   // Assembly-CSharp__8.cpp
 static void AurAmpTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
 	AurAmpPlaceBegin();
@@ -55739,6 +55741,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_TimelinePanTick_m218AD80
 			int nv = __this->___layerRemap != NULL ? Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED(__this->___layerRemap, AUR_RMV(Dictionary_2_get_Count_mE9DA9568A0CA002AD2AC02FA5084C98AB0AC13ED_RuntimeMethod_var)) : 0;
 			int nl = (__this->___comp != NULL && __this->___comp->___layers != NULL) ? __this->___comp->___layers->____size : 0;
 			AurCrashStat(nv, nl, (__this->___timeline != NULL && __this->___timeline->___playing) ? 1 : 0, __this->___exporting ? 1 : 0);
+			{ int ta = 0, tt = 0; AurTxStats(&ta, &tt); AurCrashStat2(ta, tt); }
 		}
 	}
 	if (AurSceneTick(__this)) return;   // AuraFX

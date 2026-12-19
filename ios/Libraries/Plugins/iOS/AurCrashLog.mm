@@ -30,6 +30,7 @@ int g_crashFd = -1;
 double g_t0 = 0.0;
 volatile double g_mainTick = 0.0;  // last display-link tick on the main thread
 volatile int g_videos = 0, g_layers = 0, g_playing = 0, g_exporting = 0;
+volatile int g_txAwake = 0, g_txTotal = 0;
 volatile double g_peakMB = 0.0;
 volatile int g_onScreen = 1;
 struct sigaction g_old[32];
@@ -102,6 +103,7 @@ void WriteState(const char* why)
             why, Now() - g_t0, mem, g_peakMB, (long)[NSProcessInfo processInfo].thermalState);
     fprintf(f, "video players %d  layers %d  playing %d  exporting %d  on screen %d  main thread last tick %.1f s ago\n",
             g_videos, g_layers, g_playing, g_exporting, g_onScreen, hang);
+    fprintf(f, "text layers drawn %d of %d (the rest are asleep, holding no textures)\n", g_txAwake, g_txTotal);
     fprintf(f, "%s  RAM %.0f MB\n", g_device, [NSProcessInfo processInfo].physicalMemory / 1048576.0);
     os_unfair_lock_lock(&g_lock);
     int n = g_crumbN.load(), from = n > kCrumbs ? n - kCrumbs : 0;
@@ -268,6 +270,7 @@ NSString* Read(const char* p) { NSString* s = [NSString stringWithContentsOfFile
 // called from the app's code (Assembly-CSharp__*.cpp)
 extern "C" void AurCrumb(const char* s) { Crumb(s); }
 extern "C" void AurCrumb2(const char* a, const char* b) { char t[kCrumbLen]; snprintf(t, sizeof t, "%s%s", a ? a : "", b ? b : ""); Crumb(t); }
+extern "C" void AurCrashStat2(int textAwake, int textTotal) { g_txAwake = textAwake; g_txTotal = textTotal; }
 extern "C" void AurCrashStat(int videos, int layers, int playing, int exporting)
 {
     g_videos = videos; g_layers = layers; g_playing = playing; g_exporting = exporting;

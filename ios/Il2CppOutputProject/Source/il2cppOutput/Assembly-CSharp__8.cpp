@@ -20108,8 +20108,65 @@ static RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* AurSmearCur(Text
 	return AurSmearBlit(tex, a, cu, cv, ts, ts->___evalTime);
 }
 // Method Definition Index: 31447
+// AuraFX: text layers that aren't being drawn go to sleep. Every text layer used to keep two comp-size render
+// textures (more for hi-res text) and redraw itself every frame, on screen or not: a project with ~100 caption
+// layers held gigabytes and froze for seconds a frame during export, until iOS closed the app. A text that the
+// comp hasn't asked for (get_Current) for 60 frames and 1.5 s releases its textures and skips Update; the next
+// time the comp asks for it, it wakes and redraws right there, before the comp uses it.
+#include <unordered_map>
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR int32_t Time_get_frameCount_m4A42E558A71301A216BDC49EC402D62F19C79667 (const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR float Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510 (const RuntimeMethod* method) ;
+struct AurTxNap { int frame; float t; bool asleep; };
+static std::unordered_map<void*, AurTxNap> g_aurTxNap;
+static bool g_aurTxWaking = false;
+extern "C" void AurTxStats(int* awake, int* total)
+{
+	int a = 0;
+	for (auto& kv : g_aurTxNap) if (!kv.second.asleep) a++;
+	if (awake) *awake = a;
+	if (total) *total = (int)g_aurTxNap.size();
+}
+static void AurTxRelease(RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* rt)
+{
+	if (rt != NULL) RenderTexture_Release_mE7399D6187A0E38945D2913D0FFB41247143AB1E(rt, NULL);
+}
+// true: skip this Update (the text is asleep)
+static bool AurTxNapCheck(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	if (g_aurTxWaking) return false;
+	int fr = Time_get_frameCount_m4A42E558A71301A216BDC49EC402D62F19C79667(NULL);
+	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	auto it = g_aurTxNap.find(ts);
+	if (it == g_aurTxNap.end()) { g_aurTxNap[ts] = AurTxNap{ fr, now, false }; return false; }
+	AurTxNap& n = it->second;
+	if (n.asleep) return true;
+	if (fr - n.frame < 60 || now - n.t < 1.5f) return false;
+	AurTxRelease(ts->___rt);
+	AurTxRelease(ts->___dressed);
+	ts->___drawnLook = ts->___lookVer ^ 0x40000000;   // redraw when it wakes
+	ts->___needRender = true;
+	n.asleep = true;
+	return true;
+}
+// the comp is about to draw this text: note it, and wake it (drawing it now) if it was asleep
+static void AurTxNapTouch(TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* ts)
+{
+	if (g_aurTxWaking) return;
+	int fr = Time_get_frameCount_m4A42E558A71301A216BDC49EC402D62F19C79667(NULL);
+	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	AurTxNap& n = g_aurTxNap[ts];
+	bool wake = n.asleep;
+	n.frame = fr; n.t = now; n.asleep = false;
+	if (wake)
+	{
+		g_aurTxWaking = true;
+		TextSource_Update_mA8B51D397CF2565DCD7778FB4CE26F113F5102AC(ts, NULL);
+		g_aurTxWaking = false;
+	}
+}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Texture_t791CBB51219779964E0E8A2ED7C1AA5F92A4A700* TextSource_get_Current_mCB0AAC8406450FE7073206E5FAE15814F085B663 (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
+	AurTxNapTouch(__this);   // AuraFX: wake a sleeping text before the comp draws it
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -23014,6 +23071,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_SyncTo_mC85F6A91BDB72554FF29F
 // Method Definition Index: 31462
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_Update_mA8B51D397CF2565DCD7778FB4CE26F113F5102AC (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
+	if (AurTxNapCheck(__this)) return;   // AuraFX: asleep (not drawn lately)
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -25737,6 +25795,7 @@ IL_0a72:
 // Method Definition Index: 31464
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextSource_OnDestroy_m8B2A07F7D9FCD5BC143FAEAD5E8AF1219354E4BA (TextSource_t4FA80E1DD4551240342C997D10EF752C09369B2F* __this, const RuntimeMethod* method) 
 {
+	g_aurTxNap.erase(__this);   // AuraFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
