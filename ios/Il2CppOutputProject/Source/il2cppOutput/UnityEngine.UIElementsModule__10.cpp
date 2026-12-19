@@ -64477,3 +64477,114 @@ extern "C" void AurRowMark(VisualElement_t2667F9D19E62C7A315927506C06F223AB92341
 	c.___m_Keyword = on ? 0 : 1;   // 1 = StyleKeyword.Null: back to the stylesheet colour
 	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_backgroundColor_m36194E4920BA69D22800F92775B8DC231CADE104(st, c, NULL);
 }
+// AuraFX: inline-style helpers for panels built in C++ (Pick the part, Assembly-CSharp__1.cpp).
+// Colours are 0xRRGGBBAA; a length of -1e9 (AUR_KEEP) leaves that property alone.
+static inline InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* AurSt(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e)
+{
+	return e != NULL ? (InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165*)VisualElement_get_style_mDCFF8D835BE0AFE412905E108F48B32A83734224(e, NULL) : NULL;
+}
+static inline StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 AurStLen(float v, bool pct)
+{
+	StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 s; s.___m_Value.___m_Value = v; s.___m_Value.___m_Unit = pct ? 1 : 0; s.___m_Keyword = 0; return s;
+}
+static inline StyleColor_tFC32BA34A15742AC48D6AACF8A137A6F71F04910 AurStCol(uint32_t c)
+{
+	StyleColor_tFC32BA34A15742AC48D6AACF8A137A6F71F04910 s;
+	s.___m_Value.___r = ((c >> 24) & 255) / 255.0f; s.___m_Value.___g = ((c >> 16) & 255) / 255.0f;
+	s.___m_Value.___b = ((c >> 8) & 255) / 255.0f; s.___m_Value.___a = (c & 255) / 255.0f; s.___m_Keyword = 0; return s;
+}
+static inline StyleFloat_t4A100BCCDC275C2302517C5858C9BE9EC43D4841 AurStF(float v) { StyleFloat_t4A100BCCDC275C2302517C5858C9BE9EC43D4841 s; s.___m_Value = v; s.___m_Keyword = 0; return s; }
+// position (abs), left / top / right / bottom, width / height (pct bits: 1 = width in %, 2 = height in %, 4 = left in %)
+extern "C" void AurStBox(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, int abs, float l, float t, float r, float b, float w, float h, int pct)
+{
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = AurSt(e); if (st == NULL) return;
+	StyleEnum_1_tDDEAB09F1AAFEA72821D32D702E5349040FF46D9 p; p.___m_Value = abs ? 1 : 0; p.___m_Keyword = 0;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_position_mE1585A7B4FBBEB1693E79634B543CC5348DA869F(st, p, NULL);
+	if (l > -1e8f) InlineStyleAccess_UnityEngine_UIElements_IStyle_set_left_m0BD3F45B765051E1E86C602DD0046925620F8CA8(st, AurStLen(l, (pct & 4) != 0), NULL);
+	if (t > -1e8f) InlineStyleAccess_UnityEngine_UIElements_IStyle_set_top_m67788BDB1B9CE2565F0D2AC95D74F5B85C898664(st, AurStLen(t, false), NULL);
+	if (r > -1e8f) InlineStyleAccess_UnityEngine_UIElements_IStyle_set_right_m5E791332C936DCE97B550072C77B93B1E85D040C(st, AurStLen(r, false), NULL);
+	if (b > -1e8f) InlineStyleAccess_UnityEngine_UIElements_IStyle_set_bottom_mC8569255775B09707722B8518F9ED1B2179B3B59(st, AurStLen(b, false), NULL);
+	if (w > -1e8f) InlineStyleAccess_UnityEngine_UIElements_IStyle_set_width_m765CBD6C180806CC624A4908B2359175C36CE395(st, AurStLen(w, (pct & 1) != 0), NULL);
+	if (h > -1e8f) InlineStyleAccess_UnityEngine_UIElements_IStyle_set_height_m41FF7D029DBA3CD18A48CA727BDFBB50154A3B32(st, AurStLen(h, (pct & 2) != 0), NULL);
+}
+extern "C" void AurStBg(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, uint32_t rgba)
+{
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = AurSt(e); if (st == NULL) return;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_backgroundColor_m36194E4920BA69D22800F92775B8DC231CADE104(st, AurStCol(rgba), NULL);
+}
+extern "C" void AurStBorder(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, float w, uint32_t rgba, float radius)
+{
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = AurSt(e); if (st == NULL) return;
+	StyleFloat_t4A100BCCDC275C2302517C5858C9BE9EC43D4841 bw = AurStF(w); StyleColor_tFC32BA34A15742AC48D6AACF8A137A6F71F04910 bc = AurStCol(rgba);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderTopWidth_mFFA41E586BC64B87C7F66AFF5CC47509F96FAA81(st, bw, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderBottomWidth_m55C72373EF2EB7065A4AC7436E872700A1765C9D(st, bw, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderLeftWidth_mA3F219F6F80B527051158359DAF941A31F885E81(st, bw, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderRightWidth_mC1329F77FB44A38BDEAD923837DEF181107B7732(st, bw, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderTopColor_m92DDECE7D82304F8B3DE65FF90EF6FB5A7D9D177(st, bc, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderBottomColor_mDE1F95B0284FA01EBC7991610EC64331C6FD32FF(st, bc, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderLeftColor_m92BEC48905124D54B4536DB6D6744EA90DD1FA24(st, bc, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderRightColor_mBF8D2C6C2054D69C0BA3C514CBA5C215B5D94250(st, bc, NULL);
+	StyleLength_tF02B24735FC88BE29BEB36F7A87709CA28AF72D8 rr = AurStLen(radius, false);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderTopLeftRadius_m5806D5832111FC947888BB3BE12179CE03DB07AC(st, rr, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderTopRightRadius_mA9C507D25AE73A57F5F4DD92943A79738F2511C7(st, rr, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderBottomLeftRadius_m1A89732F866D7970681E310B79749DDF5395BC5D(st, rr, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_borderBottomRightRadius_mD6E7A76AAEA5596B13108FFDDB938D6D16A22E01(st, rr, NULL);
+}
+// dir: 0 column, 2 row; justify: 0 start, 1 center, 2 end, 3 space-between; align: 1 start, 2 center, 3 end, 4 stretch
+extern "C" void AurStFlex(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, int dir, int justify, int align, float grow, float shrink)
+{
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = AurSt(e); if (st == NULL) return;
+	StyleEnum_1_t4C47F320FF81E91A50EC2AD0D70A3D620362BBAE d; d.___m_Value = dir; d.___m_Keyword = 0;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_flexDirection_m073CD6C656432A101496C845472DF5173C34A3AE(st, d, NULL);
+	StyleEnum_1_t34BA4FFF165BCD81079E00E954FA752C1047ABBF j; j.___m_Value = justify; j.___m_Keyword = 0;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_justifyContent_mC30EBDD3219094B06AF1EEDA2B7E0F2D33E88748(st, j, NULL);
+	StyleEnum_1_t5578A741DA42584CA127D6AF3539B91F3E8CD180 a; a.___m_Value = align; a.___m_Keyword = 0;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_alignItems_m3A23B80DC182F6190C319855B46015D2D0209BC0(st, a, NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_flexGrow_m735B3C41DBEA28287471FE9FDA1C51F2E9CA52B5(st, AurStF(grow), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_flexShrink_m292E9E71E6C7FBE0CDE4CD8BDB3CA27512BD90C8(st, AurStF(shrink), NULL);
+}
+extern "C" void AurStMargin(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, float t, float r, float b, float l)
+{
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = AurSt(e); if (st == NULL) return;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_marginTop_m16CA1D9057CD6BFF09525EED7B01D05A98CE7AE8(st, AurStLen(t, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_marginRight_m717E6C4C0E2FFACF2E6E1E3FC08DB4A1FC35919D(st, AurStLen(r, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_marginBottom_m3CC5689C0C4BB4C055A4FA5561AE555A382CBFB9(st, AurStLen(b, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_marginLeft_mC7E8C47F87FEEAAB59B82BCC8BC26B8FDBC2CAF0(st, AurStLen(l, false), NULL);
+}
+extern "C" void AurStPad(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, float t, float r, float b, float l)
+{
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = AurSt(e); if (st == NULL) return;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_paddingTop_m9B21FDD9175537272F48F9DC13CF444ED49EF8F1(st, AurStLen(t, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_paddingRight_m2476FA606997DF7361B858EFC98CDF37B05EB4BC(st, AurStLen(r, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_paddingBottom_m6738C8C1C505CF979F7C3E253D72C8D7FB75D92D(st, AurStLen(b, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_paddingLeft_mEF692871B7AD8E7BD98CA7BE50E6A6F47744260B(st, AurStLen(l, false), NULL);
+}
+// align: 3 middle-left, 4 middle-center, 5 middle-right
+extern "C" void AurStText(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, float size, uint32_t rgba, int bold, int align)
+{
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = AurSt(e); if (st == NULL) return;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_fontSize_mF7E2B594AF6DE3ADA1FE636067E26A5A65922B90(st, AurStLen(size, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_color_mA5830F6952961437F1BF0E296C90A9EEFA93434F(st, AurStCol(rgba), NULL);
+	StyleEnum_1_t630D2707E7AE53091B41095FD2A6F4C5163DF9B8 fw; fw.___m_Value = bold ? 1 : 0; fw.___m_Keyword = 0;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_unityFontStyleAndWeight_mD341FDA5ADF989D080CA37DCF54A642DC9573850(st, fw, NULL);
+	StyleEnum_1_t2F8C00EB33835C80CE2797790C7B05012C4B545D ta; ta.___m_Value = align; ta.___m_Keyword = 0;
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_unityTextAlign_mC75656758E79A1E9B83B237FE3027139899B36A3(st, ta, NULL);
+	// no padding or margin from the Label theme: the text sits where the panel puts it
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_paddingTop_m9B21FDD9175537272F48F9DC13CF444ED49EF8F1(st, AurStLen(0, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_paddingBottom_m6738C8C1C505CF979F7C3E253D72C8D7FB75D92D(st, AurStLen(0, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_marginTop_m16CA1D9057CD6BFF09525EED7B01D05A98CE7AE8(st, AurStLen(0, false), NULL);
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_marginBottom_m3CC5689C0C4BB4C055A4FA5561AE555A382CBFB9(st, AurStLen(0, false), NULL);
+}
+extern "C" void AurStClip(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e)
+{
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = AurSt(e); if (st == NULL) return;
+	StyleEnum_1_tFD98CA17238874382648721187F3EECC7595961E o; o.___m_Value = 1; o.___m_Keyword = 0;   // Overflow.Hidden
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_overflow_mDD23867AE47FA835DFC55016D9AC51AC792220B4(st, o, NULL);
+}
+extern "C" void AurStImg(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* t)
+{
+	InlineStyleAccess_t5CA7877999C9442491A220AE50D605C84D09A165* st = AurSt(e); if (st == NULL) return;
+	StyleBackground_t28A4439F46056BAFA6F4450CD1DE8F333571C97B b; memset(&b, 0, sizeof b);
+	b.___m_Value.___m_Texture = t; b.___m_Keyword = t != NULL ? 0 : 3;   // 3 = none
+	InlineStyleAccess_UnityEngine_UIElements_IStyle_set_backgroundImage_m168BD7D35BF6A241402A1723FA33CB3938F5E48A(st, b, NULL);
+}

@@ -2262,3 +2262,82 @@ extern "C" double AurClipDuration(const char* url)
         return (isfinite(d) && d > 0.0) ? d : 0.0;
     }
 }
+
+// AuraFX: Pick the part filmstrip. Makes n frames of a clip side by side in one JPEG (each th px tall,
+// 3:5 cells), on a background queue; AurClipStripDone(gen) says when it's there.
+static volatile int g_aurStripGen = 0;   // the newest request
+static volatile int g_aurStripOk = 0;    // gen of the newest finished request (negative = it failed)
+extern "C" int AurClipStrip(const char* url, int n, int th, const char* outPath)
+{
+    if (url == NULL || !*url || outPath == NULL || n < 1 || th < 8) return 0;
+    int gen = ++g_aurStripGen;
+    NSString* s = [NSString stringWithUTF8String:url];
+    NSString* out = [NSString stringWithUTF8String:outPath];
+    if (s == nil || out == nil) return 0;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        @autoreleasepool {
+            BOOL ok = NO;
+            NSURL* u = [s hasPrefix:@"file://"] ? [NSURL URLWithString:s] : [NSURL fileURLWithPath:s];
+            if (u == nil) u = [NSURL fileURLWithPath:[s hasPrefix:@"file://"] ? [s substringFromIndex:7] : s];
+            AVURLAsset* a = [AVURLAsset URLAssetWithURL:u options:nil];
+            double dur = CMTimeGetSeconds(a.duration);
+            AVAssetTrack* tr = [a tracksWithMediaType:AVMediaTypeVideo].firstObject;
+            if (tr != nil && isfinite(dur) && dur > 0.0)
+            {
+                // cells are 3:5 (about what each one gets on the panel's strip); frames are cropped to fill them
+                int tw = (int)lround(th * 0.6); if (tw < 8) tw = 8;
+                AVAssetImageGenerator* g = [AVAssetImageGenerator assetImageGeneratorWithAsset:a];
+                g.appliesPreferredTrackTransform = YES;
+                g.maximumSize = CGSizeMake(th * 2, th * 2);
+                CMTime tol = CMTimeMakeWithSeconds(dur / (n * 2.0), 600);
+                g.requestedTimeToleranceBefore = tol; g.requestedTimeToleranceAfter = tol;
+                CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
+                CGContextRef ctx = CGBitmapContextCreate(NULL, tw * n, th, 8, 0, cs, kCGImageAlphaNoneSkipLast);
+                CGColorSpaceRelease(cs);
+                if (ctx != NULL)
+                {
+                    CGContextSetRGBFillColor(ctx, 0.05, 0.05, 0.05, 1);
+                    CGContextFillRect(ctx, CGRectMake(0, 0, tw * n, th));
+                    CGContextSetInterpolationQuality(ctx, kCGInterpolationMedium);
+                    int got = 0;
+                    for (int i = 0; i < n; i++)
+                    {
+                        if (gen != g_aurStripGen) break;   // a newer clip was asked for
+                        double t = dur * (i + 0.5) / n;
+                        CGImageRef im = [g copyCGImageAtTime:CMTimeMakeWithSeconds(t, 600) actualTime:NULL error:nil];
+                        if (im == NULL) continue;
+                        // fill the cell (crop the long side), like a timeline thumbnail
+                        double iw = CGImageGetWidth(im), ih = CGImageGetHeight(im);
+                        double sc = fmax(tw / iw, th / ih);
+                        double dw = iw * sc, dh = ih * sc;
+                        CGContextSaveGState(ctx);
+                        CGContextClipToRect(ctx, CGRectMake(i * tw, 0, tw, th));
+                        CGContextDrawImage(ctx, CGRectMake(i * tw + (tw - dw) / 2, (th - dh) / 2, dw, dh), im);
+                        CGContextRestoreGState(ctx);
+                        CGImageRelease(im);
+                        got++;
+                    }
+                    CGImageRef all = got > 0 ? CGBitmapContextCreateImage(ctx) : NULL;
+                    CGContextRelease(ctx);
+                    if (all != NULL)
+                    {
+                        NSData* jpg = UIImageJPEGRepresentation([UIImage imageWithCGImage:all], 0.8);
+                        CGImageRelease(all);
+                        ok = jpg != nil && [jpg writeToFile:out atomically:YES];
+                    }
+                }
+            }
+            if (gen == g_aurStripGen) g_aurStripOk = ok ? gen : -gen;
+        }
+    });
+    return gen;
+}
+// 1 = the strip for this request is written, -1 = it failed (or a newer one replaced it), 0 = still working
+extern "C" int AurClipStripDone(int gen)
+{
+    if (gen <= 0) return -1;
+    if (gen != g_aurStripGen) return -1;
+    if (g_aurStripOk == gen) return 1;
+    if (g_aurStripOk == -gen) return -1;
+    return 0;
+}

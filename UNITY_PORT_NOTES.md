@@ -501,6 +501,20 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   read/write the layer's `sourceOffset` (`AurReplApply`: clamp, ScrubVideo for a live frame). Reopening from
   the layer menu pushes one undo step.
 
+- Pick the part, CapCut-style panel (`AurReplShow` and `AurPick*` in `Assembly-CSharp__1.cpp`): a filmstrip of the
+  new clip (`AurClipStrip` in AurPhone.mm: 10 frames in 3:5 cells, one JPEG made on a background queue, loaded with
+  `ReadThumb` once `AurClipStripDone`), a gold box around the part that plays (dimmed outside), a white playhead in
+  it, a Play/Pause button (AurIcon "play"/"pause") that loops the part, a playhead bar, -/+ 1 frame and Done.
+  App colours from AurFX.uss (#0d0d0d, #262626, #343434, #3b8eea, #d9a441, #ededed, #a0a0a0, #6e6e6e).
+- Elements are built in C++ with inline styles (`AurStBox/Bg/Border/Flex/Margin/Pad/Text/Clip/Img`, extern "C" in
+  `UnityEngine.UIElementsModule__10.cpp`; -1e9 = leave a length alone). They ignore picking: touches come from the
+  controller's drag router, which listens on the root's trickle-down phase (`BindDragRouting` b__815_0..3 in
+  `Assembly-CSharp__1d.cpp` call `AurPickDown/Move/Up` first and stop the event), so no ScrollView ever sees a touch
+  that starts on the strip, bar or buttons and the page can't scroll.
+- Strip: a touch on the white line (box at least 44 px wide) drags the playhead; anywhere else drags the box
+  (relative); a tap without a drag centres the box there. Scrubbing pauses playback. `AurPickTick` (from
+  `AurExportWatch`, every frame) loops playback inside the layer, loads the strip, and ends the session when the
+  sheet closes (`sheetGen` changed), the layer is gone or an export starts.
 ## Crash + memory log (AurCrashLog.mm, new; added to the Xcode project with -fobjc-arc)
 - Ring of the last 80 actions ("crumbs"); every 2 s a background timer writes Documents/CrashLogs/state.txt
   (memory footprint + peak, video players, layers, playing/exporting, main-thread freeze time, crumbs).

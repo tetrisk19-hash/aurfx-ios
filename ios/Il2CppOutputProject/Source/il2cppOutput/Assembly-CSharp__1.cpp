@@ -21852,8 +21852,10 @@ void AurExportPending(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*
 	g_aurResumeAt = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL) + 3.0f;   // let the project's clips load
 	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Opening the project\xE2\x80\xA6 the export carries on in a moment"), NULL);
 }
+inline void AurPickTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c);   // Pick the part (below)
 void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
+	AurPickTick(c);   // Pick the part panel
 	{
 		static bool s_offered = false;
 		float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
@@ -22624,29 +22626,341 @@ extern "C" String_t* AurReplFmt(float v)
 	if (m > 0) snprintf(b, sizeof b, "%d:%05.2f", m, sec); else snprintf(b, sizeof b, "%.2f s", v);
 	return AurJS(b);
 }
+// ---- Pick the part (like CapCut): the new clip as a filmstrip, a gold box around the part that plays,
+// a playhead inside it that can be dragged (or set with the bar below), Play loops the part.
+// The strip, bar and buttons are plain elements; their touches come from the controller's drag router
+// (AurPickDown/Move/Up, Assembly-CSharp__1d.cpp), which sees them before any ScrollView, so the page never scrolls.
+extern "C" int AurClipStrip(const char* url, int n, int th, const char* outPath);   // AurPhone.mm
+extern "C" int AurClipStripDone(int gen);
+extern "C" void AurStBox(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, int abs, float l, float t, float r, float b, float w, float h, int pct);   // UIElementsModule__10
+extern "C" void AurStBg(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, uint32_t rgba);
+extern "C" void AurStBorder(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, float w, uint32_t rgba, float radius);
+extern "C" void AurStFlex(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, int dir, int justify, int align, float grow, float shrink);
+extern "C" void AurStMargin(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, float t, float r, float b, float l);
+extern "C" void AurStPad(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, float t, float r, float b, float l);
+extern "C" void AurStText(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, float size, uint32_t rgba, int bold, int align);
+extern "C" void AurStClip(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e);
+extern "C" void AurStImg(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* t);
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void TextElement_set_text_m627742F8A34385E649A80A8D513348300AC6CDE9 (TextElement_tD56C5044CCC5552285DC8A9950CC60448C80FEE0* __this, String_t* ___0_value, const RuntimeMethod* method);
+#define AUR_KEEP (-1e9f)
+// app colours (AurFX.uss)
+#define AUR_C_BG     0x0d0d0dffu
+#define AUR_C_BTN    0x262626ffu
+#define AUR_C_LINE   0x343434ffu
+#define AUR_C_BLUE   0x3b8eeaffu
+#define AUR_C_GOLD   0xd9a441ffu
+#define AUR_C_TEXT   0xedededffu
+#define AUR_C_SUB    0xa0a0a0ffu
+#define AUR_C_DIM    0x6e6e6effu
+struct AurPickUI
+{
+	void* hRoot; void* hTex;
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115 *root, *strip, *dimL, *dimR, *box, *line, *bar, *fill, *knob, *play, *prev, *next, *done;
+	Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70 *info, *len, *start, *frame;
+	AurIcon_t6D21DC86DAD4EC8272A1D745D8C8BC478B5636EC* icon;
+	int gen;              // filmstrip request (AurClipStrip)
+	int sheetGen;         // the controller's sheetGen while this sheet is up (it changes when the sheet closes)
+	float ph;             // playhead, source seconds into the part (0..span)
+	bool playing, iconPlay;
+	int dragId, dragKind; // 1 box, 2 playhead on the strip, 3 playhead bar, 10..12 buttons (prev, next, done), 13 play
+	float dragX0, dragOff0, lastX, lastY;
+	char shown[160];      // last label texts, so they're only set when they change
+};
+inline AurPickUI g_aurPick = { 0 };
+inline VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* AurPickEl(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* parent)
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115_il2cpp_TypeInfo_var);
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e = (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)il2cpp_codegen_object_new(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115_il2cpp_TypeInfo_var);
+	VisualElement__ctor_m4C59A7BA0CE74223A61F07C39A60071DD0207E2D(e, NULL);
+	VisualElement_set_pickingMode_m4B12358A0C59640E752A2BB5B3E6F5C76CB9ACD0(e, 1, NULL);   // PickingMode.Ignore: touches go by position (AurPickDown)
+	if (parent != NULL) VisualElement_Add_mE2571CCB23C09103F8732EEC73833683F7236A7F(parent, e, NULL);
+	return e;
+}
+inline Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* AurPickLabel(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* parent, const char* text, float size, uint32_t col, int bold, int align)
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70_il2cpp_TypeInfo_var);
+	Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* lb = (Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70*)il2cpp_codegen_object_new(Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70_il2cpp_TypeInfo_var);
+	Label__ctor_m83EBFB8426823A52FD005780264806926C731009(lb, AurJS(text), NULL);
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e = (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)lb;
+	VisualElement_set_pickingMode_m4B12358A0C59640E752A2BB5B3E6F5C76CB9ACD0(e, 1, NULL);
+	AurStText(e, size, col, bold, align);
+	AurStPad(e, 0, 0, 0, 0);
+	if (parent != NULL) VisualElement_Add_mE2571CCB23C09103F8732EEC73833683F7236A7F(parent, e, NULL);
+	return lb;
+}
+inline void AurPickSetText(Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* lb, const char* t)
+{
+	if (lb != NULL) TextElement_set_text_m627742F8A34385E649A80A8D513348300AC6CDE9((TextElement_tD56C5044CCC5552285DC8A9950CC60448C80FEE0*)lb, AurJS(t), NULL);
+}
+inline VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* AurPickBtn(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* parent, const char* text, bool primary, float marginL)
+{
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* b = AurPickEl(parent);
+	AurStFlex(b, 0, 1, 2, 1.0f, 1.0f);
+	AurStBox(b, 0, AUR_KEEP, AUR_KEEP, AUR_KEEP, AUR_KEEP, AUR_KEEP, 42.0f, 0);
+	AurStMargin(b, 0, 0, 0, marginL);
+	AurStBg(b, primary ? AUR_C_BLUE : AUR_C_BTN);
+	AurStBorder(b, 1.0f, primary ? AUR_C_BLUE : AUR_C_LINE, 10.0f);
+	AurPickLabel(b, text, 14.0f, primary ? 0xffffffffu : AUR_C_TEXT, primary ? 1 : 0, 4);
+	return b;
+}
+inline bool AurPickIn(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, float x, float y, float pad)
+{
+	if (e == NULL) return false;
+	Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D r = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(e, NULL);
+	if (!(r.___m_Width > 0.0f) || !(r.___m_Height > 0.0f)) return false;
+	return x >= r.___m_XMin - pad && x <= r.___m_XMin + r.___m_Width + pad && y >= r.___m_YMin - pad && y <= r.___m_YMin + r.___m_Height + pad;
+}
+inline void AurPickEnd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	AurPickUI& g = g_aurPick;
+	if (g.playing && c != NULL && c->___timeline != NULL && c->___timeline->___playing) AurFXController_SetPlaying_mB7F920E553A52C639F7D864AF8E38DEBAEEDE0DB(c, (bool)0, NULL);
+	if (g.hTex)
+	{
+		Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C* t = (Object_tC12DECB6760A7F2CBF65D9DCF18D044C2D97152C*)il2cpp_gchandle_get_target(g.hTex);
+		if (t != NULL) Object_Destroy_mE97D0A766419A81296E8D4E5C23D01D3FE91ACBB(t, NULL);
+		il2cpp_gchandle_free(g.hTex);
+	}
+	if (g.hRoot) il2cpp_gchandle_free(g.hRoot);
+	memset(&g, 0, sizeof g);
+	g.dragId = -1;
+}
+inline bool AurPickOpen() { return g_aurPick.hRoot != NULL && g_aurPick.root != NULL; }
+inline float AurPickFps(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c) { float f = c->___timeline->___fps; return f >= 1.0f ? f : 30.0f; }
+inline float AurPickSpeed(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	float sp = AurFXController_Speed_m21AFFB066595AB54F20F6FCD563C8C445912736F(c, l, NULL);
+	return sp > 0.01f ? sp / 100.0f : 1.0f;
+}
+// the clip length the strip shows (the layer's part if the length couldn't be read)
+inline float AurPickLen(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	float span = AurReplSpan(c, l);
+	return g_aurReplLen > span ? g_aurReplLen : (span > 0.0f ? span : 1.0f);
+}
+// moves the comp to the playhead and shows that frame of the new clip at once
+inline void AurPickShowFrame(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	float fps = AurPickFps(c), sp = AurPickSpeed(c, l);
+	float t = l->___inPoint + g_aurPick.ph / sp;
+	float last = l->___outPoint - 0.5f / fps;
+	if (t > last) t = last;
+	if (t < l->___inPoint) t = l->___inPoint;
+	AurFXController_SeekTo_mE7FDC9C48B1EFC2950C0FFF1902F758B29E21764(c, t, NULL);
+	TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293* tr = NULL;
+	if (c->___layerRemap != NULL && Dictionary_2_TryGetValue_mAA5F32F75AEF4F5A34762A5F5DE671109D868B6F(c->___layerRemap, l, &tr, AUR_RMV(Dictionary_2_TryGetValue_mAA5F32F75AEF4F5A34762A5F5DE671109D868B6F_RuntimeMethod_var)) && tr != NULL)
+		AurFXController_ScrubVideo_m71B497D938FBF63AB4EB11334C271D660E31964F(c, l, tr, NULL);
+	c->___timelineDirty = (bool)1;
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+}
+inline void AurPickFmtT(char* b, size_t n, float v)
+{
+	int m = (int)(v / 60.0f); float sec = v - 60.0f * (float)m;
+	if (m > 0) snprintf(b, n, "%d:%05.2f", m, sec); else snprintf(b, n, "%.2f s", v);
+}
+// box, dims, playhead line, bar and labels from the layer's sourceOffset and g.ph
+inline void AurPickDraw(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	AurPickUI& g = g_aurPick;
+	float len = AurPickLen(c, l), span = AurReplSpan(c, l), off = l->___sourceOffset;
+	if (span > len) span = len;
+	float a = 100.0f * off / len, w = 100.0f * span / len;
+	if (a < 0.0f) a = 0.0f; if (a + w > 100.0f) a = 100.0f - w; if (a < 0.0f) a = 0.0f;
+	float ph = g.ph; if (ph < 0.0f) ph = 0.0f; if (ph > span) ph = span;
+	float lp = a + (span > 0.0f ? w * ph / span : 0.0f);
+	AurStBox(g.dimL, 1, 0.0f, 0.0f, AUR_KEEP, 0.0f, a, AUR_KEEP, 1);
+	AurStBox(g.dimR, 1, a + w, 0.0f, 0.0f, 0.0f, AUR_KEEP, AUR_KEEP, 4);
+	AurStBox(g.box, 1, a, 0.0f, AUR_KEEP, 0.0f, w, AUR_KEEP, 1 | 4);
+	AurStBox(g.line, 1, lp, -2.0f, AUR_KEEP, -2.0f, 2.0f, AUR_KEEP, 4);
+	float bf = span > 0.0f ? 100.0f * ph / span : 0.0f;
+	AurStBox(g.fill, 1, 0.0f, 12.0f, AUR_KEEP, AUR_KEEP, bf, 4.0f, 1);
+	AurStBox(g.knob, 1, bf, 2.0f, AUR_KEEP, AUR_KEEP, 24.0f, 24.0f, 4);
+	// labels: only when the text changes (a set text re-lays out the label)
+	float fps = AurPickFps(c), sp = AurPickSpeed(c, l);
+	int total = (int)lroundf((l->___outPoint - l->___inPoint) * fps); if (total < 1) total = 1;
+	int fr = (int)floorf(ph / sp * fps + 0.001f) + 1; if (fr > total) fr = total; if (fr < 1) fr = 1;
+	char t0[32], t1[32], key[160], st[64], fl[48];
+	AurPickFmtT(t0, sizeof t0, off); AurPickFmtT(t1, sizeof t1, off + ph);
+	snprintf(st, sizeof st, "starts at %s", t0);
+	snprintf(fl, sizeof fl, "frame %d / %d", fr, total);
+	snprintf(key, sizeof key, "%s|%s|%d", st, fl, g.playing ? 1 : 0);
+	if (strcmp(key, g.shown) != 0)
+	{
+		snprintf(g.shown, sizeof g.shown, "%s", key);
+		AurPickSetText(g.start, st);
+		AurPickSetText(g.frame, fl);
+		char inf[96]; snprintf(inf, sizeof inf, "%s \xC2\xB7 %s in the clip", fl, t1);
+		AurPickSetText(g.info, inf);
+	}
+	if (g.icon != NULL && g.iconPlay == g.playing)
+	{
+		g.iconPlay = !g.playing;
+		AurIcon_SetKind_m1AB5C66C1550ADF6A721B403C82E35E2CE3876A3(g.icon, AurJS(g.playing ? "pause" : "play"), NULL);
+	}
+}
+// sets the part (clamped), keeps the playhead, shows the frame and redraws
+inline void AurPickSetOff(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float off)
+{
+	float maxOff = AurReplMax(c, l);
+	if (off > maxOff) off = maxOff;
+	if (off < 0.0f) off = 0.0f;
+	l->___sourceOffset = off;
+	AurPickShowFrame(c, l);
+	AurPickDraw(c, l);
+}
+inline void AurPickSetPh(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float ph)
+{
+	float span = AurReplSpan(c, l), f = AurPickSpeed(c, l) / AurPickFps(c);   // one comp frame, in source seconds
+	float maxPh = span - f; if (maxPh < 0.0f) maxPh = 0.0f;
+	if (ph > maxPh) ph = maxPh;
+	if (ph < 0.0f) ph = 0.0f;
+	g_aurPick.ph = ph;
+	AurPickShowFrame(c, l);
+	AurPickDraw(c, l);
+}
+inline void AurPickPlay(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, bool on)
+{
+	AurPickUI& g = g_aurPick;
+	if (on)
+	{
+		float f = AurPickSpeed(c, l) / AurPickFps(c);
+		if (g.ph >= AurReplSpan(c, l) - 1.5f * f) g.ph = 0.0f;   // at the end: from the start again
+		AurPickShowFrame(c, l);
+		g.playing = true;
+		if (!c->___timeline->___playing) AurFXController_SetPlaying_mB7F920E553A52C639F7D864AF8E38DEBAEEDE0DB(c, (bool)1, NULL);
+	}
+	else
+	{
+		g.playing = false;
+		if (c->___timeline->___playing) AurFXController_SetPlaying_mB7F920E553A52C639F7D864AF8E38DEBAEEDE0DB(c, (bool)0, NULL);
+		AurPickShowFrame(c, l);   // land on a whole frame
+	}
+	AurPickDraw(c, l);
+}
+inline AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* g_aurPickCtrl = NULL;
+// every frame (AurExportWatch): ends the session when the sheet closed, loops playback, loads the filmstrip
+inline void AurPickTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	AurPickUI& g = g_aurPick;
+	if (!AurPickOpen() || c == NULL) return;
+	if (VisualElement_get_panel_m44AEFA3041785E57641AA3F895D11215C841BED1(g.root, NULL) == NULL || c->___sheetGen != g.sheetGen || !AurReplLive(c) || c->___exporting) { AurPickEnd(c); return; }
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	if (g.gen > 0)
+	{
+		int st = AurClipStripDone(g.gen);
+		if (st != 0)
+		{
+			if (st > 0)
+			{
+				String_t* path = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(Application_get_persistentDataPath_mC58BD3E1A20732E0A536491DBCAE6505B1624399(NULL), AurJS("/aur_pick_strip.jpg"), NULL);
+				Texture2D_tE6505BC111DD8A424A9DBE8E05D7D09E11FFFCF4* tex = AurFXController_ReadThumb_mE24423E41E6DD2938E289FF1DD0BEF114E89D595(path, NULL);
+				if (tex != NULL)
+				{
+					g.hTex = il2cpp_gchandle_new((Il2CppObject*)tex, false);
+					AurStImg(g.strip, tex);
+				}
+			}
+			g.gen = 0;
+		}
+	}
+	if (g.playing)
+	{
+		if (!c->___timeline->___playing) { g.playing = false; AurPickDraw(c, l); return; }   // stopped elsewhere
+		float fps = AurPickFps(c), sp = AurPickSpeed(c, l), t = c->___timeline->___time;
+		if (t < l->___inPoint - 0.001f || t >= l->___outPoint - 0.5f / fps)
+		{
+			g.ph = 0.0f;
+			AurFXController_SeekTo_mE7FDC9C48B1EFC2950C0FFF1902F758B29E21764(c, l->___inPoint, NULL);   // loop the part
+		}
+		else g.ph = (t - l->___inPoint) * sp;
+		AurPickDraw(c, l);
+	}
+}
 inline void AurReplShow(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
 	if (!AurReplLive(c)) return;
-	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416_il2cpp_TypeInfo_var);
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&AurIcon_t6D21DC86DAD4EC8272A1D745D8C8BC478B5636EC_il2cpp_TypeInfo_var);
+	AurPickEnd(c);
+	g_aurPickCtrl = c;
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
-	float span = AurReplSpan(c, l), maxOff = AurReplMax(c, l);
-	char head[128];
-	if (g_aurReplLen > 0.0f) snprintf(head, sizeof head, "Plays %.2f s of the %.2f s clip \xC2\xB7 drag to choose where it starts", span, g_aurReplLen);
-	else snprintf(head, sizeof head, "Plays %.2f s of the clip", span);
-	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Pick the part"), (bool)0, AurJS(""), NULL);
-	AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS(head), NULL);
-	if (maxOff > 0.0f && c->___sheetBody != NULL)
+	float span = AurReplSpan(c, l), len = AurPickLen(c, l);
+	char sub[96], t0[32], t1[32];
+	AurPickFmtT(t0, sizeof t0, span); AurPickFmtT(t1, sizeof t1, g_aurReplLen > 0.0f ? g_aurReplLen : len);
+	if (AurReplMax(c, l) > 0.0f) snprintf(sub, sizeof sub, "plays %s of %s \xC2\xB7 drag the gold box", t0, t1);
+	else snprintf(sub, sizeof sub, g_aurReplLen > 0.0f ? "the clip is no longer than the layer, so it plays from the start" : "couldn't read the clip's length");
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Pick the part"), (bool)0, AurJS(sub), NULL);
+	if (c->___sheetBody == NULL) return;
+	AurPickUI& g = g_aurPick;
+	g.dragId = -1;
+	g.sheetGen = c->___sheetGen;
+	g.root = AurPickEl((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)c->___sheetBody);
+	g.hRoot = il2cpp_gchandle_new((Il2CppObject*)g.root, false);
+	AurStPad(g.root, 4.0f, 2.0f, 6.0f, 2.0f);
+	// where the playhead is
+	g.info = AurPickLabel(g.root, " ", 12.0f, AUR_C_SUB, 0, 3);
+	AurStMargin((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)g.info, 0, 0, 8.0f, 0);
+	// the footage strip
+	g.strip = AurPickEl(g.root);
+	AurStBox(g.strip, 0, AUR_KEEP, AUR_KEEP, AUR_KEEP, AUR_KEEP, AUR_KEEP, 60.0f, 0);
+	AurStBg(g.strip, AUR_C_BG);
+	AurStBorder(g.strip, 0.0f, 0x00000000u, 8.0f);
+	AurStClip(g.strip);
+	g.dimL = AurPickEl(g.strip); AurStBg(g.dimL, 0x000000b4u);
+	g.dimR = AurPickEl(g.strip); AurStBg(g.dimR, 0x000000b4u);
+	g.box = AurPickEl(g.strip); AurStBorder(g.box, 3.0f, AUR_C_GOLD, 6.0f);
+	g.line = AurPickEl(g.strip); AurStBg(g.line, 0xffffffffu); AurStMargin(g.line, 0, 0, 0, -1.0f);
+	// 0:00 ... starts at ... length
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* scale = AurPickEl(g.root);
+	AurStFlex(scale, 2, 3, 2, 0.0f, 0.0f);
+	AurStMargin(scale, 6.0f, 2.0f, 14.0f, 2.0f);
+	AurPickLabel(scale, "0:00", 11.0f, AUR_C_DIM, 0, 3);
+	g.start = AurPickLabel(scale, " ", 11.0f, AUR_C_GOLD, 0, 4);
+	g.len = AurPickLabel(scale, t1, 11.0f, AUR_C_DIM, 0, 5);
+	// play button + playhead bar
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* row = AurPickEl(g.root);
+	AurStFlex(row, 2, 0, 2, 0.0f, 0.0f);
+	AurStMargin(row, 0, 0, 14.0f, 0);
+	g.play = AurPickEl(row);
+	AurStBox(g.play, 0, AUR_KEEP, AUR_KEEP, AUR_KEEP, AUR_KEEP, 46.0f, 46.0f, 0);
+	AurStFlex(g.play, 0, 1, 2, 0.0f, 0.0f);
+	AurStBg(g.play, AUR_C_BLUE);
+	AurStBorder(g.play, 0.0f, 0x00000000u, 23.0f);
+	g.icon = (AurIcon_t6D21DC86DAD4EC8272A1D745D8C8BC478B5636EC*)il2cpp_codegen_object_new(AurIcon_t6D21DC86DAD4EC8272A1D745D8C8BC478B5636EC_il2cpp_TypeInfo_var);
+	AurIcon__ctor_mBE0C6CC77D7C77DF2F3D2F3884FC23E0D107B165(g.icon, AurJS("play"), NULL);
+	g.iconPlay = true;
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* ic = (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)g.icon;
+	VisualElement_set_pickingMode_m4B12358A0C59640E752A2BB5B3E6F5C76CB9ACD0(ic, 1, NULL);
+	AurStBox(ic, 0, AUR_KEEP, AUR_KEEP, AUR_KEEP, AUR_KEEP, 20.0f, 20.0f, 0);
+	AurStText(ic, 12.0f, 0xffffffffu, 0, 4);
+	VisualElement_Add_mE2571CCB23C09103F8732EEC73833683F7236A7F(g.play, ic, NULL);
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* col = AurPickEl(row);
+	AurStFlex(col, 0, 0, 4, 1.0f, 1.0f);
+	AurStMargin(col, 0, 0, 0, 14.0f);
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* cap = AurPickEl(col);
+	AurStFlex(cap, 2, 3, 2, 0.0f, 0.0f);
+	AurPickLabel(cap, "Playhead", 11.0f, AUR_C_SUB, 0, 3);
+	g.frame = AurPickLabel(cap, " ", 11.0f, AUR_C_TEXT, 0, 5);
+	g.bar = AurPickEl(col);
+	AurStBox(g.bar, 0, AUR_KEEP, AUR_KEEP, AUR_KEEP, AUR_KEEP, AUR_KEEP, 28.0f, 0);
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* track = AurPickEl(g.bar);
+	AurStBox(track, 1, 0.0f, 12.0f, 0.0f, AUR_KEEP, AUR_KEEP, 4.0f, 0);
+	AurStBg(track, AUR_C_LINE); AurStBorder(track, 0.0f, 0x00000000u, 2.0f);
+	g.fill = AurPickEl(g.bar); AurStBg(g.fill, AUR_C_BLUE); AurStBorder(g.fill, 0.0f, 0x00000000u, 2.0f);
+	g.knob = AurPickEl(g.bar); AurStBg(g.knob, AUR_C_TEXT); AurStBorder(g.knob, 0.0f, 0x00000000u, 12.0f); AurStMargin(g.knob, 0, 0, 0, -12.0f);
+	// frame steps + Done
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* btns = AurPickEl(g.root);
+	AurStFlex(btns, 2, 0, 2, 0.0f, 0.0f);
+	g.prev = AurPickBtn(btns, "- 1 frame", false, 0.0f);
+	g.next = AurPickBtn(btns, "+ 1 frame", false, 8.0f);
+	g.done = AurPickBtn(btns, "Done", true, 8.0f);
+	// start on the part's first frame, then ask for the filmstrip
+	g.ph = 0.0f;
 	{
-		if (g_aurReplPH) { il2cpp_gchandle_free(g_aurReplPH); g_aurReplPH = NULL; }
-		g_aurReplP = (EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416*)il2cpp_codegen_object_new(EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416_il2cpp_TypeInfo_var);
-		EffectParam__ctor_m333DF5A80E256AC6DBD27AE74EBC1091D6C78BED(g_aurReplP, AurJS("Start"), l->___sourceOffset, 0.0f, maxOff, NULL);
-		g_aurReplPH = il2cpp_gchandle_new((Il2CppObject*)g_aurReplP, false);
-		AurFXController_QSlider_m824B56721AF97A68D094E54C05ECF3AB5077FB19(c, (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)c->___sheetBody, AurJS("Starts at"), g_aurReplP, 0.0f, maxOff, NULL);
+		float t = c->___timeline->___time, sp = AurPickSpeed(c, l);
+		if (t >= l->___inPoint && t < l->___outPoint) g.ph = (t - l->___inPoint) * sp;
 	}
-	else AurFXController_SheetSection_mF4F859C474806751CE241F88A1641E5D74B9E3EC(c, AurJS(g_aurReplLen > 0.0f ? "The clip is no longer than the layer, so it plays from the start" : "Couldn't read the clip's length"), NULL);
-	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("1 frame earlier"), AurJS(""), AurMenuAction(c, "\x01LY", 3), (bool)0, (bool)0, (bool)0, NULL);
-	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("1 frame later"), AurJS(""), AurMenuAction(c, "\x01LY", 4), (bool)0, (bool)0, (bool)0, NULL);
-	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Done"), AurJS("reopen it from the layer menu: Pick the part"), AurMenuAction(c, "\x01LY", 99), (bool)0, (bool)0, (bool)0, NULL);
+	AurPickSetPh(c, l, g.ph);
+	String_t* path = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(Application_get_persistentDataPath_mC58BD3E1A20732E0A536491DBCAE6505B1624399(NULL), AurJS("/aur_pick_strip.jpg"), NULL);
+	g.gen = AurClipStrip(AurReplUtf8(l->___videoUrl).c_str(), 10, 120, AurReplUtf8(path).c_str());
 }
 inline void AurReplNudge(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int k)
 {
@@ -22657,6 +22971,99 @@ inline void AurReplNudge(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FA
 	else if (k == 4) off += 1.0f / fps;
 	AurReplApply(c, off);
 	AurReplShow(c);
+}
+// ---- touches (from the drag router, Assembly-CSharp__1d.cpp); true = ours, nothing else sees it
+extern "C" bool AurPickMove(int32_t id, float x, float y);
+extern "C" bool AurPickDown(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t id, float x, float y)
+{
+	AurPickUI& g = g_aurPick;
+	if (!AurPickOpen() || c == NULL || c != g_aurPickCtrl) return false;
+	if (VisualElement_get_panel_m44AEFA3041785E57641AA3F895D11215C841BED1(g.root, NULL) == NULL || c->___sheetGen != g.sheetGen || !AurReplLive(c)) return false;
+	if (g.dragId >= 0) return AurPickIn(g.root, x, y, 0.0f);   // a second finger on the panel: ignored
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	int kind = 0;
+	if (AurPickIn(g.strip, x, y, 6.0f))
+	{
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D lr = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(g.line, NULL);
+		float lx = lr.___m_XMin + lr.___m_Width * 0.5f;
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D br = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(g.box, NULL);
+		// on the white line: move the playhead; anywhere else: move the box. A box too narrow to hold a
+		// finger is always moved (its playhead is set with the bar below).
+		kind = (br.___m_Width >= 44.0f && fabsf(x - lx) <= 16.0f) ? 2 : 1;
+	}
+	else if (AurPickIn(g.bar, x, y, 8.0f)) kind = 3;
+	else if (AurPickIn(g.play, x, y, 4.0f)) kind = 13;
+	else if (AurPickIn(g.prev, x, y, 0.0f)) kind = 10;
+	else if (AurPickIn(g.next, x, y, 0.0f)) kind = 11;
+	else if (AurPickIn(g.done, x, y, 0.0f)) kind = 12;
+	if (kind == 0) return false;
+	g.dragId = id; g.dragKind = kind; g.dragX0 = x; g.lastX = x; g.lastY = y;
+	g.dragOff0 = l->___sourceOffset;
+	if (kind <= 3 && g.playing) AurPickPlay(c, l, false);   // scrubbing pauses
+	if (kind == 3) AurPickMove(id, x, y);                   // the bar jumps to the finger
+	else if (kind == 2) AurPickMove(id, x, y);
+	if (kind >= 10) AurStBorder(kind == 13 ? g.play : kind == 10 ? g.prev : kind == 11 ? g.next : g.done, kind == 13 ? 0.0f : 1.0f, AUR_C_TEXT, kind == 13 ? 23.0f : 10.0f);   // pressed look
+	return true;
+}
+extern "C" bool AurPickMove(int32_t id, float x, float y)
+{
+	AurPickUI& g = g_aurPick;
+	if (!AurPickOpen() || g.dragId < 0 || id != g.dragId) return false;
+	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c = g_aurPickCtrl;
+	if (c == NULL || !AurReplLive(c)) return true;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	g.lastX = x; g.lastY = y;
+	if (g.dragKind == 1 || g.dragKind == 2)
+	{
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D r = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(g.strip, NULL);
+		if (!(r.___m_Width > 1.0f)) return true;
+		float len = AurPickLen(c, l);
+		if (g.dragKind == 1) AurPickSetOff(c, l, g.dragOff0 + (x - g.dragX0) / r.___m_Width * len);
+		else AurPickSetPh(c, l, (x - r.___m_XMin) / r.___m_Width * len - l->___sourceOffset);
+	}
+	else if (g.dragKind == 3)
+	{
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D r = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(g.bar, NULL);
+		if (!(r.___m_Width > 1.0f)) return true;
+		float fr = (x - r.___m_XMin) / r.___m_Width;
+		AurPickSetPh(c, l, fr * AurReplSpan(c, l));
+	}
+	return true;
+}
+extern "C" bool AurPickUp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t id, bool cancel)
+{
+	AurPickUI& g = g_aurPick;
+	if (!AurPickOpen() || g.dragId < 0 || id != g.dragId) return false;
+	int kind = g.dragKind;
+	g.dragId = -1; g.dragKind = 0;
+	if (c == NULL || !AurReplLive(c)) return true;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	if (kind >= 10)
+	{
+		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* b = kind == 13 ? g.play : kind == 10 ? g.prev : kind == 11 ? g.next : g.done;
+		if (kind == 13) AurStBorder(b, 0.0f, 0x00000000u, 23.0f);
+		else AurStBorder(b, 1.0f, kind == 12 ? AUR_C_BLUE : AUR_C_LINE, 10.0f);
+		if (cancel || !AurPickIn(b, g.lastX, g.lastY, 12.0f)) return true;   // slid off the button: no tap
+		float f = AurPickSpeed(c, l) / AurPickFps(c);
+		if (kind == 13) AurPickPlay(c, l, !g.playing);
+		else if (kind == 10) { if (g.playing) AurPickPlay(c, l, false); AurPickSetPh(c, l, g.ph - f); }
+		else if (kind == 11) { if (g.playing) AurPickPlay(c, l, false); AurPickSetPh(c, l, g.ph + f); }
+		else
+		{
+			if (g.playing) AurPickPlay(c, l, false);
+			AurPickEnd(c);
+			AurFXController_CloseSheet_mF36E5CC761FF86E7170073792A934B8C37342D30(c, NULL);
+		}
+		return true;
+	}
+	if (kind == 1 && fabsf(g.lastX - g.dragX0) < 4.0f)
+	{
+		// a tap on the footage (no drag): put the box's middle there
+		Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D r = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(g.strip, NULL);
+		if (r.___m_Width > 1.0f) AurPickSetOff(c, l, (g.lastX - r.___m_XMin) / r.___m_Width * AurPickLen(c, l) - AurReplSpan(c, l) * 0.5f);
+	}
+	c->___inspectorDirty = (bool)1;
+	return true;
 }
 // called at the start of WebPick: a pick that isn't ours drops a stale Replace request
 extern "C" void AurReplWebPick(void) { if (!g_aurReplArm) AurReplSet(NULL); g_aurReplArm = false; }

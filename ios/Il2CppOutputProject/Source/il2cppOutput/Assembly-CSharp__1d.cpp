@@ -51025,8 +51025,19 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D
 	}
 }
 // Method Definition Index: 29399
+// AuraFX: Pick the part (Assembly-CSharp__1.cpp) takes touches on its footage strip, playhead bar and buttons
+// before anything else sees them (this router listens on the trickle-down phase), so the page never scrolls.
+extern "C" bool AurPickDown(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t id, float x, float y);
+extern "C" bool AurPickMove(int32_t id, float x, float y);
+extern "C" bool AurPickUp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t id, bool cancel);
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindDragRoutingU3Eb__815_0_mDBF34D8CE08507AD0A7F35C08ED6B8A0800E16E8 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerDownEvent_tABAAD1BACBB98156D6BCCED51E11883EAFE03A51* ___0_e, const RuntimeMethod* method) 
 {
+	if (___0_e != NULL)
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 aurP = PointerEventBase_1_get_position_m62A6C6E4573AD8DEA94462498F258D10792B8E86_inline((PointerEventBase_1_t7591EB7533D2DA4AE63C7E535343F090911843C9*)___0_e, NULL);
+		int32_t aurId = PointerEventBase_1_get_pointerId_m2666488A68716BD85D3277905899BDE7CF3826C8_inline((PointerEventBase_1_t7591EB7533D2DA4AE63C7E535343F090911843C9*)___0_e, NULL);
+		if (AurPickDown(__this, aurId, aurP.___x, aurP.___y)) { EventBase_StopPropagation_mEFC7E5AB7164157065FF19064A6ADCBB0D8AF6FB((EventBase_tD7F89B936EB8074AE31E7B15976C072277371F7C*)___0_e, NULL); return; }
+	}
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{
@@ -51573,6 +51584,12 @@ IL_0279:
 // Method Definition Index: 29400
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindDragRoutingU3Eb__815_1_m4D248F30AE13905EE560682D4ADFD341490379BA (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerMoveEvent_t2C1E2E20A07034638F48C3EB94B8520549D770C3* ___0_e, const RuntimeMethod* method) 
 {
+	if (___0_e != NULL)
+	{
+		Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2 aurP = PointerEventBase_1_get_position_m9DB69A881411E7B016A3C2AE10DD81D1FDDB7AD7_inline((PointerEventBase_1_tED9D60928194E4D1F6C5F9C95D258E9102815B4B*)___0_e, NULL);
+		int32_t aurId = PointerEventBase_1_get_pointerId_mD0FD52357DFDC016B39149C06C87B3FA2F786783_inline((PointerEventBase_1_tED9D60928194E4D1F6C5F9C95D258E9102815B4B*)___0_e, NULL);
+		if (AurPickMove(aurId, aurP.___x, aurP.___y)) { EventBase_StopPropagation_mEFC7E5AB7164157065FF19064A6ADCBB0D8AF6FB((EventBase_tD7F89B936EB8074AE31E7B15976C072277371F7C*)___0_e, NULL); return; }
+	}
 	AurPinTick();   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -51874,6 +51891,11 @@ IL_011b:
 // Method Definition Index: 29401
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindDragRoutingU3Eb__815_2_m3FE41F995C49B05E7BBA8736875D52A117B56705 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerUpEvent_tCE779E8B94675B6A2758B82F6A84771CB26913D9* ___0_e, const RuntimeMethod* method) 
 {
+	if (___0_e != NULL && AurPickUp(__this, PointerEventBase_1_get_pointerId_m494A184CC32780C69FAE61D8361DE5F4A53FF2C6_inline((PointerEventBase_1_t2DFB78320E5810F8163F6CF5D3C5537CF40B2496*)___0_e, NULL), false))
+	{
+		EventBase_StopPropagation_mEFC7E5AB7164157065FF19064A6ADCBB0D8AF6FB((EventBase_tD7F89B936EB8074AE31E7B15976C072277371F7C*)___0_e, NULL);
+		return;
+	}
 	AurPinEnd();   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
@@ -52033,6 +52055,11 @@ IL_009f:
 // Method Definition Index: 29402
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindDragRoutingU3Eb__815_3_m485F0AA1403D3BFC36B879769AA704A542DD9DCD (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerCancelEvent_t566D42065C3B376AD49A44A406AFE929A6CFEE51* ___0_e, const RuntimeMethod* method) 
 {
+	if (___0_e != NULL && AurPickUp(__this, PointerEventBase_1_get_pointerId_m10A301E89D623BE4E099DC7CE768AE0D12ADF5B4_inline((PointerEventBase_1_tE5B00823964EF715DC1ED310DB3F91B16D40D7C7*)___0_e, NULL), true))
+	{
+		EventBase_StopPropagation_mEFC7E5AB7164157065FF19064A6ADCBB0D8AF6FB((EventBase_tD7F89B936EB8074AE31E7B15976C072277371F7C*)___0_e, NULL);
+		return;
+	}
 	AurPinEnd();   // AurFX
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
