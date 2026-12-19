@@ -21541,6 +21541,7 @@ inline void AurLToast(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*
 // AurFX Auto Twitch / Auto Aesthetic (layer menu). Puts the user's own presets on each clip:
 //   Twitch:    "all in one twitch edit main zoom in" / "... zoom out"
 //   Aesthetic: "Creed twixtor main" + "Creed Zoom in 2" / "Creed Zoom Out 2"
+// Each preset is stretched to the whole clip, except shake effects, which keep their own timing.
 // Zoom direction alternates clip by clip (in, out, in...). The zoom's effects get the tag "aurz:<T|A><I|O>"
 // (twixtor of Aesthetic: "aurx:A") so Flip zoom can swap one clip's direction and a re-run replaces them.
 inline bool AurAutoEq(String_t* s, const char* t)
@@ -21600,7 +21601,51 @@ static void AurAutoRemove(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, bo
 		if (AurAutoTag(e, &z) && (z || !zoomOnly)) EffectStack_Remove_m2964382C94AD3C8B95BA49397629DB70B21936DC(l->___stack, e, NULL);
 	}
 }
-// puts one preset on the clip from its start, squeezed if it's longer than the clip; tags the effects it added
+// the new effects' keyframes, stretched or squeezed so the preset runs from the clip's start to its end.
+// Shakes keep their own timing (Twitch's S_Shake etc.).
+inline bool AurAutoIsShake(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* e)
+{
+	String_t* s = e != NULL ? e->___effectName : NULL;
+	if (s == NULL) return false;
+	const Il2CppChar* ch = &s->____firstChar;
+	for (int i = 0; i + 5 <= s->____stringLength; i++)
+	{
+		const char* w = "shake"; int k = 0;
+		for (; k < 5; k++) { Il2CppChar a = ch[i + k]; if (a >= 'A' && a <= 'Z') a += 32; if (a != (Il2CppChar)w[k]) break; }
+		if (k == 5) return true;
+	}
+	return false;
+}
+template <typename T, typename L> inline T* AurAutoItem(L* list, int i)
+{
+	return (list != NULL && list->____items != NULL && i >= 0 && i < list->____size) ? *(T**)il2cpp_array_addr_with_size((RuntimeArray*)list->____items, sizeof(void*), (il2cpp_array_size_t)i) : NULL;
+}
+static void AurAutoFit(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331** fx, int n, float t0, float t1)
+{
+	float end = t0;
+	for (int pass = 0; pass < 2; pass++)
+	{
+		float f = pass == 0 ? 1.0f : (t1 - t0) / (end - t0);
+		if (pass == 1 && (end - t0 < 0.02f || t1 - t0 < 0.05f)) return;
+		for (int i = 0; i < n; i++)
+		{
+			if (fx[i] == NULL || AurAutoIsShake(fx[i]) || fx[i]->___parameters == NULL) continue;
+			for (int j = 0; j < fx[i]->___parameters->____size; j++)
+			{
+				EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p = AurAutoItem<EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416>(fx[i]->___parameters, j);
+				if (p == NULL || p->___keys == NULL || p->___keys->____size < 2) continue;
+				for (int k = 0; k < p->___keys->____size; k++)
+				{
+					Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* key = AurAutoItem<Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716>(p->___keys, k);
+					if (key == NULL) continue;
+					if (pass == 0) { if (key->___time > end) end = key->___time; }
+					else key->___time = t0 + (key->___time - t0) * f;
+				}
+			}
+		}
+	}
+}
+// puts one preset on the clip from its start, fitted to the clip's length (shakes excepted); tags the effects it added
 static bool AurAutoApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, const char* name, const char* tag)
 {
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_tA348003A3C1CEFB3096E9D2A0BC7F1AC8EC4F710_il2cpp_TypeInfo_var);
@@ -21611,21 +21656,22 @@ static bool AurAutoApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FA
 	List_1_t29854A4C0EA60FCC590D8F5FE63570AF13CE56FC* fx = AurAutoFx(l);
 	Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* before[256]; int nb = 0;
 	if (fx != NULL) for (int i = 0; i < fx->____size && nb < 256; i++) before[nb++] = AurAutoFxAt(fx, i);
-	float len = l->___outPoint - l->___inPoint;
-	float span = AurFXController_AeSpan_m2BC86C1E0EC2FE8831FECD244264E501463C2429(d, NULL);
-	float stretch = (span > 0.01f && len > 0.05f && span > len) ? len / span : 1.0f;
-	AurFXController_ApplyAeNow_m7D74E70D901DAAF6D5243907FEA112EBEC2CC9B0(c, l, pr, d, (bool)0, l->___inPoint, stretch, NULL);
+	AurFXController_ApplyAeNow_m7D74E70D901DAAF6D5243907FEA112EBEC2CC9B0(c, l, pr, d, (bool)0, l->___inPoint, 1.0f, NULL);
 	fx = AurAutoFx(l);
-	if (fx != NULL && tag != NULL)
-		for (int i = 0; i < fx->____size; i++)
+	Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* added[64]; int na = 0;
+	if (fx != NULL)
+		for (int i = 0; i < fx->____size && na < 64; i++)
 		{
 			Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* e = AurAutoFxAt(fx, i);
 			bool old = false;
 			for (int j = 0; j < nb && !old; j++) old = before[j] == e;
 			if (e == NULL || old) continue;
+			added[na++] = e;
+			if (tag == NULL) continue;
 			e->___tag = AurJS(tag);
 			Il2CppCodeGenWriteBarrier((void**)(&e->___tag), (void*)e->___tag);
 		}
+	AurAutoFit(added, na, l->___inPoint, l->___outPoint);
 	return true;
 }
 static const char* AurAutoZoomName(int style, int dir)

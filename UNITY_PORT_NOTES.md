@@ -541,7 +541,7 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 
 ## Auto Twitch / Auto Aesthetic (layer menu)
 - `AurAutoRun/AurAutoFlip/AurAutoSheet` in `Assembly-CSharp__1.cpp` (after `AurLToast`); layer ops W/Z (sheet), w/z (run, idx -1 = all clips), F (flip).
-- Twitch: "all in one twitch edit main zoom in/out". Aesthetic: "Creed twixtor main" + "Creed Zoom in 2"/"Creed Zoom Out 2". Applied via `ApplyAeNow` at the clip's inPoint, squeezed if longer than the clip.
+- Twitch: "all in one twitch edit main zoom in/out". Aesthetic: "Creed twixtor main" + "Creed Zoom in 2"/"Creed Zoom Out 2". Applied via `ApplyAeNow` at the clip's inPoint, then `AurAutoFit` stretches every new keyframe so the preset spans the whole clip (effects named *Shake* keep their timing).
 - Zoom alternates in/out in timeline order. Added effects are tagged `aurz:<T|A><I|O>` (twixtor `aurx:A`) so Flip zoom swaps one clip and a re-run replaces them. One undo per run (`g_aurUndoMute`).
 - Menu items live in the inline `AurLayerMenuItems` (identical in __1/__1b/__1c/__1d).
 - Depth-based zoom direction was tested (MiDaS, Depth Anything V2) and dropped: unreliable on animation.
