@@ -511,8 +511,12 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   controller's drag router, which listens on the root's trickle-down phase (`BindDragRouting` b__815_0..3 in
   `Assembly-CSharp__1d.cpp` call `AurPickDown/Move/Up` first and stop the event), so no ScrollView ever sees a touch
   that starts on the strip, bar or buttons and the page can't scroll.
-- Strip: a touch on the white line (box at least 44 px wide) drags the playhead; anywhere else drags the box
-  (relative); a tap without a drag centres the box there. Scrubbing pauses playback. `AurPickTick` (from
+- Strip: a touch on the white line (box at least 44 px wide) drags the playhead; a touch on the gold box (grab
+  area at least 36 px) drags it; a touch elsewhere pans a zoomed strip; taps do nothing. Two fingers on the strip
+  pinch-zoom it (`AurPickView`: `vs`/`vl`, from the whole clip down to 1.25x the part or 12 frames; the time under
+  the fingers stays put). The picture is an inner `film` element placed by its own range (`filmT0`/`filmL`), so it
+  stretches while zooming; 0.3 s after the view settles `AurClipStrip(..., t0, t1)` makes a new one for the view
+  plus half a view each side (10-30 cells). -/+ 1 frame move the box one comp frame; the view follows the box. Scrubbing pauses playback. `AurPickTick` (from
   `AurExportWatch`, every frame) loops playback inside the layer, loads the strip, and ends the session when the
   sheet closes (`sheetGen` changed), the layer is gone or an export starts.
 ## Crash + memory log (AurCrashLog.mm, new; added to the Xcode project with -fobjc-arc)

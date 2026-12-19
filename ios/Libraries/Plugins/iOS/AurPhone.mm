@@ -2263,11 +2263,11 @@ extern "C" double AurClipDuration(const char* url)
     }
 }
 
-// AuraFX: Pick the part filmstrip. Makes n frames of a clip side by side in one JPEG (each th px tall,
+// AuraFX: Pick the part filmstrip. Makes n frames of a clip (from t0 to t1 s) side by side in one JPEG (each th px tall,
 // 3:5 cells), on a background queue; AurClipStripDone(gen) says when it's there.
 static volatile int g_aurStripGen = 0;   // the newest request
 static volatile int g_aurStripOk = 0;    // gen of the newest finished request (negative = it failed)
-extern "C" int AurClipStrip(const char* url, int n, int th, const char* outPath)
+extern "C" int AurClipStrip(const char* url, int n, int th, const char* outPath, double t0, double t1)
 {
     if (url == NULL || !*url || outPath == NULL || n < 1 || th < 8) return 0;
     int gen = ++g_aurStripGen;
@@ -2282,14 +2282,19 @@ extern "C" int AurClipStrip(const char* url, int n, int th, const char* outPath)
             AVURLAsset* a = [AVURLAsset URLAssetWithURL:u options:nil];
             double dur = CMTimeGetSeconds(a.duration);
             AVAssetTrack* tr = [a tracksWithMediaType:AVMediaTypeVideo].firstObject;
-            if (tr != nil && isfinite(dur) && dur > 0.0)
+            // the range to show (the panel's zoomed view); the whole clip if it's empty
+            double a0 = t0, a1 = t1;
+            if (!(a1 > a0) || !isfinite(a0) || !isfinite(a1)) { a0 = 0.0; a1 = dur; }
+            if (a0 < 0.0) a0 = 0.0;
+            if (isfinite(dur) && a1 > dur) a1 = dur;
+            if (tr != nil && isfinite(dur) && dur > 0.0 && a1 > a0)
             {
                 // cells are 3:5 (about what each one gets on the panel's strip); frames are cropped to fill them
                 int tw = (int)lround(th * 0.6); if (tw < 8) tw = 8;
                 AVAssetImageGenerator* g = [AVAssetImageGenerator assetImageGeneratorWithAsset:a];
                 g.appliesPreferredTrackTransform = YES;
                 g.maximumSize = CGSizeMake(th * 2, th * 2);
-                CMTime tol = CMTimeMakeWithSeconds(dur / (n * 2.0), 600);
+                CMTime tol = CMTimeMakeWithSeconds((a1 - a0) / (n * 2.0), 600);
                 g.requestedTimeToleranceBefore = tol; g.requestedTimeToleranceAfter = tol;
                 CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
                 CGContextRef ctx = CGBitmapContextCreate(NULL, tw * n, th, 8, 0, cs, kCGImageAlphaNoneSkipLast);
@@ -2303,7 +2308,7 @@ extern "C" int AurClipStrip(const char* url, int n, int th, const char* outPath)
                     for (int i = 0; i < n; i++)
                     {
                         if (gen != g_aurStripGen) break;   // a newer clip was asked for
-                        double t = dur * (i + 0.5) / n;
+                        double t = a0 + (a1 - a0) * (i + 0.5) / n;
                         CGImageRef im = [g copyCGImageAtTime:CMTimeMakeWithSeconds(t, 600) actualTime:NULL error:nil];
                         if (im == NULL) continue;
                         // fill the cell (crop the long side), like a timeline thumbnail
