@@ -21306,6 +21306,7 @@ inline bool AurLCopy(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* 
 	return true;
 }
 void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx);
+int AurAutoZoomKind(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l);   // AurFX Auto Twitch/Aesthetic, Assembly-CSharp__1.cpp
 inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int idx)
 {
 	if (c == NULL || c->___comp == NULL) return;
@@ -21327,6 +21328,14 @@ inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 	{
 		int fb = AurFrameBlendMode(c, l);
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper(fb == 0 ? "Frame Blending: Off" : (fb == 1 ? "Frame Blending: Frame Mix" : "Frame Blending: Pixel Motion")), il2cpp_codegen_string_new_wrapper("smooth slow motion \xC2\xB7 tap: Off \xE2\x86\x92 Frame Mix \xE2\x86\x92 Pixel Motion"), AurMenuAction(c, "\x01LB", idx), (bool)(fb != 0), (bool)0, (bool)0, NULL);
+	}
+	if (AurJMedia(l))
+	{
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Auto Twitch"), il2cpp_codegen_string_new_wrapper("all in one twitch preset, zoom in / out"), AurMenuAction(c, "\x01LW", idx), (bool)0, (bool)0, (bool)0, NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Auto Aesthetic"), il2cpp_codegen_string_new_wrapper("Creed twixtor + Creed zoom in / out"), AurMenuAction(c, "\x01LZ", idx), (bool)0, (bool)0, (bool)0, NULL);
+		int az = AurAutoZoomKind(l);
+		if (az != 0)
+			AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper((az & 255) == 'I' ? "Flip zoom: now zoom in" : "Flip zoom: now zoom out"), il2cpp_codegen_string_new_wrapper((az & 255) == 'I' ? "tap to switch to zoom out" : "tap to switch to zoom in"), AurMenuAction(c, "\x01LF", idx), (bool)0, (bool)0, (bool)0, NULL);
 	}
 	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Transitions on cuts & beats"), il2cpp_codegen_string_new_wrapper(l != NULL && l->___isAdjustment ? "put this layer, or a preset, on every cut or beat" : "flash, whip, zoom, shake... on every cut or beat"), AurMenuAction(c, "\x01Lt", idx), (bool)0, (bool)0, (bool)0, NULL);
 }

@@ -21538,6 +21538,178 @@ inline void AurLToast(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*
 	buf[n] = 0;
 	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper(buf), NULL);
 }
+// AurFX Auto Twitch / Auto Aesthetic (layer menu). Puts the user's own presets on each clip:
+//   Twitch:    "all in one twitch edit main zoom in" / "... zoom out"
+//   Aesthetic: "Creed twixtor main" + "Creed Zoom in 2" / "Creed Zoom Out 2"
+// Zoom direction alternates clip by clip (in, out, in...). The zoom's effects get the tag "aurz:<T|A><I|O>"
+// (twixtor of Aesthetic: "aurx:A") so Flip zoom can swap one clip's direction and a re-run replaces them.
+inline bool AurAutoEq(String_t* s, const char* t)
+{
+	if (s == NULL) return false;
+	int n = (int)strlen(t);
+	if (s->____stringLength != n) return false;
+	const Il2CppChar* ch = &s->____firstChar;
+	for (int i = 0; i < n; i++) { Il2CppChar a = ch[i]; char b = t[i]; if (a >= 'A' && a <= 'Z') a += 32; if (b >= 'A' && b <= 'Z') b += 32; if (a == (Il2CppChar)(unsigned char)b) continue; return false; }
+	return true;
+}
+static AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* AurAutoPreset(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* name)
+{
+	List_1_tFCBDF48F63E9C34E7016B619514CBD3FCB5DF53B* ps = c != NULL ? c->___aePresets : NULL;
+	if (ps == NULL || ps->____items == NULL) return NULL;
+	for (int i = 0; i < ps->____size; i++)
+	{
+		AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* p = *(AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987**)il2cpp_array_addr_with_size((RuntimeArray*)ps->____items, sizeof(void*), (il2cpp_array_size_t)i);
+		if (p != NULL && AurAutoEq(p->___name, name)) return p;
+	}
+	return NULL;
+}
+inline List_1_t29854A4C0EA60FCC590D8F5FE63570AF13CE56FC* AurAutoFx(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	return (l != NULL && l->___stack != NULL) ? l->___stack->___effects : NULL;
+}
+inline Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* AurAutoFxAt(List_1_t29854A4C0EA60FCC590D8F5FE63570AF13CE56FC* fx, int i)
+{
+	return (fx != NULL && fx->____items != NULL && i >= 0 && i < fx->____size) ? fx->____items->GetAt((il2cpp_array_size_t)i) : NULL;
+}
+// 0 = no auto tag; else the 2 letters after "aurz:" / "aurx:" (z = zoom part)
+static int AurAutoTag(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* e, bool* zoom)
+{
+	String_t* t = e != NULL ? e->___tag : NULL;
+	if (t == NULL || t->____stringLength < 6) return 0;
+	const Il2CppChar* ch = &t->____firstChar;
+	if (ch[0] != 'a' || ch[1] != 'u' || ch[2] != 'r' || (ch[3] != 'z' && ch[3] != 'x') || ch[4] != ':') return 0;
+	if (zoom) *zoom = ch[3] == 'z';
+	return (int)ch[5] * 256 + (t->____stringLength > 6 ? (int)ch[6] : 0);
+}
+// the auto zoom on this clip: 'T'/'A' * 256 + 'I'/'O', or 0
+int AurAutoZoomKind(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	List_1_t29854A4C0EA60FCC590D8F5FE63570AF13CE56FC* fx = AurAutoFx(l);
+	if (fx == NULL) return 0;
+	for (int i = 0; i < fx->____size; i++) { bool z = false; int k = AurAutoTag(AurAutoFxAt(fx, i), &z); if (k && z) return k; }
+	return 0;
+}
+static void AurAutoRemove(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, bool zoomOnly)
+{
+	List_1_t29854A4C0EA60FCC590D8F5FE63570AF13CE56FC* fx = AurAutoFx(l);
+	if (fx == NULL) return;
+	for (int i = fx->____size - 1; i >= 0; i--)
+	{
+		Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* e = AurAutoFxAt(fx, i);
+		bool z = false;
+		if (AurAutoTag(e, &z) && (z || !zoomOnly)) EffectStack_Remove_m2964382C94AD3C8B95BA49397629DB70B21936DC(l->___stack, e, NULL);
+	}
+}
+// puts one preset on the clip from its start, squeezed if it's longer than the clip; tags the effects it added
+static bool AurAutoApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, const char* name, const char* tag)
+{
+	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_tA348003A3C1CEFB3096E9D2A0BC7F1AC8EC4F710_il2cpp_TypeInfo_var);
+	AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* pr = AurAutoPreset(c, name);
+	if (pr == NULL || pr->___state == 2 || pr->___json == NULL || l == NULL || l->___stack == NULL) return false;
+	Dictionary_2_tA348003A3C1CEFB3096E9D2A0BC7F1AC8EC4F710* d = (Dictionary_2_tA348003A3C1CEFB3096E9D2A0BC7F1AC8EC4F710*)IsInstClass((RuntimeObject*)MiniJson_Parse_mD5FA053747E1D4FE9624C1DEA7B97A69F929B50C(pr->___json, NULL), Dictionary_2_tA348003A3C1CEFB3096E9D2A0BC7F1AC8EC4F710_il2cpp_TypeInfo_var);
+	if (d == NULL) return false;
+	List_1_t29854A4C0EA60FCC590D8F5FE63570AF13CE56FC* fx = AurAutoFx(l);
+	Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* before[256]; int nb = 0;
+	if (fx != NULL) for (int i = 0; i < fx->____size && nb < 256; i++) before[nb++] = AurAutoFxAt(fx, i);
+	float len = l->___outPoint - l->___inPoint;
+	float span = AurFXController_AeSpan_m2BC86C1E0EC2FE8831FECD244264E501463C2429(d, NULL);
+	float stretch = (span > 0.01f && len > 0.05f && span > len) ? len / span : 1.0f;
+	AurFXController_ApplyAeNow_m7D74E70D901DAAF6D5243907FEA112EBEC2CC9B0(c, l, pr, d, (bool)0, l->___inPoint, stretch, NULL);
+	fx = AurAutoFx(l);
+	if (fx != NULL && tag != NULL)
+		for (int i = 0; i < fx->____size; i++)
+		{
+			Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* e = AurAutoFxAt(fx, i);
+			bool old = false;
+			for (int j = 0; j < nb && !old; j++) old = before[j] == e;
+			if (e == NULL || old) continue;
+			e->___tag = AurJS(tag);
+			Il2CppCodeGenWriteBarrier((void**)(&e->___tag), (void*)e->___tag);
+		}
+	return true;
+}
+static const char* AurAutoZoomName(int style, int dir)
+{
+	if (style == 'T') return dir == 'I' ? "all in one twitch edit main zoom in" : "all in one twitch edit main zoom out";
+	return dir == 'I' ? "Creed Zoom in 2" : "Creed Zoom Out 2";
+}
+static bool AurAutoOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, int style, int dir)
+{
+	char tag[8] = { 'a', 'u', 'r', 'z', ':', (char)style, (char)dir, 0 };
+	if (style == 'A') AurAutoApply(c, l, "Creed twixtor main", "aurx:A");
+	return AurAutoApply(c, l, AurAutoZoomName(style, dir), tag);
+}
+static void AurAutoDone(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	c->___inspectorDirty = (bool)1; c->___timelineDirty = (bool)1;
+	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+}
+// style 'T' or 'A'; idx = a layer, or -1 for every clip in the comp
+void AurAutoRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int style, int idx)
+{
+	if (c == NULL || c->___comp == NULL || c->___comp->___layers == NULL) return;
+	static float s_done = -10.0f;   // taps queued while busy
+	if (Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL) - s_done < 1.0f) return;
+	const char* what = style == 'T' ? "Auto Twitch" : "Auto Aesthetic";
+	const char* need[3] = { AurAutoZoomName(style, 'I'), AurAutoZoomName(style, 'O'), style == 'A' ? "Creed twixtor main" : NULL };
+	for (int i = 0; i < 3; i++)
+		if (need[i] != NULL)
+		{
+			AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* p = AurAutoPreset(c, need[i]);
+			if (p == NULL || p->___state == 2) { char m[120]; snprintf(m, sizeof m, "%s needs the preset \"%s\"", what, need[i]); AurLToast(c, m, NULL); return; }
+		}
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	int n = AurLCount(layers);
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* todo[512]; int nt = 0;
+	if (idx >= 0) { if (idx < n && AurJMedia(AurLAt(layers, idx))) todo[nt++] = AurLAt(layers, idx); }
+	else for (int i = 0; i < n && nt < 512; i++) { Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* s = AurLAt(layers, i); if (AurJMedia(s)) todo[nt++] = s; }
+	if (nt == 0) { AurLToast(c, idx >= 0 ? "Auto edits work on video and precomp layers" : "No clips in this comp", NULL); return; }
+	// in timeline order, so the zooms alternate as the edit plays
+	for (int i = 1; i < nt; i++) for (int j = i; j > 0 && todo[j]->___inPoint < todo[j - 1]->___inPoint; j--) { Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* t = todo[j]; todo[j] = todo[j - 1]; todo[j - 1] = t; }
+	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+	g_aurUndoMute = true;
+	static int s_next = 0;   // a single clip keeps alternating from the last one done
+	int ok = 0;
+	for (int i = 0; i < nt; i++)
+	{
+		int dir = idx >= 0 ? ((s_next++ & 1) ? 'O' : 'I') : ((i & 1) ? 'O' : 'I');
+		AurAutoRemove(todo[i], false);
+		if (AurAutoOne(c, todo[i], style, dir)) ok++;
+	}
+	g_aurUndoMute = false;
+	AurAutoDone(c);
+	s_done = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	char msg[140];
+	if (ok == 1) snprintf(msg, sizeof msg, "%s done \xC2\xB7 wrong zoom? layer menu \xE2\x86\x92 Flip zoom", what);
+	else snprintf(msg, sizeof msg, "%s done on %d clips \xC2\xB7 wrong zoom? layer menu \xE2\x86\x92 Flip zoom", what, ok);
+	AurLToast(c, msg, NULL);
+}
+void AurAutoFlip(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int idx)
+{
+	if (c == NULL || c->___comp == NULL || c->___comp->___layers == NULL) return;
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = (idx >= 0 && idx < AurLCount(layers)) ? AurLAt(layers, idx) : NULL;
+	int k = AurAutoZoomKind(l);
+	if (k == 0) { AurLToast(c, "This clip has no Auto Twitch / Auto Aesthetic zoom", NULL); return; }
+	int style = k >> 8, dir = (k & 255) == 'I' ? 'O' : 'I';
+	char tag[8] = { 'a', 'u', 'r', 'z', ':', (char)style, (char)dir, 0 };
+	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+	g_aurUndoMute = true;
+	AurAutoRemove(l, true);
+	bool ok = AurAutoApply(c, l, AurAutoZoomName(style, dir), tag);
+	g_aurUndoMute = false;
+	AurAutoDone(c);
+	AurLToast(c, !ok ? "That zoom preset is missing" : (dir == 'I' ? "Flipped to zoom in" : "Flipped to zoom out"), NULL);
+}
+static void AurAutoSheet(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int style, int idx)
+{
+	const char* op = style == 'T' ? "\x01Lw" : "\x01Lz";
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS(style == 'T' ? "Auto Twitch" : "Auto Aesthetic"), (bool)0, AurJS(""), NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("This clip"), AurJS(""), AurMenuAction(c, op, idx), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("All clips"), AurJS("zoom in, zoom out, zoom in... in timeline order"), AurMenuAction(c, op, -1), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, AurJS("Cancel"), AurJS(""), (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)NULL, (bool)0, (bool)0, (bool)0, NULL);
+}
 extern "C" double AurStillStat(int k);
 extern "C" void AurStillStatReset();
 extern "C" int g_aurExpRifeN; extern "C" float g_aurExpRifeT;
@@ -22397,6 +22569,9 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569_RuntimeMethod_var);
 	if (op == 'e' || op == 'k') { AurExportResume(c, op == 'k'); return; }
 	if (op == 'r') { AurRenderPreview(c); return; }
+	if (op == 'W' || op == 'Z') { AurAutoSheet(c, op == 'W' ? 'T' : 'A', idx); return; }
+	if (op == 'w' || op == 'z') { AurAutoRun(c, op == 'w' ? 'T' : 'A', idx); return; }
+	if (op == 'F') { AurAutoFlip(c, idx); return; }
 	if (op == 'q') { AurPrevResCycle(c); return; }
 	if (c == NULL || c->___comp == NULL || c->___timeline == NULL) return;
 	// AuraFX: Transitions on cuts: t = open the panel, u = a length/where option, v = add a transition
@@ -22595,6 +22770,7 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 		return;
 	}
 }
+int AurAutoZoomKind(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l);   // AurFX Auto Twitch/Aesthetic, Assembly-CSharp__1.cpp
 inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int idx)
 {
 	if (c == NULL || c->___comp == NULL) return;
@@ -22616,6 +22792,14 @@ inline void AurLayerMenuItems(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB0
 	{
 		int fb = AurFrameBlendMode(c, l);
 		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper(fb == 0 ? "Frame Blending: Off" : (fb == 1 ? "Frame Blending: Frame Mix" : "Frame Blending: Pixel Motion")), il2cpp_codegen_string_new_wrapper("smooth slow motion \xC2\xB7 tap: Off \xE2\x86\x92 Frame Mix \xE2\x86\x92 Pixel Motion"), AurMenuAction(c, "\x01LB", idx), (bool)(fb != 0), (bool)0, (bool)0, NULL);
+	}
+	if (AurJMedia(l))
+	{
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Auto Twitch"), il2cpp_codegen_string_new_wrapper("all in one twitch preset, zoom in / out"), AurMenuAction(c, "\x01LW", idx), (bool)0, (bool)0, (bool)0, NULL);
+		AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Auto Aesthetic"), il2cpp_codegen_string_new_wrapper("Creed twixtor + Creed zoom in / out"), AurMenuAction(c, "\x01LZ", idx), (bool)0, (bool)0, (bool)0, NULL);
+		int az = AurAutoZoomKind(l);
+		if (az != 0)
+			AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper((az & 255) == 'I' ? "Flip zoom: now zoom in" : "Flip zoom: now zoom out"), il2cpp_codegen_string_new_wrapper((az & 255) == 'I' ? "tap to switch to zoom out" : "tap to switch to zoom in"), AurMenuAction(c, "\x01LF", idx), (bool)0, (bool)0, (bool)0, NULL);
 	}
 	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Transitions on cuts & beats"), il2cpp_codegen_string_new_wrapper(l != NULL && l->___isAdjustment ? "put this layer, or a preset, on every cut or beat" : "flash, whip, zoom, shake... on every cut or beat"), AurMenuAction(c, "\x01Lt", idx), (bool)0, (bool)0, (bool)0, NULL);
 }
