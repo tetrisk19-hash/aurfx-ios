@@ -37098,6 +37098,9 @@ IL_0176:
 		Action__ctor_mBDC7B0B4A3F583B64C2896F01BDED360772F67DC(L_66, __this, (intptr_t)((void*)AurFXController_TrimCompToContent_m2CED852D0B347B6EF145649450EC5485A3D11F82_RuntimeMethod_var), NULL);
 		Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* L_67;
 		L_67 = AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, L_65, _stringLiteral001D4C7B18624B501CA9CE65A6E7936A503CF356, L_66, (bool)0, (bool)0, (bool)1, NULL);
+		// AuraFX: trim the comp to the playhead
+		AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, L_65, il2cpp_codegen_string_new_wrapper("Trim start to playhead"), AurMenuAction(__this, "\x01LT", 0), (bool)0, (bool)0, (bool)1, NULL);
+		AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(__this, L_65, il2cpp_codegen_string_new_wrapper("Trim end to playhead"), AurMenuAction(__this, "\x01LT", 1), (bool)0, (bool)0, (bool)1, NULL);
 		//<source_info:Assets/Scripts/AurFXPanels.cs:634>
 		U3CU3Ec__DisplayClass740_0_t11E9BF0CDEDEA1BF57B0C856D277C208662AE43C* L_68 = V_0;
 		NullCheck(L_68);

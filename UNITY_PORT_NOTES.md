@@ -546,3 +546,18 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - Zoom alternates in/out in timeline order. Added effects are tagged `aurz:<T|A><I|O>` (twixtor `aurx:A`) so Flip zoom swaps one clip and a re-run replaces them. One undo per run (`g_aurUndoMute`).
 - Menu items live in the inline `AurLayerMenuItems` (identical in __1/__1b/__1c/__1d).
 - Depth-based zoom direction was tested (MiDaS, Depth Anything V2) and dropped: unreliable on animation.
+
+## Unfinished exports: kept after a kill, offered on launch and on the home page
+- `AurVideoExporter.mm`: a part also closes after 12 s with >= 15 frames (slow exports used to lose up to 240 frames when
+  iOS killed the app for memory). The resume key no longer holds the project fingerprint; `resume.json` stores `stem` and
+  `sig` (re-taken at every part close and 2 s after leaving the app), and a resume needs the key and the current sig to match.
+- `AurExpPending(stem, cap, &frac)` (1 = resumable, 2 = project changed since) and `AurExpDiscard()`.
+- `Assembly-CSharp__1.cpp`: `AurExportWatch` shows the "Unfinished export" sheet once, 6 s after launch (`AurExportOffer`):
+  Resume (`\x01LE`: OpenProject, then 3 s later OpenExport + iOSExportRoutine), Discard (`\x01LK`), Later.
+  `AurHomeExportBtn` (called from RefreshHome after the grid is cleared) puts a button above the project grid that opens
+  the same sheet (`\x01LO`).
+
+## Comp panel: Trim start / end to playhead
+- Two buttons after "Trim to content" in PanelComp (`Assembly-CSharp__1c.cpp`), op `\x01LT` idx 0/1 → `AurCompTrim`
+  (`Assembly-CSharp__1.cpp`). Start: ShiftLayer(-t) on every layer of the open comp, markers move (ones before 0 removed),
+  SetDuration(dur - t), playhead to 0. End: SetDuration(t). Playhead snapped to a frame. One undo.

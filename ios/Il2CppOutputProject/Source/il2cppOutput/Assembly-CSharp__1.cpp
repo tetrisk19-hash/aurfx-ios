@@ -21787,8 +21787,80 @@ extern "C" void AurStillStatReset();
 extern "C" int g_aurExpRifeN; extern "C" float g_aurExpRifeT;
 extern "C" int g_aurExpFrames; extern "C" int g_aurExpStuck; extern "C" float g_aurExpWaitT; extern "C" int g_aurExpPasses;
 extern "C" void AurExportState(int on, float prog);
+extern "C" int AurExpPending(char* stem, int cap, float* frac);
+extern "C" bool g_aurRP;
+extern "C" void AurExpDiscard();
+Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* AurMenuAction(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* marker, int idx);   // Assembly-CSharp__4.cpp
+// AuraFX: an export left unfinished (app closed, or killed by iOS for memory) is offered when the app opens again:
+// Resume opens its project and starts the export, which carries on from the parts already written (AurVideoExporter.mm).
+inline char g_aurPendStem[256] = { 0 };
+inline float g_aurResumeAt = -1.0f;
+static void AurExportOffer(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	float frac = 0.0f;
+	int st = AurExpPending(g_aurPendStem, sizeof g_aurPendStem, &frac);
+	if (st == 0) return;
+	char sub[320], lab[64];
+	snprintf(lab, sizeof lab, "Resume export (%d%% done)", (int)(frac * 100.0f));
+	if (st == 2) snprintf(sub, sizeof sub, "%s \xC2\xB7 the project was changed since, so it starts over", g_aurPendStem);
+	else snprintf(sub, sizeof sub, "%s \xC2\xB7 opens the project and carries on", g_aurPendStem);
+	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, il2cpp_codegen_string_new_wrapper("Unfinished export"), (bool)0, il2cpp_codegen_string_new_wrapper("The app closed while exporting"), NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper(lab), il2cpp_codegen_string_new_wrapper(sub), AurMenuAction(c, "\x01LE", 0), (bool)0, (bool)0, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Discard it"), il2cpp_codegen_string_new_wrapper("deletes what was exported so far"), AurMenuAction(c, "\x01LK", 0), (bool)0, (bool)1, (bool)0, NULL);
+	AurFXController_SheetItem_m4AC3CD4AFC61A241A30825559B0D91BAC2365F77(c, il2cpp_codegen_string_new_wrapper("Later"), il2cpp_codegen_string_new_wrapper("asks again next time you open the app"), (Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07*)NULL, (bool)0, (bool)0, (bool)0, NULL);
+}
+// a button above the project grid on the home page while an export is waiting to be finished
+extern "C" Il2CppObject* il2cpp_gchandle_get_target(void* gchandle);
+inline void* g_aurHomeExpH = NULL;
+void AurHomeExportBtn(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (g_aurHomeExpH != NULL)
+	{
+		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* old = (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)il2cpp_gchandle_get_target(g_aurHomeExpH);
+		if (old != NULL) VisualElement_RemoveFromHierarchy_m5F43EA9B8CBA47EA2AEC2D75180713395AEECF64(old, NULL);
+		il2cpp_gchandle_free(g_aurHomeExpH); g_aurHomeExpH = NULL;
+	}
+	if (c == NULL || c->___projectGrid == NULL) return;
+	VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* par = VisualElement_get_parent_m80978E6D0A928AB4885EE4CD0E2295C72AA73000(c->___projectGrid, NULL);
+	if (par == NULL) return;
+	char stem[256]; float frac = 0.0f;
+	if (AurExpPending(stem, sizeof stem, &frac) == 0) return;
+	char lab[320];
+	snprintf(lab, sizeof lab, "\xE2\x8F\xB8  Unfinished export: %s (%d%%) \xC2\xB7 tap to resume", stem, (int)(frac * 100.0f));
+	Label_tC160668F9119CE0F5567021FB208E64A5B1C5B70* b = AurFXController_PBtn_m93400981355ED73C0E77DE53640FB6395A942259(c, par, il2cpp_codegen_string_new_wrapper(lab), AurMenuAction(c, "\x01LO", 0), (bool)1, (bool)0, (bool)1, NULL);
+	if (b == NULL) return;
+	VisualElement_RemoveFromHierarchy_m5F43EA9B8CBA47EA2AEC2D75180713395AEECF64((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)b, NULL);
+	int at = VisualElement_IndexOf_m1CC000F2192D5D561AE87B2EC3AB312BD0D714AE(par, c->___projectGrid, NULL);
+	VisualElement_Insert_m95ACF6FC7BCF788C955714E8DADF07FACE5C0031(par, at < 0 ? 0 : at, (VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)b, NULL);
+	g_aurHomeExpH = il2cpp_gchandle_new((Il2CppObject*)b, false);
+}
+void AurExportPending(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, bool discard)
+{
+	if (c == NULL) return;
+	if (discard) { AurExpDiscard(); AurHomeExportBtn(c); AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Unfinished export deleted"), NULL); return; }
+	if (g_aurPendStem[0] == 0 || c->___exporting) return;
+	AurFXController_OpenProject_mD9FC735AD0D2804B753180501F69E2AE4932A148(c, il2cpp_codegen_string_new_wrapper(g_aurPendStem), NULL);
+	g_aurResumeAt = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL) + 3.0f;   // let the project's clips load
+	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Opening the project\xE2\x80\xA6 the export carries on in a moment"), NULL);
+}
 void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
+	{
+		static bool s_offered = false;
+		float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+		if (!s_offered && c != NULL && !c->___exporting && now > 6.0f) { s_offered = true; AurExportOffer(c); }
+		if (g_aurResumeAt > 0.0f && now >= g_aurResumeAt && c != NULL)
+		{
+			g_aurResumeAt = -1.0f;
+			if (!c->___exporting)
+			{
+				g_aurRP = false;   // a real export, not a Render preview
+				AurFXController_OpenExport_mE8E8690267028964E682ACC0996EEE43B2F84B61(c, NULL);
+				RuntimeObject* r = AurFXController_iOSExportRoutine_mA5279886A89CAFC10B1C5EF048D499421F36A1F8(c, NULL);
+				MonoBehaviour_StartCoroutine_m4CAFF732AA28CD3BDC5363B44A863575530EC812((MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71*)c, r, NULL);
+			}
+		}
+	}
 	// resets the export counters when an export starts (the timing popups were removed)
 	static bool s_on = false;
 	if (c == NULL) return;
@@ -22626,6 +22698,54 @@ static void AurHitsFill(BeatResult_t84636C3046955D9C00573C4CA03DD3E7492708A9* re
 	L->____size = 0; L->____version++;
 	for (float t : g_aurHitSets[d]) List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_inline(L, t, List_1_Add_m2F86E252D086E288E02FA1C830B7E86C0A431E51_RuntimeMethod_var);
 }
+// AuraFX: Comp panel "Trim start to playhead" / "Trim end to playhead". Start: every layer (and its keys) and the
+// markers move earlier by the playhead time and the comp gets that much shorter. End: the comp ends at the playhead.
+static void AurCompTrim(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, bool end)
+{
+	if (c == NULL || c->___comp == NULL || c->___comp->___layers == NULL || c->___timeline == NULL) return;
+	Timeline_t99489A26155DB33A73C644A246A4EB8DE9BC9B71* tl = c->___timeline;
+	float fps = tl->___fps > 1.0f ? tl->___fps : 30.0f;
+	float t = roundf(tl->___time * fps) / fps, dur = tl->___duration;
+	if (end)
+	{
+		if (t < 1.0f / fps) { AurLToast(c, "Move the playhead to where the comp should end", NULL); return; }
+		if (t >= dur - 0.5f / fps) { AurLToast(c, "The playhead is already at the end", NULL); return; }
+		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+		AurFXController_SetDuration_m4C4400D330838FEFBA5A2BE03DEAB896816BDE9B(c, t, NULL);
+	}
+	else
+	{
+		if (t < 0.5f / fps) { AurLToast(c, "Move the playhead to where the comp should start", NULL); return; }
+		if (t >= dur - 0.5f / fps) { AurLToast(c, "The playhead is at the end: nothing would be left", NULL); return; }
+		AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
+		List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+		int n = AurLCount(layers);
+		for (int i = 0; i < n; i++)
+		{
+			Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = AurLAt(layers, i);
+			if (l != NULL) AurFXController_ShiftLayer_mF3564B4ACA1FCB4EF77AD13015759F75C6A777B4(c, l, -t, NULL);
+		}
+		List_1_t0D1C46FD8DDDE974D93CA4F3474EEC05AF950918* mk = tl->___markers;
+		if (mk != NULL && mk->____items != NULL)
+		{
+			int k = 0;
+			for (int i = 0; i < mk->____size; i++)
+			{
+				float m = mk->____items->GetAt((il2cpp_array_size_t)i) - t;
+				if (m >= 0.0f) mk->____items->SetAt((il2cpp_array_size_t)(k++), m);
+			}
+			mk->____size = k; mk->____version++;
+		}
+		AurFXController_SetDuration_m4C4400D330838FEFBA5A2BE03DEAB896816BDE9B(c, dur - t, NULL);
+		tl->___time = 0.0f;
+	}
+	c->___inspectorDirty = (bool)1; c->___timelineDirty = (bool)1;
+	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
+	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
+	char msg[96];
+	snprintf(msg, sizeof msg, end ? "Comp now ends at %.2f s" : "Trimmed %.2f s off the start", t);
+	AurLToast(c, msg, NULL);
+}
 void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int op, int idx)
 {
 	{ char cb[48]; snprintf(cb, sizeof cb, "menu action %c (%d)", (char)op, idx); AurCrumb(cb); }
@@ -22640,6 +22760,9 @@ void AurLayerCmd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_Insert_mB1DE7833DF1227AD74C6F5EB4E350AD0983019EF_RuntimeMethod_var);
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&List_1_RemoveAt_mC762AC5CAAF43430FD7B2A15EADCC2036ABA1569_RuntimeMethod_var);
 	if (op == 'e' || op == 'k') { AurExportResume(c, op == 'k'); return; }
+	if (op == 'E' || op == 'K') { AurExportPending(c, op == 'K'); return; }
+	if (op == 'O') { AurExportOffer(c); return; }
+	if (op == 'T') { AurCompTrim(c, idx == 1); return; }
 	if (op == 'r') { AurRenderPreview(c); return; }
 	if (op == 'W' || op == 'Z') { AurAutoSheet(c, op == 'W' ? 'T' : 'A', idx); return; }
 	if (op == 'w' || op == 'z') { AurAutoRun(c, op == 'w' ? 'T' : 'A', idx); return; }
@@ -32689,6 +32812,7 @@ IL_00c7:
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* L_31 = __this->___projectGrid;
 		NullCheck(L_31);
 		VisualElement_Clear_m201F95F3031691823F39BAEC5ED378C82F34AC7F(L_31, NULL);
+		AurHomeExportBtn(__this);   // AuraFX: unfinished export button above the projects
 		//<source_info:Assets/Scripts/AurFXController.cs:634>
 		List_1_tF470A3BE5C1B5B68E1325EF3F109D172E60BD7CD* L_32;
 		L_32 = AurFXController_SavedProjects_m81D9517AF43C9AF61E6276A73CAD6D6B19381515(__this, NULL);

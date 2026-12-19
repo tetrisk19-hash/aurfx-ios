@@ -31,11 +31,15 @@ extern "C"
     void   AurExpStop(int cancel);
     int    AurExpState();
     int    AurExpResumeFrom(int totalFrames);
+    int    AurExpPending(char* stem, int cap, float* frac);
+    void   AurExpDiscard();
     void   AurExpLog(const char* fmt, ...);
 }
 
 static const int kIdle = 0, kRunning = 1, kDone = 2, kError = -1;
 static const int kPartFrames = 240;   // a part is closed this often, so a crash loses at most this many frames
+static const double kPartSecs = 12.0; // ...or after this long with at least kPartMin frames (slow exports: iOS can kill the app
+static const int kPartMin = 15;       //    for memory without warning, and only finished parts survive that)
 
 // Render preview (an output file named aurfx_rpreview*) keeps its parts in a folder of its own, so it never
 // touches the parts of a real export that is paused or was left unfinished; it never resumes either.
@@ -84,7 +88,8 @@ static NSString* AurExpProjectSig(NSString* stem)
 @implementation AurSegExporter
 {
     int _w, _h, _fps, _hevc; long long _bitrate;
-    NSString* _outPath; NSString* _key;
+    NSString* _outPath; NSString* _key; NSString* _stem;
+    double _partT0;
     NSMutableArray<NSDictionary*>* _parts;     // finished parts: @{ @"file": name, @"frames": n }
     int _total;                                 // frames in the whole export (from C#), 0 until known
     NSArray<NSDictionary*>* _offer; int _offerTotal;   // parts left by an export of the same project
@@ -99,7 +104,8 @@ static NSString* AurExpProjectSig(NSString* stem)
     if (!(self = [super init])) return nil;
     _w = w; _h = h; _fps = fps > 0 ? fps : 30; _hevc = hevc; _bitrate = br; _outPath = outPath;
     NSString* stem = AurExpStem(outPath);
-    _key = [NSString stringWithFormat:@"%@|%@|%d|%d|%d|%d|%lld", stem, AurExpProjectSig(stem), w, h, _fps, hevc, br];
+    _stem = stem;
+    _key = [NSString stringWithFormat:@"%@|%d|%d|%d|%d|%lld", stem, w, h, _fps, hevc, br];
     _parts = [NSMutableArray new];
     NSFileManager* fm = [NSFileManager defaultManager];
     [fm createDirectoryAtPath:outPath.stringByDeletingLastPathComponent withIntermediateDirectories:YES attributes:nil error:nil];
@@ -108,7 +114,10 @@ static NSString* AurExpProjectSig(NSString* stem)
     // an unfinished export of the same project with the same settings: offer its parts
     NSDictionary* r = [NSJSONSerialization JSONObjectWithData:[NSData dataWithContentsOfFile:AurExpResumeFile()] ?: [NSData data] options:0 error:nil];
     BOOL keep = NO;
-    if (!g_expPreview && [r isKindOfClass:[NSDictionary class]] && [r[@"key"] isEqual:_key] && [r[@"parts"] isKindOfClass:[NSArray class]])
+    // (the project fingerprint is the one saved with the parts, refreshed while it ran: the app's own autosave
+    //  during the export doesn't count as an edit)
+    if (!g_expPreview && [r isKindOfClass:[NSDictionary class]] && [r[@"key"] isEqual:_key] && [r[@"parts"] isKindOfClass:[NSArray class]]
+        && [r[@"sig"] isEqual:AurExpProjectSig(stem)])
     {
         keep = YES;
         for (NSDictionary* p in r[@"parts"])
@@ -145,7 +154,7 @@ static NSString* AurExpProjectSig(NSString* stem)
 
 - (void)saveResume
 {
-    NSDictionary* r = @{ @"key": _key, @"total": @(_total), @"parts": _parts, @"out": _outPath };
+    NSDictionary* r = @{ @"key": _key, @"total": @(_total), @"parts": _parts, @"out": _outPath, @"stem": _stem ?: @"", @"sig": AurExpProjectSig(_stem) };
     NSData* d = [NSJSONSerialization dataWithJSONObject:r options:0 error:nil];
     [d writeToFile:AurExpResumeFile() atomically:YES];
 }
@@ -192,6 +201,7 @@ static NSString* AurExpProjectSig(NSString* stem)
     if (![wr startWriting]) return NO;
     [wr startSessionAtSourceTime:kCMTimeZero];
     _writer = wr; _input = vi; _adaptor = ad; _partFile = name; _partFrames = 0; _nextPart++;
+    _partT0 = CACurrentMediaTime();
     return YES;
 }
 
@@ -245,6 +255,17 @@ static NSString* AurExpProjectSig(NSString* stem)
         UIApplication* app = [UIApplication sharedApplication];
         __block UIBackgroundTaskIdentifier bg = [app beginBackgroundTaskWithExpirationHandler:^{ [app endBackgroundTask:bg]; bg = UIBackgroundTaskInvalid; }];
         if (![self closePart]) _state = kError;   // frames already sent were lost: the export can't be whole
+        if (_state == kRunning && _parts.count > 0)
+        {
+            // the app may save the project as it leaves: take the fingerprint again once that's done
+            __weak AurSegExporter* me = self;
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                AurSegExporter* s = me;
+                if (s) @synchronized (s) { if (s.state == kRunning && !g_expPreview) [s saveResume]; }
+                if (bg != UIBackgroundTaskInvalid) { [app endBackgroundTask:bg]; bg = UIBackgroundTaskInvalid; }
+            });
+            return;
+        }
         if (bg != UIBackgroundTaskInvalid) [app endBackgroundTask:bg];
     }
 }
@@ -302,7 +323,8 @@ static NSString* AurExpProjectSig(NSString* stem)
             _state = kError; return NO;
         }
         _partFrames++;
-        if (_partFrames >= kPartFrames && ![self closePart]) { _state = kError; return NO; }
+        BOOL full = _partFrames >= kPartFrames || (_partFrames >= kPartMin && CACurrentMediaTime() - _partT0 >= kPartSecs);
+        if (full && ![self closePart]) { _state = kError; return NO; }
         return YES;
     }
 }
@@ -406,5 +428,44 @@ extern "C"
     int AurExpState()
     {
         return g ? g.state : kIdle;
+    }
+
+    // an export that was left unfinished (the app was closed or killed): 1 and its project name and progress
+    int AurExpPending(char* stem, int cap, float* frac)
+    {
+        if (g && g.state == kRunning) return 0;
+        BOOL prev = g_expPreview; g_expPreview = NO;
+        NSDictionary* r = [NSJSONSerialization JSONObjectWithData:[NSData dataWithContentsOfFile:AurExpResumeFile()] ?: [NSData data] options:0 error:nil];
+        int ok = 0;
+        if ([r isKindOfClass:[NSDictionary class]] && [r[@"parts"] isKindOfClass:[NSArray class]] && [r[@"stem"] isKindOfClass:[NSString class]] && [r[@"stem"] length] > 0)
+        {
+            int done = 0, total = [r[@"total"] intValue]; BOOL files = YES;
+            for (NSDictionary* p in r[@"parts"])
+            {
+                if (![p isKindOfClass:[NSDictionary class]] || ![[NSFileManager defaultManager] fileExistsAtPath:[AurExpDir() stringByAppendingPathComponent:p[@"file"] ?: @"-"]]) { files = NO; break; }
+                done += [p[@"frames"] intValue];
+            }
+            if (files && done > 0 && total > done)
+            {
+                ok = 1;
+                if (stem && cap > 0) snprintf(stem, cap, "%s", [r[@"stem"] UTF8String] ?: "");
+                if (frac) *frac = (float)done / (float)total;
+                if (![r[@"sig"] isEqual:AurExpProjectSig(r[@"stem"])]) ok = 2;   // the project was changed since
+            }
+        }
+        g_expPreview = prev;
+        return ok;
+    }
+
+    // throws away an unfinished export's parts
+    void AurExpDiscard()
+    {
+        if (g && g.state == kRunning) return;
+        BOOL prev = g_expPreview; g_expPreview = NO;
+        NSFileManager* fm = [NSFileManager defaultManager];
+        for (NSString* f in [fm contentsOfDirectoryAtPath:AurExpDir() error:nil])
+            if ([f hasPrefix:@"part_"]) [fm removeItemAtPath:[AurExpDir() stringByAppendingPathComponent:f] error:nil];
+        [fm removeItemAtPath:AurExpResumeFile() error:nil];
+        g_expPreview = prev;
     }
 }
