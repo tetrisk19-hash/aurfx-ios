@@ -21620,8 +21620,27 @@ template <typename T, typename L> inline T* AurAutoItem(L* list, int i)
 {
 	return (list != NULL && list->____items != NULL && i >= 0 && i < list->____size) ? *(T**)il2cpp_array_addr_with_size((RuntimeArray*)list->____items, sizeof(void*), (il2cpp_array_size_t)i) : NULL;
 }
-static void AurAutoFit(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331** fx, int n, float t0, float t1)
+// gives the shake effects' keyframes a set length from t0 (the twitch zoom-in preset's shake came through squashed)
+static void AurAutoShakeLen(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331** fx, int n, float t0, float len)
 {
+	for (int i = 0; i < n; i++)
+	{
+		if (fx[i] == NULL || !AurAutoIsShake(fx[i]) || fx[i]->___parameters == NULL) continue;
+		for (int j = 0; j < fx[i]->___parameters->____size; j++)
+		{
+			EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416* p = AurAutoItem<EffectParam_t5E1D777F7DF1287ECFA2BFC29F442C8288563416>(fx[i]->___parameters, j);
+			if (p == NULL || p->___keys == NULL || p->___keys->____size < 2) continue;
+			float end = t0;
+			for (int k = 0; k < p->___keys->____size; k++) { Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* key = AurAutoItem<Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716>(p->___keys, k); if (key != NULL && key->___time > end) end = key->___time; }
+			if (end - t0 < 0.001f) continue;
+			float f = len / (end - t0);
+			for (int k = 0; k < p->___keys->____size; k++) { Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716* key = AurAutoItem<Keyframe_tA02B667D56D458E6C2FC56616EBC05BE0AF54716>(p->___keys, k); if (key != NULL) key->___time = t0 + (key->___time - t0) * f; }
+		}
+	}
+}
+static void AurAutoFit(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331** fx, int n, float t0, float t1, float shakeLen)
+{
+	if (shakeLen > 0.0f) AurAutoShakeLen(fx, n, t0, shakeLen);
 	float end = t0;
 	for (int pass = 0; pass < 2; pass++)
 	{
@@ -21646,7 +21665,7 @@ static void AurAutoFit(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331** fx, in
 	}
 }
 // puts one preset on the clip from its start, fitted to the clip's length (shakes excepted); tags the effects it added
-static bool AurAutoApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, const char* name, const char* tag)
+static bool AurAutoApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, const char* name, const char* tag, float shakeLen = 0.0f)
 {
 	il2cpp_codegen_initialize_runtime_metadata((uintptr_t*)&Dictionary_2_tA348003A3C1CEFB3096E9D2A0BC7F1AC8EC4F710_il2cpp_TypeInfo_var);
 	AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* pr = AurAutoPreset(c, name);
@@ -21671,9 +21690,10 @@ static bool AurAutoApply(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FA
 			e->___tag = AurJS(tag);
 			Il2CppCodeGenWriteBarrier((void**)(&e->___tag), (void*)e->___tag);
 		}
-	AurAutoFit(added, na, l->___inPoint, l->___outPoint);
+	AurAutoFit(added, na, l->___inPoint, l->___outPoint, shakeLen);
 	return true;
 }
+static const float kAurTwitchShake = 0.9167f;   // the twitch presets' shake: 1 -> 0 over this long, on zoom in and zoom out alike
 static const char* AurAutoZoomName(int style, int dir)
 {
 	if (style == 'T') return dir == 'I' ? "all in one twitch edit main zoom in" : "all in one twitch edit main zoom out";
@@ -21683,7 +21703,7 @@ static bool AurAutoOne(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 {
 	char tag[8] = { 'a', 'u', 'r', 'z', ':', (char)style, (char)dir, 0 };
 	if (style == 'A') AurAutoApply(c, l, "Creed twixtor main", "aurx:A");
-	return AurAutoApply(c, l, AurAutoZoomName(style, dir), tag);
+	return AurAutoApply(c, l, AurAutoZoomName(style, dir), tag, style == 'T' ? kAurTwitchShake : 0.0f);
 }
 static void AurAutoDone(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
@@ -21743,7 +21763,7 @@ void AurAutoFlip(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
 	g_aurUndoMute = true;
 	AurAutoRemove(l, true);
-	bool ok = AurAutoApply(c, l, AurAutoZoomName(style, dir), tag);
+	bool ok = AurAutoApply(c, l, AurAutoZoomName(style, dir), tag, style == 'T' ? kAurTwitchShake : 0.0f);
 	g_aurUndoMute = false;
 	AurAutoDone(c);
 	AurLToast(c, !ok ? "That zoom preset is missing" : (dir == 'I' ? "Flipped to zoom in" : "Flipped to zoom out"), NULL);
