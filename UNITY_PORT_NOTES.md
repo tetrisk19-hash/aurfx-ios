@@ -521,7 +521,9 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   The panel used to take that copy for a second finger and start a pinch mid-pan, so panning jumped or went the
   wrong way. The hooks now pass `mouse`; once any touch has been seen, mouse events on the panel are swallowed.
   Also: pinch clamps the zoom before placing the view (no sideways slide at the limits), a drag pushed past an end
-  re-bases so reversing moves at once, and lifting one finger of a pinch lets the other pan on. Scrubbing pauses playback. `AurPickTick` (from
+  re-bases so reversing moves at once, and lifting one finger of a pinch lets the other pan on.
+- Still zoomed on one finger: the same touch can reach the router twice (same pointer id). A down whose id is
+  already held is now swallowed, and a pinch needs the second finger more than 24 px from the first. Scrubbing pauses playback. `AurPickTick` (from
   `AurExportWatch`, every frame) loops playback inside the layer, loads the strip, and ends the session when the
   sheet closes (`sheetGen` changed), the layer is gone or an export starts.
 ## Crash + memory log (AurCrashLog.mm, new; added to the Xcode project with -fobjc-arc)

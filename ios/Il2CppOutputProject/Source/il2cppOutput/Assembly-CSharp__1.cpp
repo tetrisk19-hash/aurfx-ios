@@ -23066,8 +23066,12 @@ extern "C" bool AurPickDown(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
 	if (g.dragId >= 0)
 	{
-		// a second finger: a pinch when both are on the strip; otherwise ignored while the first one is down
-		if (g.dragKind != 6 && g.pinchId2 < 0 && (g.dragKind == 0 || g.dragKind == 1 || g.dragKind == 2 || g.dragKind == 5)
+		// the same touch reported again (the router can hear a touch twice): not a new finger
+		if (id == g.dragId || id == g.pinchId2) return true;
+		// a second finger: a pinch when both are on the strip and really apart (a copy of the first touch lands on
+		// the same spot); otherwise ignored while the first one is down
+		bool apart = fabsf(x - g.lastX) > 24.0f || fabsf(y - g.lastY) > 24.0f;
+		if (apart && g.dragKind != 6 && g.pinchId2 < 0 && (g.dragKind == 0 || g.dragKind == 1 || g.dragKind == 2 || g.dragKind == 5)
 			&& AurPickIn(g.strip, x, y, 10.0f) && AurPickIn(g.strip, g.lastX, g.lastY, 10.0f))
 		{
 			Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D r;
