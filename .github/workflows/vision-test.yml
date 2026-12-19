@@ -1,9 +1,10 @@
 name: Vision test (Apple subject AI)
-# Test only, not the app: free Blender films -> shots -> Apple subject masks + depth numbers, committed back to this branch.
+# Test only, not the app: official anime clips -> shots -> Apple subject masks + depth numbers.
+# The numbers are committed back; the label thumbnails go to a temporary pre-release that is deleted after use.
 on:
   push:
     branches: ["claude/**"]
-    paths: ["tools/vision-test/src2/**"]
+    paths: ["tools/vision-test/src3/**"]
 permissions:
   contents: write
 jobs:
@@ -13,8 +14,9 @@ jobs:
       films: ${{ steps.f.outputs.films }}
     steps:
       - uses: actions/checkout@v4
+      - run: pip install -q yt-dlp
       - id: f
-        run: echo "films=$(python3 tools/vision-test/src2/films.py)" >> "$GITHUB_OUTPUT"
+        run: echo "films=$(python3 tools/vision-test/src3/list.py)" >> "$GITHUB_OUTPUT"
   film:
     needs: list
     runs-on: macos-15
@@ -30,19 +32,22 @@ jobs:
           python-version: "3.12"
       - name: Tools
         run: |
-          brew install ffmpeg
+          brew install ffmpeg deno
           python -m venv "$HOME/v"
-          "$HOME/v/bin/pip" install -q onnxruntime numpy pillow
+          "$HOME/v/bin/pip" install -q onnxruntime numpy pillow yt-dlp
           echo "$HOME/v/bin" >> "$GITHUB_PATH"
       - name: Run
-        run: tools/vision-test/src2/run.sh "${{ matrix.film.url }}" "f${{ strategy.job-index }}"
+        env:
+          URL: ${{ matrix.film.url }}
+        run: tools/vision-test/src3/run.sh "$URL" "a${{ strategy.job-index }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: film-${{ strategy.job-index }}
-          path: tools/vision-test/src2/out
+          name: clip-${{ strategy.job-index }}
+          path: tools/vision-test/src3/out
+          retention-days: 1
   collect:
-    needs: film
+    needs: [list, film]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -50,14 +55,17 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: art
-      - name: Commit the results
+      - name: Numbers to the branch, thumbnails to a temporary pre-release
         env:
+          GH_TOKEN: ${{ github.token }}
           FILMS: ${{ needs.list.outputs.films }}
         run: |
-          mkdir -p tools/vision-test/out2
-          for d in art/*/; do cp -r "$d"* tools/vision-test/out2/ 2>/dev/null || true; done
-          printf '%s' "$FILMS" > tools/vision-test/out2/films.json
+          mkdir -p tools/vision-test/out3 thumbs
+          for d in art/*/*/; do n=$(basename "$d"); mkdir -p tools/vision-test/out3/$n; cp "$d"feats.jsonl tools/vision-test/out3/$n/ 2>/dev/null || true; cp -r "$d"thumbs thumbs/$n 2>/dev/null || true; done
+          printf '%s' "$FILMS" > tools/vision-test/out3/clips.json
+          tar czf thumbs.tgz thumbs
+          gh release create "tmp-anime-test-$GITHUB_RUN_ID" thumbs.tgz --prerelease --target "$GITHUB_SHA" --title "temporary test thumbnails" --notes "Test only; deleted after labelling."
           git config user.name "vision-test"; git config user.email "actions@github.com"
-          git add tools/vision-test/out2
-          git commit -m "Vision test 2 results [skip ci]"
+          git add tools/vision-test/out3
+          git commit -m "Vision test 3 (anime) numbers [skip ci]"
           for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
