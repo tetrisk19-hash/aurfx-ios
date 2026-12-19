@@ -516,7 +516,12 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   pinch-zoom it (`AurPickView`: `vs`/`vl`, from the whole clip down to 1.25x the part or 12 frames; the time under
   the fingers stays put). The picture is an inner `film` element placed by its own range (`filmT0`/`filmL`), so it
   stretches while zooming; 0.3 s after the view settles `AurClipStrip(..., t0, t1)` makes a new one for the view
-  plus half a view each side (10-30 cells). -/+ 1 frame move the box one comp frame; the view follows the box. Scrubbing pauses playback. `AurPickTick` (from
+  plus half a view each side (10-30 cells). -/+ 1 frame move the box one comp frame; the view follows the box.
+- iOS sends a mouse event along with each touch (the router itself drops mouse events within 0.08 s of a touch).
+  The panel used to take that copy for a second finger and start a pinch mid-pan, so panning jumped or went the
+  wrong way. The hooks now pass `mouse`; once any touch has been seen, mouse events on the panel are swallowed.
+  Also: pinch clamps the zoom before placing the view (no sideways slide at the limits), a drag pushed past an end
+  re-bases so reversing moves at once, and lifting one finger of a pinch lets the other pan on. Scrubbing pauses playback. `AurPickTick` (from
   `AurExportWatch`, every frame) loops playback inside the layer, loads the strip, and ends the session when the
   sheet closes (`sheetGen` changed), the layer is gone or an export starts.
 ## Crash + memory log (AurCrashLog.mm, new; added to the Xcode project with -fobjc-arc)

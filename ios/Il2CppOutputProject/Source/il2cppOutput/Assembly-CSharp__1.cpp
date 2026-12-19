@@ -22813,13 +22813,19 @@ inline void AurPickDraw(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 }
 // the strip's view (pinch zoom / pan), clamped to the clip: at most the whole clip, at least a little more than
 // the part (12 frames at the shortest). The filmstrip picture is made again once the view settles (AurPickTick).
-inline void AurPickView(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float vs, float vl)
+inline float AurPickClampVl(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float vl)
 {
-	AurPickUI& g = g_aurPick;
 	float len = AurPickLen(c, l), span = AurReplSpan(c, l), f = AurPickSpeed(c, l) / AurPickFps(c);
 	float mn = span * 1.25f; if (mn < 12.0f * f) mn = 12.0f * f; if (mn > len) mn = len;
 	if (vl < mn) vl = mn;
 	if (vl > len) vl = len;
+	return vl;
+}
+inline void AurPickView(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, float vs, float vl)
+{
+	AurPickUI& g = g_aurPick;
+	float len = AurPickLen(c, l);
+	vl = AurPickClampVl(c, l, vl);
 	if (vs > len - vl) vs = len - vl;
 	if (vs < 0.0f) vs = 0.0f;
 	if (fabsf(vs - g.vs) < 1e-5f && fabsf(vl - g.vl) < 1e-5f) return;
@@ -23034,16 +23040,28 @@ inline void AurReplNudge(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FA
 // ---- touches (from the drag router, Assembly-CSharp__1d.cpp); true = ours, nothing else sees it
 // Strip: drag the gold box to move the part (a tap does nothing), drag its white line to move the playhead,
 // drag outside the box to pan a zoomed strip, pinch with two fingers to zoom.
-extern "C" bool AurPickMove(int32_t id, float x, float y);
+extern "C" bool AurPickMove(int32_t id, float x, float y, bool mouse);
 inline bool AurPickStripRect(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D* r)
 {
 	*r = VisualElement_get_worldBound_m2E4AF689F0B4AB06E1316348A1E10D4DB2412AC3(g_aurPick.strip, NULL);
 	return r->___m_Width > 1.0f;
 }
-extern "C" bool AurPickDown(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t id, float x, float y)
+// iOS sends a mouse event along with each touch: once a touch has been seen, mouse events are that copy, not a
+// second finger. Their down is swallowed on the panel (and their moves / up with it) so they can't start a pinch
+// or scroll the page.
+inline bool g_aurPickTouch = false;
+inline bool g_aurPickMouseHeld = false;
+extern "C" bool AurPickDown(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t id, float x, float y, bool mouse)
 {
 	AurPickUI& g = g_aurPick;
+	if (!mouse) g_aurPickTouch = true;
 	if (!AurPickOpen() || c == NULL || c != g_aurPickCtrl) return false;
+	if (mouse && g_aurPickTouch)
+	{
+		if (VisualElement_get_panel_m44AEFA3041785E57641AA3F895D11215C841BED1(g.root, NULL) == NULL || !AurPickIn(g.root, x, y, 0.0f)) return false;
+		g_aurPickMouseHeld = true;
+		return true;
+	}
 	if (VisualElement_get_panel_m44AEFA3041785E57641AA3F895D11215C841BED1(g.root, NULL) == NULL || c->___sheetGen != g.sheetGen || !AurReplLive(c)) return false;
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
 	if (g.dragId >= 0)
@@ -23085,13 +23103,14 @@ extern "C" bool AurPickDown(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D
 	g.dragId = id; g.dragKind = kind; g.dragX0 = x; g.lastX = x; g.lastY = y; g.pinchId2 = -1;
 	g.dragOff0 = kind == 5 ? g.vs : l->___sourceOffset;
 	if (kind <= 3 && g.playing) AurPickPlay(c, l, false);   // dragging the box or playhead pauses
-	if (kind == 2 || kind == 3) AurPickMove(id, x, y);      // the playhead jumps to the finger
+	if (kind == 2 || kind == 3) AurPickMove(id, x, y, false);   // the playhead jumps to the finger
 	if (kind >= 10) AurStBorder(kind == 13 ? g.play : kind == 10 ? g.prev : kind == 11 ? g.next : g.done, kind == 13 ? 0.0f : 1.0f, AUR_C_TEXT, kind == 13 ? 23.0f : 10.0f);   // pressed look
 	return true;
 }
-extern "C" bool AurPickMove(int32_t id, float x, float y)
+extern "C" bool AurPickMove(int32_t id, float x, float y, bool mouse)
 {
 	AurPickUI& g = g_aurPick;
+	if (mouse && g_aurPickTouch) return g_aurPickMouseHeld;
 	if (!AurPickOpen() || g.dragId < 0 || (id != g.dragId && id != g.pinchId2)) return false;
 	AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c = g_aurPickCtrl;
 	if (c == NULL || !AurReplLive(c)) return true;
@@ -23102,8 +23121,8 @@ extern "C" bool AurPickMove(int32_t id, float x, float y)
 		if (id == g.dragId) { g.px1 = x; g.lastX = x; g.lastY = y; } else g.px2 = x;
 		if (!AurPickStripRect(&r)) return true;
 		float d = fabsf(g.px2 - g.px1); if (d < 24.0f) d = 24.0f;
-		float vl = g.pinchVl0 * g.pinchD0 / d;   // fingers apart: zoom in
-		float mid = (g.px1 + g.px2) * 0.5f;
+		float vl = AurPickClampVl(c, l, g.pinchVl0 * g.pinchD0 / d);   // fingers apart: zoom in (clamped first, so
+		float mid = (g.px1 + g.px2) * 0.5f;                             // at a limit the view doesn't slide)
 		AurPickView(c, l, g.pinchT - (mid - r.___m_XMin) / r.___m_Width * vl, vl);   // the time under the fingers stays put
 		AurPickDraw(c, l);
 		return true;
@@ -23113,9 +23132,19 @@ extern "C" bool AurPickMove(int32_t id, float x, float y)
 	if (g.dragKind == 1 || g.dragKind == 2 || g.dragKind == 5)
 	{
 		if (!AurPickStripRect(&r)) return true;
-		if (g.dragKind == 1) AurPickSetOff(c, l, g.dragOff0 + (x - g.dragX0) / r.___m_Width * g.vl);
+		float dt = (x - g.dragX0) / r.___m_Width * g.vl;   // the finger's move, in clip seconds
+		if (g.dragKind == 1)
+		{
+			AurPickSetOff(c, l, g.dragOff0 + dt);
+			g.dragOff0 = l->___sourceOffset - dt;   // pushed past an end: reversing moves it straight away
+		}
 		else if (g.dragKind == 2) AurPickSetPh(c, l, g.vs + (x - r.___m_XMin) / r.___m_Width * g.vl - l->___sourceOffset);
-		else { AurPickView(c, l, g.dragOff0 - (x - g.dragX0) / r.___m_Width * g.vl, g.vl); AurPickDraw(c, l); }
+		else
+		{
+			AurPickView(c, l, g.dragOff0 - dt, g.vl);   // finger right: earlier footage comes in from the left
+			g.dragOff0 = g.vs + dt;
+			AurPickDraw(c, l);
+		}
 	}
 	else if (g.dragKind == 3)
 	{
@@ -23125,15 +23154,18 @@ extern "C" bool AurPickMove(int32_t id, float x, float y)
 	}
 	return true;
 }
-extern "C" bool AurPickUp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t id, bool cancel)
+extern "C" bool AurPickUp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int32_t id, bool cancel, bool mouse)
 {
 	AurPickUI& g = g_aurPick;
+	if (mouse && g_aurPickTouch) { bool held = g_aurPickMouseHeld; g_aurPickMouseHeld = false; return held; }
 	if (!AurPickOpen() || g.dragId < 0) return false;
 	if (g.dragKind == 6 && (id == g.dragId || id == g.pinchId2))
 	{
-		// one finger of the pinch lifted: the other one stays held (ignored) until it lifts too
+		// one finger of the pinch lifted: the other one pans on from where it is
 		if (id == g.dragId) { g.dragId = g.pinchId2; g.lastX = g.px2; }
-		g.pinchId2 = -1; g.dragKind = 0;
+		else g.lastX = g.px1;
+		g.pinchId2 = -1; g.dragKind = 5;
+		g.dragX0 = g.lastX; g.dragOff0 = g.vs;
 		return true;
 	}
 	if (id == g.pinchId2) { g.pinchId2 = -1; return true; }
