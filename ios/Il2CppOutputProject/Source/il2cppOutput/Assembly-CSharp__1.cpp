@@ -52193,6 +52193,17 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_ApplySafeArea_m531D1EF9C
 		il2cpp_codegen_runtime_class_init_inline(Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_il2cpp_TypeInfo_var);
 		bool L_3;
 		L_3 = Rect_op_Equality_mF2A038255CAF5F1E86079B9EE0FC96DE54307C1F_inline(L_1, L_2, NULL);
+		// AuraFX: the padding was only worked out again when the safe area changed, so a first pass taken while the
+		// UI's width wasn't final (startup) kept a wrong points-per-pixel scale and too big a gap at the top and
+		// bottom: work it out again whenever the UI width or the screen width changes too
+		{
+			static float s_aurRootW = -1.0f; static int s_aurScrW = -1;
+			float aurRw = __this->___root != NULL ? VisualElement_get_layout_m71851CB694EE1348CDCA83353FFF3C1FB2F69C1A(__this->___root, NULL).___m_Width : 0.0f;
+			int aurSw = Screen_get_width_mF608FF3252213E7EFA1F0D2F744C28110E9E5AC9(NULL);
+			if (!(aurRw > 0.0f)) aurRw = 0.0f;
+			if (L_3 && (fabsf(aurRw - s_aurRootW) > 0.5f || aurSw != s_aurScrW)) L_3 = false;
+			if (!L_3 && __this->___app != NULL) { s_aurRootW = aurRw; s_aurScrW = aurSw; }
+		}
 		if (L_3)
 		{
 			goto IL_001c;
