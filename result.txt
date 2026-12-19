@@ -1,0 +1,5 @@
+success
+commit 8bd0e8a06af12379895f8717832820c406f40720 run 50505026545
+-rw-r--r--  1 runner  staff  59731285 Dec 19 15:32 ../AuraFX.ipa
+Xcode 16.4
+Build version 16F6

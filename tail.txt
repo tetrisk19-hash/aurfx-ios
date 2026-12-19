@@ -1,0 +1,150 @@
+    export STRINGSDATA_ROOT\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build
+    export STRINGS_FILE_INFOPLIST_RENAME\=YES
+    export STRINGS_FILE_OUTPUT_ENCODING\=binary
+    export STRIP_BITCODE_FROM_COPIED_FILES\=YES
+    export STRIP_INSTALLED_PRODUCT\=YES
+    export STRIP_STYLE\=all
+    export STRIP_SWIFT_SYMBOLS\=YES
+    export SUPPORTED_DEVICE_FAMILIES\=1,2
+    export SUPPORTED_PLATFORMS\=iphoneos
+    export SUPPORTS_MACCATALYST\=NO
+    export SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD\=YES
+    export SUPPORTS_ON_DEMAND_RESOURCES\=YES
+    export SUPPORTS_TEXT_BASED_API\=NO
+    export SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD\=YES
+    export SUPPRESS_WARNINGS\=NO
+    export SWIFT_EMIT_LOC_STRINGS\=NO
+    export SWIFT_PLATFORM_TARGET_PREFIX\=ios
+    export SWIFT_RESPONSE_FILE_PATH_normal_arm64\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build/Objects-normal/arm64/AurFX.SwiftFileList
+    export SYMROOT\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products
+    export SYNCHRONOUS_SYMBOL_PROCESSING\=TRUE
+    export SYSTEM_ADMIN_APPS_DIR\=/Applications/Utilities
+    export SYSTEM_APPS_DIR\=/Applications
+    export SYSTEM_CORE_SERVICES_DIR\=/System/Library/CoreServices
+    export SYSTEM_DEMOS_DIR\=/Applications/Extras
+    export SYSTEM_DEVELOPER_APPS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications
+    export SYSTEM_DEVELOPER_BIN_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/usr/bin
+    export SYSTEM_DEVELOPER_DEMOS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Utilities/Built\ Examples
+    export SYSTEM_DEVELOPER_DIR\=/Applications/Xcode_16.4.app/Contents/Developer
+    export SYSTEM_DEVELOPER_DOC_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/ADC\ Reference\ Library
+    export SYSTEM_DEVELOPER_GRAPHICS_TOOLS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Graphics\ Tools
+    export SYSTEM_DEVELOPER_JAVA_TOOLS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Java\ Tools
+    export SYSTEM_DEVELOPER_PERFORMANCE_TOOLS_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Performance\ Tools
+    export SYSTEM_DEVELOPER_RELEASENOTES_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/ADC\ Reference\ Library/releasenotes
+    export SYSTEM_DEVELOPER_TOOLS\=/Applications/Xcode_16.4.app/Contents/Developer/Tools
+    export SYSTEM_DEVELOPER_TOOLS_DOC_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/ADC\ Reference\ Library/documentation/DeveloperTools
+    export SYSTEM_DEVELOPER_TOOLS_RELEASENOTES_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/ADC\ Reference\ Library/releasenotes/DeveloperTools
+    export SYSTEM_DEVELOPER_USR_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/usr
+    export SYSTEM_DEVELOPER_UTILITIES_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Applications/Utilities
+    export SYSTEM_DEXT_INSTALL_PATH\=/System/Library/DriverExtensions
+    export SYSTEM_DOCUMENTATION_DIR\=/Library/Documentation
+    export SYSTEM_EXTENSIONS_FOLDER_PATH\=AurFX.app/SystemExtensions
+    export SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_NO\=AurFX.app/Library/SystemExtensions
+    export SYSTEM_EXTENSIONS_FOLDER_PATH_SHALLOW_BUNDLE_YES\=AurFX.app/SystemExtensions
+    export SYSTEM_KEXT_INSTALL_PATH\=/System/Library/Extensions
+    export SYSTEM_LIBRARY_DIR\=/System/Library
+    export TAPI_DEMANGLE\=YES
+    export TAPI_ENABLE_PROJECT_HEADERS\=NO
+    export TAPI_LANGUAGE\=objective-c
+    export TAPI_LANGUAGE_STANDARD\=compiler-default
+    export TAPI_USE_SRCROOT\=YES
+    export TAPI_VERIFY_MODE\=Pedantic
+    export TARGETED_DEVICE_FAMILY\=1,2
+    export TARGETNAME\=Unity-iPhone
+    export TARGET_BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos
+    export TARGET_NAME\=Unity-iPhone
+    export TARGET_TEMP_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build
+    export TEMP_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build
+    export TEMP_FILES_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build
+    export TEMP_FILE_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build
+    export TEMP_ROOT\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex
+    export TEMP_SANDBOX_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/TemporaryTaskSandboxes
+    export TEST_FRAMEWORK_SEARCH_PATHS\=\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk/Developer/Library/Frameworks
+    export TEST_LIBRARY_SEARCH_PATHS\=\ /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib
+    export TOOLCHAINS\=com.apple.dt.toolchain.XcodeDefault
+    export TOOLCHAIN_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain
+    export TREAT_MISSING_BASELINES_AS_TEST_FAILURES\=NO
+    export TREAT_MISSING_SCRIPT_PHASE_OUTPUTS_AS_ERRORS\=NO
+    export UID\=501
+    export UNINSTALLED_PRODUCTS_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/UninstalledProducts
+    export UNITY_RUNTIME_VERSION\=6000.3.29f1
+    export UNITY_SCRIPTING_BACKEND\=il2cpp
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH\=AurFX.app
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_NO\=AurFX.app/Resources
+    export UNLOCALIZED_RESOURCES_FOLDER_PATH_SHALLOW_BUNDLE_YES\=AurFX.app
+    export UNSTRIPPED_PRODUCT\=NO
+    export USER\=runner
+    export USER_APPS_DIR\=/Users/runner/Applications
+    export USER_LIBRARY_DIR\=/Users/runner/Library
+    export USE_DYNAMIC_NO_PIC\=YES
+    export USE_HEADERMAP\=YES
+    export USE_HEADER_SYMLINKS\=NO
+    export USYM_UPLOAD_URL_SOURCE\=https://perf-events.cloud.unity3d.com/url
+    export VALIDATE_DEVELOPMENT_ASSET_PATHS\=YES_ERROR
+    export VALIDATE_PRODUCT\=NO
+    export VALID_ARCHS\=arm64\ arm64e\ armv7\ armv7s
+    export VERBOSE_PBXCP\=NO
+    export VERSIONPLIST_PATH\=AurFX.app/version.plist
+    export VERSION_INFO_BUILDER\=runner
+    export VERSION_INFO_FILE\=AurFX_vers.c
+    export VERSION_INFO_STRING\=\"@\(\#\)PROGRAM:AurFX\ \ PROJECT:Unity-iPhone-\"
+    export WORKSPACE_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/ios/Unity-iPhone.xcodeproj
+    export WRAPPER_EXTENSION\=app
+    export WRAPPER_NAME\=AurFX.app
+    export WRAPPER_SUFFIX\=.app
+    export WRAP_ASSET_PACKS_IN_SEPARATE_DIRECTORIES\=NO
+    export XCODE_APP_SUPPORT_DIR\=/Applications/Xcode_16.4.app/Contents/Developer/Library/Xcode
+    export XCODE_PRODUCT_BUILD_VERSION\=16F6
+    export XCODE_VERSION_ACTUAL\=1640
+    export XCODE_VERSION_MAJOR\=1600
+    export XCODE_VERSION_MINOR\=1640
+    export XPCSERVICES_FOLDER_PATH\=AurFX.app/XPCServices
+    export YACC\=yacc
+    export _DISCOVER_COMMAND_LINE_LINKER_INPUTS\=YES
+    export _DISCOVER_COMMAND_LINE_LINKER_INPUTS_INCLUDE_WL\=YES
+    export _WRAPPER_CONTENTS_DIR_SHALLOW_BUNDLE_NO\=/Contents
+    export _WRAPPER_PARENT_PATH_SHALLOW_BUNDLE_NO\=/..
+    export _WRAPPER_RESOURCES_DIR_SHALLOW_BUNDLE_NO\=/Resources
+    export __DIAGNOSE_DEPRECATED_ARCHS\=YES
+    export __IS_NOT_MACOS\=YES
+    export __IS_NOT_MACOS_macosx\=NO
+    export __IS_NOT_SIMULATOR\=YES
+    export __IS_NOT_SIMULATOR_simulator\=NO
+    export arch\=undefined_arch
+    export variant\=normal
+    /bin/sh -c /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build/Script-D4BF5B853AEA9FBFC39E33E9.sh
+{"level":"warn","msg":"Failed to create log file","path":"/Users/runner/Library/Logs/Unity/symbol_upload.log","error":"open /Users/runner/Library/Logs/Unity/symbol_upload.log: no such file or directory"}
+{"level":"info","msg":"Running Usymtool"}
+{"level":"info","msg":"Command line","cmd":"/Users/runner/work/aurfx-ios/aurfx-ios/ios/usymtool -symbolPath /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app.dSYM -il2cppOutputPath /Users/runner/work/aurfx-ios/aurfx-ios/ios/Il2CppOutputProject/Source/il2cppOutput/"}
+{"level":"info","msg":"Usymtool executable path","path":"/Users/runner/work/aurfx-ios/aurfx-ios/ios/usymtool"}
+{"level":"info","msg":"Usymtool OS/Arch","os":"darwin","arch":"amd64"}
+{"level":"info","msg":"Working directory","dir":"/Users/runner/work/aurfx-ios/aurfx-ios/ios"}
+{"level":"info","msg":"Log file path","path":"/Users/runner/Library/Logs/Unity/symbol_upload.log"}
+{"level":"info","msg":"USYM_UPLOAD_URL_SOURCE","url":"https://perf-events.cloud.unity3d.com/url"}
+{"level":"info","msg":"USYM_UPLOAD_AUTH_TOKEN","status":"not present"}
+{"level":"info","msg":"symbolPath","path":"/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app.dSYM"}
+{"level":"info","msg":"il2cppOutputPath","path":"/Users/runner/work/aurfx-ios/aurfx-ios/ios/Il2CppOutputProject/Source/il2cppOutput/"}
+{"level":"info","msg":"Scanning IL2CPP output for C# line numbers..."}
+{"level":"info","msg":"Done scanning IL2CPP output for C# line numbers","cppFileFolder":"/Users/runner/work/aurfx-ios/aurfx-ios/ios/Il2CppOutputProject/Source/il2cppOutput/","il2cppFileRoot":"","foundFilesCount":246,"foundLinesCount":316218}
+{"level":"error","msg":"Unable to upload symbols to Unity Cloud Diagnostics","error":"Unity Cloud Diagnostics credentials unavailable. Please provide an auth token with USYM_UPLOAD_AUTH_TOKEN environment variable"}
+{"level":"info","msg":"Usymtool run completed","duration":"1.619456009s"}
+
+ProcessInfoPlistFile /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app/Info.plist /Users/runner/work/aurfx-ios/aurfx-ios/ios/Info.plist (in target 'Unity-iPhone' from project 'Unity-iPhone')
+    cd /Users/runner/work/aurfx-ios/aurfx-ios/ios
+    builtin-infoPlistUtility /Users/runner/work/aurfx-ios/aurfx-ios/ios/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build/LaunchScreen-iPhone-SBPartialInfo.plist -additionalcontentfile /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build/LaunchScreen-iPad-SBPartialInfo.plist -additionalcontentfile /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/Unity-iPhone.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app/Frameworks/UnityFramework.framework -requiredArchitecture arm64 -o /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app/Info.plist
+
+RegisterExecutionPolicyException /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app (in target 'Unity-iPhone' from project 'Unity-iPhone')
+    cd /Users/runner/work/aurfx-ios/aurfx-ios/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app
+
+Validate /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app (in target 'Unity-iPhone' from project 'Unity-iPhone')
+    cd /Users/runner/work/aurfx-ios/aurfx-ios/ios
+    builtin-validationUtility /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app (in target 'Unity-iPhone' from project 'Unity-iPhone')
+    cd /Users/runner/work/aurfx-ios/aurfx-ios/ios
+    /usr/bin/touch -c /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos/AurFX.app
+
+warning: Run script build phase 'Unity Process symbols for Unity-iPhone' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'Unity-iPhone' from project 'Unity-iPhone')
+** BUILD SUCCEEDED **
+
