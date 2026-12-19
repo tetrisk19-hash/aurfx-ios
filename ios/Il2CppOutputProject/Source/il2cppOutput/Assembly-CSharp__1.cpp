@@ -21548,14 +21548,20 @@ inline bool AurAutoEq(String_t* s, const char* t)
 {
 	if (s == NULL) return false;
 	int n = (int)strlen(t);
-	if (s->____stringLength != n) return false;
 	const Il2CppChar* ch = &s->____firstChar;
+	int m = s->____stringLength;
+	while (m > 0 && (ch[0] == ' ' || ch[0] == '\t')) { ch++; m--; }
+	while (m > 0 && (ch[m - 1] == ' ' || ch[m - 1] == '\t' || ch[m - 1] == '\r')) m--;
+	if (m != n) return false;
 	for (int i = 0; i < n; i++) { Il2CppChar a = ch[i]; char b = t[i]; if (a >= 'A' && a <= 'Z') a += 32; if (b >= 'A' && b <= 'Z') b += 32; if (a == (Il2CppChar)(unsigned char)b) continue; return false; }
 	return true;
 }
 static AePreset_t1BB58D3C9387146656ABD5923CB656C2B7650987* AurAutoPreset(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* name)
 {
-	List_1_tFCBDF48F63E9C34E7016B619514CBD3FCB5DF53B* ps = c != NULL ? c->___aePresets : NULL;
+	if (c == NULL) return NULL;
+	// the list is only loaded when the presets panel first opens; load it here if it hasn't been yet
+	if (c->___aePresets == NULL) AurFXController_LoadAePresets_m41C0BB885F209DDEA82F8138DDA38F632299F3C6(c, NULL);
+	List_1_tFCBDF48F63E9C34E7016B619514CBD3FCB5DF53B* ps = c->___aePresets;
 	if (ps == NULL || ps->____items == NULL) return NULL;
 	for (int i = 0; i < ps->____size; i++)
 	{
