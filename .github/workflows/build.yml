@@ -2,6 +2,7 @@ name: Build iPhone app
 on:
   push:
     branches: [main, "claude/**"]
+    paths-ignore: ["tools/vision-test/**", ".github/workflows/vision-test.yml"]
   workflow_dispatch:
 permissions:
   contents: write

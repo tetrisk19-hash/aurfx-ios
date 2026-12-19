@@ -1,0 +1,25 @@
+name: Vision test (Apple subject AI)
+# Test only, not the app: runs Apple's subject AI on test shots and commits the masks back to this branch.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/vision-test/src/**"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: brew install ffmpeg
+      - name: Run
+        run: tools/vision-test/src/run.sh
+      - name: Commit the results
+        run: |
+          git config user.name "vision-test"
+          git config user.email "actions@github.com"
+          git add tools/vision-test/out
+          git commit -m "Vision test results [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
