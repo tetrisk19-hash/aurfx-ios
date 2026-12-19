@@ -22663,6 +22663,7 @@ struct AurPickUI
 	float filmT0, filmL;  // the range the loaded filmstrip picture covers (it stretches while a new one is made)
 	float reqT0, reqL;    // the range of the request in flight
 	float viewAt;         // when the view last changed (realtime), -1 = the picture matches it
+	int stage, reqN, filmN;   // request in flight: 1 = just the view (quick), 2 = the view and half a view each side; cells
 	int pinchId2;         // second finger of a pinch (dragKind 6)
 	float px1, px2, pinchD0, pinchVl0, pinchT;
 	int sheetGen;         // the controller's sheetGen while this sheet is up (it changes when the sheet closes)
@@ -22671,6 +22672,9 @@ struct AurPickUI
 	int dragId, dragKind; // 0 held (ignored), 1 box, 2 playhead on the strip, 3 playhead bar, 5 pan the strip, 6 pinch,
 	                      // 10..12 buttons (box 1 frame earlier, later, done), 13 play
 	float dragX0, dragOff0, lastX, lastY;
+	bool wantDraw, wantFrame;   // a finger moved: redraw / show the frame once, at the next frame (AurPickFlush), not per touch event
+	bool offMoved;        // the part moved: the timeline behind is rebuilt once, when the sheet goes
+	float seekT;          // the comp time last shown (-1 none), so the same frame isn't decoded again
 	char shown[160];      // last label texts, so they're only set when they change
 };
 inline AurPickUI g_aurPick = { 0 };
@@ -22728,8 +22732,9 @@ inline void AurPickEnd(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6
 		il2cpp_gchandle_free(g.hTex);
 	}
 	if (g.hRoot) il2cpp_gchandle_free(g.hRoot);
+	if (g.offMoved && c != NULL) c->___timelineDirty = (bool)1;   // the layer's bar shows the new part
 	memset(&g, 0, sizeof g);
-	g.dragId = -1; g.pinchId2 = -1;
+	g.dragId = -1; g.pinchId2 = -1; g.seekT = -1.0f;
 }
 inline bool AurPickOpen() { return g_aurPick.hRoot != NULL && g_aurPick.root != NULL; }
 inline float AurPickFps(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c) { float f = c->___timeline->___fps; return f >= 1.0f ? f : 30.0f; }
@@ -22752,11 +22757,14 @@ inline void AurPickShowFrame(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08
 	float last = l->___outPoint - 0.5f / fps;
 	if (t > last) t = last;
 	if (t < l->___inPoint) t = l->___inPoint;
+	g_aurPick.wantFrame = false;
+	if (fabsf(t - g_aurPick.seekT) < 1e-5f && !g_aurPick.playing) return;   // that frame is already up
+	g_aurPick.seekT = t;
 	AurFXController_SeekTo_mE7FDC9C48B1EFC2950C0FFF1902F758B29E21764(c, t, NULL);
 	TimeRemapEngine_t3292C8191886FD33656333A4315EFA2702B25293* tr = NULL;
 	if (c->___layerRemap != NULL && Dictionary_2_TryGetValue_mAA5F32F75AEF4F5A34762A5F5DE671109D868B6F(c->___layerRemap, l, &tr, AUR_RMV(Dictionary_2_TryGetValue_mAA5F32F75AEF4F5A34762A5F5DE671109D868B6F_RuntimeMethod_var)) && tr != NULL)
 		AurFXController_ScrubVideo_m71B497D938FBF63AB4EB11334C271D660E31964F(c, l, tr, NULL);
-	c->___timelineDirty = (bool)1;
+	// no timelineDirty here: that rebuilt the whole timeline on every touch event (the lag); AurPickEnd does it once
 	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
 }
 inline void AurPickFmtT(char* b, size_t n, float v)
@@ -22768,6 +22776,7 @@ inline void AurPickFmtT(char* b, size_t n, float v)
 inline void AurPickDraw(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
 {
 	AurPickUI& g = g_aurPick;
+	g.wantDraw = false;
 	float span = AurReplSpan(c, l), off = l->___sourceOffset;
 	float vs = g.vs, vl = g.vl > 0.0f ? g.vl : AurPickLen(c, l);
 	// everything in % of the strip, which shows vs .. vs + vl (the strip clips what's outside)
@@ -22838,12 +22847,14 @@ inline void AurPickSetOff(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7F
 	float maxOff = AurReplMax(c, l);
 	if (off > maxOff) off = maxOff;
 	if (off < 0.0f) off = 0.0f;
+	if (off != l->___sourceOffset) g_aurPick.offMoved = true;
 	l->___sourceOffset = off;
 	{
 		AurPickUI& g = g_aurPick;
 		float span = AurReplSpan(c, l);
 		if (off < g.vs) AurPickView(c, l, off, g.vl);
 		else if (off + span > g.vs + g.vl) AurPickView(c, l, off + span - g.vl, g.vl);
+		if (g.dragId >= 0) { g.wantFrame = g.wantDraw = true; return; }   // dragging: once per frame (AurPickFlush)
 	}
 	AurPickShowFrame(c, l);
 	AurPickDraw(c, l);
@@ -22855,12 +22866,20 @@ inline void AurPickSetPh(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FA
 	if (ph > maxPh) ph = maxPh;
 	if (ph < 0.0f) ph = 0.0f;
 	g_aurPick.ph = ph;
+	if (g_aurPick.dragId >= 0) { g_aurPick.wantFrame = g_aurPick.wantDraw = true; return; }   // dragging: once per frame
 	AurPickShowFrame(c, l);
 	AurPickDraw(c, l);
+}
+// what the touch events asked for since the last frame: one seek and one redraw
+inline void AurPickFlush(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	if (g_aurPick.wantFrame) AurPickShowFrame(c, l);
+	if (g_aurPick.wantDraw) AurPickDraw(c, l);
 }
 inline void AurPickPlay(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, bool on)
 {
 	AurPickUI& g = g_aurPick;
+	g.seekT = -1.0f;   // the comp moved while playing
 	if (on)
 	{
 		float f = AurPickSpeed(c, l) / AurPickFps(c);
@@ -22885,6 +22904,7 @@ inline void AurPickTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 	if (!AurPickOpen() || c == NULL) return;
 	if (VisualElement_get_panel_m44AEFA3041785E57641AA3F895D11215C841BED1(g.root, NULL) == NULL || c->___sheetGen != g.sheetGen || !AurReplLive(c) || c->___exporting) { AurPickEnd(c); return; }
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	AurPickFlush(c, l);
 	if (g.gen > 0)
 	{
 		int st = AurClipStripDone(g.gen);
@@ -22904,26 +22924,40 @@ inline void AurPickTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 						il2cpp_gchandle_free(g.hTex);
 					}
 					g.hTex = il2cpp_gchandle_new((Il2CppObject*)tex, false);
-					g.filmT0 = g.reqT0; g.filmL = g.reqL;
+					g.filmT0 = g.reqT0; g.filmL = g.reqL; g.filmN = g.reqN;
 					AurPickDraw(c, l);
 				}
 			}
-			g.gen = 0;
+			// the quick one is up: now the wider one around it (unless the view moved; then a new quick one comes)
+			if (g.stage == 1 && g.viewAt < 0.0f && st > 0 && g.filmL < AurPickLen(c, l) - 1e-3f) g.viewAt = -2.0f;
+			g.gen = 0; g.stage = 0;
 		}
 	}
-	// the view settled (no zoom or pan for 0.3 s): make the picture for it, with half a view more on each side
-	if (g.gen == 0 && g.viewAt >= 0.0f && g.dragKind != 6
-		&& Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL) - g.viewAt > 0.3f)
+	// the view settled (no zoom or pan for 0.12 s): first a quick picture of just the view, then one with half a view
+	// more on each side (so a pan shows footage at once). A newer view replaces a request still being made. Not while
+	// the box or playhead is dragged (the video's own decoding comes first then).
+	float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
+	bool boxDrag = g.dragId >= 0 && g.dragKind >= 1 && g.dragKind <= 3;
+	if (!boxDrag && (g.viewAt == -2.0f || (g.viewAt >= 0.0f && now - g.viewAt > 0.12f)))
 	{
-		float len = AurPickLen(c, l);
-		float t0 = g.vs - 0.5f * g.vl, t1 = g.vs + 1.5f * g.vl;
-		if (t0 < 0.0f) t0 = 0.0f;
-		if (t1 > len) t1 = len;
-		int n = (int)lroundf(10.0f * (t1 - t0) / g.vl); if (n < 10) n = 10; if (n > 30) n = 30;
-		String_t* path = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(Application_get_persistentDataPath_mC58BD3E1A20732E0A536491DBCAE6505B1624399(NULL), AurJS("/aur_pick_strip.jpg"), NULL);
-		g.reqT0 = t0; g.reqL = t1 - t0;
-		g.gen = AurClipStrip(AurReplUtf8(l->___videoUrl).c_str(), n, 120, AurReplUtf8(path).c_str(), (double)t0, (double)t1);
-		g.viewAt = -1.0f;
+		float len = AurPickLen(c, l), eps = 1e-3f;
+		bool wide = g.viewAt == -2.0f;
+		// the loaded picture already covers the view with about one cell per strip cell: nothing to make
+		float cellsInView = g.filmL > 0.0f ? (float)g.filmN * g.vl / g.filmL : 0.0f;
+		if (!wide && g.filmL > 0.0f && g.filmT0 <= g.vs + eps && g.filmT0 + g.filmL >= g.vs + g.vl - eps && cellsInView >= 8.5f && cellsInView <= 13.0f)
+			g.viewAt = -1.0f;
+		else
+		{
+			float t0 = wide ? g.vs - 0.5f * g.vl : g.vs, t1 = wide ? g.vs + 1.5f * g.vl : g.vs + g.vl;
+			if (t0 < 0.0f) t0 = 0.0f;
+			if (t1 > len) t1 = len;
+			int n = (int)lroundf(10.0f * (t1 - t0) / g.vl); if (n < 10) n = 10; if (n > 30) n = 30;
+			String_t* path = String_Concat_m9E3155FB84015C823606188F53B47CB44C444991(Application_get_persistentDataPath_mC58BD3E1A20732E0A536491DBCAE6505B1624399(NULL), AurJS("/aur_pick_strip.jpg"), NULL);
+			g.reqT0 = t0; g.reqL = t1 - t0; g.reqN = n;
+			g.gen = AurClipStrip(AurReplUtf8(l->___videoUrl).c_str(), n, 120, AurReplUtf8(path).c_str(), (double)t0, (double)t1);
+			g.stage = g.gen > 0 ? (wide ? 2 : 1) : 0;
+			g.viewAt = -1.0f;
+		}
 	}
 	if (g.playing)
 	{
@@ -22953,7 +22987,7 @@ inline void AurReplShow(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 	AurFXController_ShowSheet_m14CCB7F7A9A5738060D86A10F31714ED145211F2(c, AurJS("Pick the part"), (bool)0, AurJS(sub), NULL);
 	if (c->___sheetBody == NULL) return;
 	AurPickUI& g = g_aurPick;
-	g.dragId = -1; g.pinchId2 = -1;
+	g.dragId = -1; g.pinchId2 = -1; g.seekT = -1.0f;
 	g.sheetGen = c->___sheetGen;
 	g.root = AurPickEl((VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115*)c->___sheetBody);
 	g.hRoot = il2cpp_gchandle_new((Il2CppObject*)g.root, false);
@@ -23128,7 +23162,7 @@ extern "C" bool AurPickMove(int32_t id, float x, float y, bool mouse)
 		float vl = AurPickClampVl(c, l, g.pinchVl0 * g.pinchD0 / d);   // fingers apart: zoom in (clamped first, so
 		float mid = (g.px1 + g.px2) * 0.5f;                             // at a limit the view doesn't slide)
 		AurPickView(c, l, g.pinchT - (mid - r.___m_XMin) / r.___m_Width * vl, vl);   // the time under the fingers stays put
-		AurPickDraw(c, l);
+		g.wantDraw = true;   // drawn once at the next frame
 		return true;
 	}
 	if (id != g.dragId) return true;
@@ -23147,7 +23181,7 @@ extern "C" bool AurPickMove(int32_t id, float x, float y, bool mouse)
 		{
 			AurPickView(c, l, g.dragOff0 - dt, g.vl);   // finger right: earlier footage comes in from the left
 			g.dragOff0 = g.vs + dt;
-			AurPickDraw(c, l);
+			g.wantDraw = true;   // drawn once at the next frame
 		}
 	}
 	else if (g.dragKind == 3)
@@ -23178,6 +23212,7 @@ extern "C" bool AurPickUp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7F
 	g.dragId = -1; g.dragKind = 0; g.pinchId2 = -1;
 	if (c == NULL || !AurReplLive(c)) return true;
 	Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = g_aurRepl;
+	AurPickFlush(c, l);   // the finger's last position, now
 	if (kind >= 10)
 	{
 		VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* b = kind == 13 ? g.play : kind == 10 ? g.prev : kind == 11 ? g.next : g.done;

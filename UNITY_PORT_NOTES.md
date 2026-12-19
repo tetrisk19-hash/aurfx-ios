@@ -601,3 +601,13 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   `AurTxNapCheck` (top of `Update`): not drawn for 60 frames and 1.5 s → Release() both RTs (they re-create on use),
   `drawnLook` invalidated, `needRender` set, and Update is skipped while asleep. `OnDestroy` drops the entry.
 - `AurTxStats` → `AurCrashStat2` → the crash report's state shows "text layers drawn A of B".
+
+### Pick the part: lag + faster filmstrip
+- Moving the box/playhead set `timelineDirty` on every touch event (full RebuildTimeline each time). Now the part's
+  change is remembered (`offMoved`) and the timeline is rebuilt once in `AurPickEnd`.
+- Touch moves only set `wantDraw` / `wantFrame`; `AurPickFlush` (start of `AurPickTick`, and on lift) does one seek and
+  one redraw per frame. `seekT` skips seeking to the frame already shown.
+- Filmstrip: settles after 0.12 s (was 0.3), a newer view replaces a request in flight, a quick picture of just the
+  view comes first and then the wider one, and no request when the loaded picture already covers the view at about
+  one cell per strip cell. `AurClipStrip` runs on one serial queue, keeps the opened AVURLAsset between requests and
+  decodes all times with `generateCGImagesAsynchronouslyForTimes`.

@@ -2274,26 +2274,40 @@ extern "C" int AurClipStrip(const char* url, int n, int th, const char* outPath,
     NSString* s = [NSString stringWithUTF8String:url];
     NSString* out = [NSString stringWithUTF8String:outPath];
     if (s == nil || out == nil) return 0;
-    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+    // one serial queue: a request replaced before it starts is skipped at once, and the opened clip is kept
+    // between requests (opening it and loading its tracks each time was most of the wait)
+    static dispatch_queue_t q = dispatch_queue_create("aur.strip", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INTERACTIVE, 0));
+    dispatch_async(q, ^{
         @autoreleasepool {
+            if (gen != g_aurStripGen) return;   // already replaced
+            static NSString* s_url = nil;
+            static AVURLAsset* s_asset = nil;
+            static double s_dur = 0.0;
+            static BOOL s_hasVideo = NO;
             BOOL ok = NO;
-            NSURL* u = [s hasPrefix:@"file://"] ? [NSURL URLWithString:s] : [NSURL fileURLWithPath:s];
-            if (u == nil) u = [NSURL fileURLWithPath:[s hasPrefix:@"file://"] ? [s substringFromIndex:7] : s];
-            AVURLAsset* a = [AVURLAsset URLAssetWithURL:u options:nil];
-            double dur = CMTimeGetSeconds(a.duration);
-            AVAssetTrack* tr = [a tracksWithMediaType:AVMediaTypeVideo].firstObject;
+            if (s_asset == nil || ![s_url isEqualToString:s])
+            {
+                NSURL* u = [s hasPrefix:@"file://"] ? [NSURL URLWithString:s] : [NSURL fileURLWithPath:s];
+                if (u == nil) u = [NSURL fileURLWithPath:[s hasPrefix:@"file://"] ? [s substringFromIndex:7] : s];
+                s_asset = [AVURLAsset URLAssetWithURL:u options:nil];
+                s_url = [s copy];
+                s_dur = CMTimeGetSeconds(s_asset.duration);
+                s_hasVideo = [s_asset tracksWithMediaType:AVMediaTypeVideo].firstObject != nil;
+            }
+            AVURLAsset* a = s_asset;
+            double dur = s_dur;
             // the range to show (the panel's zoomed view); the whole clip if it's empty
             double a0 = t0, a1 = t1;
             if (!(a1 > a0) || !isfinite(a0) || !isfinite(a1)) { a0 = 0.0; a1 = dur; }
             if (a0 < 0.0) a0 = 0.0;
             if (isfinite(dur) && a1 > dur) a1 = dur;
-            if (tr != nil && isfinite(dur) && dur > 0.0 && a1 > a0)
+            if (s_hasVideo && isfinite(dur) && dur > 0.0 && a1 > a0)
             {
                 // cells are 3:5 (about what each one gets on the panel's strip); frames are cropped to fill them
                 int tw = (int)lround(th * 0.6); if (tw < 8) tw = 8;
                 AVAssetImageGenerator* g = [AVAssetImageGenerator assetImageGeneratorWithAsset:a];
                 g.appliesPreferredTrackTransform = YES;
-                g.maximumSize = CGSizeMake(th * 2, th * 2);
+                g.maximumSize = CGSizeMake(th * 1.6, th * 1.6);
                 CMTime tol = CMTimeMakeWithSeconds((a1 - a0) / (n * 2.0), 600);
                 g.requestedTimeToleranceBefore = tol; g.requestedTimeToleranceAfter = tol;
                 CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
@@ -2304,32 +2318,52 @@ extern "C" int AurClipStrip(const char* url, int n, int th, const char* outPath,
                     CGContextSetRGBFillColor(ctx, 0.05, 0.05, 0.05, 1);
                     CGContextFillRect(ctx, CGRectMake(0, 0, tw * n, th));
                     CGContextSetInterpolationQuality(ctx, kCGInterpolationMedium);
-                    int got = 0;
+                    // all the times in one go: the decoder runs through them in order instead of seeking afresh
+                    NSMutableArray<NSValue*>* times = [NSMutableArray arrayWithCapacity:n];
                     for (int i = 0; i < n; i++)
+                        [times addObject:[NSValue valueWithCMTime:CMTimeMakeWithSeconds(a0 + (a1 - a0) * (i + 0.5) / n, 600)]];
+                    __block int got = 0, left = n;
+                    __block BOOL cancelled = NO;
+                    dispatch_semaphore_t done = dispatch_semaphore_create(0);
+                    NSObject* lock = [NSObject new];
+                    [g generateCGImagesAsynchronouslyForTimes:times completionHandler:^(CMTime req, CGImageRef im, CMTime act, AVAssetImageGeneratorResult res, NSError* err) {
+                        @synchronized (lock) {
+                            if (gen != g_aurStripGen && !cancelled) { cancelled = YES; [g cancelAllCGImageGeneration]; }
+                            if (res == AVAssetImageGeneratorSucceeded && im != NULL && !cancelled)
+                            {
+                                // which cell: the requested time's place in the range
+                                int i = (int)floor((CMTimeGetSeconds(req) - a0) / (a1 - a0) * n);
+                                if (i < 0) i = 0;
+                                if (i >= n) i = n - 1;
+                                // fill the cell (crop the long side), like a timeline thumbnail
+                                double iw = CGImageGetWidth(im), ih = CGImageGetHeight(im);
+                                double sc = fmax(tw / iw, th / ih);
+                                double dw = iw * sc, dh = ih * sc;
+                                CGContextSaveGState(ctx);
+                                CGContextClipToRect(ctx, CGRectMake(i * tw, 0, tw, th));
+                                CGContextDrawImage(ctx, CGRectMake(i * tw + (tw - dw) / 2, (th - dh) / 2, dw, dh), im);
+                                CGContextRestoreGState(ctx);
+                                got++;
+                            }
+                            if (--left == 0) dispatch_semaphore_signal(done);
+                        }
+                    }];
+                    // a stuck decoder can't hold the queue for good
+                    if (dispatch_semaphore_wait(done, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(20 * NSEC_PER_SEC))) != 0)
                     {
-                        if (gen != g_aurStripGen) break;   // a newer clip was asked for
-                        double t = a0 + (a1 - a0) * (i + 0.5) / n;
-                        CGImageRef im = [g copyCGImageAtTime:CMTimeMakeWithSeconds(t, 600) actualTime:NULL error:nil];
-                        if (im == NULL) continue;
-                        // fill the cell (crop the long side), like a timeline thumbnail
-                        double iw = CGImageGetWidth(im), ih = CGImageGetHeight(im);
-                        double sc = fmax(tw / iw, th / ih);
-                        double dw = iw * sc, dh = ih * sc;
-                        CGContextSaveGState(ctx);
-                        CGContextClipToRect(ctx, CGRectMake(i * tw, 0, tw, th));
-                        CGContextDrawImage(ctx, CGRectMake(i * tw + (tw - dw) / 2, (th - dh) / 2, dw, dh), im);
-                        CGContextRestoreGState(ctx);
-                        CGImageRelease(im);
-                        got++;
+                        @synchronized (lock) { cancelled = YES; }
+                        [g cancelAllCGImageGeneration];
+                        dispatch_semaphore_wait(done, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC)));
                     }
-                    CGImageRef all = got > 0 ? CGBitmapContextCreateImage(ctx) : NULL;
-                    CGContextRelease(ctx);
+                    CGImageRef all = NULL;
+                    @synchronized (lock) { all = (got > 0 && !cancelled) ? CGBitmapContextCreateImage(ctx) : NULL; cancelled = YES; }   // a late callback draws nothing
                     if (all != NULL)
                     {
                         NSData* jpg = UIImageJPEGRepresentation([UIImage imageWithCGImage:all], 0.8);
                         CGImageRelease(all);
                         ok = jpg != nil && [jpg writeToFile:out atomically:YES];
                     }
+                    CGContextRelease(ctx);
                 }
             }
             if (gen == g_aurStripGen) g_aurStripOk = ok ? gen : -gen;
