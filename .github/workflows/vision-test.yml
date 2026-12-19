@@ -1,25 +1,60 @@
 name: Vision test (Apple subject AI)
-# Test only, not the app: runs Apple's subject AI on test shots and commits the masks back to this branch.
+# Test only, not the app: free Blender films -> shots -> Apple subject masks + depth numbers, committed back to this branch.
 on:
   push:
     branches: ["claude/**"]
-    paths: ["tools/vision-test/src/**"]
+    paths: ["tools/vision-test/src2/**"]
 permissions:
   contents: write
 jobs:
-  run:
-    runs-on: macos-15
-    timeout-minutes: 60
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      films: ${{ steps.f.outputs.films }}
     steps:
       - uses: actions/checkout@v4
-      - name: ffmpeg
-        run: brew install ffmpeg
-      - name: Run
-        run: tools/vision-test/src/run.sh
-      - name: Commit the results
+      - id: f
+        run: echo "films=$(python3 tools/vision-test/src2/films.py)" >> "$GITHUB_OUTPUT"
+  film:
+    needs: list
+    runs-on: macos-15
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        film: ${{ fromJSON(needs.list.outputs.films) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
         run: |
-          git config user.name "vision-test"
-          git config user.email "actions@github.com"
-          git add tools/vision-test/out
-          git commit -m "Vision test results [skip ci]"
+          brew install ffmpeg
+          python3 -m venv "$HOME/v"
+          "$HOME/v/bin/pip" install -q onnxruntime numpy pillow
+          echo "$HOME/v/bin" >> "$GITHUB_PATH"
+      - name: Run
+        run: tools/vision-test/src2/run.sh "${{ matrix.film.url }}" "f${{ strategy.job-index }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: film-${{ strategy.job-index }}
+          path: tools/vision-test/src2/out
+  collect:
+    needs: film
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Commit the results
+        env:
+          FILMS: ${{ needs.list.outputs.films }}
+        run: |
+          mkdir -p tools/vision-test/out2
+          for d in art/*/; do cp -r "$d"* tools/vision-test/out2/ 2>/dev/null || true; done
+          printf '%s' "$FILMS" > tools/vision-test/out2/films.json
+          git config user.name "vision-test"; git config user.email "actions@github.com"
+          git add tools/vision-test/out2
+          git commit -m "Vision test 2 results [skip ci]"
           for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
