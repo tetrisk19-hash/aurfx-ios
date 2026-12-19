@@ -343,6 +343,7 @@ struct TwixtorEffect_t892D493684C85CC71B8FA7BFC0D59E43969285C3;
 extern "C" void AurTwixMark(int, int);
 extern "C" void AurExpLog(const char* fmt, ...);
 extern "C" int AurExpResumeFrom(int totalFrames);
+extern "C" const char* AurExpWhy();
 struct Type_t;
 struct UITKTextHandle_t1FF3B4EC2367C05F42D61C660D6FE30DF91C06CE;
 struct UnityWebRequest_t6233B8E22992FC2364A831C1ACB033EF3260C39F;
@@ -13646,7 +13647,17 @@ IL_056a:
 					__this->___U3CdoneU3E5__10 = aurF;
 					__this->___U3CU3E8__1->___sent = aurDone;
 					g_aurExpFrames = aurF;
+					char aurMsg[96];
+					snprintf(aurMsg, sizeof aurMsg, "Export resumed at %d%%", (int)((int64_t)aurF * 100 / __this->___U3CtotalU3E5__5));
+					AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(V_1, il2cpp_codegen_string_new_wrapper(aurMsg), NULL);
 				}
+			}
+			else if (AurExpWhy()[0] != 0)
+			{
+				// a resume was asked for but the saved parts didn't fit: say why
+				char aurMsg[240];
+				snprintf(aurMsg, sizeof aurMsg, "Couldn't resume (%s): exporting from the start", AurExpWhy());
+				AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(V_1, il2cpp_codegen_string_new_wrapper(aurMsg), NULL);
 			}
 		}
 		goto IL_0ca1;

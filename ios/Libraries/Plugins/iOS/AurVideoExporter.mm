@@ -32,6 +32,8 @@ extern "C"
     int    AurExpState();
     int    AurExpResumeFrom(int totalFrames);
     int    AurExpPending(char* stem, int cap, float* frac);
+    void   AurExpForceResume();
+    const char* AurExpWhy();
     void   AurExpDiscard();
     void   AurExpLog(const char* fmt, ...);
 }
@@ -44,6 +46,11 @@ static const int kPartMin = 15;       //    for memory without warning, and only
 // Render preview (an output file named aurfx_rpreview*) keeps its parts in a folder of its own, so it never
 // touches the parts of a real export that is paused or was left unfinished; it never resumes either.
 static BOOL g_expPreview = NO;
+// set by AurExpForceResume when the person tapped Resume: the next export picks up the saved parts even if the
+// project file's fingerprint or the bitrate changed (opening the export screen saves the project again)
+static BOOL g_expForce = NO;
+static char g_expWhy[160] = "";
+static BOOL g_expLastForce = NO;   // the running export came from a tapped Resume (only then is g_expWhy shown)
 
 static NSString* AurExpDir()
 {
@@ -95,6 +102,7 @@ static NSString* AurExpProjectSig(NSString* stem)
     NSArray<NSDictionary*>* _offer; int _offerTotal;   // parts left by an export of the same project
     AVAssetWriter* _writer; AVAssetWriterInput* _input; AVAssetWriterInputPixelBufferAdaptor* _adaptor;
     NSString* _partFile; int _partFrames;
+    BOOL _force;
     int _nextPart;
     id _obs1, _obs2;
 }
@@ -114,16 +122,32 @@ static NSString* AurExpProjectSig(NSString* stem)
     // an unfinished export of the same project with the same settings: offer its parts
     NSDictionary* r = [NSJSONSerialization JSONObjectWithData:[NSData dataWithContentsOfFile:AurExpResumeFile()] ?: [NSData data] options:0 error:nil];
     BOOL keep = NO;
+    BOOL force = g_expForce && !g_expPreview;   // a render preview leaves the request for the real export
+    if (!g_expPreview) g_expForce = NO;
+    _force = force;
+    if (!g_expPreview) { g_expLastForce = force; g_expWhy[0] = 0; }
     // (the project fingerprint is the one saved with the parts, refreshed while it ran: the app's own autosave
     //  during the export doesn't count as an edit)
-    if (!g_expPreview && [r isKindOfClass:[NSDictionary class]] && [r[@"key"] isEqual:_key] && [r[@"parts"] isKindOfClass:[NSArray class]]
-        && [r[@"sig"] isEqual:AurExpProjectSig(stem)])
+    if (!g_expPreview && [r isKindOfClass:[NSDictionary class]] && [r[@"parts"] isKindOfClass:[NSArray class]])
     {
-        keep = YES;
-        for (NSDictionary* p in r[@"parts"])
-            if (![p isKindOfClass:[NSDictionary class]] || ![fm fileExistsAtPath:[AurExpDir() stringByAppendingPathComponent:p[@"file"] ?: @"-"]]) { keep = NO; break; }
+        NSString* rk = [r[@"key"] isKindOfClass:[NSString class]] ? r[@"key"] : @"";
+        // the key without its bitrate: stem|w|h|fps|hevc
+        NSString* mine = [_key substringToIndex:[_key rangeOfString:@"|" options:NSBackwardsSearch].location];
+        NSRange bar = [rk rangeOfString:@"|" options:NSBackwardsSearch];
+        NSString* theirs = bar.location != NSNotFound ? [rk substringToIndex:bar.location] : rk;
+        BOOL sameKey = force ? [theirs isEqualToString:mine] : [rk isEqualToString:_key];
+        BOOL sameSig = force || [r[@"sig"] isEqual:AurExpProjectSig(stem)];
+        if (!sameKey) snprintf(g_expWhy, sizeof g_expWhy, "export settings differ (%s vs %s)", rk.UTF8String ?: "", _key.UTF8String ?: "");
+        else if (!sameSig) snprintf(g_expWhy, sizeof g_expWhy, "the project was changed");
+        keep = sameKey && sameSig;
+        if (keep)
+            for (NSDictionary* p in r[@"parts"])
+                if (![p isKindOfClass:[NSDictionary class]] || ![fm fileExistsAtPath:[AurExpDir() stringByAppendingPathComponent:p[@"file"] ?: @"-"]])
+                { keep = NO; snprintf(g_expWhy, sizeof g_expWhy, "a saved part is missing"); break; }
         if (keep) { _offer = r[@"parts"]; _offerTotal = [r[@"total"] intValue]; }
+        AurExpLog("R offer check: force=%d key=%d sig=%d keep=%d (%s | %s)\n", force, sameKey, sameSig, keep, rk.UTF8String ?: "", _key.UTF8String ?: "");
     }
+    else if (force) snprintf(g_expWhy, sizeof g_expWhy, "no saved parts were found");
     if (!keep) [self dropOldParts];
     for (NSDictionary* p in _offer) _nextPart = MAX(_nextPart, [p[@"n"] intValue] + 1);
 
@@ -165,12 +189,15 @@ static NSString* AurExpProjectSig(NSString* stem)
     {
         _total = total;
         int done = 0;
-        if (_offer && _offerTotal == total && _parts.count == 0 && _partFrames == 0)
+        // a tapped Resume also takes a different length (the frames already written start at the same place)
+        if (_offer && (_offerTotal == total || _force) && _parts.count == 0 && _partFrames == 0)
         {
             for (NSDictionary* p in _offer) done += [p[@"frames"] intValue];
             if (done > 0 && done < total) { [_parts addObjectsFromArray:_offer]; AurExpLog("R resume at frame %d of %d (%d parts)\n", done, total, (int)_parts.count); }
-            else done = 0;
+            else { snprintf(g_expWhy, sizeof g_expWhy, "%d frames saved of %d", done, total); done = 0; }
         }
+        else if (_offer)
+            snprintf(g_expWhy, sizeof g_expWhy, _partFrames ? "frames were sent before resuming" : "the export length changed (%d vs %d frames)", _offerTotal, total);
         if (done == 0 && _offer)
         {
             // not the same export after all: throw its parts away (not the open one)
@@ -407,6 +434,12 @@ extern "C"
 
     // frames an earlier, unfinished export of this project already wrote (0 = start at the beginning)
     int AurExpResumeFrom(int totalFrames) { return g ? [g resumeFrom:totalFrames] : 0; }
+
+    // the person tapped Resume: the next AurExpStart takes the saved parts of the same project and size
+    void AurExpForceResume() { g_expForce = YES; g_expWhy[0] = 0; }
+
+    // why the last resume didn't pick up the saved parts ("" if it did or nothing was asked)
+    const char* AurExpWhy() { return g_expLastForce ? g_expWhy : ""; }
 
     void AurExpFrame(const unsigned char* rgba, int len)
     {

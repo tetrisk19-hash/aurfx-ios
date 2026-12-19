@@ -557,6 +557,12 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   `AurHomeExportBtn` (called from RefreshHome after the grid is cleared) puts a button above the project grid that opens
   the same sheet (`\x01LO`).
 
+- Resume fix: opening the export screen saves the project, which changed the fingerprint the saved parts were
+  matched by, so a tapped Resume always started over. Resume now calls `AurExpForceResume()` (only when the popup's
+  check said the project is unchanged): the next real export takes the parts if the project name, size, fps and
+  codec match, whatever the bitrate, fingerprint or length. The export toasts "Export resumed at N%", or
+  "Couldn't resume (reason)" from `AurExpWhy()`; the export log has an "R offer check" line.
+
 ## Comp panel: Trim start / end to playhead
 - Two buttons after "Trim to content" in PanelComp (`Assembly-CSharp__1c.cpp`), op `\x01LT` idx 0/1 → `AurCompTrim`
   (`Assembly-CSharp__1.cpp`). Start: ShiftLayer(-t) on every layer of the open comp, markers move (ones before 0 removed),

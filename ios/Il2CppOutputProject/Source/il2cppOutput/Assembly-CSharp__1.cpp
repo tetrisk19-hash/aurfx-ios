@@ -21792,6 +21792,7 @@ extern "C" void AurExportState(int on, float prog);
 extern "C" int AurExpPending(char* stem, int cap, float* frac);
 extern "C" bool g_aurRP;
 extern "C" void AurExpDiscard();
+extern "C" void AurExpForceResume();
 Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* AurMenuAction(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, const char* marker, int idx);   // Assembly-CSharp__4.cpp
 // AuraFX: an export left unfinished (app closed, or killed by iOS for memory) is offered when the app opens again:
 // Resume opens its project and starts the export, which carries on from the parts already written (AurVideoExporter.mm).
@@ -21841,6 +21842,12 @@ void AurExportPending(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6*
 	if (c == NULL) return;
 	if (discard) { AurExpDiscard(); AurHomeExportBtn(c); AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Unfinished export deleted"), NULL); return; }
 	if (g_aurPendStem[0] == 0 || c->___exporting) return;
+	{
+		// the parts were checked against the project just now: the export that follows takes them even though
+		// opening the export screen saves the project again (a changed project still starts over)
+		char stem[256]; float frac = 0.0f;
+		if (AurExpPending(stem, sizeof stem, &frac) == 1) AurExpForceResume();
+	}
 	AurFXController_OpenProject_mD9FC735AD0D2804B753180501F69E2AE4932A148(c, il2cpp_codegen_string_new_wrapper(g_aurPendStem), NULL);
 	g_aurResumeAt = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL) + 3.0f;   // let the project's clips load
 	AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("Opening the project\xE2\x80\xA6 the export carries on in a moment"), NULL);
