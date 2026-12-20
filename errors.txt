@@ -1,0 +1,133 @@
+105:    export ALLOW_BUILD_REQUEST_OVERRIDES\=NO
+128:    export BUILD_ACTIVE_RESOURCES_ONLY\=NO
+129:    export BUILD_COMPONENTS\=headers\ build
+130:    export BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products
+131:    export BUILD_LIBRARY_FOR_DISTRIBUTION\=NO
+132:    export BUILD_ROOT\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products
+133:    export BUILD_STYLE\=
+134:    export BUILD_VARIANTS\=normal
+158:    export CLANG_MODULES_BUILD_SESSION_FILE\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/ModuleCache.noindex/Session.modulevalidation
+198:    export CONFIGURATION_BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos
+295:    export FUSE_BUILD_PHASES\=YES
+296:    export FUSE_BUILD_SCRIPT_PHASES\=NO
+338:    export INFOPLIST_EXPAND_BUILD_SETTINGS\=YES
+352:    export IS_UNOPTIMIZED_BUILD\=NO
+402:    export MAC_OS_X_PRODUCT_BUILD_VERSION\=24H241
+446:    export PLATFORM_PRODUCT_BUILD_VERSION\=22F76
+493:    export SDK_PRODUCT_BUILD_VERSION\=22F76
+562:    export TARGET_BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos
+590:    export VERSION_INFO_BUILDER\=runner
+596:    export XCODE_PRODUCT_BUILD_VERSION\=16F6
+748:    Precompile of '/Users/runner/work/aurfx-ios/aurfx-ios/ios/Classes/Prefix.pch' required by '/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/Plugins/iOS/AurVideoExporter.mm'
+1167:CompileC /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/UnityFramework.build/Objects-normal/arm64/AurVideoExporter.o /Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/Plugins/iOS/AurVideoExporter.mm normal arm64 objective-c++ com.apple.compilers.llvm.clang.1_0.compiler (in target 'UnityFramework' from project 'Unity-iPhone')
+1172:    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c++ -ivfsstatcache /Users/runner/work/aurfx-ios/aurfx-ios/dd/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Wno-objc-interface-ivars -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wno-
+1174:CompileC /Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/UnityFramework.build/Objects-normal/arm64/AurPhone.o /Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/Plugins/iOS/AurPhone.mm normal arm64 objective-c++ com.apple.compilers.llvm.clang.1_0.compiler (in target 'UnityFramework' from project 'Unity-iPhone')
+1179:    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c++ -ivfsstatcache /Users/runner/work/aurfx-ios/aurfx-ios/dd/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Wno-objc-interface-ivars -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wno-
+1230:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[2](ggml-blas.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1231:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[3](ggml-metal-embed-argsort.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1232:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[4](ggml-metal-embed-binbcast.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1233:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[5](ggml-metal-embed-conv.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1234:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[6](ggml-metal-embed-fa_aux.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1235:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[7](ggml-metal-embed-fa_f16.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1236:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[8](ggml-metal-embed-fa_f32.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1237:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[9](ggml-metal-embed-fa_q4_0.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1238:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[10](ggml-metal-embed-fa_q4_1.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1239:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[11](ggml-metal-embed-fa_q5_0.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1240:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[12](ggml-metal-embed-fa_q5_1.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1241:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[13](ggml-metal-embed-fa_q8_0.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1242:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[14](ggml-metal-embed-fa_tensor.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1243:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[15](ggml-metal-embed-fa_vec_f16.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1244:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[16](ggml-metal-embed-fa_vec_f32.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1245:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[17](ggml-metal-embed-fa_vec_q4_0.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1246:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[18](ggml-metal-embed-fa_vec_q4_1.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1247:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[19](ggml-metal-embed-fa_vec_q5_0.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1248:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[20](ggml-metal-embed-fa_vec_q5_1.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1249:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[21](ggml-metal-embed-fa_vec_q8_0.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1250:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[22](ggml-metal-embed-gated_delta_net.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1251:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[23](ggml-metal-embed-misc.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1252:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[24](ggml-metal-embed-mul_mm.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1253:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[25](ggml-metal-embed-mul_mv.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1254:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[26](ggml-metal-embed-mul_mv_mma.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1255:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[27](ggml-metal-embed-norm.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1256:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[28](ggml-metal-embed-pool.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1257:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[29](ggml-metal-embed-quantize.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1258:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[30](ggml-metal-embed-reduce.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1259:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[31](ggml-metal-embed-rope.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1260:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[32](ggml-metal-embed-softmax.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1261:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[33](ggml-metal-embed-solve_tri.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1262:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[34](ggml-metal-embed-ssm.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1263:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[35](ggml-metal-embed-tri.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1264:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[36](ggml-metal-embed-unary.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1265:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[37](ggml-metal-embed-upscale.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1266:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[38](ggml-metal-embed-wkv.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1267:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[39](ggml-metal-common.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1268:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[40](ggml-metal-context.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1269:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[41](ggml-metal-device-acfe47f587e3066de68b9729207f206a.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1270:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[42](ggml-metal-device-91ed163a5f12a12c256305e9fa59bf12.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1271:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[43](ggml-metal-fusion.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1272:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[44](ggml-metal-ops.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1273:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[45](ggml-metal-tuning.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1274:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[46](ggml-metal.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1275:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[47](ggml-alloc.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1276:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[48](ggml-backend-meta.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1277:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[49](ggml-backend.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1278:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[51](ggml-quants.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1279:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[52](ggml-threading.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1280:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[53](ggml-8cf4104dc8e05e752c85b2852c1b9a6f.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1281:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[58](quants-498dac5d828b48c3e4db52f66ca4c553.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1282:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[59](repack-6b08451bbd789cc0c8aee3cbfd4135a6.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1283:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[60](binary-ops.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1284:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[61](ggml-cpu-3d51a2e85a44875180fdb2a542f1d4a8.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1285:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[62](ggml-cpu-40d4fce49982012e4e3fccd62f0d3120.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1286:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[64](ops.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1287:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[65](quants-d6d528464e533bf2a94e5f99c6c6a0d2.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1288:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[66](repack-f5227771c68195a04f74e2ed3a8df3a9.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1289:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[68](tiled.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1290:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[69](traits.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1291:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[70](unary-ops.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1292:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[71](vec.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1293:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[72](ggml-backend-dl.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1294:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[73](ggml-backend-reg.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1295:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[74](whisper-aneforge.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1296:ld: warning: object file (/Users/runner/work/aurfx-ios/aurfx-ios/ios/Libraries/whisper/libwhisper_all.a[75](whisper.o)) was built for newer 'iOS' version (16.4) than being linked (15.0)
+1330:    export ALLOW_BUILD_REQUEST_OVERRIDES\=NO
+1353:    export BUILD_ACTIVE_RESOURCES_ONLY\=NO
+1354:    export BUILD_COMPONENTS\=headers\ build
+1355:    export BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products
+1356:    export BUILD_LIBRARY_FOR_DISTRIBUTION\=YES
+1357:    export BUILD_ROOT\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products
+1358:    export BUILD_STYLE\=
+1359:    export BUILD_VARIANTS\=normal
+1379:    export CLANG_MODULES_BUILD_SESSION_FILE\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/ModuleCache.noindex/Session.modulevalidation
+1414:    export CONFIGURATION_BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos
+1521:    export FUSE_BUILD_PHASES\=YES
+1522:    export FUSE_BUILD_SCRIPT_PHASES\=NO
+1566:    export INFOPLIST_EXPAND_BUILD_SETTINGS\=YES
+1583:    export IS_UNOPTIMIZED_BUILD\=NO
+1637:    export MAC_OS_X_PRODUCT_BUILD_VERSION\=24H241
+1685:    export PLATFORM_PRODUCT_BUILD_VERSION\=22F76
+1736:    export SDK_PRODUCT_BUILD_VERSION\=22F76
+1815:    export TARGET_BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos
+1852:    export VERSION_INFO_BUILDER\=runner
+1862:    export XCODE_PRODUCT_BUILD_VERSION\=16F6
+1981:    export ALLOW_BUILD_REQUEST_OVERRIDES\=NO
+2005:    export BUILD_ACTIVE_RESOURCES_ONLY\=NO
+2006:    export BUILD_COMPONENTS\=headers\ build
+2007:    export BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products
+2008:    export BUILD_LIBRARY_FOR_DISTRIBUTION\=NO
+2009:    export BUILD_ROOT\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products
+2010:    export BUILD_STYLE\=
+2011:    export BUILD_VARIANTS\=normal
+2030:    export CLANG_MODULES_BUILD_SESSION_FILE\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/ModuleCache.noindex/Session.modulevalidation
+2063:    export CONFIGURATION_BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos
+2167:    export FUSE_BUILD_PHASES\=YES
+2168:    export FUSE_BUILD_SCRIPT_PHASES\=NO
+2211:    export INFOPLIST_EXPAND_BUILD_SETTINGS\=YES
+2228:    export IS_UNOPTIMIZED_BUILD\=NO
+2282:    export MAC_OS_X_PRODUCT_BUILD_VERSION\=24H241
+2327:    export PLATFORM_PRODUCT_BUILD_VERSION\=22F76
+2381:    export SDK_PRODUCT_BUILD_VERSION\=22F76
+2459:    export TARGET_BUILD_DIR\=/Users/runner/work/aurfx-ios/aurfx-ios/dd/Build/Products/Release-iphoneos
+2493:    export VERSION_INFO_BUILDER\=runner
+2502:    export XCODE_PRODUCT_BUILD_VERSION\=16F6
+2554:** BUILD SUCCEEDED **
