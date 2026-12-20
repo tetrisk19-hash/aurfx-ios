@@ -21719,6 +21719,70 @@ static void AurAutoDone(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 	AurFXController_AfterStructureChange_m174800F4356477F619A006AFB79339207751A894(c, (bool)0, NULL);
 	AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662(c, NULL);
 }
+// AuraFX: zoom direction from the camera's motion (AurZoomAsk in AurVision.mm, Apple's optical flow). Auto puts the
+// alternating zooms on at once; each clip is then looked at in the background and switched to the way its camera
+// moves (zoom in on a push in, out on a pull back) when that's clear. Clips it isn't sure of keep their zoom.
+extern "C" int AurZoomAsk(const char* url, double t0, double t1);
+extern "C" int AurZoomGot(int id);
+extern "C" void AurZoomDrop(void);
+inline std::string AurReplUtf8(String_t* s);   // below
+struct AurZWait { Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l; int id; int kind; };
+static AurZWait g_aurZW[512];
+static int g_aurZWn = 0, g_aurZAsked = 0, g_aurZSure = 0, g_aurZFlip = 0;
+static Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* g_aurZComp = NULL;
+static void AurAutoZoomAsk(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	if (l == NULL || !l->___videoSource || l->___precomp != NULL || l->___videoUrl == NULL || l->___videoUrl->____stringLength == 0 || g_aurZWn >= 512) return;
+	int kind = AurAutoZoomKind(l);
+	if (kind == 0) return;
+	float sp = AurFXController_Speed_m21AFFB066595AB54F20F6FCD563C8C445912736F(c, l, NULL);
+	if (sp <= 0.01f) sp = 100.0f;
+	double t0 = l->___sourceOffset, t1 = l->___sourceOffset + (l->___outPoint - l->___inPoint) * sp / 100.0f;
+	int id = AurZoomAsk(AurReplUtf8(l->___videoUrl).c_str(), t0, t1);
+	if (id <= 0) return;
+	g_aurZW[g_aurZWn].l = l; g_aurZW[g_aurZWn].id = id; g_aurZW[g_aurZWn].kind = kind; g_aurZWn++;
+	g_aurZAsked++;
+}
+static bool AurAutoSetDir(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, int style, int dir);   // below
+// every frame (from AurExportWatch): clips whose look is done get the zoom their camera motion says
+void AurAutoZoomTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (g_aurZWn == 0 || c == NULL) return;
+	if (c->___comp != g_aurZComp || c->___comp == NULL || c->___comp->___layers == NULL || c->___exporting) { AurZoomDrop(); g_aurZWn = 0; return; }
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = c->___comp->___layers;
+	int n = AurLCount(layers);
+	bool changed = false;
+	for (int i = 0; i < g_aurZWn; )
+	{
+		int r = AurZoomGot(g_aurZW[i].id);
+		if (r == 0) { i++; continue; }
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l = NULL;
+		for (int j = 0; j < n && l == NULL; j++) if (AurLAt(layers, j) == g_aurZW[i].l) l = g_aurZW[i].l;
+		// still there, and its zoom is still the one Auto put on (not flipped by hand meanwhile)
+		if (l != NULL && (r == 'I' || r == 'O') && AurAutoZoomKind(l) == g_aurZW[i].kind)
+		{
+			g_aurZSure++;
+			int style = g_aurZW[i].kind >> 8;
+			if ((g_aurZW[i].kind & 255) != r)
+			{
+				g_aurUndoMute = true;   // part of the Auto run's undo step
+				if (AurAutoSetDir(c, l, style, r)) { g_aurZFlip++; changed = true; }
+				g_aurUndoMute = false;
+			}
+		}
+		g_aurZW[i] = g_aurZW[--g_aurZWn];
+	}
+	if (changed) AurAutoDone(c);
+	if (g_aurZWn == 0 && g_aurZAsked > 0)
+	{
+		char m[160];
+		if (g_aurZSure == 0) snprintf(m, sizeof m, "Zoom check: no clear camera push or pull \xC2\xB7 zooms alternate");
+		else if (g_aurZAsked == 1) snprintf(m, sizeof m, "Zoom check: camera %s \xE2\x86\x92 zoom %s", g_aurZFlip ? "moves the other way" : "agrees", g_aurZFlip ? "flipped" : "kept");
+		else snprintf(m, sizeof m, "Zoom check: %d of %d clips follow their camera (%d flipped), the rest alternate", g_aurZSure, g_aurZAsked, g_aurZFlip);
+		AurLToast(c, m, NULL);
+		g_aurZAsked = 0;
+	}
+}
 // style 'T' or 'A'; idx = a layer, or -1 for every clip in the comp
 void AurAutoRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int style, int idx)
 {
@@ -21753,11 +21817,22 @@ void AurAutoRun(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, in
 	}
 	g_aurUndoMute = false;
 	AurAutoDone(c);
+	// then the camera-motion check, clip by clip in the background (AurAutoZoomTick applies it)
+	AurZoomDrop(); g_aurZWn = 0; g_aurZAsked = 0; g_aurZSure = 0; g_aurZFlip = 0; g_aurZComp = c->___comp;
+	for (int i = 0; i < nt; i++) AurAutoZoomAsk(c, todo[i]);
 	s_done = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
 	char msg[140];
-	if (ok == 1) snprintf(msg, sizeof msg, "%s done \xC2\xB7 wrong zoom? layer menu \xE2\x86\x92 Flip zoom", what);
+	if (g_aurZWn > 0) snprintf(msg, sizeof msg, "%s done \xC2\xB7 checking which way %s camera moves\xE2\x80\xA6", what, g_aurZWn == 1 ? "the" : "each");
+	else if (ok == 1) snprintf(msg, sizeof msg, "%s done \xC2\xB7 wrong zoom? layer menu \xE2\x86\x92 Flip zoom", what);
 	else snprintf(msg, sizeof msg, "%s done on %d clips \xC2\xB7 wrong zoom? layer menu \xE2\x86\x92 Flip zoom", what, ok);
 	AurLToast(c, msg, NULL);
+}
+// swaps the clip's Auto zoom for the other direction
+static bool AurAutoSetDir(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l, int style, int dir)
+{
+	char tag[8] = { 'a', 'u', 'r', 'z', ':', (char)style, (char)dir, 0 };
+	AurAutoRemove(l, true);
+	return AurAutoApply(c, l, AurAutoZoomName(style, dir), tag, style == 'T' ? kAurTwitchShake : 0.0f);
 }
 void AurAutoFlip(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, int idx)
 {
@@ -21767,11 +21842,9 @@ void AurAutoFlip(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, i
 	int k = AurAutoZoomKind(l);
 	if (k == 0) { AurLToast(c, "This clip has no Auto Twitch / Auto Aesthetic zoom", NULL); return; }
 	int style = k >> 8, dir = (k & 255) == 'I' ? 'O' : 'I';
-	char tag[8] = { 'a', 'u', 'r', 'z', ':', (char)style, (char)dir, 0 };
 	AurFXController_PushUndo_mD6AC771B492CE30CAAFB4559502ED1E965E6E128(c, NULL);
 	g_aurUndoMute = true;
-	AurAutoRemove(l, true);
-	bool ok = AurAutoApply(c, l, AurAutoZoomName(style, dir), tag, style == 'T' ? kAurTwitchShake : 0.0f);
+	bool ok = AurAutoSetDir(c, l, style, dir);
 	g_aurUndoMute = false;
 	AurAutoDone(c);
 	AurLToast(c, !ok ? "That zoom preset is missing" : (dir == 'I' ? "Flipped to zoom in" : "Flipped to zoom out"), NULL);
@@ -21856,6 +21929,7 @@ inline void AurPickTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE
 void AurExportWatch(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
 {
 	AurPickTick(c);   // Pick the part panel
+	AurAutoZoomTick(c);   // Auto Twitch / Aesthetic zoom direction
 	{
 		static bool s_offered = false;
 		float now = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);

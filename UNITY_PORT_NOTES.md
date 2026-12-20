@@ -571,6 +571,14 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
 - Zoom alternates in/out in timeline order. Added effects are tagged `aurz:<T|A><I|O>` (twixtor `aurx:A`) so Flip zoom swaps one clip and a re-run replaces them. One undo per run (`g_aurUndoMute`).
 - Menu items live in the inline `AurLayerMenuItems` (identical in __1/__1b/__1c/__1d).
 - Depth-based zoom direction was tested (MiDaS, Depth Anything V2) and dropped: unreliable on animation.
+- Zoom direction from camera motion (0 MB, Apple's optical flow): `AurZoomAsk/AurZoomGot/AurZoomDrop` at the end of
+  `AurVision.mm`. Auto first puts the alternating zooms on, then asks about each video clip (source range from
+  sourceOffset + length x speed); `AurAutoZoomTick` (from AurExportWatch) switches a clip's zoom when the answer is
+  clear and the clip still has the zoom Auto gave it (no hand flip meanwhile), inside the run's undo step, and toasts a
+  summary. Rule (tuned on BBB, Blender films, JJK + MHA scenepacks; 32 frames over the first 1.6 s at 392x224):
+  camera zoom |total| > 5 % with fit > 0.2 before the first cut, else steady push (diff < 15, |s| < 1 %/frame,
+  median x 31 > 1 %, 90 % same sign), else unsure. The flow's sign/scale is calibrated once on a picture zoomed 4 %.
+  Apple subject mask + Video Depth Anything were tested too and left out (1 right, 2 wrong on hidden cuts; ~50 MB).
 
 ## Unfinished exports: kept after a kill, offered on launch and on the home page
 - `AurVideoExporter.mm`: a part also closes after 12 s with >= 15 frames (slow exports used to lose up to 240 frames when
