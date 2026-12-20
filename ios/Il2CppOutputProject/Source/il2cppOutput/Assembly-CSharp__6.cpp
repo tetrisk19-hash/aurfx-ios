@@ -8982,6 +8982,58 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void U3CTrackRunU3Ed__921_System_IDisposable_
 	}
 }
 // Method Definition Index: 30887
+#include <vector>
+// AuraFX: Track Motion follows the spot in the clip itself. It used to read the finished picture, so an adjustment
+// layer's shakes, flashes and zooms (and the clip's own effects) threw the track off. While it reads a frame, every
+// other layer is hidden and the clip's effects are off; everything is put back right after. The clip's position,
+// scale and rotation still apply, so the tracked points are where the spot shows in the comp, as before.
+static void AurTrackRenderClipOnly(Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* comp, RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* rt, Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* l)
+{
+	List_1_t7FA61DE9038E02563C680DE437A0FD407DDB5F8D* layers = comp != NULL ? comp->___layers : NULL;
+	bool found = false;
+	if (layers != NULL && layers->____items != NULL)
+		for (int i = 0; i < layers->____size; i++) if (*(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55**)il2cpp_array_addr_with_size((RuntimeArray*)layers->____items, sizeof(void*), (il2cpp_array_size_t)i) == l) { found = true; break; }
+	if (!found || l == NULL)
+	{
+		Composition_Render_m304E819DDE6DB589DF9A6A06A125D86819A8C17D(comp, rt, (bool)0, NULL);
+		return;
+	}
+	static std::vector<char> vis, fxOn;
+	int n = layers->____size;
+	vis.assign(n, 0);
+	for (int i = 0; i < n; i++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* o = *(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55**)il2cpp_array_addr_with_size((RuntimeArray*)layers->____items, sizeof(void*), (il2cpp_array_size_t)i);
+		if (o == NULL) continue;
+		vis[i] = o->___visible ? 1 : 0;
+		o->___visible = (bool)(o == l);
+	}
+	bool lvis = l->___visible;
+	l->___visible = (bool)1;
+	List_1_t29854A4C0EA60FCC590D8F5FE63570AF13CE56FC* fx = l->___stack != NULL ? l->___stack->___effects : NULL;
+	int nf = fx != NULL && fx->____items != NULL ? fx->____size : 0;
+	fxOn.assign(nf, 0);
+	for (int i = 0; i < nf; i++)
+	{
+		Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* e = *(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331**)il2cpp_array_addr_with_size((RuntimeArray*)fx->____items, sizeof(void*), (il2cpp_array_size_t)i);
+		if (e == NULL) continue;
+		fxOn[i] = e->___enabled ? 1 : 0;
+		e->___enabled = (bool)0;
+	}
+	Composition_Render_m304E819DDE6DB589DF9A6A06A125D86819A8C17D(comp, rt, (bool)0, NULL);
+	for (int i = 0; i < nf && i < fx->____size; i++)
+	{
+		Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331* e = *(Effect_t91BB45BE8D0068A3661657AE0B2EF3C29E083331**)il2cpp_array_addr_with_size((RuntimeArray*)fx->____items, sizeof(void*), (il2cpp_array_size_t)i);
+		if (e != NULL) e->___enabled = (bool)(fxOn[i] != 0);
+	}
+	for (int i = 0; i < n && i < layers->____size; i++)
+	{
+		Layer_t210FA1FF31C224DF301265492971AB3B2D439F55* o = *(Layer_t210FA1FF31C224DF301265492971AB3B2D439F55**)il2cpp_array_addr_with_size((RuntimeArray*)layers->____items, sizeof(void*), (il2cpp_array_size_t)i);
+		if (o != NULL && o != l) o->___visible = (bool)(vis[i] != 0);
+	}
+	l->___visible = (bool)lvis;
+}
+
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR bool U3CTrackRunU3Ed__921_MoveNext_mE8A1CB319DC8DE5C6308D123D08C4A693CECC61A (U3CTrackRunU3Ed__921_tA9DA96748D0144011CC5695AB11536DAE4C90F80* __this, const RuntimeMethod* method) 
 {
 	static bool s_Il2CppMethodInitialized;
@@ -10137,7 +10189,7 @@ IL_0656:
 		L_203 = AurFXController_get_RootComp_m804DE4661787D929F916688FFC57443BF913BB74(L_202, NULL);
 		RenderTexture_tBA90C4C3AD9EECCFDDCC632D97C29FAB80D60D27* L_204 = __this->___U3CrtU3E5__8;
 		NullCheck(L_203);
-		Composition_Render_m304E819DDE6DB589DF9A6A06A125D86819A8C17D(L_203, L_204, (bool)0, NULL);
+		AurTrackRenderClipOnly(L_203, L_204, __this->___l);   // AuraFX: the plain clip only (was Composition_Render)
 		//<source_info:Assets/Scripts/AurFXPro2.cs:253>
 		AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* L_205 = V_1;
 		NullCheck(L_205);

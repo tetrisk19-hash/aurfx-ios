@@ -619,3 +619,9 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   view comes first and then the wider one, and no request when the loaded picture already covers the view at about
   one cell per strip cell. `AurClipStrip` runs on one serial queue, keeps the opened AVURLAsset between requests and
   decodes all times with `generateCGImagesAsynchronouslyForTimes`.
+
+## Track Motion reads the plain clip (AurFXPro2.cs TrackRun, Assembly-CSharp__6.cpp)
+- `AurTrackRenderClipOnly` replaces the coroutine's `Composition_Render` call: while a frame is read for the tracker,
+  every other layer is hidden (adjustment layers included) and the tracked clip's effects are off; all of it is
+  restored right after. Its transform still applies, so the points stay in comp space for Steady the clip / nulls / text.
+  Before, an adjustment layer's shakes, flashes and zooms were in the picture the tracker followed and threw it off.
