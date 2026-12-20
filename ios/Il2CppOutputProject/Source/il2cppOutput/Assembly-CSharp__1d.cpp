@@ -52125,8 +52125,10 @@ IL_0016:
 	}
 }
 // Method Definition Index: 29403
+void AurTouchNetOpen(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c);   // AuraFX: undo safety net (Assembly-CSharp__1)
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_U3CBindScrollLockU3Eb__817_0_mA4111B8CBDD24BBFF051614EFB4DC4DBF4573041 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, PointerDownEvent_tABAAD1BACBB98156D6BCCED51E11883EAFE03A51* ___0_e, const RuntimeMethod* method) 
 {
+	AurTouchNetOpen(__this);   // AuraFX: snapshot the project before any control handles this touch
 	static bool s_Il2CppMethodInitialized;
 	if (!s_Il2CppMethodInitialized)
 	{

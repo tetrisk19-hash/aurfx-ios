@@ -625,3 +625,19 @@ CapCut-style panel (`AurTrShow`/`AurTrApply` in `Assembly-CSharp__1.cpp`, ops `t
   every other layer is hidden (adjustment layers included) and the tracked clip's effects are off; all of it is
   restored right after. Its transform still applies, so the points stay in comp space for Steady the clip / nulls / text.
   Before, an adjustment layer's shakes, flashes and zooms were in the picture the tracker followed and threw it off.
+
+## Undo safety net: every change can be undone (Assembly-CSharp__1.cpp, AurNetCatchUp)
+
+Undo restores snapshots (ProjectIO.Snapshot) that each edit pushes with PushUndo. Edits that forgot to, and results
+that land later (captions, imports, AI clips), had no undo step. The net keeps a copy of the project as of the last
+check and checks again:
+- around every tap (AurTapRun), unless a touch is already being watched;
+- for touches/drags: when the first finger goes down (root trickle-down pointer-down in BindScrollLock, plus the
+  frame tick) and two frames after the last finger lifts, so sliders, timeline/viewer drags and the tap inside count;
+- when the app goes quiet after a change (no change for 15 frames, not playing), for things that finish on their own.
+
+If the project changed but the undo/redo stacks didn't (same root comp too), the copy becomes the undo step. A new
+step, undo/redo, or another project just refreshes the copy. MarkDirty bumps `g_aurDirtyN`, so nothing is snapshotted
+while nothing changes. While a scene split or the Auto run's zoom check is still editing, the net stays out and starts
+over when they finish (they make their own step). `g_aurUndoMute` is reset after every tap, so an error in a muted
+multi-step edit can't leave PushUndo switched off.

@@ -36024,8 +36024,10 @@ IL_00ba:
 // AurFX: after edits settle, fit the main comp's length to its clips (longer or shorter).
 // AurFX: while a finger is on the export preview scrub bar the page stays put
 // the export preview scrub bar takes a touch at once (no wait for the drag router), so the page never scrolls
+inline unsigned int g_aurDirtyN = 0;   // AuraFX: bumped by every MarkDirty
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void AurFXController_MarkDirty_m5184F505A6E0C6E734F49E4DDA315EF53C8D8662 (AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* __this, const RuntimeMethod* method) 
 {
+	g_aurDirtyN++;   // AuraFX: the undo safety net watches for changes (AurTapRun)
 	{
 		//<source_info:Assets/Scripts/AurFXController.cs:864>
 		__this->___projDirty = (bool)1;
@@ -49749,6 +49751,98 @@ IL_000f:
 	}
 }
 // Method Definition Index: 28816
+// AuraFX: undo safety net. Undo works from snapshots (ProjectIO.Snapshot: layers, keys, effects; not the playhead or
+// selection) that each edit pushes with PushUndo. Edits that forgot to (or that land later: captions, imports, AI
+// results) couldn't be undone. The net keeps a copy of the project as it was after the last undo step and checks it
+// at the edges of every tap and touch, and when the app goes quiet after a change: if the project changed and no undo
+// step was made, that copy becomes the step (as PushUndo would have made it). Undo/redo, a new undo step, or another
+// project open just refresh the copy. MarkDirty bumps g_aurDirtyN, so nothing is snapshotted while nothing changes.
+static void* g_aurNetH = NULL;            // GC handle keeping g_aurNetSnap alive
+static String_t* g_aurNetSnap = NULL;     // the project as of the last check
+static unsigned int g_aurNetDirty = 0xFFFFFFFFu;   // g_aurDirtyN when g_aurNetSnap was taken (all ones: no copy)
+static int g_aurNetUndoN = 0, g_aurNetRedoN = 0; static String_t* g_aurNetUndoTop = NULL;   // the undo/redo stacks then
+static Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* g_aurNetRoot = NULL;
+static bool g_aurNetWasBusy = false;
+static unsigned int g_aurNetSeenN = 0; static int g_aurNetQuiet = 0;
+inline int AurNetCount(List_1_tF470A3BE5C1B5B68E1325EF3F109D172E60BD7CD* l) { return l != NULL ? l->____size : -1; }
+inline String_t* AurNetTop(List_1_tF470A3BE5C1B5B68E1325EF3F109D172E60BD7CD* l)
+{
+	return (l != NULL && l->____items != NULL && l->____size > 0) ? *(String_t**)il2cpp_array_addr_with_size((RuntimeArray*)l->____items, sizeof(void*), (il2cpp_array_size_t)(l->____size - 1)) : NULL;
+}
+inline bool AurNetSame(String_t* a, String_t* b)
+{
+	if (a == b) return true;
+	if (a == NULL || b == NULL || a->____stringLength != b->____stringLength) return false;
+	return memcmp(&a->____firstChar, &b->____firstChar, (size_t)a->____stringLength * sizeof(Il2CppChar)) == 0;
+}
+// a split or the Auto run's zoom check is editing the project on its own (they make their own undo step)
+inline bool AurNetBgBusy() { return g_aurScIdx >= 0 || g_aurScN > 0 || g_aurZWn > 0; }
+static void AurNetKeep(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* root, String_t* snap)
+{
+	if (g_aurNetH) il2cpp_gchandle_free(g_aurNetH);
+	g_aurNetH = snap != NULL ? il2cpp_gchandle_new((Il2CppObject*)snap, false) : NULL;
+	g_aurNetSnap = snap;
+	g_aurNetDirty = snap != NULL ? g_aurDirtyN : 0xFFFFFFFFu;
+	g_aurNetRoot = root;
+	g_aurNetUndoN = AurNetCount(c->___undoStack); g_aurNetRedoN = AurNetCount(c->___redoStack); g_aurNetUndoTop = AurNetTop(c->___undoStack);
+}
+static void AurNetCatchUp(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	if (c == NULL || c->___comp == NULL || c->___timeline == NULL || c->___undoStack == NULL || c->___redoStack == NULL || c->___exporting || g_aurUndoMute) return;
+	if (AurNetBgBusy()) { g_aurNetWasBusy = true; return; }
+	bool rebase = g_aurNetWasBusy;   // the background edit made its own step: start over from here
+	g_aurNetWasBusy = false;
+	Composition_t1644E01ED8BF6C51D3EE127C92E0130758AC501A* root = AurFXController_get_RootComp_m804DE4661787D929F916688FFC57443BF913BB74(c, NULL);
+	if (root == NULL) return;
+	if (!rebase && g_aurNetSnap != NULL && g_aurNetDirty == g_aurDirtyN && root == g_aurNetRoot) return;   // nothing changed
+	String_t* now = NULL;
+	try { now = ProjectIO_Snapshot_m639BD15A8AB76FFCD034B32F2DD4263683821D81(root, c->___timeline, NULL); }
+	catch (Il2CppExceptionWrapper&) { now = NULL; }
+	if (now == NULL) return;
+	// changed with no undo step (same project, same undo/redo stacks): the copy becomes the step
+	if (!rebase && g_aurNetSnap != NULL && root == g_aurNetRoot && AurNetCount(c->___undoStack) == g_aurNetUndoN && AurNetCount(c->___redoStack) == g_aurNetRedoN
+		&& AurNetTop(c->___undoStack) == g_aurNetUndoTop && !AurNetSame(now, g_aurNetSnap))
+	{
+		List_1_Add_mF10DB1D3CBB0B14215F0E4F8AB4934A1955E5351_inline(c->___undoStack, g_aurNetSnap, List_1_Add_mF10DB1D3CBB0B14215F0E4F8AB4934A1955E5351_RuntimeMethod_var);
+		if (c->___undoStack->____size > 80) List_1_RemoveAt_m031D3A21689276A872FCA7566C8F2F79F9581F0D(c->___undoStack, 0, List_1_RemoveAt_m031D3A21689276A872FCA7566C8F2F79F9581F0D_RuntimeMethod_var);
+		AurFXController_NoteUndo_m1F938BF745CA1F9AFD0950BAAE1B23BF0719FDC6(c, NULL);
+		List_1_Clear_mC6C7AEBB0F980A717A87C0D12377984A464F0934_inline(c->___redoStack, List_1_Clear_mC6C7AEBB0F980A717A87C0D12377984A464F0934_RuntimeMethod_var);
+		AurCrumb("undo net: added the missing undo step");
+	}
+	AurNetKeep(c, root, now);
+}
+// Taps: checked before (so a change that landed earlier is its own step) and after the action.
+// Drags (sliders, timeline, viewer, keyframe/graph drags): a touch scope opens when the first finger goes down (the
+// root's trickle-down pointer-down, before any control sees it, and the frame tick as a backup) and is checked two
+// frames after the last finger lifts, so the tap's action (run on pointer-up) falls inside it.
+static bool g_aurTouchNet = false;
+static int g_aurTouchUpN = 0;
+void AurTouchNetOpen(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c)
+{
+	g_aurTouchUpN = 0;
+	if (g_aurTouchNet || c == NULL) return;
+	AurNetCatchUp(c);
+	g_aurTouchNet = true;
+}
+static void AurTouchNetTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FAE6* c, bool touching)
+{
+	if (touching) { AurTouchNetOpen(c); g_aurNetQuiet = 0; return; }
+	if (g_aurTouchNet)
+	{
+		if (++g_aurTouchUpN < 2) return;
+		g_aurTouchNet = false; g_aurTouchUpN = 0;
+		AurNetCatchUp(c);
+		return;
+	}
+	// no touch: something finished on its own (captions, imports, AI results...). Wait until it settles
+	// (no change for 15 frames, not playing), so one result is one undo step.
+	if (g_aurNetSeenN != g_aurDirtyN) { g_aurNetSeenN = g_aurDirtyN; g_aurNetQuiet = 0; return; }
+	if (g_aurNetDirty == g_aurDirtyN && !g_aurNetWasBusy) return;
+	if (++g_aurNetQuiet < 15) return;
+	if (c->___timeline != NULL && c->___timeline->___playing) return;
+	g_aurNetQuiet = 0;
+	AurNetCatchUp(c);
+}
 // AuraFX: tap guard. Every button goes through Tap's pointer-up (Assembly-CSharp__3), which calls AurTapRun.
 // Fast taps used to reach buttons whose sheet/panel had just been rebuilt, or two actions ran in one frame
 // on a half-updated UI; an error inside an action could leave the UI stuck or bring the app down.
@@ -49774,6 +49868,8 @@ void AurTapRun(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, Actio
 	if (g_aurTapT >= 0.0f && t >= g_aurTapT && t - g_aurTapT < 0.06f) return;
 	g_aurTapFrame = fr; g_aurTapT = t;
 	g_aurTapDepth++;
+	bool net = !g_aurTouchNet;   // inside a touch, the touch scope covers the tap
+	if (net) AurNetCatchUp(g_aurCtl);
 	try
 	{
 		Action_Invoke_m7126A54DACA72B845424072887B5F3A51FC3808E_inline(a, NULL);
@@ -49790,6 +49886,8 @@ void AurTapRun(VisualElement_t2667F9D19E62C7A315927506C06F223AB9234115* e, Actio
 			AurFXController_Toast_m429509BA42136BADDC69964BC23597A5C9CCB2D6(c, il2cpp_codegen_string_new_wrapper("That didn't work, try again"), NULL);
 		}
 	}
+	g_aurUndoMute = false;   // a muted multi-step edit never outlives its tap (an error part-way used to leave it on, and then nothing could be undone)
+	if (net) AurNetCatchUp(g_aurCtl);
 	g_aurTapDepth--;
 }
 
@@ -49837,9 +49935,10 @@ static void AurFrameTick(AurFXController_t24A8E415D31F1488830AD46EFF2EB6CB08D7FA
 	AurPoolTrim(c, lowMem ? 0 : 2);
 	if (lowMem) { g_aurLowMem = 0; AurVidLowMem(); il2cpp_gc_collect(2); }
 	AurMultiTick(c);   // two-finger layer selection
+	bool touching = c->___downPtrs != NULL && HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_inline(c->___downPtrs, HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_RuntimeMethod_var) > 0;
+	AurTouchNetTick(c, touching);   // undo safety net for drags
 	if (s_aurInFast) return;   // the opening logo runs its own 120 fps
 	float t = Time_get_realtimeSinceStartup_m73B3CB73175D79A44333D59BB70F9EDE55EC9510(NULL);
-	bool touching = c->___downPtrs != NULL && HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_inline(c->___downPtrs, HashSet_1_get_Count_mB717B519B4FBD92488427A6798B491B5FA5FB185_RuntimeMethod_var) > 0;
 	if (touching) g_aurLastInputT = t;
 	bool playing = c->___timeline != NULL && c->___timeline->___playing;
 	int32_t want = (!playing && !c->___exporting && t - g_aurLastInputT < 2.5f) ? 120 : 60;
